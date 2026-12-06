@@ -20,8 +20,10 @@
       --primary-light: #896cf7;
       --primary-soft: #ede9fe;
       --gold: #d9a426;
-      --gold-dark: #be8c19;
+      --gold-dark: #b7830f;
+      --gold-light: #f0be43;
       --gold-soft: #fef6df;
+      --gold-text: #9a6c08;
       --recent-bg-1: #ffe8ef;
       --recent-bg-2: #f3ebff;
       --recent-text: #7c2d50;
@@ -32,6 +34,7 @@
       --shadow-sm: 0 4px 14px rgba(28, 22, 66, 0.05);
       --shadow-md: 0 10px 30px rgba(28, 22, 66, 0.08);
       --shadow-purple: 0 10px 24px rgba(108, 76, 230, 0.28);
+      --shadow-gold: 0 10px 24px rgba(217, 164, 38, 0.28);
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -50,7 +53,9 @@
       --primary-soft: #2a2356;
       --gold: #e0ae32;
       --gold-dark: #c99720;
-      --gold-soft: #3d3115;
+      --gold-light: #f4c857;
+      --gold-soft: #3a2e14;
+      --gold-text: #f6cd61;
       --recent-bg-1: #2f1e36;
       --recent-bg-2: #241f42;
       --recent-text: #f9b4cf;
@@ -61,6 +66,7 @@
       --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
       --shadow-purple: 0 10px 24px rgba(108, 76, 230, 0.35);
+      --shadow-gold: 0 10px 24px rgba(224, 174, 50, 0.25);
     }
 
     * {
@@ -92,7 +98,7 @@
       font-family: inherit;
       cursor: pointer;
       border: none;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
     button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -163,7 +169,7 @@
       box-shadow: var(--shadow-purple);
       position: relative;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .stats-banner::before,
     .stats-banner::after {
@@ -208,6 +214,112 @@
       margin-top: 2px;
     }
 
+    /* ================= BANK CHOICE CARDS (PROPOSAL 1) ================= */
+    .bank-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .bank-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .bank-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bank-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bank-card.lectures .bank-icon {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .bank-card.doctors .bank-icon {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+    .bank-count-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .bank-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .bank-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Active State: Lecture Quizzes (Purple) */
+    .bank-card.lectures.active {
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      border-color: var(--primary);
+      box-shadow: var(--shadow-purple);
+    }
+    .bank-card.lectures.active .bank-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .bank-card.lectures.active .bank-count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .bank-card.lectures.active .bank-title,
+    .bank-card.lectures.active .bank-sub {
+      color: #ffffff;
+    }
+    .bank-card.lectures.active .bank-sub { opacity: 0.88; }
+
+    /* Active State: Doctors' Banks (Gold) */
+    .bank-card.doctors.active {
+      background: linear-gradient(145deg, var(--gold-light), var(--gold-dark));
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+    .bank-card.doctors.active .bank-icon {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .bank-card.doctors.active .bank-count-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .bank-card.doctors.active .bank-title,
+    .bank-card.doctors.active .bank-sub {
+      color: #ffffff;
+    }
+    .bank-card.doctors.active .bank-sub { opacity: 0.92; }
+
     /* Recent Quiz Resume Card */
     .recent-card {
       background: linear-gradient(135deg, var(--recent-bg-1), var(--recent-bg-2));
@@ -217,9 +329,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
+    }
+    .recent-card.doctors-recent {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface-soft));
     }
     .recent-tag {
       font-size: 0.7rem;
@@ -229,6 +344,7 @@
       color: var(--recent-text);
       margin-bottom: 4px;
     }
+    .recent-card.doctors-recent .recent-tag { color: var(--gold-text); }
     .recent-title {
       font-size: 1rem;
       font-weight: 700;
@@ -251,12 +367,15 @@
     .ring-wrap svg { transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: rgba(108, 76, 230, 0.18); stroke-width: 5; }
     .ring-fg { fill: none; stroke: var(--primary); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
+    .recent-card.doctors-recent .ring-bg { stroke: rgba(217, 164, 38, 0.24); }
+    .recent-card.doctors-recent .ring-fg { stroke: var(--gold); }
     .ring-text {
       position: absolute;
       font-size: 0.75rem;
       font-weight: 800;
       color: var(--primary);
     }
+    .recent-card.doctors-recent .ring-text { color: var(--gold-text); }
 
     /* Section Headings */
     .section-head {
@@ -293,6 +412,7 @@
       cursor: pointer;
     }
     .subject-card:hover { border-color: var(--primary-light); }
+    .subject-card.doctors-card:hover { border-color: var(--gold); }
     .subject-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .subject-letter {
       width: 46px;
@@ -306,6 +426,10 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+    .subject-card.doctors-card .subject-letter {
+      background: var(--gold-soft);
+      color: var(--gold-text);
     }
     .subject-name {
       font-size: 0.98rem;
@@ -321,7 +445,7 @@
     }
     .chevron { color: var(--text-secondary); flex-shrink: 0; }
 
-    /* ================= CURVED PURPLE HEADERS (DISCOVER / SUBJECT / SAVED / SETTINGS) ================= */
+    /* ================= CURVED PURPLE / GOLD HEADERS ================= */
     .purple-top-header {
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 60%, var(--primary-dark) 100%);
       color: #fff;
@@ -332,13 +456,16 @@
       overflow: hidden;
       margin-bottom: 16px;
     }
+    .purple-top-header.gold-header {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 58%, var(--gold-dark) 100%);
+    }
     .purple-top-header::before {
       content: '';
       position: absolute;
       width: 150px;
       height: 150px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       top: -50px;
       right: -30px;
       pointer-events: none;
@@ -358,7 +485,7 @@
     }
     .purple-header-sub {
       font-size: 0.82rem;
-      opacity: 0.86;
+      opacity: 0.9;
       margin-top: 4px;
       position: relative;
       z-index: 1;
@@ -367,7 +494,7 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       color: #fff;
       display: flex;
       align-items: center;
@@ -426,6 +553,12 @@
       border-color: var(--primary);
       box-shadow: 0 4px 12px rgba(108, 76, 230, 0.25);
     }
+    .pill.gold-active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(217, 164, 38, 0.28);
+    }
 
     /* Lecture Cards */
     .content-pad { padding: 4px 18px 20px; }
@@ -444,6 +577,13 @@
       align-items: flex-start;
       gap: 10px;
     }
+    .tags-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
     .lecture-subject-tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -452,7 +592,17 @@
       border-radius: 99px;
       background: var(--primary-soft);
       color: var(--primary);
-      margin-bottom: 6px;
+    }
+    .bank-tag-doctors {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
     }
     .lecture-title {
       font-size: 0.98rem;
@@ -473,9 +623,10 @@
       border-radius: 99px;
       font-size: 0.72rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .status-new { background: var(--border); color: var(--text-secondary); }
-    .status-progress { background: var(--gold-soft); color: var(--gold-dark); }
+    .status-progress { background: var(--gold-soft); color: var(--gold-text); }
     .status-done { background: var(--correct-bg); color: var(--correct); }
 
     .mini-progress {
@@ -490,6 +641,9 @@
       background: var(--primary);
       border-radius: 99px;
       transition: width 0.3s ease;
+    }
+    .lecture-card.doctors-lecture .mini-progress-fill {
+      background: var(--gold);
     }
 
     .lecture-actions {
@@ -509,9 +663,30 @@
       min-width: 105px;
     }
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      flex: 1;
+      min-width: 105px;
+    }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-dark); }
     .btn-soft {
       background: var(--primary-soft);
       color: var(--primary);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      flex: 1;
+      min-width: 105px;
+    }
+    .btn-soft-gold {
+      background: var(--gold-soft);
+      color: var(--gold-text);
       padding: 9px 16px;
       border-radius: 99px;
       font-size: 0.84rem;
@@ -538,7 +713,7 @@
       font-weight: 700;
     }
 
-    /* ================= QUIZ PLAYER VIEW (SCREEN 3 STYLE) ================= */
+    /* ================= QUIZ PLAYER VIEW ================= */
     #quiz-view {
       min-height: 100vh;
       background: var(--bg);
@@ -572,9 +747,7 @@
       position: relative;
       z-index: 1;
     }
-    .quiz-counter-center {
-      text-align: center;
-    }
+    .quiz-counter-center { text-align: center; }
     .quiz-counter-num {
       font-size: 1.05rem;
       font-weight: 800;
@@ -610,9 +783,18 @@
       align-items: center;
       margin-top: 10px;
       font-size: 0.77rem;
-      opacity: 0.92;
+      opacity: 0.94;
       position: relative;
       z-index: 1;
+    }
+    .quiz-bank-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      margin-left: 6px;
+      font-size: 0.7rem;
     }
 
     /* Floating White Question Card */
@@ -694,7 +876,7 @@
     }
     .bookmark-toggle.active {
       background: var(--gold-soft);
-      color: var(--gold-dark);
+      color: var(--gold-text);
       border-color: var(--gold);
     }
 
@@ -707,7 +889,6 @@
       text-align: left;
     }
 
-    /* Option Buttons (Dynamic height, Gold Exam Selection, Green/Red Study Feedback) */
     .option-btn {
       width: 100%;
       text-align: left;
@@ -741,7 +922,6 @@
       flex-shrink: 0;
       margin-top: 1px;
     }
-    /* Gold Selected (Exam Mode — inspired by mockup Screen 3) */
     .option-btn.selected {
       background: var(--gold);
       border-color: var(--gold);
@@ -753,7 +933,6 @@
       border-color: #ffffff;
       color: var(--gold-dark);
     }
-    /* Study Mode Correct & Wrong */
     .option-btn.correct {
       background: var(--correct-bg);
       border-color: var(--correct);
@@ -775,7 +954,6 @@
       color: #ffffff;
     }
 
-    /* Inline Explanation */
     .explanation-box {
       margin-top: 14px;
       padding: 14px 15px;
@@ -802,7 +980,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Sticky Bottom Quiz Footer */
     .quiz-footer {
       position: fixed;
       bottom: 0;
@@ -982,7 +1159,6 @@
     }
     .text-input:focus { border-color: var(--primary); }
 
-    /* Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
@@ -1047,9 +1223,12 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 32px 20px;
       color: var(--text-secondary);
       font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
     }
   </style>
 </head>
@@ -1064,7 +1243,7 @@
         <div class="home-top">
           <div>
             <h1 class="greeting-title">Hi <span id="greeting-name">Doctor</span></h1>
-            <div class="greeting-sub">Start your productive study session</div>
+            <div class="greeting-sub">USC MedVault • Ready to study?</div>
           </div>
           <div class="top-right-actions">
             <button class="icon-circle-btn" id="theme-icon-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
@@ -1094,9 +1273,38 @@
           </div>
         </div>
 
+        <!-- TWO BANK CHOICE CARDS -->
+        <div class="bank-grid">
+          <button class="bank-card lectures active" id="bank-btn-lectures" onclick="selectHomeBank('lectures')">
+            <div class="bank-card-top">
+              <div class="bank-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <span class="bank-count-pill" id="count-lectures">0</span>
+            </div>
+            <div>
+              <div class="bank-title">Lecture Quizzes</div>
+              <div class="bank-sub">Practice & clinical cases</div>
+            </div>
+          </button>
+
+          <button class="bank-card doctors" id="bank-btn-doctors" onclick="selectHomeBank('doctors')">
+            <div class="bank-card-top">
+              <div class="bank-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <span class="bank-count-pill" id="count-doctors">0</span>
+            </div>
+            <div>
+              <div class="bank-title">Doctors' Banks</div>
+              <div class="bank-sub">Official exam questions</div>
+            </div>
+          </button>
+        </div>
+
         <div id="recent-quiz-card" class="recent-card hidden">
           <div style="min-width:0;">
-            <div class="recent-tag">Continue Studying</div>
+            <div class="recent-tag" id="recent-quiz-tag">Continue Studying</div>
             <div class="recent-title" id="recent-quiz-title"></div>
             <div class="recent-meta" id="recent-quiz-meta"></div>
           </div>
@@ -1110,8 +1318,8 @@
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">Your Studies</h2>
-          <button class="text-link-btn" onclick="switchTab('discover')">See all</button>
+          <h2 class="section-title" id="home-section-title">Lecture Subjects</h2>
+          <button class="text-link-btn" onclick="seeAllActiveBank()">See all</button>
         </div>
 
         <div id="home-status" style="font-size:0.84rem; color:var(--text-secondary); text-align:center; padding:8px;"></div>
@@ -1122,7 +1330,7 @@
       <section id="tab-discover" class="hidden">
         <div class="purple-top-header">
           <div class="purple-header-row">
-            <h2 class="purple-header-title">Discover Lectures</h2>
+            <h2 class="purple-header-title">Discover Quizzes</h2>
             <button class="back-btn-light" title="Refresh Catalog" onclick="loadCatalog(true)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
@@ -1133,6 +1341,7 @@
           </div>
         </div>
 
+        <div id="discover-bank-pills" class="pills-row"></div>
         <div id="discover-subject-pills" class="pills-row"></div>
         <div id="discover-status-pills" class="pills-row"></div>
         <div id="discover-list" class="content-pad"></div>
@@ -1155,7 +1364,7 @@
           <div class="purple-header-row">
             <h2 class="purple-header-title">Settings & Tools</h2>
           </div>
-          <div class="purple-header-sub">Customize your study workspace</div>
+          <div class="purple-header-sub">Customize your USC MedVault workspace</div>
         </div>
 
         <div class="content-pad">
@@ -1205,7 +1414,7 @@
 
     <!-- ==================== SUBJECT DETAIL VIEW ==================== -->
     <section id="subject-view" class="hidden">
-      <div class="purple-top-header">
+      <div class="purple-top-header" id="subject-view-header">
         <div class="purple-header-row">
           <button class="back-btn-light" onclick="closeSubjectView()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -1371,7 +1580,10 @@
     let progressMap = {};
     let activeQuiz = null;
     let activeTab = 'home';
+    let activeHomeBank = 'lectures'; // 'lectures' | 'doctors'
     let openSubjectName = null;
+    let openSubjectBank = 'lectures';
+    let discoverBank = 'ALL'; // 'ALL' | 'lectures' | 'doctors'
     let discoverSubject = 'ALL';
     let discoverStatus = 'ALL';
     let activeTopic = 'ALL';
@@ -1380,6 +1592,7 @@
 
     const SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
     const MOON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const SHIELD_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
 
     window.onload = async () => {
       if (localStorage.getItem('theme') === 'dark') {
@@ -1398,6 +1611,10 @@
 
       await loadCatalog(false);
     };
+
+    function normalizeBank(val) {
+      return String(val || '').toLowerCase() === 'doctors' ? 'doctors' : 'lectures';
+    }
 
     function syncThemeUI() {
       const isDark = document.body.classList.contains('dark');
@@ -1492,6 +1709,20 @@
       else if (tab === 'saved') renderSaved();
     }
 
+    function selectHomeBank(bank) {
+      activeHomeBank = bank;
+      document.getElementById('bank-btn-lectures').classList.toggle('active', bank === 'lectures');
+      document.getElementById('bank-btn-doctors').classList.toggle('active', bank === 'doctors');
+      renderHome();
+    }
+
+    function seeAllActiveBank() {
+      discoverBank = activeHomeBank;
+      discoverSubject = 'ALL';
+      discoverStatus = 'ALL';
+      switchTab('discover');
+    }
+
     function closeSubjectView() {
       openSubjectName = null;
       switchTab('home');
@@ -1500,7 +1731,7 @@
     function exitQuizView() {
       activeQuiz = null;
       if (openSubjectName) {
-        openSubjectView(openSubjectName);
+        openSubjectView(openSubjectName, openSubjectBank);
       } else {
         switchTab(activeTab);
       }
@@ -1509,7 +1740,7 @@
     /* ================= CATALOG LOADING ================= */
     async function loadCatalog(forceRefresh) {
       const statusEl = document.getElementById('home-status');
-      statusEl.textContent = 'Loading lectures...';
+      statusEl.textContent = 'Loading quizzes...';
       try {
         const cacheBuster = forceRefresh ? `?t=${Date.now()}` : `?v=${Math.floor(Date.now() / 60000)}`;
         const res = await fetch(`quizzes/index.json${cacheBuster}`);
@@ -1520,7 +1751,7 @@
       } catch {
         remoteCatalog = [];
         statusEl.textContent = importedQuizzes.length === 0
-          ? 'No published lectures yet. Go to Settings to import a JSON quiz.'
+          ? 'No published quizzes yet. Go to Settings to import a JSON quiz.'
           : '';
       }
       renderHome();
@@ -1533,6 +1764,7 @@
         id: item.id || item.file,
         title: item.title,
         subject: item.subject || 'General',
+        bank: normalizeBank(item.bank),
         date: item.date || '',
         questionCount: item.questionCount || null,
         file: item.file,
@@ -1542,6 +1774,7 @@
         id: q.id,
         title: q.title,
         subject: q.subject || 'Imported',
+        bank: normalizeBank(q.bank),
         date: q.date || '',
         questionCount: q.questions.length,
         isLocal: true
@@ -1561,8 +1794,13 @@
     /* ================= HOME RENDERING ================= */
     function renderHome() {
       const allItems = getAllCatalogItems();
+      const lectureItems = allItems.filter(i => i.bank === 'lectures');
+      const doctorItems = allItems.filter(i => i.bank === 'doctors');
 
-      // Update Stats Banner
+      document.getElementById('count-lectures').textContent = lectureItems.length;
+      document.getElementById('count-doctors').textContent = doctorItems.length;
+
+      // Global Stats Banner
       let totalSolved = 0, totalGraded = 0, totalCorrect = 0;
       allItems.forEach(item => {
         const prog = progressMap[item.id];
@@ -1578,12 +1816,20 @@
         ? Math.round((totalCorrect / totalGraded) * 100) + '%'
         : '--';
 
-      // Recent Quiz Card
+      // Filter items for the selected Home Bank
+      const currentItems = activeHomeBank === 'doctors' ? doctorItems : lectureItems;
+      const isDoctors = activeHomeBank === 'doctors';
+
+      document.getElementById('home-section-title').textContent = isDoctors
+        ? "Doctors' Banks by Subject"
+        : 'Lecture Subjects';
+
+      // Recent Quiz Card (scoped to active bank if available)
       const recentCard = document.getElementById('recent-quiz-card');
       const recentId = localStorage.getItem(RECENT_KEY);
-      let recentItem = allItems.find(i => i.id === recentId);
+      let recentItem = currentItems.find(i => i.id === recentId);
       if (!recentItem) {
-        recentItem = allItems.find(i => progressMap[i.id] && Object.keys(progressMap[i.id].answers || {}).length > 0);
+        recentItem = currentItems.find(i => progressMap[i.id] && Object.keys(progressMap[i.id].answers || {}).length > 0);
       }
 
       if (recentItem) {
@@ -1592,6 +1838,10 @@
         const total = recentItem.questionCount || (prog && prog.totalCount) || 0;
         const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : 0;
 
+        recentCard.classList.toggle('doctors-recent', isDoctors);
+        document.getElementById('recent-quiz-tag').textContent = isDoctors
+          ? "Continue • Doctors' Bank"
+          : 'Continue Studying';
         document.getElementById('recent-quiz-title').textContent = recentItem.title;
         document.getElementById('recent-quiz-meta').textContent = `${recentItem.subject} • ${answered}${total ? '/' + total : ''} solved`;
         document.getElementById('recent-quiz-pct').textContent = pct + '%';
@@ -1605,54 +1855,72 @@
         recentCard.classList.add('hidden');
       }
 
-      // Subject Cards
+      // Subject Cards for the active bank
       const listEl = document.getElementById('home-subjects-list');
       listEl.innerHTML = '';
-      if (allItems.length === 0) return;
+
+      if (currentItems.length === 0) {
+        if (allItems.length > 0) {
+          listEl.innerHTML = isDoctors
+            ? '<div class="empty-state"><strong>No Doctors\' Banks yet</strong><br>Official doctor-authored question banks will appear here once added.</div>'
+            : '<div class="empty-state"><strong>No Lecture Quizzes yet</strong><br>Lecture quizzes will appear here once published.</div>';
+        }
+        return;
+      }
 
       const grouped = {};
-      allItems.forEach(item => {
+      currentItems.forEach(item => {
         if (!grouped[item.subject]) grouped[item.subject] = [];
         grouped[item.subject].push(item);
       });
 
       Object.entries(grouped).forEach(([subj, items]) => {
         const totalQs = items.reduce((sum, i) => sum + (i.questionCount || 0), 0);
+        const unitLabel = isDoctors
+          ? (items.length === 1 ? 'bank' : 'banks')
+          : (items.length === 1 ? 'lecture' : 'lectures');
+
         const card = document.createElement('div');
-        card.className = 'subject-card';
+        card.className = 'subject-card' + (isDoctors ? ' doctors-card' : '');
         card.innerHTML = `
           <div class="subject-left">
             <div class="subject-letter">${escapeHtml(subj.charAt(0).toUpperCase())}</div>
             <div style="min-width:0;">
               <div class="subject-name">${escapeHtml(subj)}</div>
-              <div class="subject-sub">${items.length} ${items.length === 1 ? 'lecture' : 'lectures'}${totalQs ? ' • ' + totalQs + ' questions' : ''}</div>
+              <div class="subject-sub">${items.length} ${unitLabel}${totalQs ? ' • ' + totalQs + ' questions' : ''}</div>
             </div>
           </div>
           <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         `;
-        card.onclick = () => openSubjectView(subj);
+        card.onclick = () => openSubjectView(subj, activeHomeBank);
         listEl.appendChild(card);
       });
     }
 
-    function openSubjectView(subjectName) {
+    function openSubjectView(subjectName, bank) {
       openSubjectName = subjectName;
-      const items = getAllCatalogItems().filter(i => i.subject === subjectName);
+      openSubjectBank = bank || activeHomeBank;
+      const isDoctors = openSubjectBank === 'doctors';
+      const items = getAllCatalogItems().filter(i => i.subject === subjectName && i.bank === openSubjectBank);
+
+      document.getElementById('subject-view-header').classList.toggle('gold-header', isDoctors);
       document.getElementById('subject-view-title').textContent = subjectName;
-      document.getElementById('subject-view-count').textContent = `${items.length} ${items.length === 1 ? 'lecture' : 'lectures'} available`;
+      const bankLabel = isDoctors ? "Doctors' Banks" : 'Lecture Quizzes';
+      document.getElementById('subject-view-count').textContent = `${bankLabel} • ${items.length} ${items.length === 1 ? 'quiz' : 'quizzes'}`;
 
       const container = document.getElementById('subject-lecture-list');
       container.innerHTML = '';
-      items.forEach(item => container.appendChild(createLectureCard(item, false)));
+      items.forEach(item => container.appendChild(createLectureCard(item, false, false)));
       showScreen('subject');
     }
 
-    function createLectureCard(item, showSubjectTag) {
+    function createLectureCard(item, showSubjectTag, showBankTag) {
       const prog = progressMap[item.id];
       const answered = prog ? Object.keys(prog.answers || {}).length : 0;
       const total = item.questionCount || (prog && prog.totalCount) || 0;
       const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : 0;
       const status = getItemStatus(item);
+      const isDoctors = item.bank === 'doctors';
 
       let chipHtml = '<span class="status-chip status-new">Not Started</span>';
       if (status === 'COMPLETED') chipHtml = '<span class="status-chip status-done">Completed</span>';
@@ -1660,12 +1928,19 @@
         chipHtml = `<span class="status-chip status-progress">${isExamActive(item.id) ? 'Exam Active' : 'In Progress'}</span>`;
       }
 
+      const tagsHtml = (showSubjectTag || (showBankTag && isDoctors))
+        ? `<div class="tags-row">
+            ${showSubjectTag ? `<span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>` : ''}
+            ${showBankTag && isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
+           </div>`
+        : '';
+
       const card = document.createElement('div');
-      card.className = 'lecture-card';
+      card.className = 'lecture-card' + (isDoctors ? ' doctors-lecture' : '');
       card.innerHTML = `
         <div class="lecture-top">
-          <div>
-            ${showSubjectTag ? `<span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>` : ''}
+          <div style="min-width:0;">
+            ${tagsHtml}
             <h3 class="lecture-title">${escapeHtml(item.title)}</h3>
           </div>
           ${chipHtml}
@@ -1680,20 +1955,23 @@
       const actions = document.createElement('div');
       actions.className = 'lecture-actions';
 
+      const primaryBtnClass = isDoctors ? 'btn-gold' : 'btn-primary';
+      const softBtnClass = isDoctors ? 'btn-soft-gold' : 'btn-soft';
+
       if (answered > 0) {
         const resumeBtn = document.createElement('button');
-        resumeBtn.className = 'btn-primary';
+        resumeBtn.className = primaryBtnClass;
         resumeBtn.textContent = status === 'COMPLETED' ? 'Review / Results' : 'Resume';
         resumeBtn.onclick = () => openCatalogItem(item.id, item.isLocal, null);
         actions.appendChild(resumeBtn);
       } else {
         const studyBtn = document.createElement('button');
-        studyBtn.className = 'btn-primary';
+        studyBtn.className = primaryBtnClass;
         studyBtn.textContent = 'Study Mode';
         studyBtn.onclick = () => openCatalogItem(item.id, item.isLocal, 'study');
 
         const examBtn = document.createElement('button');
-        examBtn.className = 'btn-soft';
+        examBtn.className = softBtnClass;
         examBtn.textContent = 'Exam Mode';
         examBtn.onclick = () => openCatalogItem(item.id, item.isLocal, 'exam');
 
@@ -1716,10 +1994,38 @@
     /* ================= DISCOVER TAB ================= */
     function renderDiscover() {
       const allItems = getAllCatalogItems();
+
+      // Bank filter pills
+      const bankBox = document.getElementById('discover-bank-pills');
+      bankBox.innerHTML = '';
+      const banks = [
+        { k: 'ALL', l: 'All Banks' },
+        { k: 'lectures', l: 'Lecture Quizzes' },
+        { k: 'doctors', l: "Doctors' Banks" }
+      ];
+      banks.forEach(b => {
+        const btn = document.createElement('button');
+        const activeClass = discoverBank === b.k ? (b.k === 'doctors' ? ' gold-active' : ' active') : '';
+        btn.className = 'pill' + activeClass;
+        btn.textContent = b.l;
+        btn.onclick = () => {
+          discoverBank = b.k;
+          discoverSubject = 'ALL';
+          renderDiscover();
+        };
+        bankBox.appendChild(btn);
+      });
+
+      const bankFiltered = discoverBank === 'ALL'
+        ? allItems
+        : allItems.filter(i => i.bank === discoverBank);
+
+      // Subject pills
       const subjBox = document.getElementById('discover-subject-pills');
       subjBox.innerHTML = '';
+      const subjects = ['ALL', ...new Set(bankFiltered.map(i => i.subject))];
+      if (!subjects.includes(discoverSubject)) discoverSubject = 'ALL';
 
-      const subjects = ['ALL', ...new Set(allItems.map(i => i.subject))];
       subjects.forEach(s => {
         const btn = document.createElement('button');
         btn.className = 'pill' + (discoverSubject === s ? ' active' : '');
@@ -1728,6 +2034,7 @@
         subjBox.appendChild(btn);
       });
 
+      // Status pills
       const statusBox = document.getElementById('discover-status-pills');
       statusBox.innerHTML = '';
       const statuses = [
@@ -1745,7 +2052,7 @@
       });
 
       const query = document.getElementById('discover-search').value.trim().toLowerCase();
-      const filtered = allItems.filter(item => {
+      const filtered = bankFiltered.filter(item => {
         const mSubj = discoverSubject === 'ALL' || item.subject === discoverSubject;
         const mStat = discoverStatus === 'ALL' || getItemStatus(item) === discoverStatus;
         const mQuery = !query || item.title.toLowerCase().includes(query) || item.subject.toLowerCase().includes(query);
@@ -1755,10 +2062,10 @@
       const listEl = document.getElementById('discover-list');
       listEl.innerHTML = '';
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">No lectures match your current filter.</div>';
+        listEl.innerHTML = '<div class="empty-state">No quizzes match your current filter.</div>';
         return;
       }
-      filtered.forEach(item => listEl.appendChild(createLectureCard(item, true)));
+      filtered.forEach(item => listEl.appendChild(createLectureCard(item, true, true)));
     }
 
     /* ================= SAVED TAB ================= */
@@ -1779,12 +2086,16 @@
       withBookmarks.forEach(item => {
         const prog = progressMap[item.id];
         const count = Object.values(prog.bookmarks || {}).filter(Boolean).length;
+        const isDoctors = item.bank === 'doctors';
         const card = document.createElement('div');
-        card.className = 'lecture-card';
+        card.className = 'lecture-card' + (isDoctors ? ' doctors-lecture' : '');
         card.innerHTML = `
           <div class="lecture-top">
-            <div>
-              <span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>
+            <div style="min-width:0;">
+              <div class="tags-row">
+                <span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>
+                ${isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
+              </div>
               <h3 class="lecture-title">${escapeHtml(item.title)}</h3>
             </div>
             <span class="status-chip status-progress">${count} saved</span>
@@ -1793,7 +2104,7 @@
         const actions = document.createElement('div');
         actions.className = 'lecture-actions';
         const btn = document.createElement('button');
-        btn.className = 'btn-primary';
+        btn.className = isDoctors ? 'btn-gold' : 'btn-primary';
         btn.textContent = 'Review Saved Questions';
         btn.onclick = () => {
           openSubjectName = null;
@@ -1821,6 +2132,7 @@
             id: meta.id || meta.file,
             title: raw.title || meta.title,
             subject: raw.subject || meta.subject || 'General',
+            bank: normalizeBank(meta.bank || raw.bank),
             questions: sanitizeQuestions(raw.questions)
           };
         }
@@ -1940,7 +2252,10 @@
 
       document.getElementById('quiz-counter-top').textContent = `${prog.lastIndex + 1} / ${list.length}`;
       document.getElementById('quiz-title-bar').textContent = activeQuiz.title;
-      document.getElementById('quiz-mode-pill').textContent = examRunning ? 'Exam Mode' : 'Study Mode';
+      const modeText = examRunning ? 'Exam Mode' : 'Study Mode';
+      document.getElementById('quiz-mode-pill').innerHTML = activeQuiz.bank === 'doctors'
+        ? `${modeText} <span class="quiz-bank-pill">Dr. Bank</span>`
+        : modeText;
       document.getElementById('map-finish-btn').textContent = examRunning ? 'Submit Exam' : 'View Results';
       document.getElementById('quiz-progress-fill').style.width = `${((prog.lastIndex + 1) / list.length) * 100}%`;
 
@@ -2195,7 +2510,7 @@
     }
 
     function retakeQuiz(mode) {
-      if (!confirm('Reset your answers for this lecture and start over?')) return;
+      if (!confirm('Reset your answers for this quiz and start over?')) return;
       progressMap[activeQuiz.id] = {
         answers: {},
         bookmarks: getProgress(activeQuiz.id).bookmarks || {},
@@ -2229,6 +2544,7 @@
             id: 'local_' + Date.now(),
             title: String(parsed.title || file.name.replace(/\.json$/i, '')),
             subject: String(parsed.subject || 'Imported'),
+            bank: normalizeBank(parsed.bank),
             date: parsed.date || new Date().toLocaleDateString('en-US'),
             questions: validQuestions
           };
@@ -2251,13 +2567,13 @@
       delete progressMap[id];
       saveImported();
       saveProgress();
-      if (openSubjectName) openSubjectView(openSubjectName);
+      if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank);
       else if (activeTab === 'discover') renderDiscover();
       else renderHome();
     }
 
     function resetAllProgress() {
-      if (!confirm('Clear all saved answers and bookmarks across every lecture on this device?')) return;
+      if (!confirm('Clear all saved answers and bookmarks across every quiz on this device?')) return;
       progressMap = {};
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
