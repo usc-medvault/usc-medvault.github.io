@@ -14,5 +14,13 @@
     "date": "2026-12-05",
     "questionCount": 40,
     "file": "physio-lec1.json"
+  },
+  {
+    "id": "physio-lec2",
+    "subject": "Physiology",
+    "title": "Lecture 2 - Diffusion & Pulmonary Circulation",
+    "date": "2026-12-09",
+    "questionCount": 40,
+    "file": "physio-lec2.json"
   }
 ]
