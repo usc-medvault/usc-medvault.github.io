@@ -1,0 +1,486 @@
+{
+  "title": "Lecture 2 - Diffusion & Pulmonary Circulation",
+  "subject": "Physiology",
+  "questions": [
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "An oxygen molecule diffusing from alveolar air into a pulmonary capillary red blood cell must cross the layers of the respiratory (alveolo-capillary) membrane in sequence. Which sequence accurately lists these layers from the alveolar side to the blood side?",
+      "options": [
+        "Alveolar epithelium -> fluid and surfactant layer -> capillary endothelium -> interstitial space -> basement membranes",
+        "Fluid and surfactant layer -> alveolar epithelium -> epithelial basement membrane -> interstitial space -> capillary basement membrane -> capillary endothelium",
+        "Capillary endothelium -> capillary basement membrane -> interstitial space -> epithelial basement membrane -> alveolar epithelium -> surfactant layer",
+        "Fluid and surfactant layer -> interstitial space -> alveolar epithelium -> capillary basement membrane -> capillary endothelium"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gas diffusing from the alveolus into the capillary crosses: (1) fluid and surfactant layer, (2) alveolar epithelium, (3) epithelial basement membrane, (4) interstitial space, (5) capillary basement membrane, and (6) capillary endothelium. Option C reverses the direction (blood to alveolus)."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "According to Fick's law of diffusion across a biological membrane, how is the rate of gas diffusion related to membrane and gas properties?",
+      "options": [
+        "Directly proportional to membrane thickness and molecular weight; inversely proportional to surface area and solubility",
+        "Directly proportional to surface area and membrane thickness; inversely proportional to pressure gradient and solubility",
+        "Directly proportional to surface area, gas solubility, and pressure gradient; inversely proportional to membrane thickness and the square root of molecular weight",
+        "Directly proportional to pressure gradient and the square root of molecular weight; inversely proportional to surface area and gas solubility"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fick's law states that diffusion rate is directly proportional to (Surface area × Solubility × Pressure gradient) and inversely proportional to (Thickness × √MW). Increasing thickness or molecular weight slows diffusion."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "What is the normal overall thickness of the human respiratory membrane, and which group of clinical conditions increases this thickness to impair gas diffusion?",
+      "options": [
+        "About 0.5 micron; increased in pulmonary fibrosis, pulmonary congestion, and pulmonary edema",
+        "About 5.0 microns; increased in emphysema, pneumonectomy, and exercise",
+        "About 0.05 micron; increased in asthma, pleural effusion, and pneumothorax",
+        "About 2.5 microns; increased in chronic bronchitis, high altitude, and anemia"
+      ],
+      "correctIndex": 0,
+      "explanation": "The normal alveolo-capillary membrane is extremely thin (~0.5 micron). Pulmonary fibrosis, congestion, and pulmonary edema thicken this barrier and directly reduce the rate of gas diffusion."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "A 68-year-old man with severe emphysema has markedly enlarged alveolar air chambers on chest CT, yet his arterial oxygen diffusion is severely impaired. Which anatomical change explains this reduction in diffusion?",
+      "options": [
+        "Enlarged alveoli thicken the capillary endothelium to over 5 microns",
+        "Destruction of pulmonary veins eliminates the pressure gradient for oxygen",
+        "Fusion of alveoli increases the total respiratory surface area beyond 150 m2",
+        "Dissolution of interalveolar walls merges alveoli into larger chambers with a smaller total surface area (normally ~70 m2)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Normal adult respiratory surface area is 50–100 m2 (~70 m2). In emphysema, destruction of alveolar walls creates fewer, larger chambers, which markedly decreases the total surface area available for gas exchange—similar to surgical removal of a lung (pneumonectomy)."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "Venous blood entering the pulmonary capillaries normally encounters alveolar air across the respiratory membrane. Which partial pressure values and diffusion directions are physiologically accurate?",
+      "options": [
+        "Alveolar PO2 is 40 mmHg and venous PO2 is 100 mmHg, driving O2 into the alveoli; venous PCO2 is 40 mmHg and alveolar PCO2 is 46 mmHg",
+        "Alveolar PO2 is 100 mmHg and venous PO2 is 40 mmHg, driving O2 into the blood; venous PCO2 is 46 mmHg and alveolar PCO2 is 40 mmHg, driving CO2 into the alveoli",
+        "Alveolar PO2 is 160 mmHg and venous PO2 is 100 mmHg, driving O2 into the blood; venous PCO2 is 60 mmHg and alveolar PCO2 is 40 mmHg",
+        "Alveolar PO2 is 100 mmHg and venous PO2 is 46 mmHg, driving O2 into the blood; venous PCO2 is 40 mmHg and alveolar PCO2 is 20 mmHg"
+      ],
+      "correctIndex": 1,
+      "explanation": "O2 moves down a 60 mmHg gradient from alveoli (100 mmHg) to venous capillary blood (40 mmHg). CO2 moves down a 6 mmHg gradient from venous capillary blood (46 mmHg) to alveoli (40 mmHg)."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "Although the partial pressure gradient driving O2 across the respiratory membrane (60 mmHg) is 10 times greater than that driving CO2 (6 mmHg), CO2 diffuses across the membrane much more readily than O2. What accounts for this advantage?",
+      "options": [
+        "CO2 is more than 20 times as soluble as O2 in tissue water",
+        "CO2 has a much lower molecular weight than O2",
+        "CO2 crosses only the capillary endothelium without passing through the alveolar epithelium",
+        "CO2 relies on active ATP-dependent pumps in Type I alveolar cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because CO2 is more than 20 times as soluble as O2 in tissue water, far more CO2 molecules are available to diffuse for any given pressure gradient—easily outweighing O2's 10-fold higher pressure gradient and CO2's slightly larger molecular weight."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "A patient develops early interstitial lung disease that thickens the alveolo-capillary membrane. Which arterial blood gas abnormality is expected to appear first, and why?",
+      "options": [
+        "Hypercapnia (elevated CO2) appears first because CO2 has a smaller pressure gradient of only 6 mmHg",
+        "Both hypoxemia and hypercapnia appear simultaneously and equally because membrane thickness affects both gases identically",
+        "Hypoxemia (low O2) appears first because CO2 is far more diffusible and is usually affected only in advanced end-stage disease",
+        "Neither O2 nor CO2 is affected until the entire surface area is reduced by 90%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Because CO2 has vastly superior solubility and diffusibility compared to O2, diffusion-limiting lung diseases impair O2 transfer first (causing hypoxia), while CO2 retention typically occurs only in very late, severe stages."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "Dry atmospheric air has an oxygen partial pressure of roughly 160 mmHg, yet alveolar PO2 stabilizes around 100 mmHg while total barometric pressure remains 760 mmHg. Which factors account for this drop in alveolar PO2?",
+      "options": [
+        "Active destruction of oxygen molecules by alveolar macrophages in the conducting zone",
+        "Complete absence of nitrogen gas inside the alveoli",
+        "Elevation of intrapleural pressure above atmospheric pressure during quiet inspiration",
+        "Addition of water vapor during humidification along with CO2 entering the alveoli from venous blood"
+      ],
+      "correctIndex": 3,
+      "explanation": "Unlike dry ambient air, alveolar gas is saturated with water vapor and continuously receives CO2 from metabolic tissue return while O2 is absorbed into blood. Maintaining total pressure at 760 mmHg with these added gases lowers alveolar PO2 from ~160 mmHg to ~100 mmHg."
+    },
+    {
+      "topic": "Respiratory Membrane & Fick's Law",
+      "question": "A patient undergoes surgical removal of one lung (halving respiratory surface area) and subsequently develops pulmonary edema in the remaining lung that doubles the thickness of the respiratory membrane. Assuming pressure gradient and solubility remain constant, how does the rate of diffusion change according to Fick's law?",
+      "options": [
+        "It remains unchanged because the two effects cancel each other out",
+        "It decreases to one-quarter (25%) of its normal value",
+        "It decreases to one-half (50%) of its normal value",
+        "It increases four-fold (400%) to compensate for the lost lung"
+      ],
+      "correctIndex": 1,
+      "explanation": "By Fick's law (D ∝ Area / Thickness), reducing surface area by 1/2 and doubling thickness (multiplying denominator by 2) yields (1/2) / 2 = 1/4 (25%) of the original diffusion rate."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "How is the 'diffusion capacity' of the respiratory membrane defined, and in what units is it expressed?",
+      "options": [
+        "The total volume of air entering the alveoli per minute at 760 mmHg; expressed in L/min",
+        "The time in seconds required for capillary blood to equilibrate with alveolar gas; expressed in sec/mmHg",
+        "The volume of a gas that diffuses through the membrane each minute for a pressure difference of 1 mmHg; expressed in mL/min/mmHg",
+        "The change in lung volume per unit increase in transpulmonary pressure; expressed in mL/cm H2O"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diffusion capacity is the volume of gas diffusing across the respiratory membrane each minute per 1 mmHg pressure gradient (mL/min/mmHg). Option D defines lung compliance, not diffusion capacity."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "During vigorous aerobic exercise, the diffusing capacity of the respiratory membrane for oxygen rises significantly. Which pair of mechanisms drives this increase?",
+      "options": [
+        "Opening previously dormant capillaries (recruitment) and dilating already open capillaries (distension), along with improved ventilation-perfusion matching",
+        "Thickening of the alveolar epithelium to hold more oxygen and constriction of open pulmonary capillaries",
+        "Doubling the resting capillary transit time from 0.75 second to 1.5 seconds",
+        "Reducing alveolar ventilation so oxygen stays in the alveoli longer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Exercise boosts O2 diffusing capacity by increasing capillary blood surface area via recruitment (opening dormant capillaries) and distension (dilating open capillaries), plus achieving a better match between alveolar ventilation and capillary perfusion."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "In a healthy person at rest, how long does blood spend traveling through a pulmonary capillary (transit time), and how long does it take for blood PO2 to equilibrate with alveolar PO2?",
+      "options": [
+        "Transit time is 0.25 second; equilibration takes 0.75 second",
+        "Transit time is 1.00 second; equilibration takes 0.50 second",
+        "Transit time is 0.50 second; equilibration takes 0.50 second",
+        "Transit time is 0.75 second; equilibration takes 0.25 second"
+      ],
+      "correctIndex": 3,
+      "explanation": "At rest, blood travels along pulmonary capillaries in ~0.75 second, while O2 and CO2 reach equilibrium in just ~0.25 second (one-third of the available transit time), leaving a 0.50-second safety margin."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "A healthy university runner sprints on a treadmill, accelerating pulmonary blood flow so that capillary transit time drops from 0.75 second down to 0.25 second. What happens to the runner's arterial PO2 leaving the pulmonary capillaries?",
+      "options": [
+        "Arterial PO2 drops sharply to 60 mmHg because blood moves too quickly for any oxygenation",
+        "Arterial PO2 still reaches complete oxygenation at 100 mmHg because 0.25 second is sufficient for normal equilibration",
+        "Arterial PO2 rises to 160 mmHg because faster flow pulls atmospheric oxygen directly into hemoglobin",
+        "Arterial PO2 remains at 40 mmHg because capillary distension blocks gas diffusion"
+      ],
+      "correctIndex": 1,
+      "explanation": "In healthy lungs, full O2 equilibration finishes within 0.25 second. Therefore, even when heavy exercise cuts transit time down to 0.25 second, blood still exits fully oxygenated at PaO2 = 100 mmHg."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "A 55-year-old man with mild pulmonary fibrosis maintains a normal arterial PO2 of 100 mmHg while sitting quietly in the clinic, but his arterial PO2 falls to 60 mmHg during a brisk treadmill test. What physiological mechanism explains this exertional hypoxemia?",
+      "options": [
+        "Alveolar thickening slows diffusion so it requires more than 0.25 second; the 0.50-second resting reserve compensates at rest, but shortened transit time during exercise prevents full equilibration",
+        "Exercise causes acute spasm of the diaphragm, stopping ventilation completely",
+        "Fibrosis increases pulmonary transit time during exercise, trapping deoxygenated blood in the capillaries",
+        "Alveolar PO2 drops from 100 mmHg to 40 mmHg whenever a patient with fibrosis walks"
+      ],
+      "correctIndex": 0,
+      "explanation": "With a thickened respiratory membrane, O2 equilibration takes longer than 0.25 second. At rest, the 0.75-second transit time still allows complete equilibration, but during exercise, transit time drops toward 0.25 second and blood leaves the capillary before reaching 100 mmHg."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "When describing pulmonary capillary adaptations to increased blood flow during exercise, what is the precise distinction between 'recruitment' and 'distension'?",
+      "options": [
+        "Recruitment increases alveolar surface area; distension thickens the basement membrane",
+        "Recruitment refers to widening open capillaries; distension refers to growing brand-new blood vessels via angiogenesis",
+        "Recruitment refers to opening previously closed/dormant pulmonary capillaries; distension refers to widening already open capillaries",
+        "Recruitment occurs only at the lung base; distension occurs only in the systemic veins"
+      ],
+      "correctIndex": 2,
+      "explanation": "Recruitment opens previously dormant (closed) pulmonary capillaries, while distension dilates capillaries that are already open—together expanding the capillary surface area and keeping pulmonary vascular resistance low."
+    },
+    {
+      "topic": "Diffusion Capacity & Transit Time",
+      "question": "Under normal resting conditions, for how long does blood remain inside a pulmonary capillary after oxygen equilibration is already complete, and what is the functional significance of this period?",
+      "options": [
+        "0.25 second; it allows blood PO2 to climb from 100 mmHg to 160 mmHg",
+        "0.75 second; it allows CO2 to finish diffusing after O2 is done",
+        "1.00 second; it prevents red blood cells from entering the left atrium too rapidly",
+        "0.50 second; it serves as a safety margin (reserve) ensuring adequate oxygenation during exercise or diffusion defects"
+      ],
+      "correctIndex": 3,
+      "explanation": "Resting blood spends 0.75 second in pulmonary capillaries—3 times longer than the 0.25 second needed for equilibration. The remaining 0.50 second has no further O2 increase and acts as a critical physiological reserve."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "Which combination of features accurately describes the normal human pulmonary circulation?",
+      "options": [
+        "Receives 50% of cardiac output; high-pressure, high-resistance series circuit holding 25% of blood volume",
+        "Receives 100% of cardiac output from the right heart; low-pressure, low-resistance parallel capillary system holding ~10% of circulating blood (~500 mL)",
+        "Receives 1% of cardiac output from the left ventricle; high-pressure circuit holding ~100 mL of blood",
+        "Receives 100% of cardiac output; thick-walled muscular arteries with lower compliance than systemic arteries"
+      ],
+      "correctIndex": 1,
+      "explanation": "The pulmonary circulation receives the entire cardiac output from the right heart, operates as a low-pressure, low-resistance system due to its parallel capillary network, and holds ~10% of total circulating blood volume (~500 mL)."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "How do the walls and compliance of pulmonary arteries and veins compare with their systemic counterparts?",
+      "options": [
+        "Pulmonary vessels are thinner, wider in diameter, and much more distensible and compliant than systemic vessels",
+        "Pulmonary arteries are thicker and stiffer than systemic arteries to withstand right ventricular pressure",
+        "Pulmonary veins are rigid and non-distensible, whereas pulmonary arteries are thin and compliant",
+        "Pulmonary and systemic vessels share identical wall thickness and compliance"
+      ],
+      "correctIndex": 0,
+      "explanation": "Both pulmonary arteries and veins have thinner walls and larger diameters than systemic vessels, giving them high distensibility and compliance so they can accommodate large increases in blood flow with minimal pressure rise."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "The bronchial circulation arises from the aorta (~1% of cardiac output) to nourish the lung parenchyma. Why does its deep venous drainage act as a 'physiological arteriovenous shunt'?",
+      "options": [
+        "It drains oxygenated aortic blood directly into the superior vena cava",
+        "It drains deoxygenated bronchial blood into the azygos and hemiazygos veins toward the right atrium",
+        "It drains deoxygenated bronchial blood directly into the pulmonary veins, mixing slightly with oxygenated blood entering the left heart",
+        "It bypasses the lung tissue completely and empties into the right lymphatic duct"
+      ],
+      "correctIndex": 2,
+      "explanation": "While the superficial bronchial system drains into the azygos/hemiazygos veins (right heart), the deep bronchial system empties deoxygenated venous blood directly into the pulmonary veins (left heart), creating a physiological shunt."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "Which statement correctly describes the superficial bronchial venous drainage and the regional overlap between bronchial and pulmonary circulations?",
+      "options": [
+        "Superficial bronchial veins drain into the left atrium; peripheral lung regions have the greatest dual overlap",
+        "Superficial bronchial veins drain into the pulmonary artery; central lung regions depend purely on pulmonary capillaries",
+        "Superficial bronchial veins drain into the thoracic duct; bronchial and pulmonary circulations never overlap",
+        "Superficial bronchial veins drain into the azygos and hemiazygos veins (right heart); overlap is greatest near central lung regions while peripheral lung depends mainly on pulmonary circulation"
+      ],
+      "correctIndex": 3,
+      "explanation": "The superficial bronchial veins empty into the hemiazygos and azygos veins returning to the right heart. Central lung regions benefit from overlapping bronchial and pulmonary supply, whereas peripheral regions rely predominantly on pulmonary circulation."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "Where are pulmonary lymphatic vessels primarily located, where do they drain, and what essential physiological role do they perform?",
+      "options": [
+        "Inside the alveolar lumen; drain into the pulmonary veins to add water to blood",
+        "Close to the terminal bronchioles; drain via mediastinal lymphatics into the right lymphatic duct to maintain a dry alveolar membrane and prevent interstitial fluid accumulation",
+        "Exclusively inside the visceral pleura; drain into the left atrium to elevate wedge pressure",
+        "Surrounding the main pulmonary artery only; secrete surfactant directly into the bronchi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pulmonary lymphatics lie near the terminal bronchioles and drain into mediastinal lymphatics before emptying into the right lymphatic duct, continuously clearing excess tissue fluid to keep the alveolar membrane dry."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "During a right-heart catheterization in a healthy resting adult, which set of normal hemodynamic pressures (systolic/diastolic in mmHg) would be recorded across the pulmonary circuit?",
+      "options": [
+        "Right ventricle: 25/0; Pulmonary artery: 25/8; Left atrium (wedge): 5/0",
+        "Right ventricle: 120/0; Pulmonary artery: 120/80; Left atrium (wedge): 25/10",
+        "Right ventricle: 5/0; Pulmonary artery: 10/5; Left atrium (wedge): 25/8",
+        "Right ventricle: 60/10; Pulmonary artery: 60/30; Left atrium (wedge): 15/5"
+      ],
+      "correctIndex": 0,
+      "explanation": "Normal low-pressure pulmonary circuit values are: Right ventricle 25/0 mmHg, Pulmonary artery 25/8 mmHg, and Left atrium / pulmonary capillary wedge pressure 5/0 mmHg. Values like 120/80 belong to the systemic circulation."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "Why does net fluid filtration normally NOT occur across pulmonary capillaries into the alveoli at rest?",
+      "options": [
+        "Pulmonary capillary walls are completely impermeable to water molecules",
+        "Alveolar air pressure is +30 mmHg, physically blocking capillary water from exiting",
+        "Pulmonary capillary hydrostatic pressure (~10 mmHg) is lower than plasma oncotic pressure (25 mmHg), creating an inward reabsorption force of ~15 mmHg",
+        "Plasma oncotic pressure inside pulmonary capillaries is 0 mmHg, eliminating Starling filtration forces"
+      ],
+      "correctIndex": 2,
+      "explanation": "With pulmonary capillary hydrostatic pressure around 10 mmHg and plasma oncotic pressure around 25 mmHg, a net inward-directed reabsorption gradient of ~15 mmHg keeps the alveoli dry except for a thin lining fluid film."
+    },
+    {
+      "topic": "Pulmonary & Bronchial Circulation",
+      "question": "A healthy subject moves from standing upright to lying flat (supine) during pulmonary function testing, and their vital capacity decreases slightly. How does the 'pulmonary reservoir' function explain this finding?",
+      "options": [
+        "Lying supine empties all 500 mL of blood out of the lungs into the legs, collapsing the alveoli",
+        "Lying supine causes sympathetic constriction of the pulmonary veins, cutting off blood flow",
+        "Standing upright traps excess blood in the pulmonary veins, increasing lung air capacity",
+        "Lying supine shifts blood into the highly distensible pulmonary veins, increasing pulmonary blood volume and slightly reducing vital capacity"
+      ],
+      "correctIndex": 3,
+      "explanation": "Because pulmonary veins are highly distensible, they act as a blood reservoir. Lying down increases pulmonary blood volume (reducing available air space and decreasing vital capacity), whereas standing discharges this blood back into the general circulation."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "In an upright healthy adult, gravity creates a hydrostatic pressure gradient across the 25 cm height of the lung (mean ~16 mmHg at heart level). How do intravascular pressures and blood flow compare between the apex and the base?",
+      "options": [
+        "Intravascular pressure is ~7 mmHg at the apex and ~24 mmHg at the base, producing a 5-fold greater blood flow at the base than at the apex",
+        "Intravascular pressure is ~24 mmHg at the apex and ~7 mmHg at the base, producing 5-fold greater blood flow at the apex",
+        "Intravascular pressure is identical (16 mmHg) at both apex and base, resulting in completely uniform blood flow",
+        "Intravascular pressure is 0 mmHg at the apex and 100 mmHg at the base, producing 20-fold greater flow at the base"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gravity lowers intravascular pressure by ~9 mmHg at the apex (16 - 9 = 7 mmHg) and raises it by ~9 mmHg at the base (16 + 9 = 24 mmHg), yielding roughly 5 times more blood flow at the base compared with the apex."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "A trauma patient suffers severe hemorrhage that drops pulmonary arterial pressure, creating an expanded Zone 1 at the lung apex. Which pressure relationship defines Zone 1, and what is its functional consequence?",
+      "options": [
+        "Pa > Pv > PA; continuous maximum blood flow driven by arteriovenous pressure difference",
+        "PA > Pa > Pv; capillary collapse prevents perfusion, turning ventilated alveoli into physiologic dead space",
+        "Pa > PA > Pv; intermittent pulsatile blood flow governed by the waterfall effect",
+        "Pv > Pa > PA; blood flows backward from the left atrium into the right ventricle"
+      ],
+      "correctIndex": 1,
+      "explanation": "In Zone 1 (PA > Pa > Pv), alveolar pressure exceeds both arterial and venous pressures, collapsing capillaries so no gas exchange occurs and those alveoli become physiologic dead space. Normally, Zone 1 does not exist in healthy resting lungs (recruited into Zone 2)."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "In Zone 2 (middle portion of the upright lung), blood flow is described by the 'waterfall effect.' Which pressure inequality and driving gradient characterize Zone 2?",
+      "options": [
+        "PA > Pa > Pv; blood flow is zero regardless of venous pressure",
+        "Pa > Pv > PA; blood flow depends on the arterial-venous difference (Pa - Pv)",
+        "Pv > PA > Pa; blood flow depends on the venous-alveolar difference (Pv - PA)",
+        "Pa > PA > Pv; blood flow is determined by the pulmonary artery-alveolar pressure difference (Pa - PA) rather than arterial-venous difference"
+      ],
+      "correctIndex": 3,
+      "explanation": "In Zone 2, arterial pressure exceeds alveolar pressure, which in turn exceeds venous pressure (Pa > PA > Pv). Because downstream venules are compressed by PA, flow depends on (Pa - PA)—known as the waterfall effect."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "In the lower portion of the upright lung (Zone 3), how do alveolar pressure (PA), pulmonary arterial pressure (Pa), and pulmonary venous pressure (Pv) compare, and what determines blood flow?",
+      "options": [
+        "PA > Pa > Pv; flow is determined solely by gravitational suction in the pleura",
+        "Pa > PA > Pv; flow is determined by the difference between arterial and alveolar pressure",
+        "Pa > Pv > PA; vessels stay fully open and flow is determined by the arterial-venous pressure difference (Pa - Pv)",
+        "PA = Pa = Pv; flow stops during normal expiration"
+      ],
+      "correctIndex": 2,
+      "explanation": "In Zone 3 (lung base), gravity keeps both arterial and venous pressures higher than alveolar pressure (Pa > Pv > PA), keeping capillaries distended so blood flow is driven by the arteriovenous pressure difference (Pa - Pv)."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "How does strenuous exercise alter pulmonary blood flow distribution, vessel diameter, and autonomic vascular control?",
+      "options": [
+        "Zone 2/3 boundaries shift downward while massive sympathetic vasodilation triples pulmonary venous pressure",
+        "Cardiac output and pulmonary artery pressure rise proportionately, Zone 2/3 boundaries move upward, capillaries recruit and dilate up to twice their original diameter, with little or no autonomic change",
+        "Pulmonary arterial pressure drops by half while capillaries constrict to maintain a 0.75-second transit time",
+        "Blood flow increases exclusively in Zone 3 while Zone 1 expands across the entire upper half of the lung"
+      ],
+      "correctIndex": 1,
+      "explanation": "During exercise, rising cardiac output and pulmonary arterial pressure shift zone boundaries upward, recruit dormant capillaries, and dilate existing vessels up to 2x their diameter to boost blood flow with little or no autonomic outflow alteration."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "A small mucus plug completely obstructs a bronchiole in the right lower lobe, causing localized alveolar hypoxia in that segment. How do the pulmonary arterioles supplying this poorly ventilated region respond, and what is the physiological benefit?",
+      "options": [
+        "Hypoxic pulmonary vasoconstriction diverts blood away from the hypoxic alveoli toward better-ventilated regions, preventing V/Q mismatch (shunt units)",
+        "Hypoxic pulmonary vasodilation increases blood flow to the obstructed alveoli to wash out the mucus plug",
+        "Pulmonary arterioles show no response to local oxygen levels because only systemic vessels react to hypoxia",
+        "Pulmonary venules dilate while bronchioles dilate to match wasted perfusion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Unlike systemic vessels (which dilate in hypoxia), pulmonary arterioles undergo vasoconstriction in response to local alveolar hypoxia. This redirects blood to well-ventilated alveoli, protecting against wasted perfusion and V/Q shunting."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "How does local accumulation of CO2 and the resulting drop in pH affect pulmonary blood vessels compared with systemic blood vessels?",
+      "options": [
+        "It causes vasodilation in both the pulmonary and systemic circulations",
+        "It causes vasoconstriction in both the pulmonary and systemic circulations",
+        "It causes vasoconstriction in the pulmonary circulation, opposite to the vasodilation it produces in systemic tissues",
+        "It causes vasodilation in the pulmonary circulation and vasoconstriction in systemic skeletal muscle"
+      ],
+      "correctIndex": 2,
+      "explanation": "Just like hypoxia, local CO2 accumulation and a fall in pH trigger vasoconstriction in the pulmonary circulation—the exact opposite of the vasodilator effect they exert in systemic tissues."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "When blood flow to a specific segment of the lung is sharply reduced, local alveolar PCO2 falls in that region. Which compensatory airway response follows, and why?",
+      "options": [
+        "Bronchodilation occurs to draw more atmospheric CO2 into the poorly perfused alveoli",
+        "Surfactant secretion doubles to expand the unperfused alveoli",
+        "Pulmonary veins constrict to push blood backward into the segment",
+        "Bronchoconstriction occurs in the airways supplying that region, shifting ventilation away from the poorly perfused area"
+      ],
+      "correctIndex": 3,
+      "explanation": "A drop in local alveolar PCO2 caused by reduced perfusion induces local bronchoconstriction, redirecting inspired air away from the poorly perfused region toward better-perfused alveoli to preserve V/Q matching."
+    },
+    {
+      "topic": "Lung Zones & Flow Regulation",
+      "question": "Which pairing accurately reflects the effects of autonomic sympathetic stimulation and local nitric oxide (NO) on pulmonary blood flow?",
+      "options": [
+        "Sympathetic stimulation reduces pulmonary blood flow by up to 30%; nitric oxide (NO) produces local vasodilation",
+        "Sympathetic stimulation increases pulmonary blood flow by 30%; nitric oxide (NO) produces intense vasoconstriction",
+        "Both sympathetic stimulation and nitric oxide (NO) increase pulmonary blood flow by 50%",
+        "Neither sympathetic nerves nor nitric oxide (NO) have any measurable effect on pulmonary vessels"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sympathetic stimulation constricts pulmonary vessels and can reduce pulmonary blood flow by up to 30%, whereas humoral nitric oxide (NO) acts as a potent local vasodilator."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "A 70-year-old woman with decompensated left ventricular failure develops severe shortness of breath and crackles at both lung bases due to cardiogenic pulmonary edema. Above what pulmonary capillary hydrostatic pressure does fluid begin forcing its way into the alveoli?",
+      "options": [
+        "Above 5 mmHg",
+        "Above 25 mmHg (exceeding plasma oncotic pressure)",
+        "Above 10 mmHg",
+        "Above 60 mmHg"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normally, plasma oncotic pressure (25 mmHg) keeps fluid inside capillaries against the ~10 mmHg hydrostatic pressure. When left ventricular failure elevates pulmonary capillary pressure above 25 mmHg, filtration overwhelms reabsorption and causes pulmonary congestion and edema."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "A patient with normal left ventricular function and normal pulmonary capillary hydrostatic pressure develops non-cardiogenic pulmonary edema. Which set of Starling-force or structural disturbances can cause this condition?",
+      "options": [
+        "Elevated serum albumin, excess surfactant, and increased lymphatic clearance",
+        "Pulmonary arterial hypotension and decreased capillary permeability",
+        "Decreased serum oncotic pressure (low albumin), decreased lymphatic clearance (lymphedema), increased vessel permeability (inflammation), or decreased surfactant (prematurity)",
+        "Increased plasma oncotic pressure and localized bronchial artery vasodilation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Non-cardiogenic pulmonary edema arises from Starling-force or barrier disturbances other than high hydrostatic pressure: low albumin (low oncotic pressure), impaired lymphatic drainage (lymphedema), inflammatory hyperpermeability, or surfactant deficiency."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "Four days after a cesarean delivery, a bedridden patient develops a deep venous thrombus that embolizes to a peripheral branch of the right pulmonary artery, causing pulmonary infarction. Why is the peripheral lung parenchyma much more vulnerable to infarction than central lung regions?",
+      "options": [
+        "Peripheral alveoli lack Type II cells and therefore cannot receive oxygen from air",
+        "Central lung regions have zero pulmonary capillaries and rely exclusively on pleural fluid",
+        "Peripheral lung regions receive 90% of the bronchial arterial blood supply, causing hemorrhagic overload",
+        "Peripheral lung parenchyma relies purely on the pulmonary circulation for oxygenation, whereas central regions have overlapping bronchial and pulmonary blood supplies"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bronchial and pulmonary circulations overlap near the central lung regions, offering collateral protection. Peripheral parenchyma depends almost purely on pulmonary arterial perfusion, making it far more prone to ischemia and infarction after an embolus."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "When a thromboembolus lodges in a pulmonary artery branch and blocks blood flow to an otherwise open, well-ventilated lung segment, what ventilation-perfusion abnormality results in that region?",
+      "options": [
+        "Wasted ventilation (alveolar dead space), because air enters alveoli that have no capillary blood flow for gas exchange",
+        "An arteriovenous shunt, because blood flows through completely collapsed alveoli",
+        "Enhanced diffusion capacity due to compensatory capillary recruitment inside the blocked vessel",
+        "Increased CO2 elimination across the blocked capillaries"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blocking capillary perfusion to ventilated alveoli leaves air entering with no blood to pick up O2 or drop off CO2—creating wasted ventilation (dead space). Large emboli can also acutely strain the right ventricle."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "A 58-year-old man presents with progressive exertional dyspnea and signs of right-sided heart strain. Right-heart catheterization confirms pulmonary hypertension. What mean pulmonary artery pressure defines this diagnosis, and what cardiac complication can result if it is prolonged?",
+      "options": [
+        "Mean pulmonary artery pressure > 10 mmHg; leads to left atrial myxoma",
+        "Mean pulmonary artery pressure > 25 mmHg; prolonged elevation leads to right ventricular heart failure (cor pulmonale)",
+        "Mean pulmonary artery pressure > 15 mmHg; leads to systemic arterial hypotension only",
+        "Mean pulmonary artery pressure > 50 mmHg; leads exclusively to left ventricular hypertrophy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pulmonary hypertension is defined by an increase in mean pulmonary artery pressure beyond 25 mmHg. It impairs gas exchange, causes exertional dyspnea, and if sustained, overloads the right ventricle into right heart failure (cor pulmonale)."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "A mountaineer who lives permanently at very high altitude experiences chronic systemic hypoxia and gradually develops pulmonary hypertension. What vascular mechanism links systemic hypoxia to elevated pulmonary arterial pressure?",
+      "options": [
+        "Systemic hypoxia triggers diffuse nitric oxide release, dilating pulmonary arteries excessively",
+        "Systemic hypoxia increases bronchial artery flow to 50% of cardiac output",
+        "Systemic hypoxia triggers widespread constriction of pulmonary arterioles across the lungs, raising pulmonary vascular resistance and pulmonary arterial pressure",
+        "Systemic hypoxia paralyzes the right ventricle, causing blood to pool in the left atrium"
+      ],
+      "correctIndex": 2,
+      "explanation": "While localized hypoxia helpfully redirects blood within the lung, generalized (systemic) hypoxia causes diffuse pulmonary arteriolar vasoconstriction throughout the lungs, elevating pulmonary vascular resistance and causing pulmonary hypertension."
+    },
+    {
+      "topic": "Clinical Correlates",
+      "question": "A patient with pneumonia develops a moderate accumulation of excess fluid between the visceral and parietal pleurae, presenting with sharp pain on inspiration and shortness of breath. What is this condition called, and what are its classic presenting symptoms?",
+      "options": [
+        "Pulmonary embolism; painless hemoptysis and bradycardia",
+        "Cor pulmonale; isolated nocturnal cough without chest pain",
+        "Emphysema; chronic productive mucus hypersecretion without chest pain",
+        "Pleural effusion; pleuritic chest pain and respiratory distress"
+      ],
+      "correctIndex": 3,
+      "explanation": "Accumulation of fluid in the pleural space is termed pleural effusion, which classically manifests with pleuritic chest pain and respiratory distress."
+    }
+  ]
+}
