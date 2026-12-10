@@ -22,5 +22,14 @@
     "date": "2026-12-09",
     "questionCount": 40,
     "file": "physio-lec2.json"
+  },
+  {
+    "id": "dr-physio-lec1",
+    "bank": "doctors",
+    "subject": "Physiology",
+    "title": "Dr. Bank - Lecture 1: Mechanics & Surfactant",
+    "date": "2026-12-10",
+    "questionCount": 25,
+    "file": "dr-physio-lec1.json"
   }
 ]
