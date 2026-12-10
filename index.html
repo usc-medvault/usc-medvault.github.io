@@ -214,7 +214,7 @@
       margin-top: 2px;
     }
 
-    /* ================= BANK CHOICE CARDS (PROPOSAL 1) ================= */
+    /* ================= BANK CHOICE CARDS ================= */
     .bank-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -854,6 +854,12 @@
       gap: 8px;
       margin-bottom: 12px;
     }
+    .meta-chips-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .topic-chip {
       font-size: 0.74rem;
       font-weight: 700;
@@ -861,6 +867,14 @@
       border-radius: 99px;
       background: var(--primary-soft);
       color: var(--primary);
+    }
+    .essay-type-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
     }
     .bookmark-toggle {
       background: var(--bg);
@@ -873,6 +887,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
     .bookmark-toggle.active {
       background: var(--gold-soft);
@@ -881,12 +896,13 @@
     }
 
     .question-text {
-      font-size: 1.03rem;
+      font-size: 1.01rem;
       font-weight: 700;
-      line-height: 1.58;
+      line-height: 1.62;
       margin-bottom: 18px;
       color: var(--text);
       text-align: left;
+      white-space: pre-line;
     }
 
     .option-btn {
@@ -954,6 +970,85 @@
       color: #ffffff;
     }
 
+    /* ================= ESSAY / WRITTEN QUESTION UI ================= */
+    .essay-input {
+      width: 100%;
+      min-height: 105px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .essay-input:focus { border-color: var(--primary); }
+    .essay-input::placeholder { color: var(--text-secondary); }
+
+    .btn-reveal-answer {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .essay-exam-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      padding: 10px 13px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .self-grade-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .self-grade-prompt {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .self-grade-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .self-grade-btn {
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .self-grade-btn.grade-correct:hover,
+    .self-grade-btn.grade-correct.active {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+    .self-grade-btn.grade-wrong:hover,
+    .self-grade-btn.grade-wrong.active {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+
     .explanation-box {
       margin-top: 14px;
       padding: 14px 15px;
@@ -961,10 +1056,14 @@
       background: var(--surface-soft);
       border-left: 4px solid var(--primary);
       font-size: 0.89rem;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text);
       white-space: pre-line;
       animation: fadeSlide 0.2s ease;
+    }
+    .explanation-box.model-answer-style {
+      border-left-color: var(--gold);
+      background: var(--gold-soft);
     }
     .explanation-label {
       font-size: 0.76rem;
@@ -972,8 +1071,11 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: block;
+    }
+    .explanation-box.model-answer-style .explanation-label {
+      color: var(--gold-text);
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
@@ -1463,7 +1565,10 @@
           <div id="quiz-topic-pills" class="quiz-topic-pills"></div>
 
           <div class="question-meta-row">
-            <span class="topic-chip" id="quiz-q-topic">General</span>
+            <div class="meta-chips-left">
+              <span class="topic-chip" id="quiz-q-topic">General</span>
+              <span class="essay-type-chip hidden" id="quiz-essay-chip">Written / Essay</span>
+            </div>
             <button class="bookmark-toggle" id="quiz-bookmark-btn" onclick="toggleBookmark()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
               <span id="quiz-bookmark-lbl">Save</span>
@@ -1473,6 +1578,7 @@
           <div class="question-text" id="quiz-question-text"></div>
           <div id="quiz-options-box"></div>
           <div id="quiz-explanation-box" class="explanation-box hidden"></div>
+          <div id="quiz-selfgrade-box" class="hidden"></div>
         </div>
       </div>
 
@@ -1528,13 +1634,14 @@
         </div>
         <div class="result-stat-card">
           <div class="result-stat-num" id="res-unanswered" style="color:var(--text-secondary);">0</div>
-          <div class="result-stat-lbl">Skipped</div>
+          <div class="result-stat-lbl" id="res-unanswered-lbl">Skipped</div>
         </div>
       </div>
 
       <div class="topic-card" id="res-topics"></div>
 
       <div class="content-pad" style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn-gold hidden" id="res-grade-essays-btn" onclick="startReview('ungraded_essay')">Grade Written Answers</button>
         <button class="btn-primary" id="res-retest-btn" onclick="retestWrong()">Retest Mistakes</button>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button class="btn-soft" onclick="startReview('wrong')">Review Mistakes</button>
@@ -1578,6 +1685,7 @@
     let remoteCatalog = [];
     let importedQuizzes = [];
     let progressMap = {};
+    let essayRevealed = {};
     let activeQuiz = null;
     let activeTab = 'home';
     let activeHomeBank = 'lectures'; // 'lectures' | 'doctors'
@@ -1614,6 +1722,18 @@
 
     function normalizeBank(val) {
       return String(val || '').toLowerCase() === 'doctors' ? 'doctors' : 'lectures';
+    }
+
+    function isAnswerGraded(q, ans) {
+      if (!q || ans === undefined) return false;
+      if (q.type === 'essay') return ans === 'correct' || ans === 'wrong';
+      return true;
+    }
+
+    function isAnswerCorrect(q, ans) {
+      if (!q || ans === undefined) return false;
+      if (q.type === 'essay') return ans === 'correct';
+      return ans === q.correctIndex;
     }
 
     function syncThemeUI() {
@@ -1655,10 +1775,11 @@
 
     function getProgress(quizId) {
       if (!progressMap[quizId]) {
-        progressMap[quizId] = { answers: {}, bookmarks: {}, mode: 'study', submitted: true, lastIndex: 0 };
+        progressMap[quizId] = { answers: {}, bookmarks: {}, essayNotes: {}, mode: 'study', submitted: true, lastIndex: 0 };
       }
       if (!progressMap[quizId].answers) progressMap[quizId].answers = {};
       if (!progressMap[quizId].bookmarks) progressMap[quizId].bookmarks = {};
+      if (!progressMap[quizId].essayNotes) progressMap[quizId].essayNotes = {};
       return progressMap[quizId];
     }
 
@@ -1675,9 +1796,9 @@
         let graded = 0, correct = 0;
         Object.entries(prog.answers).forEach(([idx, ans]) => {
           const q = quiz.questions[idx];
-          if (q) {
+          if (q && isAnswerGraded(q, ans)) {
             graded++;
-            if (q.correctIndex === ans) correct++;
+            if (isAnswerCorrect(q, ans)) correct++;
           }
         });
         prog.gradedCount = graded;
@@ -2177,12 +2298,25 @@
     function sanitizeQuestions(rawQuestions) {
       if (!Array.isArray(rawQuestions)) return [];
       return rawQuestions
-        .filter(q => q && typeof q.question === 'string' && Array.isArray(q.options) && q.options.length >= 2)
+        .filter(q => q && typeof q.question === 'string' && (
+          (Array.isArray(q.options) && q.options.length >= 2 && q.type !== 'essay') ||
+          q.type === 'essay' || typeof q.modelAnswer === 'string' || typeof q.answer === 'string'
+        ))
         .map(q => {
+          const isEssay = q.type === 'essay' || !Array.isArray(q.options) || q.options.length < 2;
+          if (isEssay) {
+            return {
+              type: 'essay',
+              topic: String(q.topic || 'General').trim(),
+              question: q.question.trim(),
+              modelAnswer: String(q.modelAnswer || q.answer || q.explanation || 'No model answer provided.').trim()
+            };
+          }
           const cleanOptions = q.options.map(o => String(o).trim()).filter(Boolean);
           let idx = parseInt(q.correctIndex, 10);
           if (isNaN(idx) || idx < 0 || idx >= cleanOptions.length) idx = 0;
           return {
+            type: 'mcq',
             topic: String(q.topic || 'General').trim(),
             question: q.question.trim(),
             options: cleanOptions,
@@ -2239,6 +2373,27 @@
       renderQuestion();
     }
 
+    function updateQuizScoreInline() {
+      if (!activeQuiz) return;
+      const prog = getProgress(activeQuiz.id);
+      const examRunning = isExamActive(activeQuiz.id);
+      const answeredCount = Object.keys(prog.answers).length;
+      if (examRunning) {
+        document.getElementById('quiz-score-inline').textContent = `Answered: ${answeredCount}/${activeQuiz.questions.length}`;
+      } else {
+        const correctCount = Object.entries(prog.answers).filter(
+          ([idx, ans]) => isAnswerCorrect(activeQuiz.questions[idx], ans)
+        ).length;
+        document.getElementById('quiz-score-inline').textContent = `Score: ${correctCount}/${activeQuiz.questions.length}`;
+      }
+    }
+
+    function revealEssayAnswer(realIdx) {
+      if (!activeQuiz) return;
+      essayRevealed[activeQuiz.id + '_' + realIdx] = true;
+      renderQuestion();
+    }
+
     function renderQuestion() {
       const list = getActiveList();
       if (!activeQuiz || list.length === 0) return;
@@ -2259,15 +2414,7 @@
       document.getElementById('map-finish-btn').textContent = examRunning ? 'Submit Exam' : 'View Results';
       document.getElementById('quiz-progress-fill').style.width = `${((prog.lastIndex + 1) / list.length) * 100}%`;
 
-      const answeredCount = Object.keys(prog.answers).length;
-      if (examRunning) {
-        document.getElementById('quiz-score-inline').textContent = `Answered: ${answeredCount}/${activeQuiz.questions.length}`;
-      } else {
-        const correctCount = Object.entries(prog.answers).filter(
-          ([idx, ans]) => activeQuiz.questions[idx] && activeQuiz.questions[idx].correctIndex === ans
-        ).length;
-        document.getElementById('quiz-score-inline').textContent = `Score: ${correctCount}/${activeQuiz.questions.length}`;
-      }
+      updateQuizScoreInline();
 
       const banner = document.getElementById('quiz-review-banner');
       if (filterIndices) {
@@ -2278,6 +2425,8 @@
       }
 
       document.getElementById('quiz-q-topic').textContent = q.topic || 'General';
+      document.getElementById('quiz-essay-chip').classList.toggle('hidden', q.type !== 'essay');
+
       const bmBtn = document.getElementById('quiz-bookmark-btn');
       const isBm = !!prog.bookmarks[realIdx];
       bmBtn.classList.toggle('active', isBm);
@@ -2286,44 +2435,112 @@
       document.getElementById('quiz-question-text').textContent = q.question;
 
       const optionsBox = document.getElementById('quiz-options-box');
+      const expBox = document.getElementById('quiz-explanation-box');
+      const selfGradeBox = document.getElementById('quiz-selfgrade-box');
       optionsBox.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D', 'E'];
+      selfGradeBox.innerHTML = '';
+      selfGradeBox.classList.add('hidden');
+      expBox.classList.remove('model-answer-style');
 
-      q.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        const isSelected = i === userAns;
-        let checkContent = letters[i] || (i + 1);
+      if (q.type === 'essay') {
+        const ta = document.createElement('textarea');
+        ta.className = 'essay-input';
+        ta.placeholder = 'Write your answer or key points here (optional — or recall mentally)...';
+        ta.value = prog.essayNotes[realIdx] || '';
+        ta.oninput = () => {
+          prog.essayNotes[realIdx] = ta.value;
+          if (examRunning) {
+            if (ta.value.trim()) prog.answers[realIdx] = 'written';
+            else delete prog.answers[realIdx];
+            updateQuizScoreInline();
+            renderNavGrid();
+          }
+          saveProgress();
+        };
+        optionsBox.appendChild(ta);
 
         if (examRunning) {
-          if (isSelected) {
-            btn.classList.add('selected');
-            checkContent = '✓';
-          }
-          btn.onclick = () => selectAnswer(realIdx, i);
-        } else if (userAns !== undefined) {
-          btn.disabled = true;
-          if (i === q.correctIndex) {
-            btn.classList.add('correct');
-            checkContent = '✓';
-          } else if (isSelected) {
-            btn.classList.add('wrong');
-            checkContent = '✕';
-          }
+          const hint = document.createElement('div');
+          hint.className = 'essay-exam-hint';
+          hint.textContent = 'Exam Mode: Type your answer above (or mark answered if recalling mentally). Model answer & self-grading unlock after submitting.';
+          optionsBox.appendChild(hint);
+
+          const markBtn = document.createElement('button');
+          markBtn.className = userAns === 'written' ? 'btn-gold' : 'btn-soft';
+          markBtn.style.width = '100%';
+          markBtn.textContent = userAns === 'written' ? '✓ Marked as Answered' : 'Mark as Answered';
+          markBtn.onclick = () => {
+            if (prog.answers[realIdx] === 'written') delete prog.answers[realIdx];
+            else prog.answers[realIdx] = 'written';
+            saveProgress();
+            renderQuestion();
+          };
+          optionsBox.appendChild(markBtn);
+          expBox.classList.add('hidden');
         } else {
-          btn.onclick = () => selectAnswer(realIdx, i);
+          const revealKey = activeQuiz.id + '_' + realIdx;
+          const isRevealed = !!essayRevealed[revealKey] || isAnswerGraded(q, userAns);
+
+          if (!isRevealed) {
+            const revBtn = document.createElement('button');
+            revBtn.className = 'btn-reveal-answer';
+            revBtn.textContent = 'Show Model Answer';
+            revBtn.onclick = () => revealEssayAnswer(realIdx);
+            optionsBox.appendChild(revBtn);
+            expBox.classList.add('hidden');
+          } else {
+            expBox.classList.add('model-answer-style');
+            expBox.innerHTML = `<span class="explanation-label">Model Answer</span>${escapeHtml(q.modelAnswer)}`;
+            expBox.classList.remove('hidden');
+
+            selfGradeBox.className = 'self-grade-wrap';
+            selfGradeBox.innerHTML = `
+              <div class="self-grade-prompt">Self-check against the model answer:</div>
+              <div class="self-grade-row">
+                <button class="self-grade-btn grade-correct ${userAns === 'correct' ? 'active' : ''}" onclick="selectAnswer(${realIdx}, 'correct')">Got it Right ✓</button>
+                <button class="self-grade-btn grade-wrong ${userAns === 'wrong' ? 'active' : ''}" onclick="selectAnswer(${realIdx}, 'wrong')">Needs Review ✕</button>
+              </div>
+            `;
+            selfGradeBox.classList.remove('hidden');
+          }
         }
-
-        btn.innerHTML = `<span class="option-check">${checkContent}</span><span>${escapeHtml(opt)}</span>`;
-        optionsBox.appendChild(btn);
-      });
-
-      const expBox = document.getElementById('quiz-explanation-box');
-      if (!examRunning && userAns !== undefined) {
-        expBox.innerHTML = `<span class="explanation-label">Explanation</span>${escapeHtml(q.explanation)}`;
-        expBox.classList.remove('hidden');
       } else {
-        expBox.classList.add('hidden');
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          const isSelected = i === userAns;
+          let checkContent = letters[i] || (i + 1);
+
+          if (examRunning) {
+            if (isSelected) {
+              btn.classList.add('selected');
+              checkContent = '✓';
+            }
+            btn.onclick = () => selectAnswer(realIdx, i);
+          } else if (userAns !== undefined) {
+            btn.disabled = true;
+            if (i === q.correctIndex) {
+              btn.classList.add('correct');
+              checkContent = '✓';
+            } else if (isSelected) {
+              btn.classList.add('wrong');
+              checkContent = '✕';
+            }
+          } else {
+            btn.onclick = () => selectAnswer(realIdx, i);
+          }
+
+          btn.innerHTML = `<span class="option-check">${checkContent}</span><span>${escapeHtml(opt)}</span>`;
+          optionsBox.appendChild(btn);
+        });
+
+        if (!examRunning && userAns !== undefined) {
+          expBox.innerHTML = `<span class="explanation-label">Explanation</span>${escapeHtml(q.explanation)}`;
+          expBox.classList.remove('hidden');
+        } else {
+          expBox.classList.add('hidden');
+        }
       }
 
       document.getElementById('quiz-prev-btn').disabled = prog.lastIndex === 0;
@@ -2334,9 +2551,9 @@
       renderNavGrid();
     }
 
-    function selectAnswer(realIdx, optIdx) {
+    function selectAnswer(realIdx, optVal) {
       const prog = getProgress(activeQuiz.id);
-      prog.answers[realIdx] = optIdx;
+      prog.answers[realIdx] = optVal;
       syncQuizStats(activeQuiz);
       saveProgress();
       renderQuestion();
@@ -2377,13 +2594,18 @@
       grid.innerHTML = '';
 
       list.forEach((realIdx, pos) => {
+        const q = activeQuiz.questions[realIdx];
+        const ans = prog.answers[realIdx];
         const dot = document.createElement('button');
         dot.className = 'nav-dot';
         dot.textContent = pos + 1;
         if (pos === prog.lastIndex) dot.classList.add('current');
-        if (prog.answers[realIdx] !== undefined) {
-          if (examRunning) dot.classList.add('is-answered');
-          else dot.classList.add(prog.answers[realIdx] === activeQuiz.questions[realIdx].correctIndex ? 'is-correct' : 'is-wrong');
+        if (ans !== undefined) {
+          if (examRunning || (q.type === 'essay' && ans === 'written')) {
+            dot.classList.add('is-answered');
+          } else {
+            dot.classList.add(isAnswerCorrect(q, ans) ? 'is-correct' : 'is-wrong');
+          }
         }
         if (prog.bookmarks[realIdx]) dot.classList.add('is-bookmarked');
         dot.onclick = () => {
@@ -2415,16 +2637,25 @@
     function showResults() {
       const prog = getProgress(activeQuiz.id);
       const total = activeQuiz.questions.length;
-      let correct = 0, wrong = 0, unanswered = 0;
+      let correct = 0, wrong = 0, unanswered = 0, ungradedEssays = 0;
       const topicStats = {};
 
       activeQuiz.questions.forEach((q, i) => {
         const t = q.topic || 'General';
         if (!topicStats[t]) topicStats[t] = { total: 0, correct: 0 };
         topicStats[t].total++;
-        if (prog.answers[i] === undefined) unanswered++;
-        else if (prog.answers[i] === q.correctIndex) { correct++; topicStats[t].correct++; }
-        else wrong++;
+        const ans = prog.answers[i];
+        if (q.type === 'essay' && ans === 'written') {
+          ungradedEssays++;
+          unanswered++;
+        } else if (!isAnswerGraded(q, ans)) {
+          unanswered++;
+        } else if (isAnswerCorrect(q, ans)) {
+          correct++;
+          topicStats[t].correct++;
+        } else {
+          wrong++;
+        }
       });
 
       const pct = total ? Math.round((correct / total) * 100) : 0;
@@ -2434,7 +2665,16 @@
       document.getElementById('res-correct').textContent = correct;
       document.getElementById('res-wrong').textContent = wrong;
       document.getElementById('res-unanswered').textContent = unanswered;
+      document.getElementById('res-unanswered-lbl').textContent = ungradedEssays > 0 ? 'Ungraded / Skipped' : 'Skipped';
       document.getElementById('res-retest-btn').disabled = wrong === 0;
+
+      const gradeBtn = document.getElementById('res-grade-essays-btn');
+      if (ungradedEssays > 0) {
+        gradeBtn.textContent = `Grade Written Answers (${ungradedEssays})`;
+        gradeBtn.classList.remove('hidden');
+      } else {
+        gradeBtn.classList.add('hidden');
+      }
 
       const breakdownEl = document.getElementById('res-topics');
       const entries = Object.entries(topicStats)
@@ -2465,15 +2705,21 @@
       const prog = getProgress(activeQuiz.id);
       const indices = [];
       activeQuiz.questions.forEach((q, i) => {
+        const ans = prog.answers[i];
         if (mode === 'all') indices.push(i);
-        else if (mode === 'wrong' && prog.answers[i] !== undefined && prog.answers[i] !== q.correctIndex) indices.push(i);
+        else if (mode === 'wrong' && isAnswerGraded(q, ans) && !isAnswerCorrect(q, ans)) indices.push(i);
         else if (mode === 'bookmarked' && prog.bookmarks[i]) indices.push(i);
+        else if (mode === 'ungraded_essay' && q.type === 'essay' && !isAnswerGraded(q, ans)) indices.push(i);
       });
       if (indices.length === 0) return alert('No questions found in this category.');
 
       if (mode === 'all') {
         filterIndices = null;
         filterLabel = '';
+      } else if (mode === 'ungraded_essay') {
+        filterIndices = indices;
+        filterLabel = `Self-Grading Written Answers (${indices.length})`;
+        indices.forEach(i => { essayRevealed[activeQuiz.id + '_' + i] = true; });
       } else {
         filterIndices = indices;
         filterLabel = mode === 'wrong' ? `Reviewing Mistakes (${indices.length})` : `Saved Questions (${indices.length})`;
@@ -2490,11 +2736,15 @@
       const prog = getProgress(activeQuiz.id);
       const wrongIndices = [];
       activeQuiz.questions.forEach((q, i) => {
-        if (prog.answers[i] !== undefined && prog.answers[i] !== q.correctIndex) wrongIndices.push(i);
+        if (isAnswerGraded(q, prog.answers[i]) && !isAnswerCorrect(q, prog.answers[i])) wrongIndices.push(i);
       });
       if (wrongIndices.length === 0) return;
 
-      wrongIndices.forEach(i => delete prog.answers[i]);
+      wrongIndices.forEach(i => {
+        delete prog.answers[i];
+        delete prog.essayNotes[i];
+        delete essayRevealed[activeQuiz.id + '_' + i];
+      });
       prog.mode = 'study';
       prog.submitted = true;
       prog.lastIndex = 0;
@@ -2511,9 +2761,11 @@
 
     function retakeQuiz(mode) {
       if (!confirm('Reset your answers for this quiz and start over?')) return;
+      activeQuiz.questions.forEach((_, i) => delete essayRevealed[activeQuiz.id + '_' + i]);
       progressMap[activeQuiz.id] = {
         answers: {},
         bookmarks: getProgress(activeQuiz.id).bookmarks || {},
+        essayNotes: {},
         mode: mode,
         submitted: mode !== 'exam',
         lastIndex: 0,
@@ -2575,6 +2827,7 @@
     function resetAllProgress() {
       if (!confirm('Clear all saved answers and bookmarks across every quiz on this device?')) return;
       progressMap = {};
+      essayRevealed = {};
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
       renderHome();
@@ -2592,7 +2845,7 @@
       const realIdx = list[prog.lastIndex || 0];
       const q = activeQuiz.questions[realIdx];
 
-      if (['1', '2', '3', '4'].includes(e.key)) {
+      if (q.type !== 'essay' && ['1', '2', '3', '4'].includes(e.key)) {
         const optIdx = parseInt(e.key, 10) - 1;
         if (optIdx < q.options.length && (isExamActive(activeQuiz.id) || prog.answers[realIdx] === undefined)) {
           selectAnswer(realIdx, optIdx);
