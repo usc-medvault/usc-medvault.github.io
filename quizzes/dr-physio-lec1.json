@@ -1,0 +1,322 @@
+{
+  "title": "Dr. Bank - Lecture 1: Mechanics & Surfactant",
+  "subject": "Physiology",
+  "bank": "doctors",
+  "questions": [
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A patient is receiving adequate mechanical ventilation, and oxygen is reaching the blood normally. However, a mitochondrial toxin prevents peripheral tissues from utilizing oxygen. Which process is primarily impaired?",
+      "options": [
+        "External respiration",
+        "Internal respiration",
+        "Pulmonary ventilation",
+        "Alveolar diffusion",
+        "Pulmonary perfusion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Internal respiration is the process in which body cells use oxygen and produce carbon dioxide."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "An airway located at generation 18 of the tracheobronchial tree is examined. Which of the following best describes this airway?",
+      "options": [
+        "Part of the conducting zone with no gas exchange",
+        "Part of the anatomical dead space",
+        "Part of the respiratory zone where gas exchange occurs",
+        "The beginning of the trachea",
+        "Responsible only for warming and humidifying air"
+      ],
+      "correctIndex": 2,
+      "explanation": "The respiratory zone extends from generations 17-23, where gas exchange takes place."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A healthy adult is breathing quietly at rest. Which of the following represents the normal tidal volume and approximate inspiratory time?",
+      "options": [
+        "250 mL and 1 second",
+        "500 mL and 2 seconds",
+        "750 mL and 4 seconds",
+        "1000 mL and 5 seconds",
+        "1500 mL and 3 seconds"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normal tidal volume is about 500 mL, and inspiratory time is approximately 2 seconds."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "During inspiration, the diaphragm contracts and moves downward, compressing the abdominal viscera. Which of the following changes occurs?",
+      "options": [
+        "Decreased intra-abdominal pressure",
+        "Increased intra-abdominal pressure",
+        "Decreased thoracic volume",
+        "Increased alveolar pressure above atmospheric pressure",
+        "Decreased vertical diameter of the thorax"
+      ],
+      "correctIndex": 1,
+      "explanation": "When the diaphragm contracts, it moves downward and compresses the abdominal organs, increasing intra-abdominal pressure."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "During inspiration, the upper ribs and sternum move upward and forward, increasing the anteroposterior diameter of the thorax. This movement is called:",
+      "options": [
+        "Bucket-handle movement",
+        "Pump-handle movement",
+        "Passive recoil",
+        "Diaphragmatic movement",
+        "Costal depression"
+      ],
+      "correctIndex": 1,
+      "explanation": "The upper ribs and sternum move upward and forward, increasing the anteroposterior diameter of the chest."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "During inspiration, the lower ribs move upward and laterally, increasing the transverse diameter of the thorax. This movement is called:",
+      "options": [
+        "Pump-handle movement",
+        "Bucket-handle movement",
+        "Passive recoil",
+        "Sternoclavicular rotation only",
+        "Abdominal piston movement"
+      ],
+      "correctIndex": 1,
+      "explanation": "The lower ribs move upward and laterally, increasing the transverse diameter of the chest."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "During quiet expiration in a healthy individual, which mechanism is mainly responsible for expelling air from the lungs?",
+      "options": [
+        "Active contraction of the diaphragm",
+        "Active contraction of external intercostal muscles",
+        "Elastic recoil of the lungs and thoracic tissues",
+        "Contraction of alveolar smooth muscles",
+        "Increased intrapleural fluid production"
+      ],
+      "correctIndex": 2,
+      "explanation": "Quiet expiration is a passive process. The lungs return to their resting size due to elastic recoil, without active expiratory muscle contraction."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "During expiration, the alveolar pressure becomes +1 cm H2O relative to atmospheric pressure. What happens next?",
+      "options": [
+        "Air moves into the lungs",
+        "Air moves out of the lungs",
+        "Pulmonary blood flow stops",
+        "The lungs expand further",
+        "Intrapleural pressure becomes positive"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alveolar pressure becomes +1 cm H2O, which is higher than atmospheric pressure, so air flows out of the lungs."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A patient sustains a chest injury that allows air to enter the pleural cavity, resulting in lung collapse. What is the primary mechanism responsible for this condition?",
+      "options": [
+        "Increased surfactant production",
+        "Loss of the normal negative intrapleural pressure relationship",
+        "Increased pulmonary blood flow",
+        "Increased lung compliance",
+        "Increased alveolar ventilation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Air enters the pleural cavity, disrupting the normal pressure relationship that keeps the lung expanded, leading to lung collapse."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A physiologist measures the change in lung volume produced by a given change in transpulmonary pressure. Which property is being measured?",
+      "options": [
+        "Elastance",
+        "Compliance",
+        "Airway resistance",
+        "Surface tension",
+        "Pulmonary perfusion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compliance measures how easily the lungs expand (Compliance = ΔV / ΔP). It is the change in lung volume divided by the change in transpulmonary pressure."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A patient with pulmonary fibrosis has stiff lungs due to increased connective tissue deposition. Which of the following changes is expected?",
+      "options": [
+        "Increased compliance and decreased elastance",
+        "Decreased compliance and increased elastance",
+        "Increased compliance and increased elastic recoil",
+        "Normal compliance and decreased elastance",
+        "Increased lung volume with decreased recoil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pulmonary fibrosis makes the lungs stiff.\n• Compliance decreases because the lungs become difficult to expand.\n• Elastance increases because the lungs have a greater tendency to return to their original size."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "Which alveolar cells are responsible for producing and secreting pulmonary surfactant?",
+      "options": [
+        "Type I alveolar cells",
+        "Type II alveolar cells",
+        "Alveolar macrophages",
+        "Endothelial cells",
+        "Ciliated epithelial cells"
+      ],
+      "correctIndex": 1,
+      "explanation": "Type II alveolar cells are responsible for producing and secreting pulmonary surfactant."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A premature newborn has insufficient pulmonary surfactant. Which of the following changes is expected?",
+      "options": [
+        "Decreased surface tension and increased compliance",
+        "Increased surface tension and decreased compliance",
+        "Decreased surface tension and decreased alveolar stability",
+        "Increased compliance and increased alveolar expansion",
+        "No change in alveolar surface tension"
+      ],
+      "correctIndex": 1,
+      "explanation": "Insufficient surfactant increases surface tension, making alveolar expansion more difficult and decreasing lung compliance."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A patient with pulmonary fibrosis requires greater effort to expand the lungs during inspiration. Which type of respiratory work is primarily increased?",
+      "options": [
+        "Airway resistance work",
+        "Elastic work",
+        "Work of expiration only",
+        "Work against pulmonary blood flow",
+        "Work of gas diffusion"
+      ],
+      "correctIndex": 1,
+      "explanation": "In pulmonary fibrosis, the lungs become stiff, so more effort is needed to overcome their elastic resistance during inspiration."
+    },
+    {
+      "topic": "Mechanics & Surfactant MCQs",
+      "question": "A patient with asthma experiences increased airway narrowing due to bronchoconstriction. Which component of the work of breathing is primarily increased?",
+      "options": [
+        "Elastic work",
+        "Airway resistance work",
+        "Tissue viscosity work only",
+        "Work against lung recoil",
+        "Work of pulmonary perfusion"
+      ],
+      "correctIndex": 1,
+      "explanation": "In asthma, the airways become narrowed, so more effort is required to move air through them, especially during expiration."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 1 (Pulmonary Fibrosis): A 58-year-old man presents with progressive shortness of breath, especially during physical activity. He has a persistent dry cough. Investigations reveal extensive deposition of fibrous connective tissue in the lung interstitium. Pulmonary function assessment demonstrates reduced lung expansion. Which of the following best explains the physiological changes in this patient?",
+      "options": [
+        "Increased lung compliance and decreased elastic recoil.",
+        "Decreased lung compliance and increased elastance.",
+        "Increased lung compliance and increased lung distensibility.",
+        "Decreased lung elastance and increased lung expansion."
+      ],
+      "correctIndex": 1,
+      "explanation": "Pulmonary fibrosis makes the lungs stiff and difficult to expand, causing decreased compliance and increased elastance.\n• Compliance: Decreases because the lungs become stiff, rigid, and difficult to expand.\n• Elastance: Increases because the tissue resists stretching and requires higher distending pressure.\n• Elastic work of inspiration: Increases markedly because respiratory muscles need extra force and energy to stretch the stiffened lungs, causing exertional shortness of breath."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 2 (Emphysema): A 65-year-old man with a long history of smoking complains of progressive breathlessness. Investigations reveal permanent enlargement of air spaces beyond the terminal bronchioles, accompanied by destruction of alveolar walls. The lungs demonstrate increased distensibility. Which of the following changes is expected in this patient?",
+      "options": [
+        "Decreased compliance due to increased elastic recoil.",
+        "Increased compliance due to destruction of alveolar walls and reduced elastic recoil.",
+        "Decreased compliance due to increased surface tension.",
+        "Increased elastic recoil with increased elastance."
+      ],
+      "correctIndex": 1,
+      "explanation": "Emphysema causes destruction of alveolar walls and loss of elastic fibers, making lungs overly distensible (increased compliance) while reducing elastic recoil (decreased elastance).\n• Because normal passive expiration depends on elastic recoil, its reduction makes expiration ineffective and leads to air trapping.\n• Therefore, increased compliance does not indicate effective ventilation."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 3 (Neonatal RDS): A premature infant born at 28 weeks of gestation develops respiratory distress shortly after birth. The infant shows rapid breathing and difficulty maintaining adequate lung expansion. The underlying problem is insufficient production of pulmonary surfactant by type II alveolar cells. Which of the following best explains the effect of surfactant deficiency on the lungs?",
+      "options": [
+        "Decreased surface tension, increased compliance, and stable alveoli.",
+        "Increased surface tension, decreased compliance, and increased tendency of alveoli to collapse.",
+        "Increased surface tension, increased compliance, and reduced inspiratory effort.",
+        "Decreased surface tension, decreased compliance, and increased alveolar stability."
+      ],
+      "correctIndex": 1,
+      "explanation": "Surfactant (secreted by Type II cells) normally decreases surface tension, increases compliance, maintains alveolar stability, keeps alveoli dry, and prevents collapse after birth.\n• Surfactant deficiency causes increased surface tension, decreased lung compliance, increased tendency of alveoli to collapse (atelectasis), and increased work of inspiration requiring greater negative intrapleural pressure."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 4 (Pneumothorax): A 24-year-old man presents to the emergency department following a chest injury. He suddenly develops severe shortness of breath and unilateral chest pain. A chest X-ray reveals air accumulation in the pleural space, resulting in partial collapse of the affected lung. What is the primary mechanism responsible for impaired lung expansion in this patient?",
+      "options": [
+        "Increased negative intrapleural pressure.",
+        "Increased surfactant secretion.",
+        "Loss of the normal negative intrapleural pressure relationship, reducing the transpulmonary distending pressure.",
+        "Increased transpulmonary pressure causing excessive lung expansion."
+      ],
+      "correctIndex": 2,
+      "explanation": "Intrapleural pressure (IPP) is normally negative due to absence of air in the sealed pleural cavity, inward elastic recoil of the lungs, and outward elastic tendency of the chest wall.\n• In pneumothorax, air enters the pleural space, abolishing negative IPP. Transpulmonary distending pressure drops, causing the lung to partially or completely collapse."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 5 (Pulmonary Edema): A 60-year-old patient with heart failure develops severe breathlessness. Examination and imaging suggest pulmonary edema, with accumulation of fluid in the lungs. Pulmonary function assessment indicates increased difficulty expanding the lungs. Which of the following best describes the expected effect of pulmonary edema on lung compliance according to the lecture?",
+      "options": [
+        "Increased compliance due to reduced lung tissue resistance.",
+        "Decreased compliance due to congestion and pulmonary edema.",
+        "Increased compliance due to destruction of alveolar walls.",
+        "No change in compliance because alveolar fluid does not affect lung mechanics."
+      ],
+      "correctIndex": 1,
+      "explanation": "Pulmonary edema and interstitial congestion cause fluid accumulation in the lungs:\n• Decreased lung compliance: Fluid-laden lungs become stiffer and less distensible.\n• Increased elastic resistance and work of inspiration: Respiratory muscles must exert more effort and generate greater negative pressure to expand the stiff lungs."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 6 (Asthma): A 22-year-old woman presents with recurrent episodes of wheezing, chest tightness, and shortness of breath. During an acute attack, the airways become narrowed due to bronchoconstriction and inflammation. She experiences particular difficulty during expiration. Which component of the work of breathing is primarily increased in this patient?",
+      "options": [
+        "Elastic work, due to increased lung compliance.",
+        "Airway resistance work, due to narrowing of the airways.",
+        "Tissue resistance work, due to increased chest wall stiffness only.",
+        "Elastic work, due to destruction of alveolar walls."
+      ],
+      "correctIndex": 1,
+      "explanation": "Asthma causes bronchoconstriction, mucosal edema, and mucus that narrow bronchial radius, markedly elevating non-elastic airway resistance (Poiseuille's law) and airway resistance work.\n• Expiration becomes particularly difficult because dynamic compression during exhalation narrows airways further, requiring active expiratory muscle effort."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 7 (Kyphosis): A 70-year-old man presents with progressive difficulty breathing. Physical examination reveals marked kyphosis, with an abnormal forward curvature of the thoracic spine. The deformity restricts normal chest wall expansion, making inspiration more difficult. Which of the following best explains the effect of kyphosis on respiratory compliance?",
+      "options": [
+        "Increased lung compliance due to reduced elastic recoil.",
+        "Decreased chest wall compliance due to restricted thoracic expansion.",
+        "Increased lung compliance due to increased alveolar surface area.",
+        "Decreased airway resistance due to increased thoracic volume."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kyphosis limits normal costovertebral joint movement and thoracic expansion, reducing chest wall compliance and total combined compliance, and increasing the work of inspiration.\n• Combined compliance (130 mL/cm H2O) is lower than lung compliance alone (200 mL/cm H2O) because the chest wall and lungs operate in series (1/C_total = 1/C_lungs + 1/C_chest wall)."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 8 (Pressure Changes): A 30-year-old healthy man undergoes respiratory physiological assessment while breathing quietly at rest. During inspiration, his diaphragm contracts and descends, increasing thoracic volume. During expiration, the diaphragm relaxes, and the lungs return toward resting volume through passive elastic recoil. Recorded Pressures: IPP starts at -5 cm H2O and drops to -7.5 cm H2O during inspiration. Alveolar pressure decreases to -1 cm H2O during inspiration and rises to +1 cm H2O during expiration. Which of the following correctly explains airflow during the respiratory cycle?",
+      "options": [
+        "During inspiration, alveolar pressure becomes positive, pushing air into the lungs.",
+        "During expiration, alveolar pressure becomes negative, drawing air out.",
+        "During inspiration, alveolar pressure falls below atmospheric pressure, drawing air inward; during expiration, it rises above atmospheric pressure, pushing air outward.",
+        "During both inspiration and expiration, alveolar pressure remains subatmospheric."
+      ],
+      "correctIndex": 2,
+      "explanation": "• Quiet Inspiration: Diaphragm contracts and descends -> thoracic volume increases -> IPP drops from -5 to -7.5 cm H2O -> alveolar pressure drops to -1 cm H2O (below atmospheric) -> air flows inward.\n• Quiet Expiration: Diaphragm relaxes -> passive elastic recoil compresses lungs -> IPP becomes less negative -> alveolar pressure rises to +1 cm H2O (above atmospheric) -> air flows outward."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 9 (Adult ARDS): A 54-year-old female is admitted to the ICU with severe abdominal sepsis following a perforated diverticulum. On hospital day 2, she develops progressive dyspnea, severe hypoxemia refractory to oxygen, and bilateral diffuse pulmonary infiltrates. Systemic endothelial inflammation causes alveolar-capillary membrane leakage of plasma proteins, leading to secondary inactivation of surfactant. What is the primary physiological mechanism by which Positive End-Expiratory Pressure (PEEP) improves oxygenation in this ARDS patient?",
+      "options": [
+        "It directly inactivates circulating inflammatory cytokines in the pulmonary vasculature.",
+        "It increases alveolar radius (r) at end-expiration, decreasing collapsing pressure and recruiting atelectatic units.",
+        "It decreases pulmonary capillary hydrostatic pressure, completely resolving endothelial leakage.",
+        "It relaxes airway smooth muscle by blocking beta-2 adrenergic receptors."
+      ],
+      "correctIndex": 1,
+      "explanation": "Leaked plasma proteins (albumin, fibrinogen) strip the DPPC surfactant monolayer, sharply elevating surface tension and causing diffuse alveolar collapse.\n• PEEP maintains a larger baseline end-expiratory alveolar radius (r), decreasing collapsing pressure according to Laplace's Law (P = 2T/r), reopening atelectatic units, increasing FRC, and reducing intrapulmonary shunting."
+    },
+    {
+      "topic": "Clinical Casebook",
+      "question": "Case 10 (Meconium Aspiration Syndrome): A full-term infant born through thick meconium-stained amniotic fluid displays severe respiratory distress at birth. Chest X-ray reveals hyperinflation with patchy, coarse infiltrates and segmental atelectasis. The condition represents a dual insult: physical ball-valve obstruction of small airways and chemical inactivation of surfactant by bile salts and free fatty acids. In MAS, how does meconium-induced surfactant inactivation alter the pressure-volume (P-V) curve of the lung?",
+      "options": [
+        "Shifts the curve upward and to the left, decreasing inflation threshold pressure.",
+        "Shifts the curve downward and to the right, requiring higher transpulmonary pressure for a given volume.",
+        "Abolishes hysteresis completely while leaving compliance unaffected.",
+        "Increases the slope of the inflation limb, lowering total work of breathing."
+      ],
+      "correctIndex": 1,
+      "explanation": "Dual mechanical insult in MAS:\n1. Physical obstruction: Meconium plugs small airways (ball-valve mechanism), markedly increasing airway resistance and causing air trapping.\n2. Chemical inactivation: Bile salts and fatty acids strip SP-B and SP-C surfactant proteins, elevating surface tension and decreasing lung compliance.\n• Loss of compliance shifts the P-V curve downward and to the right, forcing respiratory muscles to generate higher transpulmonary pressures to achieve a given lung volume."
+    }
+  ]
+}
