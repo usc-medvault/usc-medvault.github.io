@@ -1,1 +1,188 @@
+{
+  "title": "Dr. Bank - Lecture 3: Ventilation-Perfusion Relationship",
+  "subject": "Physiology",
+  "bank": "doctors",
+  "questions": [
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "A physiologist infuses nitrous oxide (N2O) into a test alveolus and observes that end-capillary PN2O equals alveolar PN2O almost immediately at the start of the capillary. If pulmonary blood flow to that alveolus suddenly doubles, what happens to the rate of N2O transfer?",
+      "options": [
+        "Remains unchanged because membrane thickness is constant",
+        "Decreases by half due to shorter contact time",
+        "Increases proportionally with blood flow",
+        "Stops completely once venous pressure reaches 40 mmHg"
+      ],
+      "correctIndex": 2,
+      "explanation": "N2O does not bind Hb and equilibrates almost immediately; transfer is perfusion-limited and rises proportionally with blood flow rate."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "A healthy young adult stands quietly at Functional Residual Capacity (FRC). Compared with an alveolus at the lung base, an alveolus at the lung apex has which resting mechanical characteristic?",
+      "options": [
+        "Less negative surrounding intrapleural pressure",
+        "Higher compliance during tidal inspiration",
+        "Larger initial resting volume",
+        "Greater regional ventilation per unit volume"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gravity pulls the lung downward, creating more negative IPP at the apex (-10 cm H2O vs. -2.5 cm H2O at base), stretching apical alveoli to a larger resting volume at FRC."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "A medical student compares two small balloons representing alveoli at FRC: Balloon 1 starts partially inflated with a larger volume, while Balloon 2 starts nearly empty with a smaller volume. During a standard breath, how do their expansion behavior and ventilation compare?",
+      "options": [
+        "Balloon 1 receives more air because it has higher compliance",
+        "Balloon 2 receives more air because smaller resting volume yields higher compliance",
+        "Both balloons receive identical air volumes because intrapleural pressure is uniform",
+        "Balloon 1 receives more air because gravity pulls air upward"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alveolar compliance decreases as initial volume increases; smaller basal alveoli (Balloon 2) have higher compliance and receive more air during inspiration."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "A trauma patient who cannot sit up is placed flat in the supine position. How does gravity alter the regional distribution of ventilation and perfusion compared with the upright position?",
+      "options": [
+        "Both ventilation and perfusion remain highest at the anatomical apex",
+        "Ventilation and perfusion become highest in the posterior (dependent) regions",
+        "Gravitational gradients disappear completely in horizontal postures",
+        "Anterior regions receive higher blood flow than posterior regions"
+      ],
+      "correctIndex": 1,
+      "explanation": "In the supine posture, gravity acts anteroposteriorly rather than apicobasally, making dependent posterior zones better perfused and ventilated."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "On the standard PO2-PCO2 curve across the V/Q spectrum, a lung unit has a V/Q ratio equal to 0 (true shunt). What are the partial pressures of O2 and CO2 in blood leaving this unit?",
+      "options": [
+        "PO2 ≈ 150 mmHg, PCO2 ≈ 0 mmHg",
+        "PO2 ≈ 100 mmHg, PCO2 ≈ 40 mmHg",
+        "PO2 ≈ 40 mmHg, PCO2 ≈ 46-47 mmHg",
+        "PO2 ≈ 95 mmHg, PCO2 ≈ 40 mmHg"
+      ],
+      "correctIndex": 2,
+      "explanation": "At V/Q = 0 (true shunt), mixed venous blood bypasses gas exchange and exits with venous tensions (PO2 ≈ 40 mmHg, PCO2 ≈ 46-47 mmHg)."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "At the opposite extreme of the V/Q curve, a unit is ventilated with no blood flow (V/Q = ∞, dead space). What gas partial pressures characterize the air in this unit?",
+      "options": [
+        "Low PO2 (≈ 40 mmHg) and high PCO2 (≈ 46 mmHg)",
+        "Normal alveolar PO2 (≈ 100 mmHg) and PCO2 (≈ 40 mmHg)",
+        "High PO2 (≈ 150 mmHg) and near-zero PCO2 (≈ 0 mmHg)",
+        "Equal PO2 and PCO2 at 75 mmHg"
+      ],
+      "correctIndex": 2,
+      "explanation": "At V/Q = ∞ (dead space), alveolar gas equilibrates with humidified inspired air (PO2 ≈ 150 mmHg, PCO2 ≈ 0 mmHg)."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "A healthy person has a PO2 of 100 mmHg in blood just leaving normal alveolar capillaries, yet systemic arterial PO2 is slightly lower at about 95 mmHg. Which physiological shunt sources contribute to this normal difference?",
+      "options": [
+        "Pulmonary artery branches draining into systemic veins",
+        "Bronchial venous blood and Thebesian cardiac veins",
+        "Apical alveolar capillaries with high V/Q ratios",
+        "Systemic lymphatic vessels entering the right atrium"
+      ],
+      "correctIndex": 1,
+      "explanation": "Deoxygenated blood from bronchial veins (draining into pulmonary veins) and Thebesian veins (draining into the left ventricle) slightly lowers systemic arterial PO2 from 100 to ~95 mmHg."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "A patient has localized atelectasis (collapsed alveoli) in the right lower lobe while perfusion to that collapsed region persists. Which combination describes this condition?",
+      "options": [
+        "Pathological shunt with low V/Q ratio",
+        "Pathological dead space with high V/Q ratio",
+        "Physiological dead space with normal V/Q ratio",
+        "Diffusion limitation with elevated arterial PO2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Perfused but collapsed (unventilated) alveoli in atelectasis act as a pathological shunt (low/zero V/Q)."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "An infant is born with a congenital structural defect allowing deoxygenated blood from the right side of the heart to pass directly into the left side without traversing functional alveolar gas exchange. How is this defect classified in terms of V/Q physiology?",
+      "options": [
+        "Physiological dead space",
+        "Pathological right-to-left shunt",
+        "Pathological alveolar dead space",
+        "Perfusion-limited gas equilibration"
+      ],
+      "correctIndex": 1,
+      "explanation": "Congenital atrial or ventricular septal defects bypassing pulmonary oxygenation create a pathological right-to-left shunt."
+    },
+    {
+      "topic": "Part I: Scenario-Based MCQs",
+      "question": "An investigator compares a gas that binds avidly to hemoglobin (CO) with a gas that remains dissolved in plasma without binding hemoglobin (N2O). Which statement correctly contrasts how their plasma partial pressures behave along the capillary?",
+      "options": [
+        "CO rises rapidly to alveolar pressure; N2O stays near zero",
+        "N2O rises rapidly to alveolar pressure; CO stays near zero",
+        "Both gases equilibrate at 0.25 seconds",
+        "Neither gas establishes a partial pressure gradient across the membrane"
+      ],
+      "correctIndex": 1,
+      "explanation": "N2O stays dissolved in plasma so its partial pressure spikes rapidly to alveolar levels; CO binds Hb rapidly so its plasma partial pressure remains near zero."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 1: Normal Resting PO2 with Hypoxemia During Exercise\nA patient has a lung disease that causes thickening of the alveolar-capillary membrane. At rest, the patient shows normal arterial oxygen partial pressure (PaO2), and arterial blood equilibrates with alveolar air. However, when the patient begins to exercise, they develop hypoxemia.\n\n1. Q1: What allows alveolar and arterial PO2 to equilibrate at rest despite the thickened membrane?\n2. Q2: What type of gas-transfer limitation does O2 exhibit in this diseased lung during exercise?",
+      "modelAnswer": "• Q1 Answer:\nThe 0.5-second capillary transit reserve time (total transit time is 0.75 sec; normal equilibration takes 0.25 sec).\n\n• Q2 Answer:\nDiffusion limitation (due to reduced capillary transit time during exercise, e.g., 0.5 sec)."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 2: Testing Diffusion Capacity of the Lung (DLCO)\nIn a pulmonary function lab, a patient is tested for lung diffusion capacity. The patient inhales a small amount of carbon monoxide (CO), holds their breath for a few seconds, and then exhales. The exhaled air is measured and compared to the amount of CO inhaled.\n\n1. Q1: Why is carbon monoxide (CO) used in this test instead of nitrous oxide (N2O)?\n2. Q2: If this patient has a lung disease that causes diffusion limitation, how does the amount of exhaled CO change?",
+      "modelAnswer": "• Q1 Answer:\nCarbon monoxide has a very high affinity for hemoglobin; when it crosses the membrane, it rapidly binds to hemoglobin and is removed from solution, maintaining a high pressure gradient across the membrane. Therefore, CO is diffusion-limited and depends on membrane properties. In contrast, nitrous oxide does not bind to hemoglobin at all, so its arterial partial pressure rises rapidly in solution, making it perfusion-limited (dependent on blood flow rate).\n\n• Q2 Answer:\nMore carbon monoxide comes back in the exhalation. The greater the diffusion limitation (disease), the less CO crosses into the blood during the breath-hold and the more stays in the lung to be measured in the exhaled air."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 3: Regional Differences in Intrapleural Pressure and Ventilation at FRC\nA healthy subject is standing upright at Functional Residual Capacity (FRC), where the mean intrapleural pressure (IPP) is -5 cm H2O. Measurements show that IPP is -10 cm H2O at the apex and -2.5 cm H2O at the base of the lung.\n\n1. Q1: Why is the intrapleural pressure more negative at the apex (-10 cm H2O) and less negative at the base (-2.5 cm H2O) at FRC?\n2. Q2: During inspiration, where does more inspired air go—to the apex or to the base—and why?",
+      "modelAnswer": "• Q1 Answer:\nBecause of gravity, the lung is suspended at its apex, increasing the space between the parietal and visceral pleura and resulting in a more negative IPP (-10 cm H2O) and higher expansion of apical alveoli. At the base, the lung is supported by the diaphragm, bringing the parietal and visceral pleura closer together with less negative IPP (-2.5 cm H2O) and less expansion of basal alveoli.\n\n• Q2 Answer:\nDuring inspiration, more air goes to the small alveoli at the lung base than to the larger alveoli at the apex. Because alveolar compliance decreases as lung volume increases, alveoli near the base are more compliant than alveoli near the apex."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 4: Regional Differences in V/Q Ratio (Upright vs. Supine Position)\nIn a normal upright individual, whole-lung alveolar ventilation is about 4 L/min and pulmonary blood flow (cardiac output) is 5 L/min, giving an overall V/Q ratio of 0.8. However, measurements at FRC show a V/Q ratio of 1.2 in the upper lung (apex) and 0.6 in the lower lung (base).\n\n1. Q1: Why is the V/Q ratio higher at the apex (1.2) than at the base (0.6) in the upright posture?\n2. Q2: How do these regional V/Q differences between the apex and base change when the person lies down in the supine position?",
+      "modelAnswer": "• Q1 Answer:\nDue to gravity, intravascular pressure in pulmonary arteries is higher at the base (with gravity) than at the apex (against gravity), causing much greater blood flow to the base. Although both ventilation and perfusion decline linearly from base to apex, blood flow falls more steeply, leaving the uppermost region better ventilated than perfused (high V/Q = 1.2) and the lowermost region better perfused than ventilated (low V/Q = 0.6).\n\n• Q2 Answer:\nWhen moving from the upright to the supine position, the gravitational difference between the lung apex and base disappears. As a result, regional differences in intrapleural pressure, alveolar ventilation, and blood flow between the apex and base are eliminated, making V/Q uniform from apex to base."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 5: Normal Alveolar-Arterial Gas Difference (Physiological Shunt)\nIn a completely normal healthy individual, arterial gas partial pressures are close to, but not exactly the same as, alveolar gas partial pressures, because a small portion of venous blood reaches the arterial side without being exposed to gas exchange in the lung.\n\n1. Q1: What is this normal condition called, and what are its two physiological sources?\n2. Q2: What are two pathological causes that produce a similar right-to-left shunt in disease conditions?",
+      "modelAnswer": "• Q1 Answer:\nThis is called a physiological shunt. Its two sources are:\n(1) Part of the bronchial venous blood emptying into pulmonary veins and mixing with pulmonary capillary blood.\n(2) The Thebesian circulation (venous blood) that perfuses the left ventricle and empties directly into the left ventricle without passing through the lung.\n\n• Q2 Answer:\nPathological shunt (low V/Q ratio, areas perfused better than ventilated) can be caused by:\n(1) Perfusing collapsed alveoli (atelectasis), where no gas exchange occurs and blood mixes with healthy pulmonary capillary blood.\n(2) A congenital defect producing a right-to-left shunt through holes in the atria or ventricles."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 6: Airway Obstruction by an Inhaled Peanut\nA person accidentally inhales a peanut that lodges in a peripheral airway, completely blocking ventilation to that peripheral lung unit while blood continues to perfuse it.\n\n1. Q1: What changes occur in alveolar PACO2, alveolar PAO2, and pulmonary end-capillary pH in the peanut-occluded lung unit?\n2. Q2: What happens to blood flow in that peanut-occluded lung unit, and what mechanism causes this change?",
+      "modelAnswer": "• Q1 Answer:\nBlocking the airway produces a shunt unit (perfused but not ventilated, low V/Q ratio). Consequently, PACO2 increases, PAO2 decreases, and pulmonary end-capillary pH decreases.\n\n• Q2 Answer:\nBlood flow in that lung unit decreases. This occurs because the decrease in alveolar PO2 triggers local hypoxic vasoconstriction of pulmonary blood vessels, lowering blood flow through the unventilated unit and redistributing blood to better-ventilated units."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 7: Pulmonary Artery Occlusion by a Small Thrombus\nA small thrombus lodges in a branch of a pulmonary artery, obstructing blood flow to a lung unit while alveolar ventilation to that unit remains normal.\n\n1. Q1: How does this thrombus affect the V/Q ratio, and what type of functional lung unit does it create?\n2. Q2: What changes are expected for alveolar PACO2, alveolar PAO2, and pulmonary end-capillary pH in the thrombus-occluded unit?",
+      "modelAnswer": "• Q1 Answer:\nThe thrombus increases the V/Q ratio (toward V/Q = ∞), producing pathological dead space units—areas that are ventilated but not perfused.\n\n• Q2 Answer:\nBecause alveolar O2 delivery relative to its removal increases and CO2 removal relative to its delivery increases, alveolar PACO2 decreases, alveolar PAO2 increases, and pulmonary end-capillary pH increases."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 8: Comparing Two Underventilated Lung Units\nUnder resting conditions, a patient has two underventilated lung units: Lung Unit A has a V/Q ratio of 0.62, and Lung Unit B has a V/Q ratio of 0.73. Both units are underventilated compared to normal, but Unit B is better ventilated than Unit A.\n\n1. Q1: Which lung unit (A or B) has the greatest alveolar PACO2 and end-capillary PCO2, and why?\n2. Q2: Which lung unit (A or B) has the greatest alveolar PAO2, end-capillary PO2, and end-capillary pH?",
+      "modelAnswer": "• Q1 Answer:\nLung Unit A (V/Q = 0.62). Because Unit A has a lower V/Q ratio (more underventilated relative to perfusion), CO2 delivery relative to its removal is greater, causing alveolar PACO2 and end-capillary PCO2 to rise higher than in Unit B.\n\n• Q2 Answer:\nLung Unit B (V/Q = 0.73). Because Unit B is better ventilated than Unit A, it has higher alveolar PAO2 and end-capillary PO2 and lower PCO2, resulting in the highest end-capillary pH."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 9: Severe Widespread Pulmonary Disease and Pulmonary Arterial Pressure\nA patient suffers from severe, widespread pulmonary disease that reduces ventilation relative to perfusion across large areas of both lungs, producing extensive low V/Q units and widespread alveolar hypoxia.\n\n1. Q1: What vascular response is triggered throughout the lungs by this widespread alveolar hypoxia?\n2. Q2: What is the hemodynamic consequence of this widespread vasoconstriction on pulmonary arterial pressure?",
+      "modelAnswer": "• Q1 Answer:\nLow V/Q ratios and decreased alveolar PO2 trigger widespread pulmonary arteriolar hypoxic vasoconstriction—a unique response of the pulmonary circulation.\n\n• Q2 Answer:\nBecause the pulmonary disease is severe and widespread, the generalized alveolar hypoxia and subsequent arteriolar vasoconstriction increase pulmonary arterial pressure."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Clinical Cases",
+      "question": "Case 10: Ventilation-Perfusion Changes During Exercise\nA healthy individual transitions from resting conditions (where alveolar ventilation is 4 L/min, cardiac output is 5 L/min, and whole-lung V/Q is 0.8) to heavy exercise approaching maximal oxygen consumption.\n\n1. Q1: What happens to the overall whole-lung V/Q ratio during heavy exercise, and why?\n2. Q2: How does exercise affect the regional distribution of blood flow between the base and apex of the lung?",
+      "modelAnswer": "• Q1 Answer:\nDuring exercise, both ventilation and pulmonary blood flow increase, but ventilation increases more than cardiac output. As a result, the V/Q ratio goes well above 1.0 as one approaches maximal oxygen consumption.\n\n• Q2 Answer:\nDuring exercise, the base-to-apex blood flows become more uniform compared to the resting upright state."
+    }
+  ]
+}
 
