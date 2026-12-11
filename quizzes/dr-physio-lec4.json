@@ -1,0 +1,217 @@
+{
+  "title": "Dr. Bank - Lecture 4: Gas Transport (O2 & CO2)",
+  "subject": "Physiology",
+  "bank": "doctors",
+  "questions": [
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 1 (Oxygen Cascade & Physiological Shunts): A 31-year-old healthy medical resident undergoes invasive cardiopulmonary evaluation as part of an altitude physiology research protocol at sea level (barometric pressure = 760 mmHg). Gas sampling reveals an alveolar PO2 of 100 mmHg and pulmonary end-capillary PO2 of 100 mmHg, whereas radial arterial blood gas analysis demonstrates a systemic PaO2 of 95 mmHg and hemoglobin saturation of 97.5%.\n\nWhich physiological mechanism accounts for the 5 mmHg drop in oxygen tension between the pulmonary capillaries and the radial artery?",
+      "options": [
+        "Humidification of inspired air with water vapor in the conducting airways",
+        "Dilution of oxygenated blood by venous drainage from normal physiological shunts",
+        "Rapid consumption of dissolved oxygen by aortic endothelial cells",
+        "Incomplete diffusion equilibrium across normal alveolar-capillary membranes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Along the oxygen cascade, dry atmospheric PO2 (159 mmHg) drops to 150 mmHg upon humidification in the upper airways (Option A) and reaches 100 mmHg in the alveoli and pulmonary capillaries. Normal physiological shunts (such as deep bronchial veins and Thebesian veins) add small amounts of deoxygenated venous blood to the left side of the circulation, reducing systemic arterial PO2 to 95 mmHg."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 2 (Flat Upper Loading Zone of O2-Hb Curve): A 48-year-old man with mild viral pneumonia has focal areas of hypoventilation that reduce his alveolar PO2 from 100 mmHg down to 65 mmHg. Despite this 35 mmHg drop in alveolar oxygen tension, his bedside pulse oximeter still reads an arterial hemoglobin oxygen saturation of approximately 92%.\n\nWhich feature of the oxyhemoglobin dissociation curve protects this patient against severe arterial desaturation?",
+      "options": [
+        "The steep lower unloading zone between 20 and 40 mmHg",
+        "The flat upper loading (association) zone between 60 and 100 mmHg where Hb affinity for O2 is high",
+        "The linear relationship between hemoglobin saturation and atmospheric pressure",
+        "Immediate conversion of adult hemoglobin into skeletal muscle myoglobin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Between PO2 values of 60 and 100 mmHg, the oxyhemoglobin dissociation curve is nearly flat and Hb exhibits high affinity for O2. This physiological safety margin ensures that moderate declines in alveolar PO2 (down to ~60 mmHg) cause only minor decreases in Hb oxygen saturation."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 3 (P50 & Hypothermia-Induced Left Shift): A 57-year-old man is brought to the emergency department after prolonged cold-water immersion with a core body temperature of 31°C and an arterial blood pH of 7.52 due to hyperventilation-induced hypocapnia. Laboratory co-oximetry demonstrates that his hemoglobin reaches 50% oxygen saturation at a PO2 of 18 mmHg (normal P50 = 26.5 mmHg).\n\nHow do his decreased P50, hypothermia, and alkalosis affect tissue oxygen delivery?",
+      "options": [
+        "They shift the O2-Hb dissociation curve to the right, increasing O2 release to tissues",
+        "They increase Hb affinity for O2 and shift the curve to the left, impairing O2 unloading to tissues",
+        "They lower dissolved arterial PO2 without altering hemoglobin affinity",
+        "They accelerate anaerobic synthesis of 2,3-DPG within 5 minutes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Decreased temperature, decreased H+ (alkalosis), and decreased PCO2 all increase hemoglobin's affinity for oxygen, lowering P50 below 26.5 mmHg and shifting the dissociation curve to the left. Because Hb holds onto O2 more tightly, less oxygen is released at peripheral tissue capillary pressures."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 4 (Bohr Effect in Diabetic Ketoacidosis): A 19-year-old man with type 1 diabetes mellitus presents with severe diabetic ketoacidosis (arterial pH = 7.12, elevated H+ concentration) and warm, febrile skin (temperature = 38.8°C). Despite mild tachypnea, tissue oxygen extraction remains high across his peripheral capillary beds.\n\nWhich physiological change in his oxyhemoglobin dissociation curve facilitates oxygen unloading under these acidemic and febrile conditions?",
+      "options": [
+        "Increased P50 and a rightward shift of the dissociation curve due to reduced Hb-O2 affinity",
+        "Decreased P50 and a leftward shift of the dissociation curve due to increased Hb-O2 affinity",
+        "Conversion of the sigmoid curve into a rectangular hyperbola",
+        "Complete inhibition of oxygen loading in the pulmonary capillaries"
+      ],
+      "correctIndex": 0,
+      "explanation": "Elevated H+ concentration (acidity) and elevated body temperature both decrease Hb affinity for O2, raising P50 above 26.5 mmHg and shifting the oxyhemoglobin dissociation curve to the right. This facilitates oxygen release to peripheral tissues at any given capillary PO2."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 5 (2,3-DPG Adaptation & Stored Blood Transfusion): A 64-year-old trauma patient receives a massive transfusion of 8 units of whole blood that had been stored in a blood bank for 3 weeks, resulting in marked depletion of erythrocytic 2,3-diphosphoglycerate (2,3-DPG). Immediately post-transfusion, his mixed venous PO2 drops to 26 mmHg despite a normal arterial PaO2 of 98 mmHg and normal Hb concentration of 14 g/dL.\n\nWhy does depletion of 2,3-DPG in transfused erythrocytes impair oxygen delivery to this patient's tissues?",
+      "options": [
+        "Without 2,3-DPG binding to the beta-chains of deoxyhemoglobin, Hb affinity for O2 remains abnormally high (leftward shift), reducing O2 unloading",
+        "2,3-DPG is required as a cofactor for carbonic anhydrase to hydrate CO2",
+        "Depletion of 2,3-DPG causes immediate intravascular hemolysis of transfused RBCs",
+        "2,3-DPG normally binds to alpha-chains of oxyhemoglobin to prevent auto-oxidation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Produced by anaerobic glycolysis in RBCs, 2,3-DPG binds to the beta-chains of deoxygenated Hb to promote O2 release. Stored blood loses 2,3-DPG, shifting the O2-Hb dissociation curve to the left (increasing Hb-O2 affinity) and impairing tissue O2 unloading until recipient RBCs resynthesize 2,3-DPG."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 6 (Fetal Hemoglobin Placental Transfer): During a third-trimester obstetric evaluation, fetal umbilical venous blood is found to have a PO2 of only 30 mmHg, yet fetal hemoglobin (HbF) achieves 75-80% oxygen saturation—substantially higher than maternal adult hemoglobin (HbA) would achieve at the same low oxygen tension.\n\nWhich structural property of fetal hemoglobin accounts for its higher oxygen affinity and leftward-shifted dissociation curve?",
+      "options": [
+        "HbF contains two gamma polypeptide chains in place of adult beta chains, reducing 2,3-DPG binding",
+        "HbF contains eight heme groups per tetramer instead of four",
+        "Fetal erythrocytes contain ten times more carbonic anhydrase than maternal erythrocytes",
+        "HbF binds oxygen irreversibly until birth"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fetal hemoglobin (HbF) is composed of two alpha and two gamma chains instead of the two beta chains found in HbA. Because 2,3-DPG binding is reduced in gamma chains, HbF maintains higher affinity for O2 (left-shifted curve), enabling efficient oxygen transfer from maternal blood to fetal blood across the placenta."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 7 (Skeletal Muscle Myoglobin Kinetics): A 27-year-old weightlifter performs maximal isometric quadriceps contractions that transiently compress intramuscular capillaries, causing intracellular muscle PO2 to plunge below 10 mmHg. At this critically low oxygen tension, skeletal muscle myoglobin rapidly unloads its bound oxygen to sustain mitochondrial ATP production.\n\nWhich characteristic explains why myoglobin retains oxygen at resting venous PO2 (40 mmHg) and releases it only at very low intracellular PO2?",
+      "options": [
+        "It binds 4 oxygen molecules cooperatively and has a rightward-shifted sigmoid curve",
+        "It binds a single oxygen molecule and exhibits a rectangular hyperbolic dissociation curve positioned far to the left of hemoglobin",
+        "It requires elevated 2,3-DPG levels inside myocytes to release oxygen",
+        "Its oxygen affinity decreases sharply whenever plasma pH rises above 7.45"
+      ],
+      "correctIndex": 1,
+      "explanation": "Myoglobin is a monomeric oxygen-binding pigment in skeletal muscle that binds only one O2 molecule rather than four. Its dissociation curve is a rectangular hyperbola lying well to the left of the sigmoid O2-Hb curve, so it stays saturated at normal venous PO2 (40 mmHg) and unloads O2 only when intracellular PO2 drops very low during strenuous contraction."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 8 (Carbon Monoxide Poisoning & Hyperbaric O2): A 38-year-old man is found unconscious in an unventilated garage with a running gasoline engine. In the emergency department, his skin and lips appear bright cherry-red, arterial PaO2 is normal at 98 mmHg, and co-oximetry shows 55% carboxyhemoglobin (HbCO). He is immediately placed in a hyperbaric oxygen chamber breathing 100% O2 at 3 atmospheres.\n\nWhich statement accurately describes both the pathophysiology of his condition and the mechanism of hyperbaric oxygen therapy?",
+      "options": [
+        "CO lowers arterial PaO2 and shifts the dissociation curve right; hyperbaric O2 increases Hb synthesis within 10 minutes",
+        "CO has 200-250 times higher affinity for Hb than O2, slashing O2 content and shifting the curve left; hyperbaric O2 raises PaO2 > 2000 mmHg to sustain tissues via dissolved O2 and displace CO",
+        "CO irreversibly destroys erythrocyte carbonic anhydrase; hyperbaric O2 restores bicarbonate transport",
+        "Death in CO poisoning typically occurs when HbCO exceeds 14%, as seen in heavy cigarette smokers"
+      ],
+      "correctIndex": 1,
+      "explanation": "CO binds Hb with 200-250x the affinity of O2, forming cherry-red HbCO, lowering blood O2 content without changing PaO2, and shifting the O2-Hb curve to the left (heavy smokers have up to 14% HbCO; 70-80% is lethal). Breathing 100% O2 at 2-3 atm elevates arterial PO2 above 2000 mmHg (tissue PO2 ~400 mmHg), providing life-saving dissolved O2 while accelerating CO washout."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 9 (Tidal CO2 & Blood CO2 Transport Forms): During a resting cardiopulmonary physiological study, paired arterial and mixed venous blood samples are analyzed for carbon dioxide content and partial pressure. Systemic arterial blood shows a PaCO2 of 40 mmHg and total CO2 content of 48 mL/dL, whereas mixed venous blood shows a PvCO2 of 46 mmHg and total CO2 content of 52 mL/dL.\n\nWhat is this subject's resting \"tidal CO2\", and in what chemical form is ~90% of the total CO2 in the blood transported?",
+      "options": [
+        "6 mL/dL; transported primarily as physically dissolved CO2 in plasma",
+        "4 mL/dL; transported primarily as bicarbonate ions (KHCO3 in RBCs and NaHCO3 in plasma)",
+        "4 mL/dL; transported primarily as carbaminohemoglobin bound to heme iron",
+        "2 mL/dL; transported primarily as carbonic acid (H2CO3) in plasma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tidal CO2 is the volume of CO2 added to each 100 mL of blood as it passes through resting tissues: 52 mL/dL (venous) - 48 mL/dL (arterial) = 4 mL/dL. Approximately 90% of total blood CO2 is carried as bicarbonate (KHCO3 inside RBCs and NaHCO3 in plasma), 5% as physically dissolved CO2, and 5% as carbamino compounds."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 10 (Carbonic Anhydrase Inhibition - Acetazolamide): A 34-year-old climber takes high-dose acetazolamide, a potent inhibitor of the enzyme carbonic anhydrase, prior to ascending a mountain peak. Shortly after administration, researchers observe a marked slowing in the conversion of tissue-derived CO2 into bicarbonate inside circulating red blood cells.\n\nBy approximately what factor does erythrocyte carbonic anhydrase normally accelerate the hydration of CO2 to carbonic acid compared to plasma?",
+      "options": [
+        "20 times faster",
+        "250 times faster",
+        "1,000 times faster",
+        "10,000 times faster"
+      ],
+      "correctIndex": 3,
+      "explanation": "Plasma lacks carbonic anhydrase, so CO2 hydration (CO2 + H2O -> H2CO3) occurs very slowly in plasma. Inside RBCs, carbonic anhydrase accelerates this reaction by 10,000-fold, allowing rapid generation and export of HCO3- during the brief capillary transit time."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 11 (Chloride Shift & Venous Hematocrit Elevation): A hematology laboratory compares simultaneous samples of radial arterial blood and antecubital venous blood from a healthy volunteer. Repeated automated measurements show that the volunteer's venous hematocrit is 44.3%, whereas his arterial hematocrit is 43.0% (~3% higher in venous blood), accompanied by a higher intraerythrocytic chloride concentration in the venous sample.\n\nWhich sequence of events in peripheral tissue capillaries explains both the elevated intracellular Cl- and the ~3% higher hematocrit in venous blood?",
+      "options": [
+        "HCO3- diffuses out of RBCs into plasma, Cl- enters RBCs to maintain electrical neutrality (chloride shift), and osmotic water entry swells venous RBCs (plus a little fluid returning via lymphatics)",
+        "Cl- exits RBCs in exchange for plasma Na+, causing erythrocytes to shrink in venous blood",
+        "Hypoxia stimulates splenic contraction as blood passes from arteries to veins",
+        "Venous plasma albumin crosses into erythrocytes, increasing mean corpuscular volume"
+      ],
+      "correctIndex": 0,
+      "explanation": "In tissue capillaries, HCO3- formed inside RBCs diffuses into plasma down its concentration gradient, and Cl- enters the RBCs to preserve electrical neutrality (chloride shift). Each CO2 added to an RBC adds one osmotically active particle (Cl-), so RBCs take up water and swell, raising venous hematocrit by ~3%; a small amount of fluid also returns via the lymphatics rather than the veins."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 12 (Venous Isohydric Buffering by Deoxygenated Hb): Despite the continuous addition of 4 mL of CO2 per 100 mL of blood and generation of abundant carbonic acid inside erythrocytes as blood flows through metabolically active tissues, systemic venous blood pH (7.36) drops by only 0.04 units compared to arterial blood (pH 7.40).\n\nWhich mechanism inside red blood cells prevents severe acidemia during peripheral CO2 loading?",
+      "options": [
+        "Deoxygenated hemoglobin (Hb-) formed after O2 release is less acidic and acts as a superior proton acceptor, buffering H+ to form the very weak acid HHb",
+        "Oxyhemoglobin releases hydroxyl ions (OH-) directly into plasma",
+        "Carbonic acid is transported intact without dissociating into H+ ions",
+        "Intracellular chloride ions buffer free H+ by forming HCl"
+      ],
+      "correctIndex": 0,
+      "explanation": "When oxyhemoglobin unloads O2 in tissue capillaries, the resulting deoxygenated (reduced) Hb is less acidic than HbO2 and readily accepts H+ ions derived from H2CO3 dissociation (H+ + Hb- -> HHb). Because HHb is a very weak acid, venous pH remains remarkably stable while large quantities of CO2 are transported."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 13 (Endocrine Stimulation of 2,3-DPG - Hyperthyroidism): A 33-year-old woman with untreated Graves' disease (hyperthyroidism) presents with heat intolerance, weight loss, and a high basal metabolic rate. Laboratory testing reveals elevated circulating thyroid hormone levels and an increased intraerythrocytic concentration of 2,3-diphosphoglycerate (2,3-DPG).\n\nHow does this hormone-driven elevation in 2,3-DPG support her hypermetabolic peripheral tissues?",
+      "options": [
+        "2,3-DPG binds to beta-chains of deoxygenated Hb, lowering O2 affinity and shifting the dissociation curve to the right to enhance tissue O2 unloading",
+        "2,3-DPG binds to alpha-chains of oxyhemoglobin, shifting the curve to the left and raising arterial PaO2",
+        "2,3-DPG increases the solubility coefficient of oxygen in plasma by 10-fold",
+        "2,3-DPG inhibits glycolysis in skeletal muscle to conserve glucose"
+      ],
+      "correctIndex": 0,
+      "explanation": "Thyroid hormones, growth hormone, and androgens stimulate RBC anaerobic glycolysis to synthesize 2,3-DPG. 2,3-DPG binds to the beta-chains of deoxygenated Hb, decreasing Hb affinity for O2 (increasing P50) and shifting the dissociation curve to the right so more O2 is released to metabolically active tissues."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 14 (Reverse Chloride Shift in Pulmonary Capillaries): As mixed venous blood (PvCO2 = 46 mmHg, total CO2 = 52 mL/dL) enters the alveolar capillaries of a healthy runner, CO2 diffuses rapidly into the alveoli (alveolar PCO2 = 40 mmHg), lowering intraerythrocytic bicarbonate concentration.\n\nWhich sequence of ion movements occurs across the red blood cell membrane in the pulmonary capillaries to restore arterial CO2 content to 48 mL/dL?",
+      "options": [
+        "HCO3- diffuses from plasma into RBCs to form H2CO3 (yielding CO2 + H2O), while Cl- shifts out of RBCs into plasma",
+        "HCO3- exits RBCs into plasma while Cl- enters RBCs, swelling pulmonary erythrocytes",
+        "Carbonic anhydrase is inactivated by high alveolar PO2, trapping HCO3- in plasma",
+        "Carbaminohemoglobin binds additional CO2 in the alveoli for transport to the left atrium"
+      ],
+      "correctIndex": 0,
+      "explanation": "In the lungs, lower alveolar PCO2 drives dissolved CO2 into the alveoli, pulling the reversible reaction (H+ + HCO3- -> H2CO3 -> CO2 + H2O) forward inside RBCs. As intracellular HCO3- drops, plasma HCO3- diffuses into RBCs and Cl- exits back into the plasma (reverse chloride shift)."
+    },
+    {
+      "topic": "Part I: Clinical Case MCQs",
+      "question": "Clinical Case 15 (Carbaminohemoglobin & Plasma Protein Buffering): A 41-year-old patient with severe hypoalbuminemia (markedly reduced plasma proteins) and normal hemoglobin concentration is evaluated for acid-base and gas transport capacity in peripheral tissue capillaries.\n\nWhich aspect of carbon dioxide transport and buffering is directly compromised in the plasma compartment of this patient?",
+      "options": [
+        "Formation of carbamino compounds with free amino groups of plasma proteins and buffering of the small amount of H+ generated in plasma",
+        "90% of total blood bicarbonate formation, which occurs exclusively via plasma carbonic anhydrase",
+        "Intracellular buffering of H+ by deoxygenated hemoglobin inside erythrocytes",
+        "Physical dissolution of CO2, which accounts for 50% of venous CO2 content"
+      ],
+      "correctIndex": 0,
+      "explanation": "In plasma, a small fraction of CO2 reacts with the free amino groups of plasma proteins to form carbamino compounds, and plasma proteins buffer the small amount of H+ released from slow plasma H2CO3 dissociation. Plasma has no carbonic anhydrase (so Option B is wrong); ~90% of CO2 is carried as bicarbonate formed inside RBCs and buffered mainly by deoxygenated Hb (Option C), and dissolved CO2 is only ~5% (Option D)."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Essay Cases",
+      "question": "Essay Case 1: Anemia\nA 30-year-old female complains of fatigue and dizziness. Laboratory investigations reveal a hemoglobin (Hb) concentration of 8 g/dL, while her arterial oxygen tension (PaO2) is normal (95 mmHg).\n\n1. Q1: Explain why the oxygen content of her blood is decreased despite a normal PaO2.\n2. Q2: Calculate the oxygen-carrying capacity of her blood, knowing that each gram of Hb carries 1.34 mL of O2.",
+      "modelAnswer": "• Q1 Model Answer:\n- Most oxygen (~97%) is transported in the blood chemically combined with hemoglobin (Hb).\n- Arterial oxygen content depends on both Hb concentration and PaO2.\n- In anemia, Hb concentration decreases, reducing the total amount of oxygen that can chemically bind to Hb.\n- Therefore, blood oxygen content decreases despite a normal PaO2.\n(ببساطة: ضغط الأكسجين طبيعي، لكن تركيز الهيموجلوبين قليل، وبالتالي كمية الأكسجين الكلية اللي بيحملها الدم بتقل.)\n\n• Q2 Model Answer:\nO2-carrying capacity = Hb concentration × 1.34 = 8 × 1.34 = 10.72 mL O2/dL."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Essay Cases",
+      "question": "Essay Case 2: Muscular Exercise\nA healthy athlete performs vigorous muscular exercise. His active muscles produce increased amounts of CO2 and H+ accompanied by a local rise in temperature.\n\n1. Q1: Explain the effect of these changes on the O2-Hb dissociation curve.\n2. Q2: Explain how these changes help increase oxygen delivery to active muscles.",
+      "modelAnswer": "• Q1 Model Answer:\nThese metabolic changes cause a rightward shift of the O2-Hb dissociation curve due to:\n- Increased PCO2 (Bohr effect).\n- Increased H+ concentration (decreased pH / acidity).\n- Increased temperature in active tissues.\n\n• Q2 Model Answer:\n- A rightward shift decreases the affinity of hemoglobin for oxygen (increases P50).\n- Hemoglobin releases (unloads) more oxygen at any given tissue PO2.\n- This enhances oxygen delivery to meet the high metabolic demand of active muscles during exercise.\n(ببساطة: العضلات الشغالة تحتاج إلى أكسجين أكثر، فتؤدي الحرارة والحموضة وزيادة CO2 إلى تقليل ارتباط الهيموجلوبين بالأكسجين لتسهيل إطلاقه للعضلات.)"
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Essay Cases",
+      "question": "Essay Case 3: High Altitude\nA person travels to a high-altitude area where atmospheric PO2 is low. After a period of acclimatization, his red blood cells (RBCs) increase their production of 2,3-diphosphoglycerate (2,3-DPG).\n\n1. Q1: Explain the mechanism by which 2,3-DPG affects hemoglobin affinity for oxygen.\n2. Q2: Describe the effect of increased 2,3-DPG on the O2-Hb dissociation curve and oxygen unloading to tissues.",
+      "modelAnswer": "• Q1 Model Answer:\n- 2,3-DPG is produced inside RBCs during anaerobic glycolysis.\n- It binds specifically to the β-chains of deoxygenated hemoglobin.\n- This decreases hemoglobin affinity for oxygen.\n- Consequently, oxygen is released more easily to peripheral tissues.\n\n• Q2 Model Answer:\n- Elevated 2,3-DPG causes a rightward shift of the O2-Hb dissociation curve.\n- Hb affinity for oxygen decreases (increased P50).\n- More oxygen is unloaded to the tissues.\n(ببساطة: يرتبط 2,3-DPG بسلاسل بيتا في الهيموجلوبين غير المؤكسج، فيقلل ألفته للأكسجين ويسهل إطلاقه للأنسجة.)"
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Essay Cases",
+      "question": "Essay Case 4: Carbon Monoxide Poisoning\nA man is exposed to smoke produced by incomplete combustion. He develops headache, dizziness, and manifestations of tissue hypoxia, yet his arterial PaO2 is found to be normal.\n\n1. Q1: Explain how carbon monoxide interferes with oxygen transport in blood.\n2. Q2: Why can the patient develop tissue hypoxia despite having a normal PaO2? Mention the treatment described in the lecture.",
+      "modelAnswer": "• Q1 Model Answer:\n- Carbon monoxide (CO) has 200-250 times greater affinity for Hb than oxygen.\n- It competes with O2 for the same binding sites on Hb, forming carboxyhemoglobin (HbCO).\n- It also shifts the O2-Hb dissociation curve to the left, impairing oxygen unloading and severely interfering with blood oxygen transport.\n\n• Q2 Model Answer:\n- Pathophysiology: CO decreases arterial O2 content without altering PaO2. Therefore, dissolved oxygen tension remains normal while actual oxygen transport to tissues is impaired.\n- Treatment:\n  1. Immediate termination of CO exposure.\n  2. Hyperbaric oxygenation: breathing 100% O2 at 2-3 atmospheres (elevates arterial PO2 > 2000 mmHg and tissue PO2 ≈ 400 mmHg).\n  3. Partial or complete blood exchange."
+    },
+    {
+      "type": "essay",
+      "topic": "Part II: Written Essay Cases",
+      "question": "Essay Case 5: Chloride Shift & Buffering\nDuring passage of blood through systemic tissues, CO2 diffuses from tissues into RBCs, where it reacts with water in the presence of carbonic anhydrase.\n\n1. Q1: Describe the steps of CO2 transport inside RBCs at the tissue level, explaining the chloride shift.\n2. Q2: Explain the role of deoxygenated hemoglobin in buffering H+ and facilitating CO2 transport.",
+      "modelAnswer": "• Q1 Model Answer:\n1. CO2 diffuses from tissues into plasma, then into RBCs.\n2. Inside RBCs, CO2 combines with H2O to form H2CO3 in the presence of carbonic anhydrase (which accelerates the reaction 10,000-fold).\n3. H2CO3 dissociates into H+ and HCO3-.\n4. HCO3- diffuses out of RBCs into plasma down its concentration gradient.\n5. Cl- enters RBCs from plasma to maintain electrical neutrality; this movement of chloride ions into RBCs is called the Chloride Shift.\n\n• Q2 Model Answer:\n- Deoxygenated hemoglobin is less acidic and acts as a better acceptor of H+ than oxygenated hemoglobin.\n- It combines with H+ to form HHb (a very weak acid).\n- This buffers H+ and minimizes changes in blood pH (venous pH drops only slightly from 7.40 to 7.36).\n- By removing free H+, it pulls the reaction forward and facilitates continuous CO2 transport in blood."
+    }
+  ]
+}
