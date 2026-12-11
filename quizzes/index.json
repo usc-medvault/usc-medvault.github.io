@@ -49,5 +49,14 @@
     "date": "2026-12-10",
     "questionCount": 20,
     "file": "dr-physio-lec3.json"
+  },
+  {
+    "id": "dr-physio-lec4",
+    "bank": "doctors",
+    "subject": "Physiology",
+    "title": "Dr. Bank - Lecture 4: Gas Transport (O2 & CO2)",
+    "date": "2026-12-11",
+    "questionCount": 20,
+    "file": "dr-physio-lec4.json"
   }
 ]
