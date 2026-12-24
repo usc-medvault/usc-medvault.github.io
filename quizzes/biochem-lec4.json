@@ -1,5 +1,5 @@
 {
-  "title": "Lecture 4: CHO Metabolism",
+  "title": "Lecture 4: Citric Acid Cycle",
   "module": "Metabolism",
   "subject": "Biochemistry",
   "bank": "lectures",
@@ -8,422 +8,478 @@
     {
       "id": "q1",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "Which amylase digests starch in humans, and what stops salivary amylase activity in the stomach?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Pyruvate can be converted to:",
       "options": [
-        "Beta-amylase; inactivated by intestinal disaccharidases",
-        "Alpha-amylase; inactivated by pancreatic bicarbonate",
-        "Alpha-amylase; inactivated by stomach HCl",
-        "Beta-amylase; inactivated by stomach HCl"
+        "Oxaloacetate",
+        "Lactate",
+        "Alanine",
+        "All of the above"
       ],
-      "correctIndex": 2,
-      "explanation": "Humans possess only alpha-amylase (not beta-amylase). Salivary alpha-amylase acts until inactivated by stomach HCl, after which pancreatic alpha-amylase continues digestion to disaccharides."
+      "correctIndex": 3,
+      "explanation": "Pyruvate gives lactate, alanine or oxaloacetate depending on the pathway."
     },
     {
       "id": "q2",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "After eating a meal rich in milk (galactose) and fruit (fructose), what is the expected level of galactose and fructose in systemic blood?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Which of the following statements about the oxidative decarboxylation of pyruvate is correct?",
       "options": [
-        "Equal to blood glucose concentration",
-        "Virtually zero, because the liver converts them into glucose",
-        "High galactose and high fructose",
-        "High galactose and zero fructose"
+        "The oxidative decarboxylation of pyruvate forms acetyl-CoA which is fed into the citric acid cycle",
+        "The oxidative decarboxylation of pyruvate is reversible",
+        "The oxidative decarboxylation of pyruvate is catalyzed by the enzyme pyruvate decarboxylase",
+        "The oxidative decarboxylation of pyruvate formed in aerobic glycolysis occurs in the cytosol"
       ],
-      "correctIndex": 1,
-      "explanation": "All absorbed monosaccharides (galactose, fructose, mannose) travel via portal blood to the liver and are converted to glucose, which is the only sugar circulating in systemic blood."
+      "correctIndex": 0,
+      "explanation": "Oxidative decarboxylation of pyruvate forms acetyl-CoA for the TCA cycle."
     },
     {
       "id": "q3",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "Which tissues require insulin (via GLUT4) for glucose uptake to store excess carbohydrate?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Which of the following is important in transferring energy from the glycolytic pathway to the TCA cycle?",
       "options": [
-        "Brain neurons and liver",
-        "Skeletal muscle and adipose tissue",
-        "Liver and red blood cells",
-        "Red blood cells and brain neurons"
+        "NADH + H+",
+        "Citrate",
+        "Acetyl-CoA",
+        "FADH2"
       ],
-      "correctIndex": 1,
-      "explanation": "GLUT4 in skeletal muscle and adipose tissue is insulin-dependent for storing excess glucose as glycogen or fat. RBCs (GLUT1), liver (GLUT2), and brain (GLUT3) are insulin-independent."
+      "correctIndex": 2,
+      "explanation": "Acetyl-CoA carries the carbon from glycolysis into the TCA cycle."
     },
     {
       "id": "q4",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "Why is glycogen storage strictly limited (~150 g in liver, ~350 g in muscle) compared with unlimited fat storage?",
+      "topic": "TCA Inhibitors",
+      "question": "Aconitase enzyme is inhibited by:",
       "options": [
-        "Glycogen is completely hydrophobic and cannot dissolve in cytosol",
-        "Liver cells lack enzymes to store more than 10 g of glycogen",
-        "Insulin blocks glycogen storage whenever blood glucose rises",
-        "Glycogen is slightly hydrophilic and retains water, whereas fat is completely hydrophobic"
+        "Fluoride",
+        "Iodoacetate",
+        "Arsenate",
+        "Fluoroacetate"
       ],
       "correctIndex": 3,
-      "explanation": "Because glycogen attracts water around it, large stores would cause harmful organ water retention. Fat is totally hydrophobic and can be stored in unlimited amounts."
+      "explanation": "Fluoroacetate is converted to fluorocitrate, which inhibits aconitase."
     },
     {
       "id": "q5",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "Why can the brain not directly burn long-chain fatty acids, and what alternative fuel does it use in late starvation?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "TCA is a/an:",
       "options": [
-        "Fatty acids inhibit glycolysis; the liver supplies fructose instead",
-        "Neurons lack GLUT3; they switch to galactose from the liver",
-        "Long-chain fatty acids cannot cross the blood-brain barrier; the liver supplies 4-carbon ketone bodies that cross it",
-        "Neurons lack mitochondria; they use lactate from RBCs"
+        "Amphibolic pathway",
+        "Amphipathic pathway",
+        "Hydrophilic pathway",
+        "Hydrophobic pathway"
       ],
-      "correctIndex": 2,
-      "explanation": "Long-chain fatty acids (16-18 carbons) cannot cross the blood-brain barrier, unlike 6-carbon glucose. During late starvation, the liver produces 4-carbon ketone bodies that cross the barrier and are oxidized in brain mitochondria."
+      "correctIndex": 0,
+      "explanation": "The TCA cycle is amphibolic: it serves both catabolism and anabolism."
     },
     {
       "id": "q6",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "During exercise while fasting (low insulin), where does contracting skeletal muscle get its immediate energy?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Citrate synthase is stimulated by all of the following except:",
       "options": [
-        "Direct uptake of blood galactose via GLUT2",
-        "Its own stored intracellular glycogen and creatine phosphate",
-        "Direct uptake of blood glucose via insulin-independent GLUT1",
-        "Free fructose exported by the liver"
+        "Oxaloacetate",
+        "ATP",
+        "NAD+",
+        "ADP"
       ],
       "correctIndex": 1,
-      "explanation": "During exercise or fasting, skeletal muscle does not rely on blood glucose uptake; it breaks down its own stored glycogen and uses creatine phosphate."
+      "explanation": "Citrate synthase is stimulated by ADP, oxaloacetate and NAD+, not by ATP."
     },
     {
       "id": "q7",
       "type": "mcq",
-      "topic": "Digestion, Uptake & Glucose Fates",
-      "question": "Which local, non-blood conversions represent minor pathways of glucose utilization?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Which of the following is stimulated by ADP?",
       "options": [
-        "Conversion to lactose in skeletal muscle and ribose in adipose tissue",
-        "Conversion to galactose in RBCs and fructose in the brain",
-        "Conversion to glycogen in blood plasma and fructose in the liver",
-        "Conversion to ribose/deoxyribose (for DNA), lactose (in lactating mammary glands), and fructose (in seminal vesicles)"
+        "Citrate synthase",
+        "Alpha-ketoglutarate dehydrogenase",
+        "Isocitrate dehydrogenase",
+        "All of the above"
       ],
       "correctIndex": 3,
-      "explanation": "Glucose is converted locally into ribose/deoxyribose for DNA synthesis (via HMP shunt), lactose in lactating mammary glands, and fructose in seminal vesicles for semen."
+      "explanation": "ADP stimulates citrate synthase, isocitrate dehydrogenase and alpha-ketoglutarate dehydrogenase."
     },
     {
       "id": "q8",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "What reaction does the pyruvate dehydrogenase (PDH) complex catalyze in the mitochondria?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Krebs cycle occurs in:",
       "options": [
-        "Reversible reduction of pyruvate to lactate",
-        "Substrate-level phosphorylation of pyruvate to GTP",
-        "Condensation of pyruvate with oxaloacetate to form citrate",
-        "Irreversible oxidative decarboxylation of pyruvate (3C) to acetyl-CoA (2C), CO2, and NADH + H+"
+        "Cytosol",
+        "Mitochondria",
+        "Both"
       ],
-      "correctIndex": 3,
-      "explanation": "PDH catalyzes the irreversible oxidative decarboxylation of pyruvate into acetyl-CoA, removing one CO2 and generating NADH + H+."
+      "correctIndex": 1,
+      "explanation": "The Krebs cycle runs in the mitochondrial matrix."
     },
     {
       "id": "q9",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "What distinguishes an enzyme complex (such as PDH) from a series of enzymes (such as the TCA cycle)?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "In congenital PDH deficiency, pyruvate is primarily converted into which compound?",
       "options": [
-        "An enzyme complex requires no coenzymes",
-        "An enzyme complex groups multiple enzymes and coenzymes to convert one initial substrate directly to one final product without releasing free intermediates",
-        "An enzyme complex releases free isolatable intermediates at every step",
-        "An enzyme complex operates only in the cytosol"
+        "Acetyl-CoA",
+        "Oxaloacetate",
+        "Citrate",
+        "Lactic acid"
       ],
-      "correctIndex": 1,
-      "explanation": "In a series of enzymes (like the TCA cycle), intermediates can be isolated freely. In an enzyme complex (3 enzymes + 5 coenzymes), only the initial substrate and final product are seen."
+      "correctIndex": 3,
+      "explanation": "In congenital PDH deficiency pyruvate is converted to lactic acid."
     },
     {
       "id": "q10",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "Which 5 coenzymes are required by both PDH and alpha-ketoglutarate dehydrogenase complexes, and why do they contain both FAD and NAD+?",
+      "topic": "TCA Steps & Enzymes",
+      "question": "Which enzyme of the citric acid cycle is located on the inner mitochondrial membrane rather than in the matrix?",
       "options": [
-        "TPP, vitamin C, CoASH, FMN, and NAD+; FAD makes the reaction reversible",
-        "Biotin, PLP, CoASH, FAD, and NAD+; FAD blocks CO2 release",
-        "TPP, lipoamide, CoASH, FAD, and NAD+; FAD transfers H to NAD+ to maximize ATP yield (2.5 vs. 1.5 ATP)",
-        "TPP, lipoamide, ATP, FAD, and NAD+; NAD+ transfers H to FAD to produce GTP"
+        "Aconitase",
+        "Citrate synthase",
+        "Succinate dehydrogenase (Complex II)",
+        "Isocitrate dehydrogenase"
       ],
       "correctIndex": 2,
-      "explanation": "Both complexes require 5 coenzymes: TPP, lipoamide, CoASH, FAD, and NAD+. Transferring hydrogens from FAD to NAD+ yields ~2.5 ATP instead of ~1.5 ATP."
+      "explanation": "Succinate dehydrogenase is bound to the inner mitochondrial membrane as Complex II."
     },
     {
       "id": "q11",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "Which citric acid cycle enzyme is the only one NOT located in the mitochondrial matrix?",
+      "topic": "TCA Inhibitors",
+      "question": "Which enzyme of the TCA cycle is inhibited by fluoroacetate (via fluorocitrate)?",
       "options": [
-        "Malate dehydrogenase, which is located in the cytosol",
-        "Succinate dehydrogenase, which is embedded in the inner mitochondrial membrane as Complex II",
-        "Aconitase, which floats freely in the intermembrane space",
-        "Citrate synthase, which is attached to the outer mitochondrial membrane"
+        "Isocitrate dehydrogenase",
+        "Aconitase",
+        "Alpha-ketoglutarate dehydrogenase",
+        "Citrate synthase"
       ],
       "correctIndex": 1,
-      "explanation": "All TCA cycle enzymes reside in the mitochondrial matrix except succinate dehydrogenase, which is embedded in the inner mitochondrial membrane as Complex II of the ETC."
+      "explanation": "Fluoroacetate acts through fluorocitrate, which inhibits aconitase."
     },
     {
       "id": "q12",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "In Step 1 of the TCA cycle (acetyl-CoA + oxaloacetate -> citrate via citrate synthase), what is consumed and what is released?",
+      "topic": "TCA Steps & Enzymes",
+      "question": "Which of the following is true regarding isocitrate dehydrogenase?",
       "options": [
-        "NADH is consumed; NAD+ is released",
-        "ATP is consumed; ADP + Pi are released",
-        "H2O is consumed; CoA-SH is released (no ATP is consumed)",
-        "O2 is consumed; CO2 is released"
+        "There is one NAD+-specific form in mitochondria, and two NADP+-specific forms in mitochondria and cytosol",
+        "All forms use NAD+ as a coenzyme",
+        "It is the rate-limiting enzyme of glycolysis",
+        "Only exists in the cytosol"
       ],
-      "correctIndex": 2,
-      "explanation": "Citrate synthase uses H2O to provide the hydrogen needed to release CoA-SH from acetyl-CoA. Unlike glycolysis, zero steps in the TCA cycle consume ATP."
+      "correctIndex": 0,
+      "explanation": "There is one NAD+-specific form in mitochondria and two NADP+-specific forms."
     },
     {
       "id": "q13",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "What does aconitase do in Step 2 of the citric acid cycle?",
+      "topic": "TCA Inhibitors",
+      "question": "Which TCA cycle enzyme is inhibited by arsenate, leading to alpha-ketoglutarate accumulation?",
       "options": [
-        "Hydrates fumarate into L-malate",
-        "Oxidatively decarboxylates citrate to alpha-ketoglutarate",
-        "Phosphorylates citrate using ATP",
-        "Isomerizes citrate to isocitrate via cis-aconitate by repositioning H and OH"
+        "Isocitrate dehydrogenase",
+        "Malate dehydrogenase",
+        "Alpha-ketoglutarate dehydrogenase",
+        "Fumarase"
       ],
-      "correctIndex": 3,
-      "explanation": "Aconitase (named after the intermediate cis-aconitate) rearranges the H and OH positions on citrate to form isocitrate so the next dehydrogenase can act."
+      "correctIndex": 2,
+      "explanation": "Arsenate blocks alpha-ketoglutarate dehydrogenase, so alpha-ketoglutarate accumulates."
     },
     {
       "id": "q14",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "Which products are released when isocitrate dehydrogenase converts isocitrate (6C) into alpha-ketoglutarate (5C) via oxalosuccinate?",
+      "topic": "TCA Steps & Enzymes",
+      "question": "Which of the following TCA cycle enzymes is irreversible under physiological conditions?",
       "options": [
-        "CoA-SH and the second CO2",
-        "The first FADH2 and one GTP",
-        "The first NADH + H+ and the first CO2",
-        "Two molecules of ATP and one H2O"
+        "Citrate synthase & alpha-ketoglutarate dehydrogenase",
+        "Aconitase",
+        "Malate dehydrogenase",
+        "Fumarase"
       ],
-      "correctIndex": 2,
-      "explanation": "Isocitrate dehydrogenase removes hydrogens to form the 1st NADH + H+, and repulsion among three adjacent C=O groups causes spontaneous loss of the 1st CO2."
+      "correctIndex": 0,
+      "explanation": "Citrate synthase and alpha-ketoglutarate dehydrogenase are the irreversible TCA enzymes."
     },
     {
       "id": "q15",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "Which TCA enzyme catalyzes oxidative decarboxylation of alpha-ketoglutarate (5C) to succinyl-CoA (4C), mirroring the PDH complex?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Why is the citric acid cycle considered a major energy source in cells?",
       "options": [
-        "Isocitrate dehydrogenase",
-        "Succinate thiokinase",
-        "Succinate dehydrogenase",
-        "Alpha-ketoglutarate dehydrogenase complex"
+        "Produces oxygen for cellular respiration",
+        "Stores ATP for long-term use",
+        "Directly produces glucose",
+        "Generates high-energy molecules such as NADH and FADH2 for ATP production"
       ],
       "correctIndex": 3,
-      "explanation": "The alpha-ketoglutarate dehydrogenase complex shares the same 3-enzyme, 5-coenzyme structure as PDH, generating the 2nd NADH + H+ and 2nd CO2."
+      "explanation": "The cycle generates NADH and FADH2 that drive ATP production."
     },
     {
       "id": "q16",
       "type": "mcq",
-      "topic": "PDH Complex & TCA Steps",
-      "question": "What is the direct high-energy nucleotide produced by succinate thiokinase when converting succinyl-CoA to succinate?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Which type of cells do NOT utilize the citric acid cycle for energy production?",
       "options": [
-        "GTP",
-        "NADH + H+",
-        "ATP",
-        "FADH2"
+        "Red blood cells",
+        "Liver cells",
+        "Muscle cells",
+        "Neurons"
       ],
       "correctIndex": 0,
-      "explanation": "Succinate thiokinase performs the sole substrate-level phosphorylation of the TCA cycle, directly producing GTP (if both GTP and ATP appear as options, GTP is the exact answer)."
+      "explanation": "Red blood cells have no mitochondria, so they do not run the TCA cycle."
     },
     {
       "id": "q17",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "Which three TCA enzymes produce NADH + H+, and which enzyme produces FADH2?",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "The citric acid cycle is considered an amphibolic pathway because:",
       "options": [
-        "Isocitrate DH, alpha-ketoglutarate DH, and malate DH -> NADH + H+; succinate DH -> FADH2",
-        "Succinate DH, fumarase, and malate DH -> NADH + H+; isocitrate DH -> FADH2",
-        "Citrate synthase, aconitase, and fumarase -> NADH + H+; malate DH -> FADH2",
-        "Isocitrate DH, succinate thiokinase, and fumarase -> NADH + H+; alpha-KGDH -> FADH2"
+        "It exclusively functions during fasting",
+        "It only functions during exercise",
+        "It only participates in catabolic processes",
+        "It integrates both catabolic and anabolic processes"
       ],
-      "correctIndex": 0,
-      "explanation": "One turn of the TCA cycle generates 3 NADH + H+ (at isocitrate DH, alpha-KGDH, and malate DH) and 1 FADH2 (at succinate DH)."
+      "correctIndex": 3,
+      "explanation": "Amphibolic means it integrates catabolic and anabolic processes."
     },
     {
       "id": "q18",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "Using updated modern energetics (2.5 ATP per NADH and 1.5 ATP per FADH2), how much total ATP is generated per single acetyl-CoA oxidized in the TCA cycle?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "The main regulatory mechanism of the citric acid cycle is:",
       "options": [
-        "6 ATP",
-        "10 ATP",
-        "15 ATP",
-        "12 ATP"
+        "Enzyme phosphorylation",
+        "Respiratory control (availability of oxygen)",
+        "Hormonal control",
+        "Substrate-level phosphorylation"
       ],
       "correctIndex": 1,
-      "explanation": "Per acetyl-CoA, the TCA cycle produces 3 NADH (7.5 ATP) + 1 FADH2 (1.5 ATP) + 1 GTP (1 ATP) = 10 ATP total."
+      "explanation": "The TCA cycle is mainly regulated by respiratory control, that is by oxygen availability and the NADH/NAD+ ratio."
     },
     {
       "id": "q19",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "Which four water-soluble vitamins act as coenzyme precursors in the citric acid cycle?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Oxygen availability regulates the TCA cycle primarily by:",
       "options": [
-        "Vitamins A, D, E, and K",
-        "Niacin (FAD), riboflavin (NAD+), biotin (TPP), and pyridoxine (CoASH)",
-        "Vitamin C, biotin, folate, and vitamin B12",
-        "Niacin (NAD+), riboflavin (FAD), thiamine (TPP), and pantothenic acid (CoASH)"
+        "Regenerating oxidized cofactors like NAD+ and FAD through ETC",
+        "Activating citrate synthase",
+        "Increasing pyruvate production",
+        "Controlling acetyl-CoA production"
       ],
-      "correctIndex": 3,
-      "explanation": "Niacin provides NAD+, riboflavin provides FAD, thiamine provides TPP (for PDH and alpha-KGDH), and pantothenic acid provides CoASH."
+      "correctIndex": 0,
+      "explanation": "Oxygen allows the ETC to regenerate NAD+ and FAD."
     },
     {
       "id": "q20",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "Although no TCA reaction directly uses O2, why is the cycle strictly aerobic?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Which of the following is necessary for continued operation of the TCA cycle?",
       "options": [
-        "The cycle is coupled to the O2-requiring ETC (sharing Complex II) to reoxidize NADH and FADH2",
-        "O2 is needed to cleave citrate into isocitrate",
-        "Anaerobic conditions destroy oxaloacetate spontaneously",
-        "O2 directly phosphorylates GDP to GTP at Step 5"
+        "High levels of ATP and NADH",
+        "Availability of oxidized co-factors (NAD+ and FAD)",
+        "Presence of lactic acid",
+        "Low oxygen and high glucose"
       ],
-      "correctIndex": 0,
-      "explanation": "The TCA cycle depends directly on the electron transport chain (and physically shares Complex II) to oxidize NADH and FADH2, which halts without O2."
+      "correctIndex": 1,
+      "explanation": "The cycle needs oxidized NAD+ and FAD to keep turning."
     },
     {
       "id": "q21",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "Beyond energy production and clearing acetyl-CoA to prevent acidosis, succinyl-CoA from the TCA cycle is essential for synthesizing which major molecule?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "The availability of which molecule reflects the energy demand of the cell and influences the rate of the TCA cycle?",
       "options": [
-        "Hemoglobin (heme/porphyrins) via delta-aminolevulinic acid",
-        "Lactose in the liver",
-        "DNA deoxyribose directly",
-        "Glycogen via UDP-glucose"
+        "Pyruvate",
+        "Glucose",
+        "ADP",
+        "CO2"
       ],
-      "correctIndex": 0,
-      "explanation": "Succinyl-CoA is a critical precursor for delta-aminolevulinic acid and protoporphyrin in hemoglobin synthesis, as well as ketone/fat metabolism."
+      "correctIndex": 2,
+      "explanation": "ADP reflects the energy demand of the cell and sets the rate."
     },
     {
       "id": "q22",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "When does gluconeogenesis replace glycogenolysis during starvation, and which compound CANNOT yield net glucose?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Citrate synthase is stimulated by all the following except:",
       "options": [
-        "After ~18 hours of starvation; malate cannot form net glucose",
-        "Within 2 hours of eating; oxaloacetate cannot form net glucose",
-        "After ~18 hours of starvation; acetyl-CoA cannot form net glucose because the PDH step is irreversible",
-        "During the first 12 hours of fasting; alpha-ketoglutarate cannot form net glucose"
+        "ADP & NAD+",
+        "Acetyl-CoA",
+        "Oxaloacetate",
+        "ATP & NADH + H+"
       ],
-      "correctIndex": 2,
-      "explanation": "Glycogenolysis maintains blood glucose for the first ~18 hours of fasting, after which gluconeogenesis takes over. All TCA members are glucogenic except acetyl-CoA, which is purely ketogenic due to irreversible PDH."
+      "correctIndex": 3,
+      "explanation": "ATP and NADH inhibit citrate synthase rather than stimulate it."
     },
     {
       "id": "q23",
       "type": "mcq",
-      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
-      "question": "As part of the amphibolic role of carbohydrate catabolism, transamination of oxaloacetate, alpha-ketoglutarate, and pyruvate yields which amino acids respectively?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Citrate synthase is inhibited by all the following except:",
       "options": [
-        "Aspartate, glutamate, and alanine",
-        "Alanine, aspartate, and glutamate",
-        "Aspartate, alanine, and glutamate",
-        "Glutamate, alanine, and aspartate"
+        "Long chain acyl-CoA",
+        "Succinyl-CoA",
+        "ATP & NADH + H+",
+        "ADP & NAD+",
+        "Citrate"
       ],
-      "correctIndex": 0,
-      "explanation": "Oxaloacetate (4C) transaminates to aspartate, alpha-ketoglutarate (5C) to glutamate, and pyruvate (3C) to alanine."
+      "correctIndex": 3,
+      "explanation": "ADP and NAD+ are not inhibitors of citrate synthase."
     },
     {
       "id": "q24",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "How does an allosteric regulator control enzyme activity?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Which of the following molecules allosterically inhibits isocitrate dehydrogenase?",
       "options": [
-        "By permanently attaching a phosphate group via a covalent bond",
-        "By binding to a site other than the active site to change the enzyme's shape and activity",
-        "By competing directly inside the active site with the substrate",
-        "By destroying the enzyme's vitamin cofactors"
+        "Acetyl-CoA and CO2",
+        "ADP and NAD+",
+        "ATP and NADH",
+        "Citrate and FAD"
       ],
-      "correctIndex": 1,
-      "explanation": "An allosteric activator or inhibitor binds to a regulatory site distinct from the substrate's active site, altering enzyme conformation to speed up or slow down catalysis."
+      "correctIndex": 2,
+      "explanation": "ATP and NADH allosterically inhibit isocitrate dehydrogenase."
     },
     {
       "id": "q25",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "How do glucagon and insulin generally regulate cellular enzymes by covalent modification?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Which of the following activates isocitrate dehydrogenase?",
       "options": [
-        "Glucagon activates kinases (phosphorylation: catabolic ON, anabolic OFF); insulin activates phosphatases (dephosphorylation: anabolic ON, catabolic OFF)",
-        "Insulin phosphorylates catabolic enzymes to activate them",
-        "Both glucagon and insulin activate kinases to phosphorylate all enzymes",
-        "Glucagon activates phosphatases (dephosphorylation); insulin activates kinases (phosphorylation)"
+        "ADP & NAD+",
+        "Citrate",
+        "ATP",
+        "NADH"
       ],
       "correctIndex": 0,
-      "explanation": "Glucagon activates kinases that add phosphate groups (activating catabolic and inhibiting anabolic enzymes), whereas insulin activates phosphatases that remove phosphate groups."
+      "explanation": "ADP and NAD+ activate isocitrate dehydrogenase."
     },
     {
       "id": "q26",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "Which metabolites serve as the allosteric activator and allosteric inhibitors of the pyruvate dehydrogenase (PDH) complex?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Which of the following activates alpha-ketoglutarate dehydrogenase?",
       "options": [
-        "Activated by glucagon; inhibited by insulin",
-        "Activated by acetyl-CoA and NADH; inhibited by pyruvate",
-        "Activated by ATP and citrate; inhibited by ADP and NAD+",
-        "Activated by pyruvate; inhibited by acetyl-CoA and NADH"
+        "ATP",
+        "ADP and NAD+",
+        "NADH",
+        "Succinyl-CoA"
       ],
-      "correctIndex": 3,
-      "explanation": "PDH is allosterically activated by excess substrate (pyruvate) and inhibited by its accumulating products (acetyl-CoA and NADH)."
+      "correctIndex": 1,
+      "explanation": "ADP and NAD+ activate alpha-ketoglutarate dehydrogenase."
     },
     {
       "id": "q27",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "How is the PDH complex regulated by covalent phosphorylation and dephosphorylation?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "Which of the following inhibits alpha-ketoglutarate dehydrogenase?",
       "options": [
-        "PDH kinase phosphorylates PDH into its inactive form; insulin-activated PDH phosphatase dephosphorylates PDH into its active form",
-        "Phosphorylation has no effect on PDH activity",
-        "Glucagon activates PDH phosphatase to turn PDH on",
-        "PDH kinase phosphorylates PDH into its active form; PDH phosphatase inactivates it"
+        "Pyruvate and CoA",
+        "ADP and NAD+",
+        "ATP, NADH, and succinyl-CoA",
+        "FAD and citrate"
       ],
-      "correctIndex": 0,
-      "explanation": "PDH is active when dephosphorylated and inactive when phosphorylated by PDH kinase (stimulated by acetyl-CoA and NADH). Insulin activates PDH phosphatase to remove the phosphate and activate PDH."
+      "correctIndex": 2,
+      "explanation": "ATP, NADH and succinyl-CoA inhibit alpha-ketoglutarate dehydrogenase."
     },
     {
       "id": "q28",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "Which general signals activate versus inhibit the main regulatory enzymes of the citric acid cycle (citrate synthase, isocitrate DH, and alpha-KGDH)?",
+      "topic": "TCA Inhibitors",
+      "question": "Succinate dehydrogenase is competitively inhibited by:",
       "options": [
-        "Activated by excess citrate; inhibited by ADP",
-        "Activated by ATP and NADH + H+; inhibited by ADP and NAD+",
-        "Activated by ADP and NAD+; inhibited by ATP, NADH + H+, and excess citrate",
-        "Activated exclusively by glucagon; inhibited by insulin"
+        "Citrate",
+        "Succinyl-CoA",
+        "Malonate",
+        "Oxaloacetate"
       ],
       "correctIndex": 2,
-      "explanation": "Low-energy indicators (ADP and NAD+) stimulate TCA regulatory enzymes, whereas high-energy signals (ATP, NADH + H+) and accumulated citrate inhibit them."
+      "explanation": "Malonate competitively inhibits succinate dehydrogenase."
     },
     {
       "id": "q29",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "When excess citrate accumulates in mitochondria during a high-energy fed state, where does it go after exiting into the cytosol?",
+      "topic": "TCA Inhibitors",
+      "question": "In addition to malonate, which molecule also inhibits succinate dehydrogenase?",
       "options": [
-        "It is converted directly into urea",
-        "It is diverted toward fatty acid synthesis (lipogenesis)",
-        "It is excreted directly into urine",
-        "It enters mature red blood cells via GLUT1"
+        "Oxaloacetate",
+        "NAD+",
+        "ADP",
+        "Fumarate"
       ],
-      "correctIndex": 1,
-      "explanation": "Excess citrate leaves the mitochondria in the fed state to supply carbons for cytosolic fatty acid biosynthesis (lipogenesis)."
+      "correctIndex": 0,
+      "explanation": "Oxaloacetate also inhibits succinate dehydrogenase."
     },
     {
       "id": "q30",
       "type": "mcq",
-      "topic": "TCA Regulation & Inhibitors",
-      "question": "Which TCA cycle enzymes are inhibited in vitro by fluoroacetate and arsenite, respectively?",
+      "topic": "TCA Regulation & Respiratory Control",
+      "question": "High levels of ATP have what effect on the citric acid cycle?",
       "options": [
-        "Isocitrate dehydrogenase (by fluoroacetate) and succinate dehydrogenase (by arsenite)",
-        "Citrate synthase (by fluoroacetate) and malate dehydrogenase (by arsenite)",
-        "Aconitase (by fluoroacetate) and alpha-ketoglutarate dehydrogenase complex (by arsenite)",
-        "Fumarase (by fluoroacetate) and succinate thiokinase (by arsenite)"
+        "Promote NADH production",
+        "Inhibit the cycle",
+        "Stimulate glycolysis",
+        "Activate all TCA enzymes"
+      ],
+      "correctIndex": 1,
+      "explanation": "High ATP inhibits the cycle, sparing fuel when energy is plentiful."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Pyruvate & TCA Overview",
+      "question": "Why is glucose important for maintaining the citric acid cycle?",
+      "options": [
+        "It directly enters the TCA cycle",
+        "It is the main source of pyruvate",
+        "It inhibits cycle enzymes",
+        "It is the main source of acetyl-CoA"
+      ],
+      "correctIndex": 1,
+      "explanation": "Glucose is the main source of pyruvate, which feeds acetyl-CoA into the cycle."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "TCA Steps & Enzymes",
+      "question": "Acetyl-CoA is condensed with oxaloacetate to form:",
+      "options": [
+        "Active acetate",
+        "Malate",
+        "Citrate",
+        "Pyruvate"
       ],
       "correctIndex": 2,
-      "explanation": "In vitro, fluoroacetate blocks aconitase (stopping citrate -> isocitrate) and arsenite blocks the alpha-ketoglutarate dehydrogenase complex (stopping alpha-ketoglutarate -> succinyl-CoA)."
+      "explanation": "Acetyl-CoA condenses with oxaloacetate to form citrate."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "TCA Steps & Enzymes",
+      "question": "The following enzyme of citric acid cycle is a member of electron transport chain (ETC):",
+      "options": [
+        "Succinate thiokinase",
+        "Succinate dehydrogenase",
+        "Isocitrate dehydrogenase",
+        "Alpha-ketoglutarate dehydrogenase"
+      ],
+      "correctIndex": 1,
+      "explanation": "Succinate dehydrogenase is Complex II of the electron transport chain."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "TCA Inhibitors",
+      "question": "Fluoroacetate inhibits:",
+      "options": [
+        "Citrate synthase",
+        "Succinate dehydrogenase",
+        "Alpha-ketoglutarate dehydrogenase",
+        "Aconitase"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fluoroacetate inhibits aconitase through fluorocitrate."
     }
   ]
 }
