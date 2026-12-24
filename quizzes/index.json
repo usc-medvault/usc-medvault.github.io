@@ -8,5 +8,15 @@
     "date": "2026-12-24",
     "questionCount": 30,
     "file": "biochem-lec1.json"
+  },
+  {
+    "id": "biochem-lec2",
+    "title": "Lecture 2: Oxidative Phosphorylation",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "lectures",
+    "date": "2026-12-24",
+    "questionCount": 30,
+    "file": "biochem-lec2.json"
   }
 ]
