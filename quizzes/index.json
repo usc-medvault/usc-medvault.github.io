@@ -1,6 +1,7 @@
 [
   {
     "id": "anatomy-lec1",
+    "module": "Respiratory",
     "subject": "Anatomy",
     "title": "Lecture 1 - Nose",
     "date": "2026-12-01",
@@ -9,6 +10,7 @@
   },
   {
     "id": "physio-lec1",
+    "module": "Respiratory",
     "subject": "Physiology",
     "title": "Lecture 1 - Mechanics of Breathing",
     "date": "2026-12-05",
@@ -17,6 +19,7 @@
   },
   {
     "id": "physio-lec2",
+    "module": "Respiratory",
     "subject": "Physiology",
     "title": "Lecture 2 - Diffusion & Pulmonary Circulation",
     "date": "2026-12-09",
@@ -25,6 +28,7 @@
   },
   {
     "id": "dr-physio-lec1",
+    "module": "Respiratory",
     "bank": "doctors",
     "subject": "Physiology",
     "title": "Dr. Bank - Lecture 1: Mechanics & Surfactant",
@@ -34,6 +38,7 @@
   },
   {
     "id": "dr-physio-lec2",
+    "module": "Respiratory",
     "bank": "doctors",
     "subject": "Physiology",
     "title": "Dr. Bank - Lecture 2: Diffusion & Pulmonary Circulation",
@@ -43,6 +48,7 @@
   },
   {
     "id": "dr-physio-lec3",
+    "module": "Respiratory",
     "bank": "doctors",
     "subject": "Physiology",
     "title": "Dr. Bank - Lecture 3: Ventilation-Perfusion Relationship",
@@ -52,6 +58,7 @@
   },
   {
     "id": "dr-physio-lec4",
+    "module": "Respiratory",
     "bank": "doctors",
     "subject": "Physiology",
     "title": "Dr. Bank - Lecture 4: Gas Transport (O2 & CO2)",
