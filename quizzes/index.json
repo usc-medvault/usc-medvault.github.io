@@ -34,13 +34,13 @@
   },
   {
     "id": "biochem-lec4",
-    "title": "Lecture 4: CHO Metabolism",
+    "title": "Lecture 4: Citric Acid Cycle",
     "module": "Metabolism",
     "subject": "Biochemistry",
     "bank": "lectures",
     "date": "2026-12-24",
-    "questionCount": 30,
+    "questionCount": 34,
     "file": "biochem-lec4.json",
-    "rev": "c2cb5feb"
+    "rev": "b99f37c1"
   }
 ]
