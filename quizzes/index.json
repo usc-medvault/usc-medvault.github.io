@@ -17,20 +17,20 @@
     "subject": "Biochemistry",
     "bank": "lectures",
     "date": "2026-12-24",
-    "questionCount": 30,
+    "questionCount": 37,
     "file": "biochem-lec2.json",
-    "rev": "54458d5c"
+    "rev": "a7fd6b0b"
   },
   {
     "id": "biochem-lec3",
-    "title": "Lecture 3: ATP Synthesis & SLP",
+    "title": "Lecture 3: Glycolysis, Pyruvate & PDH",
     "module": "Metabolism",
     "subject": "Biochemistry",
     "bank": "lectures",
     "date": "2026-12-24",
-    "questionCount": 30,
+    "questionCount": 81,
     "file": "biochem-lec3.json",
-    "rev": "7966bd11"
+    "rev": "fb037206"
   },
   {
     "id": "biochem-lec4",

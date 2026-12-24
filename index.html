@@ -4433,7 +4433,7 @@
           }
         }
       } else {
-        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
         q.options.forEach((opt, i) => {
           const btn = document.createElement('button');
           btn.className = 'option-btn';
@@ -5085,7 +5085,7 @@
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
 
-      if (q.type !== 'essay' && ['1', '2', '3', '4', '5'].includes(e.key)) {
+      if (q.type !== 'essay' && ['1', '2', '3', '4', '5', '6', '7', '8'].includes(e.key)) {
         const optIdx = parseInt(e.key, 10) - 1;
         if (optIdx < q.options.length && (isExamActive(activeQuiz.id) || getQuestionAnswer(q, realIdx) === undefined)) {
           selectAnswer(realIdx, optIdx);
