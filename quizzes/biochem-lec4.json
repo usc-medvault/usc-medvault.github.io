@@ -1,0 +1,429 @@
+{
+  "title": "Lecture 4: CHO Metabolism",
+  "module": "Metabolism",
+  "subject": "Biochemistry",
+  "bank": "lectures",
+  "date": "2026-12-24",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Glucose Uptake & Fates",
+      "question": "A healthy medical student eats a breakfast rich in milk, yogurt, and fresh fruit (high in galactose and fructose). One hour later, a systemic peripheral blood sample is analyzed for circulating monosaccharides. What level of galactose and fructose is expected in the systemic blood, and why?",
+      "options": [
+        "High galactose and zero fructose, because only fructose is metabolized by intestinal cells",
+        "Equal concentrations of glucose, galactose, and fructose, maintained by insulin-dependent GLUT4 in hepatocytes",
+        "Virtually zero galactose and fructose, because absorbed monosaccharides enter the liver via insulin-independent GLUT2 and are converted into glucose—the only sugar circulating in systemic blood",
+        "Very high levels of galactose and fructose, because they bypass the liver and enter peripheral blood directly"
+      ],
+      "correctIndex": 2,
+      "explanation": "Following intestinal absorption, galactose, fructose, and glucose travel to the liver (glucose uptake via insulin-independent GLUT2), where galactose and fructose are converted into glucose. Consequently, glucose is the only monosaccharide circulating in systemic blood."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Glucose Uptake & Fates",
+      "question": "Which glucose transporter is strictly insulin-dependent, and in which tissues does it mediate glucose uptake for energy storage?",
+      "options": [
+        "GLUT4, located in skeletal muscle and adipose tissue",
+        "GLUT2, located in the liver and pancreatic beta-cells",
+        "GLUT1, located in red blood cells and endothelial cells",
+        "GLUT3, located in brain cells and neurons"
+      ],
+      "correctIndex": 0,
+      "explanation": "GLUT4 is the insulin-dependent glucose transporter expressed in skeletal muscle and adipose tissue to store excess postprandial glucose as glycogen and fat. GLUT1 (RBCs), GLUT2 (liver), and GLUT3 (brain/neurons) are all insulin-independent."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Glucose Uptake & Fates",
+      "question": "Both mature erythrocytes (using GLUT1) and brain neurons (using GLUT3) depend heavily on insulin-independent glucose uptake under normal fed conditions, yet their metabolic flexibility during prolonged starvation differs. Which statement explains this difference?",
+      "options": [
+        "Erythrocytes can oxidize long-chain fatty acids in their mitochondria, whereas neurons cannot",
+        "Long-chain fatty acids freely cross the blood-brain barrier to fuel neurons, whereas erythrocytes reject fatty acids",
+        "Erythrocytes lack mitochondria and rely solely on glycolysis (2 ATP/glucose), whereas neurons possess mitochondria and can switch to 4-carbon ketone bodies during late starvation even though long-chain fatty acids cannot cross the blood-brain barrier",
+        "Neurons lack glycolytic enzymes and can only oxidize galactose"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mature RBCs have no mitochondria and must rely exclusively on glucose via glycolysis. Brain neurons cannot oxidize long-chain fatty acids because they cannot cross the blood-brain barrier, but during late starvation the liver generates small 4-carbon ketone bodies that cross the barrier and are oxidized in neuronal mitochondria."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Glucose Uptake & Fates",
+      "question": "After a large carbohydrate meal, insulin stimulates glycogen storage in the liver (~150 g) and skeletal muscle (~350 g), and converts any further excess carbohydrate into triacylglycerol (fat). Why is glycogen storage capacity strictly limited compared with virtually unlimited fat storage?",
+      "options": [
+        "Liver cells lack the enzymes needed to polymerize glucose beyond 10 grams",
+        "Insulin inhibits glycogenesis as soon as blood glucose rises above normal",
+        "Glycogen is slightly hydrophilic and retains water around it (limiting safe organ storage), whereas fat is completely hydrophobic and stores compactly without excess water",
+        "Glycogen is completely hydrophobic and precipitates out of the cytosol"
+      ],
+      "correctIndex": 2,
+      "explanation": "Glycogen is slightly hydrophilic and binds water, so storing massive amounts would cause dangerous water retention inside organs like the liver and muscles. Fat is totally hydrophobic and provides a dense, unlimited storage form in adipose tissue."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Glucose Uptake & Fates",
+      "question": "Beyond major energy oxidation (glycolysis and the TCA cycle) and storage (glycogenesis and lipogenesis), glucose is converted locally in specialized tissues into biologically important sugars. Which pairing accurately lists these specialized fates?",
+      "options": [
+        "Pentose phosphate pathway -> ribose/deoxyribose (RNA/DNA) and NADPH + H+; lactating mammary gland -> lactose; seminal vesicles -> fructose; connective tissues -> glucosamine, galactosamine, and glucuronic acid (GAGs)",
+        "Erythrocytes -> lactose; skeletal muscle -> fructose for systemic export",
+        "Seminal vesicles -> glycogen; DNA synthesis -> glucuronic acid",
+        "Pentose phosphate pathway -> acetyl-CoA and FADH2; lactating mammary gland -> free blood galactose"
+      ],
+      "correctIndex": 0,
+      "explanation": "Glucose enters the pentose phosphate pathway to produce pentoses (ribose/deoxyribose for RNA and DNA) and NADPH + H+, and is converted locally into milk lactose (lactating mammary gland), seminal fructose (seminal vesicles), and amino sugars/glucuronic acid for mucopolysaccharides and GAGs."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Glucose Uptake & Fates",
+      "question": "During sudden, vigorous exercise while fasting (low insulin), skeletal muscle rapidly increases ATP generation even though insulin-dependent GLUT4 uptake of blood glucose is minimal. How do contracting muscle fibers obtain immediate fuel under these conditions?",
+      "options": [
+        "They switch immediately to gluconeogenesis inside skeletal muscle mitochondria",
+        "They import free fructose from the liver via insulin-independent channels",
+        "They upregulate GLUT2 to absorb circulating galactose directly from plasma",
+        "They break down their own stored intracellular glycogen and use creatine phosphate rather than relying on blood glucose"
+      ],
+      "correctIndex": 3,
+      "explanation": "Insulin-dependent GLUT4 serves primarily to import excess glucose for storage when insulin is high. During acute exercise or fasting, skeletal muscle relies on its own internal glycogen stores and creatine phosphate rather than waiting for blood glucose."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "Before cytosolic pyruvate (3 carbons) enters the citric acid cycle, it is transported into the mitochondrial matrix and acted upon by the pyruvate dehydrogenase (PDH) complex. What reaction does PDH catalyze, and why is it classified as an enzyme complex rather than an enzyme series?",
+      "options": [
+        "Substrate-level phosphorylation of pyruvate to GTP; it is embedded in the outer mitochondrial membrane",
+        "Reversible hydration of pyruvate to malate; its intermediates are freely released into the matrix for isolation",
+        "Anaerobic reduction of pyruvate to lactate; it uses only 1 enzyme and 1 coenzyme",
+        "Irreversible oxidative decarboxylation of pyruvate to acetyl-CoA (2C) + CO2 + NADH + H+; it consists of 3 enzymes and 5 coenzymes that convert 1 initial substrate straight to 1 final product without releasing free intermediates"
+      ],
+      "correctIndex": 3,
+      "explanation": "The PDH complex catalyzes irreversible oxidative decarboxylation (Pyruvate -> Acetyl-CoA + CO2 + NADH + H+). Unlike an enzyme series (e.g., TCA cycle) whose intermediates can be isolated freely, an enzyme complex channels 1 substrate through 3 enzymes and 5 coenzymes directly to 1 final product."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "Both the pyruvate dehydrogenase (PDH) complex and the alpha-ketoglutarate dehydrogenase complex require the exact same 5 coenzymes, including BOTH FAD and NAD+. Which list names all 5 coenzymes, and why does FAD transfer its hydrogens to NAD+ within these complexes?",
+      "options": [
+        "TPP, vitamin C, CoASH, FAD, and NADP+; FAD transfers to NAD+ to produce GTP directly",
+        "TPP, lipoamide, ATP, FAD, and NAD+; FAD transfers to NAD+ to make the reaction reversible",
+        "TPP, lipoamide, CoASH, FAD, and NAD+; FAD passes its hydrogens to NAD+ so the final NADH yields ~2.5 ATP instead of ~1.5 ATP",
+        "Biotin, pyridoxal phosphate, CoASH, FMN, and NADPH; FAD transfers to NAD+ to prevent CO2 release"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both PDH and alpha-ketoglutarate dehydrogenase require TPP (thiamine pyrophosphate), lipoamide, CoASH, FAD, and NAD+. Passing reducing equivalents from FAD to NAD+ maximizes downstream ATP generation (~2.5 ATP vs. ~1.5 ATP from FADH2)."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "Almost all enzymes of the citric acid cycle are dissolved in the mitochondrial matrix in close proximity to the electron transport chain. Which single TCA cycle enzyme is the exception, and where is it located?",
+      "options": [
+        "Aconitase, located on the outer mitochondrial membrane",
+        "Citrate synthase, located in the cytosol",
+        "Malate dehydrogenase, located inside the intermembrane space",
+        "Succinate dehydrogenase (SDH), tightly attached to the inner mitochondrial membrane as Complex II of the ETC"
+      ],
+      "correctIndex": 3,
+      "explanation": "Every TCA cycle enzyme resides in the mitochondrial matrix except succinate dehydrogenase (SDH), which is firmly embedded in the inner mitochondrial membrane where it also functions as Complex II of the electron transport chain."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "In Step 1 of the citric acid cycle, citrate synthase condenses 2-carbon acetyl-CoA with 4-carbon oxaloacetate to form 6-carbon citrate (ΔG°' = -32.2 kJ/mol). What additional molecule is consumed in this step, and what leaves the reaction?",
+      "options": [
+        "One molecule of ATP is consumed, and ADP + Pi are released",
+        "One molecule of NADH is consumed, and NAD+ is released",
+        "One molecule of O2 is consumed, and CO2 is released",
+        "One molecule of H2O is consumed, and free CoA-SH is released"
+      ],
+      "correctIndex": 3,
+      "explanation": "Citrate synthase uses one molecule of H2O to hydrolyze the high-energy thioester bond of acetyl-CoA, releasing free CoA-SH and driving the irreversible formation of citrate without consuming any ATP."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "In Step 2 of the TCA cycle, aconitase converts citrate into isocitrate despite a positive standard free energy change (ΔG°' = +13.3 kJ/mol). How does aconitase catalyze this isomerization, and what pulls the reaction forward in vivo?",
+      "options": [
+        "It removes and adds back H2O at different positions via the intermediate cis-aconitate (requiring Fe2+), and rapid consumption of isocitrate by the next step pulls the reaction forward",
+        "It adds molecular oxygen directly to citrate via an irreversible redox step",
+        "It phosphorylates citrate using ATP and requires Mg2+",
+        "It directly decarboxylates citrate to release CO2 and NADH"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aconitase (an Fe2+-dependent enzyme) dehydrates citrate to cis-aconitate and rehydrates it to reposition the H and OH groups, forming isocitrate. Rapid utilization of isocitrate by isocitrate dehydrogenase drives the reaction forward."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "Step 3 of the TCA cycle is catalyzed by isocitrate dehydrogenase (ICDH), converting 6-carbon isocitrate into 5-carbon alpha-ketoglutarate via the transient intermediate oxalosuccinate. Which energy-carrying and waste products are generated at this step?",
+      "options": [
+        "The first FADH2 and the first molecule of GTP",
+        "The first NADH + H+ and the first molecule of CO2",
+        "Two molecules of ATP via substrate-level phosphorylation",
+        "Free CoA-SH and one molecule of H2O"
+      ],
+      "correctIndex": 1,
+      "explanation": "Isocitrate dehydrogenase catalyzes oxidative decarboxylation of isocitrate (6C) through oxalosuccinate to alpha-ketoglutarate (5C), generating the first NADH + H+ and liberating the first CO2 of the cycle."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "In Step 4 of the TCA cycle, 5-carbon alpha-ketoglutarate is converted into 4-carbon succinyl-CoA by the alpha-ketoglutarate dehydrogenase complex. What is the metabolic significance of this reaction?",
+      "options": [
+        "It catalyzes irreversible oxidative decarboxylation, producing the second NADH + H+ and second CO2—accounting for both carbons entering from acetyl-CoA",
+        "It directly regenerates oxaloacetate to restart the cycle",
+        "It consumes one molecule of ATP to attach CoA-SH to alpha-ketoglutarate",
+        "It generates FADH2 and is freely reversible under cellular conditions"
+      ],
+      "correctIndex": 0,
+      "explanation": "The alpha-ketoglutarate dehydrogenase complex mirrors PDH by performing irreversible oxidative decarboxylation (alpha-ketoglutarate + CoA-SH + NAD+ -> succinyl-CoA + CO2 + NADH + H+), generating the 2nd NADH and 2nd CO2."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "In Step 5 of the citric acid cycle, succinate thiokinase converts succinyl-CoA into succinate via substrate-level phosphorylation. What is the direct high-energy nucleotide formed by succinate thiokinase, and which enzyme subsequently converts it into ATP?",
+      "options": [
+        "Direct product is cAMP; converted to ATP by phosphodiesterase",
+        "Direct product is GTP (from GDP + Pi); converted to ATP by nucleoside diphosphate kinase",
+        "Direct product is ATP; converted to GTP by pyruvate kinase",
+        "Direct product is FADH2; converted to ATP by Complex V"
+      ],
+      "correctIndex": 1,
+      "explanation": "Succinate thiokinase couples cleavage of succinyl-CoA's thioester bond directly to phosphorylation of GDP + Pi -> GTP (substrate-level phosphorylation). Nucleoside diphosphate kinase then transfers the terminal phosphate from GTP to ADP to form ATP."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "During Step 6 of the TCA cycle, succinate dehydrogenase oxidizes succinate to fumarate. Which coenzyme directly accepts the two removed hydrogens in this reaction?",
+      "options": [
+        "Thiamine pyrophosphate (TPP)",
+        "NAD+ (forming NADH + H+)",
+        "FAD (forming FADH2)",
+        "NADP+ (forming NADPH + H+)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Succinate dehydrogenase is an FAD-dependent enzyme embedded in the inner mitochondrial membrane (Complex II); oxidizing succinate to fumarate reduces FAD to FADH2."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "PDH Complex & TCA Steps",
+      "question": "In Steps 7 and 8 of the citric acid cycle, fumarase hydrates fumarate to L-malate, and L-malate dehydrogenase (MDH) oxidizes L-malate back into oxaloacetate (OAA) while generating the third NADH + H+. Why is only a small quantity of oxaloacetate needed to oxidize massive amounts of acetyl-CoA?",
+      "options": [
+        "Oxaloacetate is synthesized from molecular oxygen at Complex IV",
+        "Oxaloacetate is continuously regenerated at the end of every cycle turn, thereby playing a catalytic role",
+        "Oxaloacetate bypasses citrate synthase and oxidizes acetyl-CoA directly in the cytosol",
+        "Oxaloacetate is converted directly into CO2 and replaced by acetyl-CoA each turn"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because L-malate dehydrogenase regenerates oxaloacetate at Step 8 without net consumption of OAA during pure oxidation, a very small catalytic pool of OAA can process large quantities of acetyl-CoA."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "For each single molecule of acetyl-CoA completely oxidized through one turn of the citric acid cycle, what are the exact direct outputs and the updated modern ATP yield (using 2.5 ATP per NADH and 1.5 ATP per FADH2)?",
+      "options": [
+        "3 NADH + H+ (7.5 ATP), 1 FADH2 (1.5 ATP), 1 GTP (1 ATP), and 2 CO2 -> 10 ATP total (with zero ATP consumed)",
+        "3 NADH + H+, 1 FADH2, and 0 GTP -> 9 ATP total (after subtracting 2 ATP invested)",
+        "4 NADH, 0 FADH2, 2 GTP, and 2 CO2 -> 12 ATP",
+        "2 NADH, 2 FADH2, 1 GTP, and 1 CO2 -> 9 ATP"
+      ],
+      "correctIndex": 0,
+      "explanation": "One turn of the TCA cycle per acetyl-CoA consumes 0 ATP and produces 2 CO2, 3 NADH + H+ (at ICDH, alpha-KGDH, MDH), 1 FADH2 (at SDH), and 1 GTP (at succinate thiokinase). Under modern energetics (2.5/NADH, 1.5/FADH2, 1/GTP), this yields 7.5 + 1.5 + 1 = 10 ATP."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "Four water-soluble vitamins participate directly as coenzymes in the citric acid cycle. Which pairing accurately matches each vitamin with its active coenzyme form and TCA enzyme(s)?",
+      "options": [
+        "Vitamin A (NAD+ for MDH); Vitamin D (FAD for SDH); Vitamin E (TPP for PDH); Vitamin K (CoASH for ICDH)",
+        "Niacin (FAD for SDH); Riboflavin (NAD+ for ICDH); Thiamine (CoASH for citrate synthase); Pantothenic acid (TPP for fumarase)",
+        "Vitamin C (NAD+ for citrate synthase); Biotin (FAD for fumarase); Vitamin B12 (TPP for aconitase); Folate (CoASH for MDH)",
+        "Niacin (NAD+ for ICDH, alpha-KGDH, MDH); Riboflavin (FAD for alpha-KGDH and SDH); Thiamine (TPP for alpha-KGDH); Pantothenic acid (CoASH for alpha-KGDH)"
+      ],
+      "correctIndex": 3,
+      "explanation": "The 4 water-soluble vitamins acting as TCA coenzymes are Niacin (NAD+ for isocitrate, alpha-ketoglutarate, and malate dehydrogenases), Riboflavin (FAD for alpha-KGDH and succinate dehydrogenase), Thiamine (TPP for alpha-KGDH), and Pantothenic acid (CoASH for alpha-KGDH)."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "Beyond serving as the final common oxidative pathway and major energy source for nucleated cells, the TCA cycle supplies succinyl-CoA for critical non-energetic functions. Which set of processes depends directly on succinyl-CoA?",
+      "options": [
+        "Direct synthesis of glucose-6-phosphate in mature red blood cells",
+        "Synthesis of glycogen, lactose, and seminal fructose",
+        "Synthesis of hemoglobin and other porphyrins (via delta-aminolevulinic acid), ketolysis (activation of ketone bodies), and detoxification",
+        "Conversion of cytosolic pyruvate into lactate during anaerobic exercise"
+      ],
+      "correctIndex": 2,
+      "explanation": "Succinyl-CoA drawn from the TCA cycle is an essential precursor for heme/hemoglobin and porphyrin synthesis (starting with delta-aminolevulinic acid), activation of ketone bodies during ketolysis, and detoxification reactions."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "The citric acid cycle is described as amphibolic (both catabolic and anabolic), and its intermediates can be withdrawn for gluconeogenesis. Which compound is the crucial exception that CANNOT yield net glucose in humans, and why?",
+      "options": [
+        "Alpha-ketoglutarate, because it can only form glutamate",
+        "Acetyl-CoA, because the pyruvate dehydrogenase (PDH) reaction is irreversible, making acetyl-CoA strictly ketogenic rather than glucogenic",
+        "Oxaloacetate, because it cannot exit the mitochondrial matrix",
+        "Succinyl-CoA, because it is permanently committed to heme synthesis"
+      ],
+      "correctIndex": 1,
+      "explanation": "All intermediates of the citric acid cycle are potentially glucogenic except acetyl-CoA. Because pyruvate -> acetyl-CoA (PDH) is completely irreversible and two carbons are lost as CO2 in the TCA cycle, acetyl-CoA cannot generate net glucose and is purely ketogenic."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "A healthy adult fasts continuously for 36 hours without caloric intake. When does gluconeogenesis (using non-carbohydrate precursors including TCA intermediates) become the primary mechanism maintaining blood glucose compared with glycogenolysis?",
+      "options": [
+        "Gluconeogenesis operates only in the fed state when insulin levels are maximal",
+        "After roughly 18 hours of fasting once liver glycogen stores are depleted, whereas glycogenolysis maintains blood glucose during the first ~18 hours",
+        "Within the first 2 hours after a meal, while glycogenolysis begins only after 48 hours",
+        "Immediately upon waking from a 6-hour overnight sleep, because liver glycogen lasts only 30 minutes"
+      ],
+      "correctIndex": 1,
+      "explanation": "During short-term fasting (first ~18 hours), blood glucose is maintained mainly by hepatic glycogenolysis. After ~18 hours of starvation, glycogen stores are exhausted and gluconeogenesis from non-carbohydrate precursors takes over."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "As part of the amphibolic role of carbohydrate catabolism, alpha-keto acid intermediates can undergo transamination to synthesize non-essential amino acids. Which pairing correctly matches oxaloacetate, alpha-ketoglutarate, and pyruvate with their corresponding amino acids?",
+      "options": [
+        "Oxaloacetate -> Aspartate; alpha-Ketoglutarate -> Glutamate; Pyruvate -> Alanine",
+        "Oxaloacetate -> Leucine; alpha-Ketoglutarate -> Lysine; Pyruvate -> Valine",
+        "Oxaloacetate -> Alanine; alpha-Ketoglutarate -> Aspartate; Pyruvate -> Glutamate",
+        "Oxaloacetate -> Glutamate; alpha-Ketoglutarate -> Alanine; Pyruvate -> Aspartate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Transamination of alpha-keto acids yields three key non-essential amino acids: oxaloacetate (4C) <-> aspartate (4C), alpha-ketoglutarate (5C) <-> glutamate (5C), and pyruvate (3C) <-> alanine (3C)."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "TCA Energetics, Vitamins & Amphibolic Role",
+      "question": "In a well-fed hepatocyte with high ATP and abundant carbohydrate intake, excess mitochondrial acetyl-CoA is diverted toward cytosolic fatty acid biosynthesis (lipogenesis). How are acetyl-CoA carbons exported from the mitochondria into the cytosol?",
+      "options": [
+        "Succinyl-CoA leaves the mitochondria and is cleaved by citrate synthase in the cytosol",
+        "Acetyl-CoA crosses the inner mitochondrial membrane directly via GLUT2",
+        "Fumarate diffuses into the cytosol and converts directly into palmitate",
+        "Citrate exits the mitochondrial membrane into the cytosol and is cleaved by ATP-citrate lyase into acetyl-CoA (for fatty acid synthesis) and oxaloacetate"
+      ],
+      "correctIndex": 3,
+      "explanation": "Acetyl-CoA cannot cross the inner mitochondrial membrane directly. Instead, citrate accumulates and exits into the cytosol, where ATP-citrate lyase cleaves it into cytosolic acetyl-CoA (building block for fatty acid biosynthesis) and oxaloacetate."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "Not a single enzyme of the citric acid cycle uses molecular oxygen (O2) directly as a substrate, yet the TCA cycle is classified as strictly aerobic and halts under anaerobic conditions. What is the primary physiological reason for this strict oxygen dependence (respiratory control)?",
+      "options": [
+        "Oxygen is required as an allosteric activator bound directly to citrate synthase",
+        "The TCA cycle is coupled to the ETC (including Complex II / SDH), which requires O2 and ADP to reoxidize NADH and FADH2 back into NAD+ and FAD",
+        "Anaerobic conditions destroy all mitochondrial oxaloacetate by spontaneous evaporation",
+        "Without O2, aconitase breaks down into fluoroacetate and permanently destroys the matrix"
+      ],
+      "correctIndex": 1,
+      "explanation": "Respiratory control is the main regulatory mechanism of the TCA cycle. Although no TCA reaction consumes O2 directly, the cycle depends on the O2-requiring ETC to regenerate oxidized NAD+ and FAD (and physically shares succinate dehydrogenase as Complex II)."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "During vigorous muscle contraction, pyruvate accumulates while ATP and NADH drop; at rest with abundant fatty acid oxidation, acetyl-CoA, NADH, and ATP rise. How is the pyruvate dehydrogenase (PDH) complex regulated allosterically by these signals?",
+      "options": [
+        "Activated by ATP and fatty acids; inhibited by AMP and Ca2+",
+        "Activated by pyruvate (as well as AMP, CoA, NAD+, and Ca2+); inhibited by its products acetyl-CoA and NADH + H+ (as well as ATP and fatty acids)",
+        "Activated by acetyl-CoA and NADH + H+; inhibited by pyruvate and NAD+",
+        "Activated only by glucagon; unresponsive to allosteric metabolites"
+      ],
+      "correctIndex": 1,
+      "explanation": "PDH exhibits classic substrate activation and product inhibition: pyruvate (plus low-energy signals AMP, CoA, NAD+, Ca2+) allosterically activates PDH, whereas acetyl-CoA, NADH + H+, ATP, and fatty acids inhibit it."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "In addition to allosteric control, the PDH complex undergoes covalent modification via phosphorylation and dephosphorylation. Which statement accurately describes the active vs. inactive forms of PDH and the enzymes controlling them?",
+      "options": [
+        "Phosphorylated PDH-b is active; Mg2+-ATP-dependent PDH kinase activates PDH in response to insulin",
+        "PDH is permanently locked in its phosphorylated state and cannot be reactivated by phosphatases",
+        "Dephosphorylated PDH-a is active and phosphorylated PDH-b (on serine residues) is inactive; PDH kinase phosphorylates/inactivates PDH, while PDH phosphatase (stimulated by Ca2+, Mg2+, and insulin) dephosphorylates/activates PDH",
+        "Dephosphorylated PDH-a is inactive; PDH phosphatase inactivates PDH when Ca2+ rises in muscle"
+      ],
+      "correctIndex": 2,
+      "explanation": "PDH is active when dephosphorylated (PDH-a) and inactive when phosphorylated on serine residues (PDH-b) by Mg2+-ATP-dependent PDH kinase. PDH phosphatase—stimulated by Ca2+, Mg2+, and insulin—removes the phosphate to reactivate PDH."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "An experimental patient with lactic acidosis is treated with dichloroacetate (dichloroacetic acid) to accelerate mitochondrial pyruvate oxidation. By what mechanism does dichloroacetate increase PDH complex activity?",
+      "options": [
+        "It inhibits PDH phosphatase so that PDH remains phosphorylated",
+        "It converts lactate directly into citrate inside the cytosol",
+        "It directly activates PDH kinase, increasing phosphorylation of PDH serine residues",
+        "It inhibits PDH kinase (like pyruvate, NAD+, ADP, and Ca2+), keeping PDH in its active dephosphorylated (PDH-a) form"
+      ],
+      "correctIndex": 3,
+      "explanation": "PDH kinase is activated by high ATP/ADP, NADH/NAD+, and acetyl-CoA/CoA, and inhibited by pyruvate, NAD+, ADP, Ca2+, and dichloroacetate. Inhibiting PDH kinase prevents inactivation of PDH, shifting it toward active dephosphorylated PDH-a."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "Which general regulatory pattern governs the major rate-controlling enzymes inside the citric acid cycle itself (citrate synthase, isocitrate dehydrogenase, and alpha-ketoglutarate dehydrogenase)?",
+      "options": [
+        "Low-energy signals (ADP, NAD+, and Ca2+) stimulate these enzymes, whereas high-energy signals and accumulated products (ATP, NADH, citrate, succinyl-CoA) inhibit them",
+        "All three enzymes are regulated exclusively by glucagon-mediated phosphorylation with no allosteric control",
+        "Succinyl-CoA and citrate strongly activate citrate synthase to accelerate energy production",
+        "High ATP and NADH strongly stimulate all three enzymes, whereas ADP and NAD+ inhibit them"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because the primary goal of the TCA cycle is supplying ATP, low-energy indicators (ADP, NAD+, Ca2+) activate citrate synthase, isocitrate dehydrogenase, and alpha-ketoglutarate dehydrogenase, while high-energy/product signals (ATP, NADH, citrate, succinyl-CoA) inhibit them."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "Most enzymatic reactions within the citric acid cycle are thermodynamically reversible in vivo. Which two TCA cycle enzymes are specifically highlighted as irreversible steps?",
+      "options": [
+        "Citrate synthase and alpha-ketoglutarate dehydrogenase",
+        "Succinate dehydrogenase and malate dehydrogenase",
+        "Succinate thiokinase and fumarase",
+        "Aconitase and fumarase"
+      ],
+      "correctIndex": 0,
+      "explanation": "Most reactions of the citric acid cycle are reversible; the classic irreversible steps highlighted in the cycle are citrate synthase (Step 1) and the alpha-ketoglutarate dehydrogenase complex (Step 4)."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "TCA Regulation & Inhibitors",
+      "question": "A toxicology exam tests three classic chemical inhibitors of the citric acid cycle: fluoroacetate (a potent rodenticide), arsenite/arsenate, and malonate. Which option correctly matches each inhibitor with its specific target enzyme in the TCA cycle?",
+      "options": [
+        "Fluoroacetate -> citrate synthase; Arsenite -> malate dehydrogenase; Malonate -> fumarase",
+        "Fluoroacetate -> aconitase (blocking isocitrate synthesis); Arsenite/Arsenate -> alpha-ketoglutarate dehydrogenase; Malonate -> competitive inhibition of succinate dehydrogenase (structural analog of succinate)",
+        "Fluoroacetate -> fumarase; Arsenite -> succinate thiokinase; Malonate -> citrate synthase",
+        "Fluoroacetate -> succinate dehydrogenase; Arsenite -> aconitase; Malonate -> isocitrate dehydrogenase"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fluoroacetate inhibits aconitase (preventing isocitrate synthesis and blocking the cycle and OXPHOS), arsenite/arsenate inhibits alpha-ketoglutarate dehydrogenase, and malonate structurally resembles succinate to competitively inhibit succinate dehydrogenase (which is also inhibited by oxaloacetate)."
+    }
+  ]
+}
