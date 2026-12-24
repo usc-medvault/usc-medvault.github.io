@@ -8,422 +8,422 @@
     {
       "id": "q1",
       "type": "mcq",
-      "topic": "ATP Structure & Energy Coupling",
-      "question": "When a skeletal muscle cell hydrolyzes ATP to ADP and inorganic phosphate (ATP + H2O -> ADP + Pi + energy) under standard biochemical conditions, which phosphate group is cleaved and what is the approximate standard free energy change (ΔG°')?",
+      "topic": "ATP & Energy Coupling",
+      "question": "Which phosphate group is cleaved during standard ATP hydrolysis (ATP + H2O -> ADP + Pi), and what is the approximate ΔG°'?",
       "options": [
-        "The alpha-phosphate attached to ribose; ΔG°' is approximately +30.5 kJ/mol",
-        "All three phosphate groups simultaneously; ΔG°' is approximately -61.0 kJ/mol",
-        "The beta-phosphate; ΔG°' is approximately -10.5 kJ/mol",
-        "The terminal gamma-phosphate; ΔG°' is approximately -30.5 kJ/mol"
+        "Beta-phosphate; -10.5 kJ/mol",
+        "All three phosphates; -61.0 kJ/mol",
+        "Gamma-phosphate; -30.5 kJ/mol",
+        "Alpha-phosphate; +30.5 kJ/mol"
       ],
-      "correctIndex": 3,
-      "explanation": "ATP consists of adenine, ribose, and three phosphate groups labeled alpha, beta, and gamma. Hydrolysis removes the terminal gamma-phosphate to yield ADP + Pi, releasing usable free energy with a standard ΔG°' of approximately -30.5 kJ/mol."
+      "correctIndex": 2,
+      "explanation": "ATP contains adenine, ribose, and three phosphates (alpha, beta, gamma). Hydrolysis removes the terminal gamma-phosphate to yield ADP + Pi with a standard ΔG°' of approximately -30.5 kJ/mol."
     },
     {
       "id": "q2",
       "type": "mcq",
-      "topic": "ATP Structure & Energy Coupling",
-      "question": "A physiology student notes that a resting human turns over tens of kilograms of ATP daily, yet total intracellular ATP pools at any instant are quite small. Which statement best explains this observation?",
+      "topic": "ATP & Energy Coupling",
+      "question": "Which compounds serve as the body's long-term energy stores rather than its immediate energy currency?",
       "options": [
-        "ATP serves as an immediate energy currency that is continuously used and regenerated, whereas glycogen and triacylglycerol serve as long-term energy stores",
-        "ATP is stored primarily inside adipocytes as the main long-term energy reserve",
-        "ATP is stable only in blood plasma and degrades immediately inside the cytosol",
-        "Cells cannot regenerate ATP once hydrolyzed and must synthesize adenine de novo each cycle"
+        "ADP and inorganic phosphate",
+        "Glycogen and triacylglycerol",
+        "Pyruvate and lactate",
+        "ATP and GTP"
       ],
-      "correctIndex": 0,
-      "explanation": "ATP is not a long-term energy store—glycogen and triacylglycerol fulfill that role. Instead, ATP acts as the immediate energy currency that is constantly consumed and regenerated to transfer energy to cellular processes."
+      "correctIndex": 1,
+      "explanation": "ATP is the immediate energy currency continuously used and regenerated in small pools, whereas glycogen and triacylglycerol serve as long-term energy stores."
     },
     {
       "id": "q3",
       "type": "mcq",
-      "topic": "ATP Structure & Energy Coupling",
-      "question": "An intracellular biosynthetic reaction has a positive free energy change (endergonic) and cannot proceed on its own. How do cells drive this reaction forward via energy coupling?",
+      "topic": "ATP & Energy Coupling",
+      "question": "How does energy coupling enable an endergonic cellular reaction to proceed?",
       "options": [
-        "By cooling the cytosol so that the endergonic reaction reverses its ΔG sign",
-        "By coupling it to another endergonic reaction to double the energy requirement",
-        "By transferring electrons directly from the biosynthetic substrate to molecular oxygen",
-        "By coupling the endergonic reaction to exergonic ATP hydrolysis so that the combined overall process becomes energetically favorable"
+        "It couples the endergonic reaction to exergonic ATP hydrolysis so the overall process is favorable",
+        "It pairs two endergonic reactions together",
+        "It eliminates the need for enzymes in the pathway",
+        "It transfers electrons directly from the substrate to oxygen"
       ],
-      "correctIndex": 3,
-      "explanation": "Energy coupling pairs an energy-requiring (endergonic) reaction with energy-releasing (exergonic) ATP hydrolysis, making the net overall process thermodynamically favorable."
+      "correctIndex": 0,
+      "explanation": "Cells couple energy-requiring (endergonic) reactions to energy-releasing (exergonic) ATP hydrolysis, making the combined reaction energetically favorable."
     },
     {
       "id": "q4",
       "type": "mcq",
-      "topic": "ATP Structure & Energy Coupling",
-      "question": "Which set of biological examples correctly matches the three major categories of ATP-driven cellular work—chemical work, transport work, and mechanical work—respectively?",
+      "topic": "ATP & Energy Coupling",
+      "question": "Which examples correctly match chemical work, transport work, and mechanical work driven by ATP?",
       "options": [
+        "Myosin ATPase; glycogen storage; macromolecule synthesis",
+        "Intermediate phosphorylation; muscle contraction; Na+/K+-ATPase",
         "Na+/K+-ATPase; myosin ATPase; macromolecule synthesis",
-        "Lactate fermentation; passive proton leakage; glucose entry via simple diffusion",
-        "Macromolecule synthesis and intermediate phosphorylation; Na+/K+-ATPase ion pumping; myosin ATPase muscle contraction and motor proteins",
-        "Myosin ATPase; glycogen storage; passive oxygen diffusion"
+        "Macromolecule synthesis; Na+/K+-ATPase; myosin ATPase and motor proteins"
       ],
-      "correctIndex": 2,
-      "explanation": "ATP powers chemical work (synthesis of macromolecules and phosphorylation of metabolic intermediates), transport work (e.g., Na+/K+-ATPase pumping Na+ and K+ across the plasma membrane), and mechanical work (myosin ATPase in muscle contraction and cellular motor proteins)."
+      "correctIndex": 3,
+      "explanation": "ATP drives chemical work (macromolecule synthesis and intermediate phosphorylation), transport work (Na+/K+-ATPase), and mechanical work (myosin ATPase in muscle contraction and motor proteins)."
     },
     {
       "id": "q5",
       "type": "mcq",
-      "topic": "ATP Structure & Energy Coupling",
-      "question": "Which comparison accurately differentiates substrate-level phosphorylation (SLP) from oxidative phosphorylation (OXPHOS)?",
+      "topic": "ATP & Energy Coupling",
+      "question": "How does substrate-level phosphorylation (SLP) differ from oxidative phosphorylation (OXPHOS)?",
       "options": [
-        "SLP requires the electron transport chain and occurs on the inner mitochondrial membrane; OXPHOS occurs in the cytosol",
-        "Both SLP and OXPHOS directly require molecular oxygen as a substrate in the enzymatic active site",
-        "SLP transfers a phosphate directly from a high-energy substrate to ADP/GDP without the ETC or O2; OXPHOS uses ATP synthase driven by an ETC proton-motive force and indirectly requires O2",
-        "SLP produces ~90% of cellular ATP in aerobic tissues, whereas OXPHOS produces only 2 ATP per glucose"
+        "SLP requires the ETC and oxygen; OXPHOS does not",
+        "Both SLP and OXPHOS directly require oxygen in the active site of the enzyme",
+        "SLP occurs on the inner mitochondrial membrane; OXPHOS occurs in the cytosol",
+        "SLP transfers phosphate directly from a high-energy substrate to ADP/GDP without the ETC or O2; OXPHOS uses ATP synthase and an ETC proton-motive force"
       ],
-      "correctIndex": 2,
-      "explanation": "SLP forms ATP or GTP by direct phosphate transfer from a high-energy intermediate without requiring the ETC, O2, a proton gradient, or ATP synthase. OXPHOS relies on the ETC, a proton-motive force, ATP synthase on the inner mitochondrial membrane, and O2 as the final electron acceptor."
+      "correctIndex": 3,
+      "explanation": "SLP forms ATP or GTP directly from a high-energy intermediate without the ETC, oxygen, a proton gradient, or ATP synthase. OXPHOS uses ATP synthase powered by the ETC proton-motive force and requires O2 indirectly."
     },
     {
       "id": "q6",
       "type": "mcq",
       "topic": "Substrate-Level Phosphorylation",
-      "question": "A researcher treats cultured cells with cyanide to completely block Complex IV of the electron transport chain, collapsing the mitochondrial proton gradient. Which ATP-generating mechanism can still operate directly without the ETC, oxygen, or ATP synthase?",
+      "question": "Where do substrate-level phosphorylation reactions occur in human cells?",
       "options": [
-        "Substrate-level phosphorylation",
-        "NADH oxidation at Complex I",
-        "Chemiosmotic phosphorylation via Complex V",
-        "Malate-aspartate shuttle-driven oxidation"
+        "Outer mitochondrial membrane and nucleus",
+        "Cytosol (glycolysis) and mitochondrial matrix (TCA cycle)",
+        "Cytosol only",
+        "Inner mitochondrial membrane and intermembrane space"
       ],
-      "correctIndex": 0,
-      "explanation": "Substrate-level phosphorylation directly transfers a phosphate group from a high-energy metabolic intermediate to ADP or GDP and does not depend on the ETC, O2, a proton gradient, or ATP synthase."
+      "correctIndex": 1,
+      "explanation": "Substrate-level phosphorylation takes place in the cytosol during glycolysis (Steps 7 and 10) and in the mitochondrial matrix during the TCA cycle (Step 5)."
     },
     {
       "id": "q7",
       "type": "mcq",
       "topic": "Substrate-Level Phosphorylation",
-      "question": "Step 7 of glycolysis is the first ATP-generating reaction of the pathway. Which substrate, enzyme, and product participate in this substrate-level phosphorylation step?",
+      "question": "Which reaction represents Step 7 substrate-level phosphorylation in glycolysis?",
       "options": [
+        "1,3-Bisphosphoglycerate -> 3-phosphoglycerate via phosphoglycerate kinase",
         "Phosphoenolpyruvate -> pyruvate via pyruvate kinase",
-        "1,3-Bisphosphoglycerate (1,3-BPG) -> 3-phosphoglycerate (3-PG) via phosphoglycerate kinase",
         "Fructose-6-phosphate -> fructose-1,6-bisphosphate via PFK-1",
-        "Glucose-6-phosphate -> fructose-6-phosphate via phosphoglucose isomerase"
+        "Glucose -> glucose-6-phosphate via hexokinase"
       ],
-      "correctIndex": 1,
-      "explanation": "In Step 7 of glycolysis, phosphoglycerate kinase transfers the high-energy C1 phosphate from 1,3-bisphosphoglycerate to ADP, generating 3-phosphoglycerate and ATP (2 ATP per glucose)."
+      "correctIndex": 0,
+      "explanation": "In Step 7 of glycolysis, phosphoglycerate kinase removes the C1 phosphate from 1,3-bisphosphoglycerate (1,3-BPG) to phosphorylate ADP into ATP, forming 3-phosphoglycerate."
     },
     {
       "id": "q8",
       "type": "mcq",
       "topic": "Substrate-Level Phosphorylation",
-      "question": "During the final step of glycolysis (Step 10), a high-energy three-carbon intermediate donates its phosphate group directly to ADP. Which reaction is catalyzed here?",
+      "question": "Which substrate and enzyme generate ATP in Step 10 of glycolysis?",
       "options": [
-        "Phosphoenolpyruvate (PEP) + ADP -> pyruvate + ATP via pyruvate kinase",
-        "Pyruvate + NADH -> lactate + NAD+ via lactate dehydrogenase",
-        "3-Phosphoglycerate + ADP -> 2-phosphoglycerate + ATP via mutase",
-        "Succinyl-CoA + GDP + Pi -> succinate + GTP via thiokinase"
+        "Pyruvate and lactate dehydrogenase",
+        "1,3-Bisphosphoglycerate and phosphoglycerate kinase",
+        "Phosphoenolpyruvate (PEP) and pyruvate kinase",
+        "Succinyl-CoA and succinate thiokinase"
       ],
-      "correctIndex": 0,
-      "explanation": "Step 10 of glycolysis is a substrate-level phosphorylation catalyzed by pyruvate kinase, converting phosphoenolpyruvate (PEP) and ADP into pyruvate and ATP (2 ATP per glucose)."
+      "correctIndex": 2,
+      "explanation": "In Step 10 of glycolysis, pyruvate kinase transfers the phosphate group from phosphoenolpyruvate (PEP) to ADP, yielding pyruvate and ATP."
     },
     {
       "id": "q9",
       "type": "mcq",
       "topic": "Substrate-Level Phosphorylation",
-      "question": "Inside the mitochondrial matrix during Step 5 of the TCA cycle, substrate-level phosphorylation generates a nucleoside triphosphate directly. Which substrate, enzyme, and product define this reaction?",
+      "question": "Which TCA cycle enzyme catalyzes substrate-level phosphorylation, and what product does it form?",
       "options": [
-        "Fumarate -> malate via fumarase, forming GTP",
-        "Succinyl-CoA -> succinate via succinyl-CoA synthetase (succinate thiokinase), forming GTP (or ATP)",
-        "Pyruvate -> acetyl-CoA via pyruvate dehydrogenase, forming GTP",
-        "Citrate -> isocitrate via aconitase, forming ATP"
+        "Pyruvate kinase; forms ATP from PEP",
+        "Succinyl-CoA synthetase (thiokinase); converts succinyl-CoA to succinate and forms GTP (or ATP)",
+        "Phosphoglycerate kinase; forms ATP from 1,3-BPG",
+        "Pyruvate dehydrogenase; converts pyruvate to acetyl-CoA and forms GTP"
       ],
       "correctIndex": 1,
-      "explanation": "In Step 5 of the TCA cycle, succinyl-CoA synthetase (also called succinate thiokinase) converts succinyl-CoA into succinate while generating GTP (which is readily converted to or equivalent to ATP)."
+      "explanation": "Step 5 of the TCA cycle is catalyzed by succinyl-CoA synthetase (thiokinase), converting succinyl-CoA to succinate while generating GTP (which is energetically equivalent to and convertible to ATP)."
     },
     {
       "id": "q10",
       "type": "mcq",
       "topic": "Substrate-Level Phosphorylation",
-      "question": "Unlike 1,3-bisphosphoglycerate and phosphoenolpyruvate in glycolysis, succinyl-CoA does not itself carry a phosphate group. What supplies the energy to phosphorylate GDP to GTP during the succinyl-CoA synthetase reaction?",
+      "question": "Since succinyl-CoA contains no phosphate group itself, where does the energy to form GTP in TCA Step 5 come from?",
       "options": [
-        "Direct transfer of electrons from succinyl-CoA to Coenzyme Q at Complex II",
-        "Hydrolysis of two molecules of cytosolic ATP imported into the matrix",
-        "Cleavage of the high-energy thioester bond in succinyl-CoA, releasing energy used to attach inorganic phosphate (Pi) to GDP",
-        "Proton flow through the F0 channel of ATP synthase"
+        "Electron transfer from NADH to Complex I",
+        "Cleavage of the high-energy thioester bond in succinyl-CoA",
+        "Hydrolysis of cytosolic ATP",
+        "Proton flow through ATP synthase"
       ],
-      "correctIndex": 2,
-      "explanation": "Succinyl-CoA contains a high-energy thioester bond between succinate and CoA. Cleaving this thioester bond liberates sufficient energy to drive the phosphorylation of GDP with inorganic phosphate (Pi) to form GTP."
+      "correctIndex": 1,
+      "explanation": "Breaking the high-energy thioester bond of succinyl-CoA releases the energy needed to attach inorganic phosphate (Pi) to GDP to form GTP."
     },
     {
       "id": "q11",
       "type": "mcq",
       "topic": "Substrate-Level Phosphorylation",
-      "question": "In which subcellular compartments do the substrate-level phosphorylation reactions of glucose catabolism take place, compared with oxidative phosphorylation?",
+      "question": "Which requirement is NOT needed for substrate-level phosphorylation to produce ATP or GTP?",
       "options": [
-        "SLP occurs in the intermembrane space; OXPHOS occurs on the outer mitochondrial membrane",
-        "Both SLP and OXPHOS occur exclusively on the inner mitochondrial membrane",
-        "SLP occurs exclusively in the mitochondrial matrix; OXPHOS occurs in the cytosol",
-        "SLP occurs in the cytosol (glycolysis) and mitochondrial matrix (TCA cycle); OXPHOS occurs on the inner mitochondrial membrane"
+        "An electron transport chain and proton gradient",
+        "A specific metabolic enzyme",
+        "ADP or GDP as a phosphate acceptor",
+        "A high-energy metabolic substrate"
       ],
-      "correctIndex": 3,
-      "explanation": "Glycolytic SLP (Steps 7 and 10) occurs in the cytosol, and TCA cycle SLP (Step 5) occurs in the mitochondrial matrix, whereas oxidative phosphorylation takes place along the inner mitochondrial membrane."
+      "correctIndex": 0,
+      "explanation": "Substrate-level phosphorylation transfers phosphate directly from a high-energy substrate to ADP or GDP and does not require the ETC, oxygen, a proton gradient, or ATP synthase."
     },
     {
       "id": "q12",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "Before glycolysis can generate any ATP, the cell must first invest energy to prime glucose. Which two steps consume ATP during the energy-investment phase, and how much ATP is spent per glucose molecule?",
+      "question": "Which two glycolytic steps make up the energy-investment phase, and how much ATP do they consume per glucose?",
       "options": [
-        "Phosphorylation of glucose to G6P (hexokinase/glucokinase) and phosphorylation of F6P to F1,6BP (PFK-1); 2 ATP consumed total",
-        "Lactate dehydrogenase and pyruvate dehydrogenase; 2 ATP consumed",
-        "Step 7 (phosphoglycerate kinase) and Step 10 (pyruvate kinase); 4 ATP consumed",
-        "Isomerization of G6P to F6P and cleavage of F1,6BP; 2 ATP consumed"
+        "Pyruvate -> lactate and glucose -> G6P; 1 ATP consumed",
+        "Glucose -> G6P (hexokinase/glucokinase) and F6P -> F1,6BP (PFK-1); 2 ATP consumed",
+        "Steps 7 and 10; 4 ATP consumed",
+        "G6P -> F6P and PEP -> pyruvate; 2 ATP consumed"
       ],
-      "correctIndex": 0,
-      "explanation": "The energy-investment phase consumes 2 ATP per glucose: 1 ATP to convert glucose to glucose-6-phosphate (hexokinase or glucokinase) and 1 ATP to convert fructose-6-phosphate to fructose-1,6-bisphosphate (PFK-1)."
+      "correctIndex": 1,
+      "explanation": "The energy-investment phase consumes 2 ATP per glucose: 1 ATP at hexokinase/glucokinase (glucose -> G6P) and 1 ATP at PFK-1 (F6P -> F1,6BP)."
     },
     {
       "id": "q13",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "Two isozymes catalyze the first ATP-consuming phosphorylation of glucose to glucose-6-phosphate in human tissues. How do hexokinase and glucokinase differ in their tissue distribution?",
+      "question": "Where is glucokinase specifically found compared with hexokinase?",
       "options": [
-        "Glucokinase catalyzes F6P -> F1,6BP in liver, whereas hexokinase catalyzes PEP -> pyruvate in muscle",
-        "Glucokinase is found in skeletal muscle and erythrocytes; hexokinase is restricted to the liver",
-        "Hexokinase operates in most tissues, whereas glucokinase is found specifically in the liver and pancreatic beta-cells",
-        "Hexokinase operates only inside mitochondria; glucokinase operates only in blood plasma"
+        "Glucokinase is in the liver and pancreatic beta-cells; hexokinase is in most other tissues",
+        "Glucokinase is in the mitochondrial matrix; hexokinase is in blood plasma",
+        "Glucokinase is in skeletal muscle; hexokinase is only in the liver",
+        "Glucokinase is in mature RBCs; hexokinase is only in the pancreas"
       ],
-      "correctIndex": 2,
-      "explanation": "Glucose -> glucose-6-phosphate is catalyzed by hexokinase in most tissues (acting on 6-carbon sugars generally) and by glucokinase specifically in hepatocytes and pancreatic beta-cells."
+      "correctIndex": 0,
+      "explanation": "Hexokinase phosphorylates glucose in most tissues, whereas glucokinase is the specialized isozyme found in the liver and pancreatic beta-cells."
     },
     {
       "id": "q14",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "Although glycolysis contains only two ATP-producing enzymatic steps (Steps 7 and 10), the energy-payoff phase yields 4 ATP per molecule of glucose (giving a net yield of 2 ATP). Why does each payoff step produce 2 ATP per glucose?",
+      "question": "Why does each ATP-producing step in the payoff phase of glycolysis (Steps 7 and 10) yield 2 ATP per glucose molecule?",
       "options": [
-        "Two molecules of GTP from the TCA cycle diffuse into the cytosol to double the yield",
-        "One six-carbon glucose splits into two three-carbon intermediates, so every payoff-phase reaction occurs twice per glucose molecule",
-        "Each enzyme binds two ADP molecules simultaneously per single three-carbon substrate",
-        "Phosphoglycerate kinase and pyruvate kinase each run both forward and backward during glycolysis"
+        "Each enzyme phosphorylates two ADP molecules per single 3-carbon substrate",
+        "Two molecules of GTP enter from the mitochondria to double the output",
+        "The investment phase adds two extra carbons to glucose",
+        "One 6-carbon glucose splits into two 3-carbon molecules, so each payoff step runs twice"
       ],
-      "correctIndex": 1,
-      "explanation": "Because 6-carbon glucose is cleaved into two 3-carbon units prior to the payoff phase, Step 7 (2 ATP) and Step 10 (2 ATP) each run twice per glucose, generating 4 ATP gross minus 2 ATP invested = 2 ATP net (+ 2 NADH + 2 pyruvate)."
+      "correctIndex": 3,
+      "explanation": "Because 1 glucose (6C) is cleaved into two 3-carbon intermediates, Step 7 (2 ATP) and Step 10 (2 ATP) each occur twice, generating 4 ATP gross and 2 ATP net (4 - 2)."
     },
     {
       "id": "q15",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "Which enzyme catalyzes the committed, major rate-controlling step of glycolysis (fructose-6-phosphate + ATP -> fructose-1,6-bisphosphate + ADP) and integrates cellular energy status with hormonal signals?",
+      "question": "What are the net products of glycolysis per single molecule of glucose?",
       "options": [
-        "Phosphoglycerate kinase",
-        "Lactate dehydrogenase (LDH)",
-        "Succinyl-CoA synthetase",
-        "Phosphofructokinase-1 (PFK-1)"
+        "2 ATP net + 2 FADH2 + 2 acetyl-CoA",
+        "2 ATP net + 2 NADH + 2 pyruvate",
+        "32 ATP net + 6 CO2 + 2 pyruvate",
+        "4 ATP net + 2 NADH + 1 pyruvate"
       ],
-      "correctIndex": 3,
-      "explanation": "Phosphofructokinase-1 (PFK-1) catalyzes the committed step (F6P -> F1,6BP) and is the major rate-limiting regulatory enzyme of glycolysis, integrating energy signals (AMP/ADP, ATP, citrate) and hormonal cues (insulin, glucagon)."
+      "correctIndex": 1,
+      "explanation": "Glycolysis converts 1 glucose (6C) in the cytosol into 2 pyruvate (3C), yielding 2 ATP net (4 produced minus 2 consumed) and 2 cytosolic NADH."
     },
     {
       "id": "q16",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "During vigorous sprinting, intracellular ATP falls rapidly in working muscle fibers while energy demand surges. Which pair of allosteric metabolites directly activates PFK-1 to accelerate glycolysis?",
+      "question": "Which enzyme catalyzes the committed, major rate-limiting step of glycolysis?",
       "options": [
-        "ATP and citrate",
-        "Fructose-1,6-bisphosphate and NADH",
-        "AMP/ADP (low-energy signal) and fructose-2,6-bisphosphate (F-2,6-BP)",
-        "Glucagon and acetyl-CoA"
+        "Hexokinase",
+        "Phosphoglycerate kinase",
+        "Pyruvate kinase",
+        "Phosphofructokinase-1 (PFK-1)"
       ],
-      "correctIndex": 2,
-      "explanation": "PFK-1 is switched ON when cellular energy is low by AMP/ADP and is strongly activated by fructose-2,6-bisphosphate (F-2,6-BP)—a distinct regulatory isomer from the pathway product fructose-1,6-bisphosphate."
+      "correctIndex": 3,
+      "explanation": "PFK-1 catalyzes F6P + ATP -> F1,6BP + ADP and serves as the major rate-controlling enzyme linking glycolysis to cellular energy status and hormones."
     },
     {
       "id": "q17",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "A resting hepatocyte has abundant intracellular ATP and elevated TCA-cycle activity producing high levels of citrate. How do these signals regulate PFK-1 and glycolytic flux?",
+      "question": "Which allosteric effectors activate PFK-1 to stimulate glycolysis?",
       "options": [
-        "Both high ATP and high citrate allosterically inhibit PFK-1, slowing glycolysis when cellular energy and fuel are plentiful",
-        "High ATP inhibits PFK-1, whereas citrate strongly activates PFK-1 to speed up pyruvate production",
-        "High citrate stimulates hexokinase to double glucose phosphorylation",
-        "Neither ATP nor citrate affects PFK-1 because glycolysis is regulated solely by oxygen tension"
+        "High ATP and citrate",
+        "NADH and lactate",
+        "Fructose-1,6-bisphosphate and glucagon",
+        "High AMP/ADP and fructose-2,6-bisphosphate (F-2,6-BP)"
       ],
-      "correctIndex": 0,
-      "explanation": "High ATP (indicating sufficient energy) and elevated citrate (indicating abundant TCA-cycle fuel) both inhibit PFK-1, turning glycolysis OFF when additional glucose breakdown is unnecessary."
+      "correctIndex": 3,
+      "explanation": "PFK-1 is turned ON when cellular energy is low by AMP/ADP and is strongly activated by fructose-2,6-bisphosphate (F-2,6-BP)."
     },
     {
       "id": "q18",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "Compare the effects of insulin (fed state) and glucagon (fasting state) on glycolytic regulation in responsive tissues.",
+      "question": "Which metabolites directly inhibit PFK-1 when cellular energy is abundant?",
       "options": [
-        "Both insulin and glucagon stimulate hepatic glycolysis to lower blood glucose",
-        "Insulin and glucagon act exclusively on mature erythrocytes via mitochondrial receptors",
-        "Insulin promotes glucose utilization and glycolysis in responsive tissues (liver, muscle, adipose), whereas glucagon reduces hepatic glycolysis partly by lowering F-2,6-BP to support blood glucose maintenance",
-        "Insulin inhibits glycolysis in muscle and liver; glucagon activates PFK-1 by raising F-2,6-BP"
+        "AMP and ADP",
+        "Fructose-2,6-bisphosphate and insulin",
+        "High ATP and citrate",
+        "Pyruvate and glucose-6-phosphate"
       ],
       "correctIndex": 2,
-      "explanation": "Insulin promotes glucose uptake and glycolysis in liver, muscle, and adipose tissue. During fasting, glucagon slows hepatic glycolysis—partly by decreasing fructose-2,6-bisphosphate (F-2,6-BP)—to help maintain blood glucose levels."
+      "explanation": "High ATP (sufficient energy) and citrate (abundant TCA-cycle activity) allosterically inhibit PFK-1 to slow glycolysis."
     },
     {
       "id": "q19",
       "type": "mcq",
       "topic": "Glycolysis & PFK-1 Regulation",
-      "question": "After an overnight fast, a healthy adult has elevated plasma glucagon, abundant hepatic fatty-acid oxidation generating high ATP and citrate, and low hepatic F-2,6-BP. What is the expected status of hepatic PFK-1 activity?",
+      "question": "How do insulin and glucagon regulate glycolysis?",
       "options": [
-        "Unchanged because PFK-1 responds only to intracellular oxygen",
-        "Permanently inactivated by covalent cleavage of its active site",
-        "Maximally activated to consume hepatic glucose rapidly",
-        "Strongly inhibited because high ATP, high citrate, and glucagon-induced reduction of F-2,6-BP all suppress PFK-1"
+        "Insulin inhibits glycolysis; glucagon strongly activates PFK-1",
+        "Insulin promotes glucose use and glycolysis (liver, muscle, adipose); glucagon reduces hepatic glycolysis partly by lowering F-2,6-BP",
+        "Neither hormone affects glycolysis because PFK-1 responds only to ATP",
+        "Both insulin and glucagon raise hepatic F-2,6-BP to stimulate glycolysis"
       ],
-      "correctIndex": 3,
-      "explanation": "High ATP, high citrate, and reduced F-2,6-BP (driven by glucagon) converge to inhibit PFK-1, conserving glucose in the liver during fasting."
+      "correctIndex": 1,
+      "explanation": "Insulin stimulates glucose utilization and glycolysis in responsive tissues, whereas glucagon decreases liver glycolysis (partly by reducing F-2,6-BP) to help maintain blood glucose."
     },
     {
       "id": "q20",
       "type": "mcq",
-      "topic": "Pyruvate Fate & ATP Accounting",
-      "question": "In a well-oxygenated skeletal myocyte with intact mitochondria, what happens to the two pyruvate molecules and two cytosolic NADH molecules produced at the end of glycolysis?",
+      "topic": "Pyruvate Fate & ATP Yield",
+      "question": "Under aerobic conditions with functional mitochondria, what is the main fate of pyruvate produced by glycolysis?",
       "options": [
-        "Pyruvate stays in the cytosol to enter the TCA cycle, and NADH directly reduces oxygen",
-        "Pyruvate is reduced to lactate by LDH, and NADH is excreted from the cell",
-        "Pyruvate is converted directly to glucose-6-phosphate by pyruvate kinase",
-        "Pyruvate enters mitochondria for conversion to acetyl-CoA (via PDH) to enter the TCA cycle, while NADH is reoxidized mainly via shuttles and oxidative phosphorylation"
+        "Entry into mitochondria for conversion to acetyl-CoA (via PDH) to enter the TCA cycle",
+        "Direct conversion to glucose-6-phosphate",
+        "Reduction to lactate in the cytosol by LDH",
+        "Excretion into the bloodstream unchanged"
       ],
-      "correctIndex": 3,
-      "explanation": "Under aerobic conditions with functional mitochondria, pyruvate enters mitochondria, is converted to acetyl-CoA by pyruvate dehydrogenase (PDH), and enters the TCA cycle, while NADH is reoxidized via the ETC and oxidative phosphorylation for much higher ATP yield."
+      "correctIndex": 0,
+      "explanation": "When O2 and mitochondria are available, pyruvate enters mitochondria, converts to acetyl-CoA via pyruvate dehydrogenase (PDH), and enters the TCA cycle while NADH is oxidized via OXPHOS."
     },
     {
       "id": "q21",
       "type": "mcq",
-      "topic": "Pyruvate Fate & ATP Accounting",
-      "question": "During maximal anaerobic sprinting, oxygen delivery to skeletal muscle becomes limiting and mitochondrial oxidative phosphorylation slows down. Why does the cell convert pyruvate into lactate via lactate dehydrogenase (LDH) even though this reaction yields zero additional ATP?",
+      "topic": "Pyruvate Fate & ATP Yield",
+      "question": "Why is pyruvate converted to lactate by lactate dehydrogenase (LDH) under anaerobic conditions even though it yields no extra ATP?",
       "options": [
-        "Lactate directly phosphorylates ADP in the cytosol via substrate-level phosphorylation",
-        "Reducing pyruvate to lactate oxidizes NADH back to NAD+, regenerating the NAD+ required to keep glycolysis running",
-        "Converting pyruvate to lactate consumes excess cytosolic ATP to prevent PFK-1 inhibition",
-        "Lactate enters the electron transport chain at Complex IV in place of oxygen"
+        "It supplies electrons directly to Complex IV",
+        "It activates PFK-1 by raising citrate levels",
+        "It directly generates 2 GTP in the cytosol",
+        "It reoxidizes NADH back to NAD+ so glycolysis can keep running"
       ],
-      "correctIndex": 1,
-      "explanation": "Glycolysis requires a continuous supply of oxidized NAD+. Under anaerobic conditions, LDH catalyzes Pyruvate + NADH -> Lactate + NAD+, regenerating NAD+ so glycolysis can continue generating 2 ATP net per glucose."
+      "correctIndex": 3,
+      "explanation": "LDH catalyzes Pyruvate + NADH -> Lactate + NAD+. Regenerating oxidized NAD+ is essential for glycolysis to continue producing 2 ATP net per glucose when O2 is absent or low."
     },
     {
       "id": "q22",
       "type": "mcq",
-      "topic": "Pyruvate Fate & ATP Accounting",
-      "question": "Compare the direct net ATP produced by the glycolytic pathway itself per glucose molecule under aerobic conditions versus anaerobic conditions.",
+      "topic": "Pyruvate Fate & ATP Yield",
+      "question": "How much net ATP does the glycolytic pathway itself produce under aerobic versus anaerobic conditions?",
       "options": [
-        "Glycolysis yields 2 ATP net under aerobic conditions and 4 ATP net under anaerobic conditions because LDH adds 2 ATP",
-        "Glycolysis always yields 2 ATP net directly under both conditions; only the downstream fate of pyruvate (acetyl-CoA/OXPHOS vs. lactate) determines whether additional ATP is made",
-        "Glycolysis yields 32 ATP directly under aerobic conditions and 0 ATP under anaerobic conditions",
-        "Glycolysis yields 4 ATP net under aerobic conditions and 2 ATP net under anaerobic conditions"
+        "Always 2 ATP net directly under both conditions",
+        "4 ATP aerobically and 2 ATP anaerobically",
+        "32 ATP aerobically and 2 ATP anaerobically",
+        "2 ATP aerobically and 4 ATP anaerobically"
       ],
-      "correctIndex": 1,
-      "explanation": "Glycolysis itself always produces 2 ATP net (4 produced minus 2 invested). Oxygen availability and mitochondrial function determine whether pyruvate undergoes mitochondrial oxidation for extra ATP or reduction to lactate (0 extra ATP)."
+      "correctIndex": 0,
+      "explanation": "Glycolysis itself always yields 2 ATP net per glucose; only the downstream fate of pyruvate (mitochondrial oxidation vs. lactate formation) determines whether extra ATP is produced."
     },
     {
       "id": "q23",
       "type": "mcq",
-      "topic": "Pyruvate Fate & ATP Accounting",
-      "question": "During complete aerobic oxidation of one molecule of glucose, how many direct substrate-level ATP/GTP molecules and how many mitochondrial matrix NADH and FADH2 molecules are formed across glycolysis, pyruvate dehydrogenase (2 pyruvate), and the TCA cycle (2 acetyl-CoA)?",
+      "topic": "Pyruvate Fate & ATP Yield",
+      "question": "Across complete aerobic oxidation of one glucose (glycolysis + 2 PDH + 2 TCA cycles), how many direct SLP ATP/GTP, mitochondrial NADH, and FADH2 are generated?",
       "options": [
-        "2 direct ATP, 6 mitochondrial NADH, and 4 FADH2",
-        "2 direct ATP, 2 mitochondrial NADH, and 2 FADH2",
-        "4 direct ATP/GTP (2 ATP glycolysis + 2 GTP TCA), 8 mitochondrial NADH (2 PDH + 6 TCA), and 2 FADH2 (TCA), plus 2 cytosolic NADH from glycolysis",
-        "4 direct ATP/GTP, 10 mitochondrial NADH, and 0 FADH2"
+        "4 direct ATP/GTP (2 ATP + 2 GTP), 8 mitochondrial NADH (2 PDH + 6 TCA), and 2 FADH2 (plus 2 cytosolic NADH)",
+        "2 direct ATP, 2 mitochondrial NADH, and 6 FADH2",
+        "2 direct ATP, 6 mitochondrial NADH, and 2 FADH2",
+        "4 direct ATP/GTP, 10 mitochondrial NADH, and 4 FADH2"
       ],
-      "correctIndex": 2,
-      "explanation": "Per glucose: Glycolysis yields 2 net ATP + 2 cytosolic NADH; PDH (2 pyruvate) yields 0 ATP + 2 mitochondrial NADH; TCA cycle (2 acetyl-CoA) yields 2 GTP (~2 ATP) + 6 mitochondrial NADH + 2 FADH2. Total matrix cofactors = 8 NADH + 2 FADH2 alongside 4 direct ATP/GTP and 2 cytosolic NADH."
+      "correctIndex": 0,
+      "explanation": "Per glucose: glycolysis yields 2 net ATP + 2 cytosolic NADH; PDH yields 2 mitochondrial NADH; TCA cycle (2 turns) yields 2 GTP + 6 mitochondrial NADH + 2 FADH2 (total = 4 SLP + 8 mito NADH + 2 FADH2 + 2 cyto NADH)."
     },
     {
       "id": "q24",
       "type": "mcq",
-      "topic": "Pyruvate Fate & ATP Accounting",
-      "question": "A student calculates the total ATP yield from complete aerobic oxidation of one glucose molecule as: 4 (direct SLP) + (8 x 2.5 = 20) + (2 x 1.5 = 3) = 27 ATP. What specific error caused this underestimate?",
+      "topic": "Pyruvate Fate & ATP Yield",
+      "question": "A student calculates the total ATP from complete glucose oxidation as 4 + (8 x 2.5) + (2 x 1.5) = 27 ATP. What did the student forget to include?",
       "options": [
-        "The student omitted the 2 GTP produced in the TCA cycle",
-        "The student multiplied FADH2 by 1.5 instead of 2.5 ATP",
-        "The student forgot to subtract the 2 ATP spent in the investment phase of glycolysis",
-        "The student ignored the 2 cytosolic NADH molecules produced during glycolysis, which contribute an additional 3 to 5 ATP via mitochondrial shuttles"
+        "The 2 GTP produced in the TCA cycle",
+        "The 2 ATP consumed in the investment phase",
+        "The 2 cytosolic NADH from glycolysis (worth 3 or 5 ATP depending on the shuttle)",
+        "The 2 mitochondrial NADH produced by PDH"
       ],
-      "correctIndex": 3,
-      "explanation": "Calculating 4 + (8 x 2.5) + (2 x 1.5) = 27 ATP counts only the 8 mitochondrial NADH (2 from PDH + 6 from TCA) and overlooks the 2 cytosolic NADH from glycolysis. Including those 2 cytosolic NADH adds 3 ATP (glycerol-3-P shuttle -> 30 ATP) or 5 ATP (malate-aspartate shuttle -> 32 ATP)."
+      "correctIndex": 2,
+      "explanation": "27 ATP accounts only for direct SLP (4), 8 mitochondrial NADH (20), and 2 FADH2 (3). Adding the 2 cytosolic NADH via shuttles yields the correct total of 30-32 ATP."
     },
     {
       "id": "q25",
       "type": "mcq",
-      "topic": "Pyruvate Fate & ATP Accounting",
-      "question": "A cardiac myocyte completely oxidizes one molecule of glucose using the malate-aspartate shuttle for cytosolic NADH, whereas a skeletal muscle fiber oxidizes one glucose molecule using the glycerol-3-phosphate shuttle. What are their respective total ATP yields?",
+      "topic": "Pyruvate Fate & ATP Yield",
+      "question": "What is the total ATP yield per glucose using the glycerol-3-phosphate shuttle versus the malate-aspartate shuttle?",
       "options": [
-        "36 ATP in the cardiac myocyte and 24 ATP in the skeletal muscle fiber",
-        "32 ATP in the cardiac myocyte (2 cytosolic NADH x 2.5 = 5 ATP added to 27) and 30 ATP in the skeletal muscle fiber (2 cytosolic NADH x 1.5 = 3 ATP added to 27)",
-        "30 ATP in the cardiac myocyte and 32 ATP in the skeletal muscle fiber",
-        "27 ATP in both tissues because cytosolic NADH cannot contribute to mitochondrial ATP"
+        "28 ATP (glycerol-3-phosphate) and 36 ATP (malate-aspartate)",
+        "27 ATP (glycerol-3-phosphate) and 30 ATP (malate-aspartate)",
+        "30 ATP (glycerol-3-phosphate: 1.5 ATP/NADH) and 32 ATP (malate-aspartate: 2.5 ATP/NADH)",
+        "32 ATP (glycerol-3-phosphate) and 30 ATP (malate-aspartate)"
       ],
-      "correctIndex": 1,
-      "explanation": "Both tissues generate 27 ATP from direct SLP (4), 8 mitochondrial NADH (20), and 2 FADH2 (3). The malate-aspartate shuttle yields 2.5 ATP per cytosolic NADH (+5 = 32 ATP), while the glycerol-3-phosphate shuttle yields 1.5 ATP per cytosolic NADH (+3 = 30 ATP)."
+      "correctIndex": 2,
+      "explanation": "The glycerol-3-phosphate shuttle yields 1.5 ATP per cytosolic NADH (27 + 3 = 30 ATP), whereas the malate-aspartate shuttle yields 2.5 ATP per cytosolic NADH (27 + 5 = 32 ATP)."
     },
     {
       "id": "q26",
       "type": "mcq",
-      "topic": "RBC Metabolism & PK Deficiency",
-      "question": "Even while traveling through oxygen-rich pulmonary capillaries and systemic arteries, mature human red blood cells continually convert pyruvate into lactate. Why do they perform anaerobic fermentation despite abundant oxygen?",
+      "topic": "RBCs & Pyruvate Kinase Deficiency",
+      "question": "Why do mature red blood cells depend entirely on glycolysis for ATP?",
       "options": [
-        "Mature red blood cells lack mitochondria entirely, so they depend exclusively on glycolysis for ATP and must convert pyruvate to lactate to regenerate NAD+",
-        "Hemoglobin inhibits pyruvate dehydrogenase inside erythrocyte mitochondria",
-        "Erythrocytes use lactate instead of hemoglobin to transport carbon dioxide",
-        "Oxygen in arterial blood directly inhibits Complex IV of erythrocyte mitochondria"
+        "They lack pyruvate kinase",
+        "They cannot absorb glucose from plasma",
+        "They cannot produce lactate",
+        "They lack mitochondria"
       ],
-      "correctIndex": 0,
-      "explanation": "Because mature RBCs have no mitochondria, they cannot perform the TCA cycle or oxidative phosphorylation even in high-O2 blood. They rely 100% on glycolysis for ATP and use LDH to convert pyruvate to lactate to regenerate NAD+."
+      "correctIndex": 3,
+      "explanation": "Mature RBCs have no mitochondria, so they cannot perform the TCA cycle or oxidative phosphorylation and rely solely on cytosolic glycolysis for ATP."
     },
     {
       "id": "q27",
       "type": "mcq",
-      "topic": "RBC Metabolism & PK Deficiency",
-      "question": "Why is continuous glycolytic ATP synthesis vital for the survival of circulating mature red blood cells?",
+      "topic": "RBCs & Pyruvate Kinase Deficiency",
+      "question": "Why do mature red blood cells normally convert pyruvate to lactate even in oxygen-rich arterial blood?",
       "options": [
-        "ATP maintains erythrocyte membrane integrity and transmembrane ion gradients; ATP depletion makes the membrane fragile and triggers premature hemolysis",
-        "ATP directly binds to heme iron to keep it in the ferrous state",
-        "ATP is stored in large glycogen granules inside erythrocytes to power heart muscle",
-        "ATP is required for mitochondrial DNA replication and protein translation in mature RBCs"
+        "They lack mitochondria and must convert pyruvate to lactate to regenerate NAD+ for glycolysis",
+        "Hemoglobin inhibits pyruvate dehydrogenase inside RBC mitochondria",
+        "Lactate is required to synthesize ATP via Complex V",
+        "Oxygen directly blocks phosphoglycerate kinase"
       ],
       "correctIndex": 0,
-      "explanation": "In mature RBCs, glycolytic ATP sustains membrane structural integrity and ion-pump gradients (e.g., Na+/K+-ATPase). When ATP production falls, RBC membranes become rigid/fragile and undergo premature destruction."
+      "explanation": "Without mitochondria, RBCs cannot reoxidize NADH via OXPHOS even when O2 is abundant; they reduce pyruvate to lactate via LDH to regenerate NAD+ so glycolysis continues."
     },
     {
       "id": "q28",
       "type": "mcq",
-      "topic": "RBC Metabolism & PK Deficiency",
-      "question": "A newborn develops chronic non-spherocytic hemolytic anemia caused by a hereditary deficiency of pyruvate kinase. Which specific biochemical defect directly leads to premature destruction of the infant's erythrocytes?",
+      "topic": "RBCs & Pyruvate Kinase Deficiency",
+      "question": "What is the essential role of glycolytic ATP inside mature red blood cells?",
       "options": [
-        "Failure to phosphorylate glucose to glucose-6-phosphate in Step 1 of glycolysis",
-        "Inability to convert succinyl-CoA to succinate in the erythrocyte TCA cycle",
-        "Blockage of the final ATP-producing step of glycolysis (PEP -> pyruvate), lowering RBC ATP production and impairing membrane integrity",
-        "Accumulation of excess ATP causing osmotic bursting of the cell membrane"
+        "Powering myosin ATPase contraction",
+        "Converting triacylglycerol into glycogen",
+        "Driving mitochondrial DNA replication",
+        "Maintaining membrane integrity and ion gradients to prevent premature hemolysis"
       ],
-      "correctIndex": 2,
-      "explanation": "Pyruvate kinase catalyzes Step 10 of glycolysis (PEP -> pyruvate + ATP). Its deficiency sharply reduces glycolytic ATP synthesis in mitochondria-free RBCs, compromising membrane function and causing chronic hemolytic anemia."
+      "correctIndex": 3,
+      "explanation": "ATP in mature RBCs sustains membrane structural integrity and transmembrane ion gradients; ATP depletion causes membrane fragility and premature cell destruction."
     },
     {
       "id": "q29",
       "type": "mcq",
-      "topic": "RBC Metabolism & PK Deficiency",
-      "question": "A 5-day-old neonate presents with persistent yellowing of the skin and sclerae, an enlarged spleen on abdominal exam, and laboratory evidence of chronic hemolysis secondary to pyruvate kinase deficiency. Which triad of clinical features matches this presentation?",
+      "topic": "RBCs & Pyruvate Kinase Deficiency",
+      "question": "Which reaction is impaired in pyruvate kinase deficiency, and what hematologic condition results?",
       "options": [
-        "Jaundice, splenomegaly, and neonatal hyperbilirubinemia",
-        "Polycythemia, hypertension, and decreased bilirubin levels",
-        "Severe hyperthermia, profuse sweating, and elevated oxygen consumption",
-        "Hypoglycemia, muscle hypertrophy, and elevated mitochondrial GTP"
+        "Glucose -> G6P (Step 1 of glycolysis); causes polycythemia",
+        "1,3-BPG -> 3-PG (Step 7 of glycolysis); causes severe hypoglycemia only",
+        "PEP -> pyruvate (final ATP-producing step of glycolysis); causes chronic hemolytic anemia",
+        "Succinyl-CoA -> succinate (TCA Step 5); causes methemoglobinemia"
       ],
-      "correctIndex": 0,
-      "explanation": "Premature destruction of ATP-depleted erythrocytes in pyruvate kinase deficiency causes chronic hemolytic anemia characterized clinically by jaundice, splenomegaly, and neonatal hyperbilirubinemia."
+      "correctIndex": 2,
+      "explanation": "Pyruvate kinase catalyzes the final ATP-generating step (PEP -> pyruvate). Its deficiency reduces RBC ATP, impairs membrane function, and leads to premature RBC destruction (chronic hemolytic anemia)."
     },
     {
       "id": "q30",
       "type": "mcq",
-      "topic": "RBC Metabolism & PK Deficiency",
-      "question": "In patients with hereditary pyruvate kinase deficiency, red blood cells suffer severe premature destruction, whereas tissues such as the heart and liver generally remain well compensated. What explains this selective vulnerability of erythrocytes?",
+      "topic": "RBCs & Pyruvate Kinase Deficiency",
+      "question": "Which clinical features are characteristic of pyruvate kinase deficiency?",
       "options": [
-        "Pyruvate kinase is expressed exclusively in red blood cells and not in liver or heart",
-        "Unlike red blood cells, cells with mitochondria can generate abundant ATP via the TCA cycle and oxidative phosphorylation using alternative fuels",
-        "Heart and liver cells rely only on fructose-2,6-bisphosphate for ATP",
-        "Red blood cells consume 100 times more ATP per minute than contracting cardiomyocytes"
+        "Hyperthermia, sweating, and increased oxygen consumption",
+        "Hypoglycemia, weight gain, and elevated blood citrate",
+        "Jaundice, splenomegaly, and neonatal hyperbilirubinemia",
+        "Hypertension, polycythemia, and decreased bilirubin"
       ],
-      "correctIndex": 1,
-      "explanation": "Because mature RBCs have no mitochondria, glycolysis is their sole source of ATP, making them uniquely vulnerable to pyruvate kinase deficiency. Nucleated cells with mitochondria can sustain ATP production via OXPHOS using fatty acids, amino acids, and other substrates."
+      "correctIndex": 2,
+      "explanation": "Chronic hemolytic anemia from pyruvate kinase deficiency commonly presents with jaundice, splenomegaly, and neonatal hyperbilirubinemia."
     }
   ]
 }

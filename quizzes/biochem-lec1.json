@@ -9,421 +9,421 @@
       "id": "q1",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "During a 100-meter sprint, skeletal muscle cells generate both heat energy and free energy (ΔG) from nutrient catabolism. Which statement correctly distinguishes the physiological role of these two energy forms in the human body?",
+      "question": "How are energy and bioenergetics (thermodynamics) defined in medical biochemistry?",
       "options": [
-        "Both heat energy and free energy are unusable waste products in warm-blooded organisms",
-        "Free energy performs useful biological work such as muscle contraction and nerve impulses, whereas heat energy maintains body temperature",
-        "Heat energy directly synthesizes ATP from ADP, whereas free energy is lost to the surroundings",
-        "Heat energy drives muscle contraction and nerve impulses, whereas free energy solely maintains body temperature"
+        "Energy is heat lost during combustion; bioenergetics is the study of enzyme structure",
+        "Energy is the capacity to do work (mechanical, chemical, electrical); bioenergetics is the study of energy changes accompanying biochemical reactions",
+        "Energy is molecular disorder; bioenergetics is the study of membrane permeability",
+        "Energy is stored exclusively as ATP; bioenergetics is the study of oxygen transport"
       ],
       "correctIndex": 1,
-      "explanation": "Free energy (ΔG) is the useful energy available to perform biological work (mechanical contraction, nerve impulses, biosynthesis), while heat energy is not wasted in warm-blooded humans because it maintains constant body temperature required for biochemical reactions."
+      "explanation": "Energy is defined as the capacity to perform mechanical, chemical, or electrical work, and bioenergetics (thermodynamics) studies the energy changes that accompany biochemical reactions."
     },
     {
       "id": "q2",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "A living human consumes food, absorbs oxygen, releases carbon dioxide, and continuously exchanges heat with the surrounding room. In thermodynamic terms, how is a living biological organism primarily classified?",
+      "question": "How do heat energy and free energy (ΔG) differ in their roles inside the human body?",
       "options": [
-        "An open system that exchanges both energy (heat) and matter (reactants/products) with its environment",
-        "An isolated system that exchanges neither matter nor energy with its surroundings",
-        "A closed system that exchanges only matter while trapping all heat internally",
-        "An equilibrium system whose net free energy change remains permanently fixed at zero"
+        "Heat energy directly phosphorylates ADP; free energy regulates blood pH only",
+        "Heat energy maintains body temperature; free energy is useful energy for activities such as muscle contraction and nerve impulses",
+        "Both heat energy and free energy are completely unusable waste products",
+        "Heat energy drives muscle contraction; free energy only maintains body temperature"
       ],
-      "correctIndex": 0,
-      "explanation": "Living organisms are predominantly open thermodynamic systems because they exchange both energy (heat) and matter (nutrients, gases, wastes) with their surroundings. Closed systems exchange energy only, and isolated systems exchange neither."
+      "correctIndex": 1,
+      "explanation": "In warm-blooded organisms, heat energy is essential to maintain body temperature for enzymatic reactions, while free energy (ΔG) is the useful energy available to perform biological work."
     },
     {
       "id": "q3",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "In the Gibbs free energy equation (ΔG = ΔH - T ΔS), what do ΔH and ΔS represent for a biochemical reaction?",
+      "question": "In thermodynamic terms, why are living biological organisms classified primarily as open systems?",
       "options": [
-        "ΔH is the change in randomness (entropy) and ΔS is the change in heat content (enthalpy)",
-        "ΔH is the change in heat content (enthalpy) and ΔS is the change in randomness or disorder (entropy)",
-        "ΔH is the absolute temperature in Kelvin and ΔS is the reaction rate constant",
-        "ΔH is the total ATP yield and ΔS is the activation energy barrier"
+        "They exchange both energy (heat) and matter (nutrients, gases, wastes) with their environment",
+        "Their internal free energy change stays permanently fixed at zero",
+        "They exchange heat only while keeping all reactants and products sealed inside",
+        "They exchange neither energy nor matter with their surroundings"
       ],
-      "correctIndex": 1,
-      "explanation": "ΔH (enthalpy) represents the heat released or absorbed between products and reactants, while ΔS (entropy) represents the change in randomness or disorder. T is the absolute temperature in Kelvin (°C + 273)."
+      "correctIndex": 0,
+      "explanation": "Isolated systems exchange neither matter nor energy, and closed systems exchange energy only. Living organisms are predominantly open systems because they exchange both energy and matter with their surroundings."
     },
     {
       "id": "q4",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "A biochemistry student wants to predict whether an enzymatic conversion of substrate X to product Y will proceed spontaneously in a cell. Knowing only the values of individual thermodynamic terms, which parameter reliably predicts whether the reaction is thermodynamically favorable?",
+      "question": "In the Gibbs equation (ΔG = ΔH - T ΔS), what do ΔH, ΔS, and T represent?",
       "options": [
-        "Absolute temperature (T) in Kelvin alone",
-        "Entropy change (ΔS) alone",
-        "Enthalpy change (ΔH) alone",
-        "Free energy change (ΔG), which combines both ΔH and T ΔS"
+        "ΔH is enthalpy (heat released or absorbed); ΔS is entropy (randomness or disorder); T is absolute temperature in Kelvin",
+        "ΔH is free energy; ΔS is activation energy; T is body temperature in Fahrenheit",
+        "ΔH is ATP yield; ΔS is enzyme velocity; T is temperature in Celsius",
+        "ΔH is disorder; ΔS is heat content; T is reaction time in seconds"
       ],
-      "correctIndex": 3,
-      "explanation": "Neither enthalpy (ΔH) nor entropy (ΔS) alone can predict whether a biochemical reaction is favorable. Only their combination—the change in free energy (ΔG = ΔH - T ΔS)—determines reaction direction and spontaneity."
+      "correctIndex": 0,
+      "explanation": "ΔH represents the change in enthalpy (heat content), ΔS represents the change in entropy (disorder/randomness), and T is absolute temperature in Kelvin (°C + 273)."
     },
     {
       "id": "q5",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "Under cellular conditions, a metabolic breakdown reaction releases heat (negative ΔH) and increases molecular disorder (positive ΔS). Using ΔG = ΔH - T ΔS, what can be predicted about this reaction?",
+      "question": "Which thermodynamic parameter reliably predicts whether a biochemical reaction is favorable and spontaneous?",
       "options": [
-        "ΔG is positive, so the reaction is non-spontaneous and requires ATP input",
-        "Spontaneity cannot be predicted because negative ΔH and positive ΔS oppose each other",
-        "ΔG equals zero, so the reaction cannot proceed in either direction",
-        "ΔG is negative, so the reaction is exergonic and proceeds spontaneously"
+        "Absolute temperature (T) alone",
+        "Change in free energy (ΔG), which combines both enthalpy and entropy",
+        "Change in entropy (ΔS) alone",
+        "Change in enthalpy (ΔH) alone"
       ],
-      "correctIndex": 3,
-      "explanation": "When ΔH is negative and ΔS is positive, subtracting a positive T ΔS from a negative ΔH guarantees that ΔG is negative, making the reaction exergonic and thermodynamically spontaneous."
+      "correctIndex": 1,
+      "explanation": "Neither ΔH nor ΔS alone predicts reaction favorability. Only their combination as free energy change (ΔG = ΔH - T ΔS) determines reaction direction and spontaneity."
     },
     {
       "id": "q6",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "A spontaneous cellular reaction starts with a strongly negative ΔG as substrate A is converted into product B. How does ΔG behave as the reaction progresses toward equilibrium?",
+      "question": "What does ΔG = 0 indicate for a chemical reaction?",
       "options": [
-        "ΔG approaches zero, and at ΔG = 0 the reactants and products reach reversible equilibrium",
-        "ΔG turns strongly positive to stop product formation",
-        "ΔG remains unchanged from start to finish because temperature is constant",
-        "ΔG becomes progressively more negative until all reactant A is permanently destroyed"
+        "The reactants and products are at equilibrium",
+        "The reaction proceeds irreversibly in the forward direction",
+        "The reaction requires continuous ATP input to remain stable",
+        "The products contain more free energy than the reactants"
       ],
       "correctIndex": 0,
-      "explanation": "As a spontaneous reaction proceeds and free energy is lost, ΔG approaches zero. Once ΔG = 0, there is no net driving force in either direction and the system is in equilibrium."
+      "explanation": "As a spontaneous reaction progresses and loses free energy, ΔG approaches zero. At ΔG = 0, equilibrium is established with no net driving force in either direction."
     },
     {
       "id": "q7",
       "type": "mcq",
       "topic": "Free Energy & Thermodynamics",
-      "question": "Consider the reaction A -> B, where ΔG = G(products) - G(reactants). If the free energy content of product B is lower than that of reactant A, what is the sign of ΔG and the direction of spontaneous flow?",
+      "question": "In the reaction A -> B (where ΔG = G(products) - G(reactants)), if product B has less free energy than reactant A, what is the sign of ΔG and direction of flow?",
       "options": [
-        "ΔG is positive (+ΔG), and the reaction proceeds spontaneously from A to B",
-        "ΔG is negative (-ΔG), and the reaction proceeds spontaneously from B to A",
-        "ΔG is negative (-ΔG), and the reaction proceeds spontaneously from A to B",
-        "ΔG is zero, and no conversion occurs between A and B"
+        "Negative (-ΔG); proceeds spontaneously from B to A",
+        "Zero; no conversion occurs between A and B",
+        "Negative (-ΔG); proceeds spontaneously and irreversibly from A to B",
+        "Positive (+ΔG); proceeds spontaneously from A to B"
       ],
       "correctIndex": 2,
-      "explanation": "Because ΔG = G(B) - G(A), having less free energy in product B than in reactant A gives a negative ΔG. The reaction releases free energy and proceeds spontaneously from A to B."
+      "explanation": "When G(B) is less than G(A), ΔG is negative (-ΔG), meaning there is a net loss of free energy and the reaction runs spontaneously and irreversibly from A to B."
     },
     {
       "id": "q8",
       "type": "mcq",
       "topic": "Exergonic, Endergonic & Metabolism",
-      "question": "Which combination of thermodynamic features accurately describes an exergonic biochemical reaction?",
+      "question": "Which set of characteristics accurately describes an exergonic reaction?",
       "options": [
-        "Negative ΔG, net release of free energy, spontaneous and irreversible, and can drive ATP formation",
-        "Negative ΔG, products have higher free energy than reactants, and requires ATP hydrolysis",
-        "Zero ΔG, no net energy change, reversible, and characteristic of equilibrium",
-        "Positive ΔG, net energy gain, non-spontaneous, and characteristic of anabolism"
+        "Negative ΔG, products have more free energy than reactants, anabolic",
+        "Negative ΔG, products have less free energy than reactants, spontaneous, net energy release that can form ATP",
+        "Positive ΔG, net energy gain, non-spontaneous, requires ATP",
+        "Zero ΔG, no net energy change, reversible equilibrium"
       ],
-      "correctIndex": 0,
-      "explanation": "Exergonic reactions have a negative ΔG (products contain less free energy than reactants), occur spontaneously and irreversibly with a net release of energy, and supply energy to synthesize ATP."
+      "correctIndex": 1,
+      "explanation": "Exergonic reactions have a negative ΔG, occur spontaneously with a net release of free energy, and provide energy used to synthesize ATP."
     },
     {
       "id": "q9",
       "type": "mcq",
       "topic": "Exergonic, Endergonic & Metabolism",
-      "question": "A hepatocyte synthesizes glycogen from glucose molecules after a carbohydrate-rich meal. Because this biosynthetic reaction has a positive ΔG (+ΔG), how does the cell make it occur?",
+      "question": "Which set of characteristics accurately describes an endergonic reaction?",
       "options": [
-        "It proceeds spontaneously once product concentration exceeds reactant concentration",
-        "It relies solely on a negative enthalpy change to bypass energy requirements",
-        "It requires an external input of free energy (ATP) supplied by catabolism of fuels",
-        "It releases excess free energy as heat to lower the temperature of the hepatocyte"
+        "Positive ΔG, characteristic of fuel catabolism such as glycolysis",
+        "Zero ΔG, occurs spontaneously without external energy",
+        "Positive ΔG, products have more free energy than reactants, non-spontaneous, requires energy input (ATP)",
+        "Negative ΔG, spontaneous, releases energy to make ATP"
       ],
       "correctIndex": 2,
-      "explanation": "Endergonic reactions (+ΔG) have products with higher free energy than reactants and are non-spontaneous. They only proceed when coupled to an energy source such as ATP generated from catabolism of carbohydrates, lipids, or amino acids."
+      "explanation": "Endergonic reactions (+ΔG) involve a net gain of free energy, cannot proceed spontaneously, and require energy input (ATP) derived from fuel catabolism."
     },
     {
       "id": "q10",
       "type": "mcq",
       "topic": "Exergonic, Endergonic & Metabolism",
-      "question": "Which pairing accurately matches metabolic pathway types with their thermodynamic classification and representative biochemical examples?",
+      "question": "How do catabolism and anabolism differ, and what are representative examples of each?",
       "options": [
-        "Catabolism: endergonic (+ΔG), e.g., glycogen synthesis; Anabolism: exergonic (-ΔG), e.g., glycolysis",
-        "Catabolism: uses ATP to build complex molecules; Anabolism: produces ATP by breaking down complex molecules",
-        "Catabolism: equilibrium (ΔG = 0), e.g., fatty acid oxidation; Anabolism: exergonic (-ΔG), e.g., fatty acid synthesis",
-        "Catabolism: exergonic (-ΔG), e.g., glycolysis and fatty acid oxidation; Anabolism: endergonic (+ΔG), e.g., glycogen and fatty acid synthesis"
+        "Catabolism is exergonic breakdown producing ATP (glycolysis, fatty acid oxidation); anabolism is endergonic synthesis using ATP (glycogen and fatty acid synthesis)",
+        "Catabolism is endergonic synthesis (glycogen synthesis); anabolism is exergonic breakdown (glycolysis)",
+        "Catabolism and anabolism are both equilibrium processes with ΔG = 0",
+        "Catabolism uses ATP to build molecules; anabolism produces ATP by breaking down molecules"
       ],
-      "correctIndex": 3,
-      "explanation": "Metabolism consists of catabolism (exergonic breakdown of complex molecules releasing energy/ATP, such as glycolysis and fatty acid oxidation) and anabolism (endergonic synthesis of complex molecules requiring ATP, such as glycogen and fatty acid synthesis)."
+      "correctIndex": 0,
+      "explanation": "Metabolism comprises catabolism (exergonic breakdown releasing energy/ATP, e.g., glycolysis and fatty acid oxidation) and anabolism (endergonic synthesis requiring ATP, e.g., glycogen and fatty acid synthesis)."
     },
     {
       "id": "q11",
       "type": "mcq",
       "topic": "Exergonic, Endergonic & Metabolism",
-      "question": "Complete oxidation of phosphoenolpyruvate (PEP) yields 14.8 kcal/mol of free energy. When PEP transfers its phosphate to ADP in vivo (PEP + ADP -> Pyruvate + ATP), how is this 14.8 kcal/mol partitioned inside the cell?",
+      "question": "Complete oxidation of phosphoenolpyruvate (PEP) yields 14.8 kcal/mol. How is this energy partitioned in vivo during PEP + ADP -> Pyruvate + ATP?",
       "options": [
-        "Approximately 1.5 kcal/mol is conserved in ATP, and 13.3 kcal/mol is stored as creatine phosphate",
-        "Approximately 7.3 kcal/mol is conserved in forming ATP, and the remaining ~7.5 kcal/mol is released as heat to maintain body temperature",
-        "All 14.8 kcal/mol is converted into two molecules of ATP with zero heat release",
-        "All 14.8 kcal/mol is lost as heat in vivo, just as in a bomb calorimeter"
+        "All 14.8 kcal/mol is lost as heat in vivo just as in vitro",
+        "All 14.8 kcal/mol is converted into two ATP molecules with zero heat release",
+        "About 1.5 kcal/mol forms ATP, and 13.3 kcal/mol is stored as glycogen",
+        "About 7 kcal/mol is conserved to form ATP, and the remaining -ΔG 7.5 kcal/mol maintains body temperature"
       ],
-      "correctIndex": 1,
-      "explanation": "In vivo, PEP breakdown (14.8 kcal/mol) conserves about 7 to 7.3 kcal/mol to phosphorylate ADP into ATP, while the remaining ~7.5 kcal/mol (-ΔG 7.5 kcal/mol) is released as heat that helps maintain body temperature."
+      "correctIndex": 3,
+      "explanation": "In vivo, ~7 kcal/mol from PEP breakdown (14.8 kcal/mol) drives ATP synthesis, while the remaining ~7.5 kcal/mol is released as heat to help maintain body temperature."
     },
     {
       "id": "q12",
       "type": "mcq",
       "topic": "Exergonic, Endergonic & Metabolism",
-      "question": "Compare the breakdown of creatine phosphate (Creatine-P + ADP -> Creatine + ATP) with its synthesis in resting muscle (Creatine + ATP -> Creatine-P + ADP). Which thermodynamic description is correct?",
+      "question": "How do the breakdown and synthesis of creatine phosphate (C-P) compare thermodynamically in vivo?",
       "options": [
-        "Breakdown is endergonic (+ΔG 1.5 kcal/mol), whereas synthesis is exergonic (-ΔG 3 kcal/mol)",
-        "Both breakdown and synthesis are exergonic reactions with negative ΔG values",
-        "Breakdown is exergonic (10.3 kcal/mol total; ~7 kcal/mol to ATP and ~3 kcal/mol as heat), whereas synthesis is endergonic (+ΔG 1.5 kcal/mol) driven by ATP",
-        "Breakdown occurs only in vitro, whereas synthesis occurs spontaneously without ATP"
+        "Breakdown is endergonic (+ΔG 1.5 kcal/mol); synthesis is exergonic (-ΔG 3 kcal/mol)",
+        "Breakdown is exergonic (10.3 kcal/mol: ~7 kcal/mol to ATP and -3 kcal/mol as heat); synthesis from Creatine + ATP is endergonic (+ΔG 1.5 kcal/mol)",
+        "Synthesis occurs spontaneously without ATP input",
+        "Both breakdown and synthesis are exergonic with -ΔG"
       ],
-      "correctIndex": 2,
-      "explanation": "Creatine-P hydrolysis releases 10.3 kcal/mol (in vivo, ~7 kcal/mol forms ATP and -3 kcal/mol maintains body temperature), making breakdown exergonic. Conversely, synthesizing Creatine-P from Creatine + ATP is an endergonic reaction (+ΔG 1.5 kcal/mol)."
+      "correctIndex": 1,
+      "explanation": "Creatine-P breakdown releases 10.3 kcal/mol (~7 kcal/mol to form ATP and -3 kcal/mol as heat), whereas forming Creatine-P from Creatine + ATP is endergonic (+ΔG 1.5 kcal/mol)."
     },
     {
       "id": "q13",
       "type": "mcq",
       "topic": "Exergonic, Endergonic & Metabolism",
-      "question": "A person is suddenly chased by a stray dog and begins sprinting at maximum intensity. Before glycolysis and oxidative phosphorylation can ramp up to supply sufficient energy, which high-energy phosphate reservoir immediately regenerates ATP in skeletal muscle?",
+      "question": "What is the primary physiological role of creatine phosphate (C-P) in skeletal muscle?",
       "options": [
-        "Glycerol-3-phosphate",
-        "Glucose-6-phosphate",
-        "Carbamoyl phosphate",
-        "Creatine phosphate (phosphocreatine)"
+        "It serves as the main long-term lipid storage molecule in adipocytes",
+        "It replaces oxygen as the final electron acceptor during rest",
+        "It acts as a low-energy intermediate during glucose absorption",
+        "It stores excess ATP in muscle as a rapid, immediate high-energy phosphate reservoir for sudden contraction"
       ],
       "correctIndex": 3,
-      "explanation": "Excess ATP in skeletal muscle is stored as creatine phosphate (-10.3 kcal/mol). During sudden intense exertion, its high-energy phosphate is immediately transferred to ADP to regenerate ATP for myosin-actin contraction."
+      "explanation": "Excess ATP in skeletal muscle is stored as creatine phosphate (-10.3 kcal/mol), providing an immediate phosphate donor to rapidly regenerate ATP during sudden intense activity."
     },
     {
       "id": "q14",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "Why do living cells route free energy from fuel catabolism through an intermediary carrier like ATP instead of transferring the energy directly from food oxidation to biosynthetic or mechanical work?",
+      "question": "Why is free energy from fuel catabolism routed through ATP rather than transferred directly to energy-requiring cellular reactions?",
       "options": [
-        "Fuel catabolism generates only electrical energy that cannot be used by enzymes",
-        "Carbohydrates and lipids do not contain enough energy to power anabolic reactions directly",
-        "Direct release of all catabolic energy at once would overheat and damage the cell, whereas ATP allows controlled storage and on-demand energy delivery",
-        "Direct energy transfer would violate the law of conservation of mass"
+        "Fuel catabolism produces too little energy to power biosynthetic steps",
+        "Enzymes cannot bind carbohydrates or fatty acids directly",
+        "Direct energy transfer works only in prokaryotic cells",
+        "Releasing all fuel energy at once would damage the cell with heat, whereas ATP stores and delivers controlled energy on demand"
       ],
-      "correctIndex": 2,
-      "explanation": "Releasing all fuel energy in a single burst would damage cells with excessive heat and would require continuous real-time fuel burning for every task. Capturing energy gradually into ATP provides a regulated, stored, on-demand energy carrier."
+      "correctIndex": 3,
+      "explanation": "Free energy from fuels is captured gradually into ATP as an intermediary carrier, preventing destructive bursts of heat and allowing stored, regulated energy release whenever needed."
     },
     {
       "id": "q15",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "Which description best summarizes the physiological function of the ATP-ADP cycle in human cells?",
+      "question": "Which components and phosphate bonds make up the structure of ATP?",
       "options": [
-        "ADP acts as the sole energy donor for muscle contraction while ATP serves only as a structural membrane lipid",
-        "ATP is permanently consumed during biological work and excreted as ADP in urine without recycling",
-        "Endergonic anabolic reactions regenerate ATP from ADP + Pi, and ATP hydrolysis drives catabolism of glucose",
-        "Exergonic catabolic reactions regenerate ATP from ADP + Pi, and ATP hydrolysis to ADP + Pi drives endergonic anabolic reactions and biological work"
+        "Adenine, ribose, and 3 phosphoryl groups joined exclusively by 3 high-energy phosphoanhydride bonds",
+        "Adenine, ribose, and 3 phosphoryl groups joined to ribose by 1 low-energy ester bond and to each other by 2 high-energy phosphoanhydride bonds",
+        "Guanine, deoxyribose, and 3 phosphoryl groups joined by 3 high-energy ester bonds",
+        "Adenine, glucose, and 2 phosphoryl groups joined by 1 peptide bond"
       ],
-      "correctIndex": 3,
-      "explanation": "The ATP-ADP cycle links energy-yielding catabolic (exergonic) pathways—which phosphorylate ADP + Pi into ATP—with energy-requiring anabolic (endergonic) pathways and mechanical/electrical work—which hydrolyze ATP back to ADP + Pi."
+      "correctIndex": 1,
+      "explanation": "ATP is a nucleoside triphosphate containing adenine, ribose, and 3 phosphoryl groups: 1 phosphate ester bond (ribose to P1) and 2 high-energy phosphoanhydride bonds (P1-P2 and P2-P3)."
     },
     {
       "id": "q16",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "Regarding the molecular structure of adenosine triphosphate (ATP), which statement accurately classifies its components and phosphate linkages?",
+      "question": "What defines a high-energy bond in bioenergetics, and how much energy is released by breaking one phosphoanhydride bond of ATP?",
       "options": [
-        "It consists of guanine, deoxyribose, and three phosphate groups joined exclusively by three high-energy ester bonds",
-        "It consists of adenine, ribose, and three phosphoryl groups joined to ribose by one low-energy phosphate ester bond and to each other by two high-energy phosphoanhydride bonds",
-        "It consists of adenine, ribose, and three phosphoryl groups joined exclusively by three high-energy phosphoanhydride bonds",
-        "It consists of adenine, glucose, and two phosphoryl groups joined by a single peptide bond"
+        "Releases > 1 kcal/mol; ATP releases 3.3 kcal/mol",
+        "Releases > 10 kcal/mol; ATP releases 14.8 kcal/mol",
+        "Releases a large decrease in free energy (> 5 kcal/mol, symbolized by ~); one ATP phosphoanhydride bond yields 7.3 kcal/mol",
+        "Releases > 3 kcal/mol; ATP releases 5.0 kcal/mol"
       ],
-      "correctIndex": 1,
-      "explanation": "ATP is a nucleoside triphosphate composed of adenine, ribose, and three phosphoryl groups. The bond between ribose and the first phosphate is a low-energy phosphate ester bond, whereas the bonds between phosphates 1-2 and 2-3 are two high-energy phosphoanhydride bonds."
+      "correctIndex": 2,
+      "explanation": "A high-energy bond (~) releases > 5 kcal/mol upon breakdown. Hydrolyzing one phosphoanhydride bond of ATP (to ADP + Pi or AMP + PPi) yields 7.3 kcal/mol."
     },
     {
       "id": "q17",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "How is a high-energy bond defined in bioenergetics, and how much free energy is released upon hydrolysis of one phosphoanhydride bond in ATP (ATP -> ADP + Pi or ATP -> AMP + PPi)?",
+      "question": "Why does ATP (-7.3 kcal/mol) serve as the universal energy currency of the cell rather than super-high-energy compounds like PEP (-14.8 kcal/mol)?",
       "options": [
-        "Any covalent bond containing carbon; ATP hydrolysis releases 14.8 kcal/mol per bond",
-        "Any ester bond attached to ribose; ATP hydrolysis releases 10.3 kcal/mol",
-        "Any bond whose breakdown releases a large amount of free energy (>5 kcal/mol, symbolized by ~); one high-energy bond of ATP yields 7.3 kcal/mol",
-        "Any bond releasing >1 kcal/mol; ATP hydrolysis releases 3.3 kcal/mol"
+        "ATP sits at an intermediate thermodynamic level, letting it accept phosphate from super-high-energy catabolic compounds and donate it to low-energy anabolic intermediates efficiently",
+        "Super-high-energy compounds cannot undergo hydrolysis in vivo",
+        "ATP has the highest free energy of hydrolysis of any cellular compound",
+        "ATP is the only compound containing phosphorus inside human cells"
       ],
-      "correctIndex": 2,
-      "explanation": "A high-energy bond is one whose breakdown is accompanied by a large decrease in free energy (>5 kcal/mol, represented by ~). Cleaving one phosphoanhydride bond in ATP (yielding ADP + Pi or AMP + PPi) releases 7.3 kcal/mol."
+      "correctIndex": 0,
+      "explanation": "ATP's intermediate position (-7.3 kcal/mol) allows it to bridge catabolism and anabolism—accepting phosphoryl groups from super-high-energy intermediates and donating them to low-energy intermediates without massive heat waste."
     },
     {
       "id": "q18",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "Several cellular compounds such as phosphoenolpyruvate (-14.8 kcal/mol) and creatine phosphate (-10.3 kcal/mol) release more energy upon hydrolysis than ATP (-7.3 kcal/mol). Why is ATP—rather than these higher-energy compounds—the universal energy currency of the cell?",
+      "question": "Which list consists exclusively of super-high-energy phosphate compounds (with greater free energy of hydrolysis than ATP)?",
       "options": [
-        "ATP is the only phosphorylated compound capable of crossing the plasma membrane freely",
-        "ATP occupies an intermediate thermodynamic position, allowing it to accept phosphate from super-high-energy catabolic intermediates and donate it to low-energy anabolic intermediates",
-        "ATP has the highest standard free energy of hydrolysis of any biological molecule",
-        "Super-high-energy compounds cannot release energy inside living cells"
+        "AMP (-3.4), glucose-6-phosphate (-3.3), and creatine phosphate (-10.3 kcal/mol)",
+        "Glucose-1-phosphate, glucose-6-phosphate, and AMP",
+        "Pyrophosphate, fructose-6-phosphate, and glycerol-3-phosphate",
+        "Phosphoenolpyruvate (-14.8), carbamoyl phosphate (-12.3), 1,3-bisphosphoglycerate (-11.8), and creatine phosphate (-10.3 kcal/mol)"
       ],
-      "correctIndex": 1,
-      "explanation": "Because ATP sits at an intermediate thermodynamic level (-7.3 kcal/mol), it acts as an efficient bridge: it can accept phosphoryl groups from super-high-energy catabolic intermediates (like PEP, 1,3-BPG, Creatine-P) and donate them to low-energy intermediates without massive energy waste."
+      "correctIndex": 3,
+      "explanation": "PEP (-14.8), carbamoyl phosphate (-12.3), 1,3-BPG (-11.8), and creatine phosphate (-10.3 kcal/mol) all rank above ATP (-7.3 kcal/mol) as super-high-energy phosphate compounds."
     },
     {
       "id": "q19",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "Which group of phosphorylated intermediates consists exclusively of super-high-energy compounds capable of directly phosphorylating ADP to ATP?",
+      "question": "Which group contains ONLY low-energy phosphate compounds (releasing less than 7.3 kcal/mol upon hydrolysis)?",
       "options": [
-        "Pyrophosphate (-4.6 kcal/mol), AMP (-3.4 kcal/mol), and glycerol-3-phosphate (-2.2 kcal/mol)",
-        "Phosphoenolpyruvate (-14.8 kcal/mol), carbamoyl phosphate (-12.3 kcal/mol), 1,3-bisphosphoglycerate (-11.8 kcal/mol), and creatine phosphate (-10.3 kcal/mol)",
-        "Phosphoenolpyruvate (-14.8 kcal/mol), glucose-6-phosphate (-3.3 kcal/mol), and AMP (-3.4 kcal/mol)",
-        "Glucose-1-phosphate (-5.0 kcal/mol), fructose-6-phosphate (-3.8 kcal/mol), and glucose-6-phosphate (-3.3 kcal/mol)"
+        "ATP (-7.3), glucose-1-phosphate (-5.0), and carbamoyl phosphate (-12.3 kcal/mol)",
+        "1,3-Bisphosphoglycerate (-11.8), PEP (-14.8), and ADP (-7.8 kcal/mol)",
+        "Glucose-1-phosphate (-5.0), fructose-6-phosphate (-3.8), AMP (-3.4), glucose-6-phosphate (-3.3), and glycerol-3-phosphate (-2.2 kcal/mol)",
+        "Carbamoyl phosphate (-12.3), ATP (-7.3), and creatine phosphate (-10.3 kcal/mol)"
       ],
-      "correctIndex": 1,
-      "explanation": "PEP (-14.8), carbamoyl phosphate (-12.3), 1,3-BPG (-11.8), and creatine phosphate (-10.3 kcal/mol) all sit above ATP (-7.3 kcal/mol) in standard free energy of hydrolysis, enabling them to drive ATP synthesis from ADP."
+      "correctIndex": 2,
+      "explanation": "Low-energy phosphate bonds release less than 7.3 kcal/mol, including glucose-1-phosphate (-5.0), pyrophosphate (-4.6), fructose-6-phosphate (-3.8), AMP (-3.4), glucose-6-phosphate (-3.3), and glycerol-3-phosphate (-2.2 kcal/mol)."
     },
     {
       "id": "q20",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "Phosphorylating glucose into glucose-6-phosphate requires roughly 3.3 kcal/mol. From a bioenergetic efficiency standpoint, why does the cell use ATP (-7.3 kcal/mol) instead of phosphoenolpyruvate (-14.8 kcal/mol) to drive this step?",
+      "question": "What is the standard free energy of hydrolysis (ΔG°') of ATP -> ADP + Pi expressed in both traditional (kcal/mol) and SI (kJ/mol) units?",
       "options": [
-        "Glucose-6-phosphate has a higher free energy of hydrolysis than phosphoenolpyruvate",
-        "ATP hydrolysis supplies exactly 3.3 kcal/mol with zero heat released",
-        "ATP provides sufficient driving energy while wasting far less excess energy as heat compared with cleaving a super-high-energy bond like PEP",
-        "Phosphoenolpyruvate cannot donate a phosphate group in aqueous solution"
+        "-7.3 kcal/mol and -30.5 kJ/mol",
+        "-10.3 kcal/mol and -43.0 kJ/mol",
+        "-14.8 kcal/mol and -61.9 kJ/mol",
+        "-3.3 kcal/mol and -13.8 kJ/mol"
       ],
-      "correctIndex": 2,
-      "explanation": "Most biosynthetic reactions require less energy than ATP releases; breaking a super-high-energy compound like PEP (-14.8 kcal/mol) for a 3.3 kcal/mol step would dissipate a huge surplus as wasted heat, whereas ATP provides a matched, efficient energy packet."
+      "correctIndex": 0,
+      "explanation": "Hydrolyzing ATP to ADP + Pi has a standard ΔG°' of -7.3 kcal/mol, which equals -30.5 kJ/mol (7.3 x 4.184)."
     },
     {
       "id": "q21",
       "type": "mcq",
       "topic": "ATP & High-Energy Phosphates",
-      "question": "A biochemistry chart classifies phosphate compounds into high-energy (≥ 7.3 kcal/mol) and low-energy (< 7.3 kcal/mol) bonds. Which compound belongs to the low-energy phosphate group?",
+      "question": "How does the ATP-ADP cycle connect metabolic pathways inside living cells?",
       "options": [
-        "Glucose-1-phosphate (-5.0 kcal/mol)",
-        "Carbamoyl phosphate (-12.3 kcal/mol)",
-        "1,3-Bisphosphoglycerate (-11.8 kcal/mol)",
-        "Creatine phosphate (-10.3 kcal/mol)"
+        "Exergonic catabolic reactions regenerate ATP from ADP + Pi; endergonic anabolic reactions and biologic body work utilize ATP",
+        "ADP is excreted permanently after one cycle and replaced by dietary adenine",
+        "Endergonic anabolic reactions generate ATP; exergonic catabolic reactions hydrolyze ATP",
+        "ATP drives catabolism directly while ADP drives muscle contraction"
       ],
       "correctIndex": 0,
-      "explanation": "Low-energy phosphate compounds release less than 7.3 kcal/mol upon hydrolysis. Examples include glucose-1-phosphate (-5.0), pyrophosphate (-4.6), fructose-6-phosphate (-3.8), AMP (-3.4), glucose-6-phosphate (-3.3), and glycerol-3-phosphate (-2.2 kcal/mol)."
+      "explanation": "In the ATP-ADP cycle, exergonic fuel catabolism provides free energy to regenerate ATP from ADP + Pi, and ATP hydrolysis drives endergonic anabolism and biological body work."
     },
     {
       "id": "q22",
       "type": "mcq",
-      "topic": "Calorimetry & In Vivo Oxidation",
-      "question": "A student reads in a textbook that ATP hydrolysis releases -30.5 kJ/mol, whereas her lecture notes state -7.3 kcal/mol. Using the standard conversion between traditional and SI energy units, why are these two numbers equivalent?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "How is 1 calorie defined, and what is its exact equivalent in SI units (joules)?",
       "options": [
-        "Kilocalories measure enthalpy (ΔH), whereas kilojoules measure entropy (ΔS)",
-        "1 joule equals 4.184 calories, so dividing 30.5 by 4.184 converts joules to kilocalories",
-        "1 calorie equals 10 joules, and the difference comes from subtracting body temperature",
-        "1 calorie equals 4.184 joules (where 1 cal raises 1 g of water from 15 to 16 °C), so 7.3 kcal/mol x 4.184 = 30.5 kJ/mol"
+        "Energy to raise 1 kg of water by 10 °C; 1 cal = 10 J",
+        "Energy required to raise 1 g of water by 1 °C (15 to 16 °C); 1 cal = 4.184 J",
+        "Energy released by 1 mole of ATP; 1 cal = 7.3 J",
+        "Energy to boil 1 g of water; 1 cal = 0.24 J"
       ],
-      "correctIndex": 3,
-      "explanation": "One calorie is the energy needed to raise 1 g of water by 1 °C (15 to 16 °C), and 1 calorie = 4.184 joules (SI unit). Multiplying 7.3 kcal/mol by 4.184 gives ~30.5 kJ/mol."
+      "correctIndex": 1,
+      "explanation": "One calorie is the energy needed to raise the temperature of 1 g of water by 1 °C (from 15 to 16 °C), and 1 calorie equals 4.184 joules."
     },
     {
       "id": "q23",
       "type": "mcq",
-      "topic": "Calorimetry & In Vivo Oxidation",
-      "question": "A nutrition researcher places a small snack containing 10 g of carbohydrate, 10 g of protein, and 10 g of fat into a bomb calorimeter for complete combustion. Based on standard caloric values, what is the total energy yield?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "Using a bomb calorimeter, what are the standard caloric values per 1 gram of carbohydrate, protein, and fat respectively?",
       "options": [
-        "220 kcal (90 kcal from carbohydrate, 40 kcal from protein, and 90 kcal from fat)",
-        "120 kcal (40 kcal each from carbohydrate, protein, and fat)",
-        "270 kcal (90 kcal each from carbohydrate, protein, and fat)",
-        "170 kcal (40 kcal from carbohydrate, 40 kcal from protein, and 90 kcal from fat)"
+        "9 kcal, 4 kcal, and 4 kcal",
+        "4 kcal, 9 kcal, and 4 kcal",
+        "4 kcal, 4 kcal, and 9 kcal",
+        "7 kcal, 4 kcal, and 9 kcal"
       ],
-      "correctIndex": 3,
-      "explanation": "Complete oxidation yields 4 kcal/g for carbohydrate (10 x 4 = 40 kcal), 4 kcal/g for protein (10 x 4 = 40 kcal), and 9 kcal/g for fat (10 x 9 = 90 kcal), totaling 170 kcal."
+      "correctIndex": 2,
+      "explanation": "Complete oxidation yields approximately 4 kcal/g for carbohydrates, 4 kcal/g for proteins, and 9 kcal/g for fats."
     },
     {
       "id": "q24",
       "type": "mcq",
-      "topic": "Calorimetry & In Vivo Oxidation",
-      "question": "How does complete oxidation of glucose inside a bomb calorimeter (in vitro) differ fundamentally from its oxidation inside human cells (in vivo)?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "How does in vitro oxidation of foodstuff in a bomb calorimeter differ from in vivo oxidation inside the body?",
       "options": [
-        "In vitro oxidation releases all free energy as heat in one step, whereas in vivo oxidation conserves part as ATP and releases the remainder gradually as heat to maintain body temperature",
-        "In vitro oxidation produces more total free energy per gram than in vivo oxidation",
-        "In vivo oxidation releases 100% of energy as ATP with zero heat production",
-        "In vitro oxidation conserves energy as ATP, whereas in vivo oxidation converts 100% into heat"
+        "In vitro oxidation conserves energy as ATP; in vivo oxidation releases 100% as heat",
+        "In vitro oxidation releases all free energy as heat at once; in vivo oxidation conserves part as ATP and releases the remainder as heat",
+        "In vivo oxidation produces zero heat and stores 100% of energy in ATP",
+        "In vitro oxidation requires enzymes and produces more total calories per gram"
       ],
-      "correctIndex": 0,
-      "explanation": "In vitro combustion releases all free energy instantaneously as heat. In vivo oxidation occurs gradually so part of the energy is captured in ATP (and other high-energy bonds) while the remaining heat helps maintain body temperature."
+      "correctIndex": 1,
+      "explanation": "In vitro burning releases all free energy immediately as heat. In vivo oxidation occurs stepwise so part is conserved as ATP and the rest is released as heat to maintain body temperature."
     },
     {
       "id": "q25",
       "type": "mcq",
-      "topic": "Biological Oxidation & Redox Potential",
-      "question": "Which set of biochemical and chemical transformations consists exclusively of OXIDATION reactions?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "Which group of reactions consists exclusively of OXIDATION processes?",
       "options": [
+        "2Cu + O2 -> 2CuO (addition of O); Succinate -> Fumarate (removal of H); Fe2+ -> Fe3+ + e- (loss of e-)",
         "2Cu + O2 -> 2CuO; Pyruvate + 2H -> Lactate; Fe2+ -> Fe3+ + e-",
-        "Pyruvate + 2H -> Lactate; Fe3+ + e- -> Fe2+; NDP -> dNDP (removal of O)",
-        "2Cu + O2 -> 2CuO; Succinate -> Fumarate (loss of 2H); Fe2+ -> Fe3+ + e-",
-        "Succinate -> Fumarate (loss of 2H); Fe3+ + e- -> Fe2+; NDP -> dNDP (removal of O)"
+        "Succinate -> Fumarate; Fe3+ + e- -> Fe2+; NDP -> dNDP",
+        "Pyruvate + 2H -> Lactate; Fe3+ + e- -> Fe2+; NDP -> dNDP"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Oxidation is defined as addition of oxygen (2Cu + O2 -> 2CuO), removal of hydrogen (Succinate -> Fumarate), or removal of electrons increasing positive charge (Fe2+ -> Fe3+ + e-)."
     },
     {
       "id": "q26",
       "type": "mcq",
-      "topic": "Biological Oxidation & Redox Potential",
-      "question": "During DNA synthesis, the enzyme ribonucleotide reductase converts ribonucleoside diphosphate (NDP) into deoxyribonucleoside diphosphate (dNDP) by removing the oxygen atom from the 2'-OH group as water. Similarly, in anaerobic muscle, pyruvate accepts 2H to form lactate. What type of chemical reaction do both processes represent?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "Which group of reactions consists exclusively of REDUCTION processes?",
       "options": [
-        "Oxidation reactions, because oxygen is involved and hydrogen is removed",
-        "Reduction reactions—NDP -> dNDP by removal of oxygen, and Pyruvate -> Lactate by addition of hydrogen",
-        "Hydrolysis reactions that directly split phosphoanhydride bonds",
-        "Endergonic decarboxylation reactions requiring molecular oxygen"
+        "Pyruvate + 2H -> Lactate; 2Cu + O2 -> 2CuO; Fe3+ + e- -> Fe2+",
+        "Succinate -> Fumarate; Fe2+ -> Fe3+ + e-; 2Cu + O2 -> 2CuO",
+        "NDP -> dNDP via ribonucleotide reductase (removal of O); Pyruvate + 2H -> Lactate (addition of H); Fe3+ + e- -> Fe2+ (gain of e-)",
+        "NDP -> dNDP; Succinate -> Fumarate; Fe2+ -> Fe3+ + e-"
       ],
-      "correctIndex": 1,
-      "explanation": "Reduction is defined as removal of oxygen (exemplified by ribonucleotide reductase converting NDP -> dNDP using Thioredoxin/NADPH), addition of hydrogen (Pyruvate + 2H -> Lactate), or addition of electrons (Fe3+ + e- -> Fe2+)."
+      "correctIndex": 2,
+      "explanation": "Reduction is defined as removal of oxygen (NDP -> dNDP for DNA synthesis), addition of hydrogen (Pyruvate + 2H -> Lactate), or addition of electrons decreasing positive charge (Fe3+ + e- -> Fe2+)."
     },
     {
       "id": "q27",
       "type": "mcq",
-      "topic": "Biological Oxidation & Redox Potential",
-      "question": "In biological iron handling, converting ferrous iron (Fe2+) to ferric iron (Fe3+ + e-) is an oxidation reaction that occurs during intestinal absorption and transferrin transport. What happens if this same oxidation reaction occurs abnormally to the heme iron inside circulating hemoglobin?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "Although Fe2+ -> Fe3+ oxidation occurs normally during iron absorption and transferrin transport, what happens if heme iron in hemoglobin is oxidized to Fe3+?",
       "options": [
-        "Hemoglobin is converted into dysfunctional methemoglobin, because normal heme iron must remain in the ferrous (Fe2+) state",
-        "Heme iron is immediately reduced back to elemental iron and excreted",
-        "Hemoglobin doubles its oxygen-carrying capacity by binding two O2 molecules per heme",
-        "It directly synthesizes ATP inside mature erythrocytes"
+        "It converts hemoglobin into myoglobin",
+        "It doubles hemoglobin's oxygen-binding capacity",
+        "It directly synthesizes ATP inside red blood cells",
+        "It forms dysfunctional methemoglobin, because functional heme iron must remain in the Fe2+ state"
       ],
-      "correctIndex": 0,
-      "explanation": "While reversible Fe2+ <-> Fe3+ redox transitions are essential in iron transport (transferrin) and cytochromes, functional hemoglobin requires iron in the reduced Fe2+ state; oxidation to Fe3+ produces methemoglobin."
+      "correctIndex": 3,
+      "explanation": "Normal hemoglobin requires iron in the reduced ferrous (Fe2+) state; oxidation of heme iron to ferric (Fe3+) forms methemoglobin."
     },
     {
       "id": "q28",
       "type": "mcq",
-      "topic": "Biological Oxidation & Redox Potential",
-      "question": "In a coupled biological redox reaction represented as Aox + Bred -> Ared + Box, where Bred transfers electrons to Aox, how are Bred and Aox correctly identified?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "In the coupled redox reaction Aox + Bred -> Ared + Box, how are Bred and Aox classified?",
       "options": [
-        "Bred is the reducing agent (reductant) because it donates electrons; Aox is the oxidizing agent (oxidant) because it accepts electrons",
-        "Bred is the oxidizing agent (oxidant) because it gains electrons; Aox is the reducing agent (reductant)",
-        "Both Bred and Aox act simultaneously as oxidizing agents",
-        "Aox is the reducing agent because it donates protons to Bred"
+        "Bred is the oxidizing agent; Aox is the reducing agent",
+        "Aox donates electrons to Bred to become oxidized",
+        "Bred (electron donor) is the reducing agent (reductant); Aox (electron acceptor) is the oxidizing agent (oxidant)",
+        "Both Bred and Aox act as oxidizing agents"
       ],
-      "correctIndex": 0,
-      "explanation": "Oxidation and reduction are always coupled. The electron-donating molecule (Bred) reduces its partner and is called the reducing agent (reductant), whereas the electron-accepting molecule (Aox) is the oxidizing agent (oxidant)."
+      "correctIndex": 2,
+      "explanation": "Oxidation is always coupled to reduction. The electron-donating species (Bred) is the reducing agent (reductant), and the electron-accepting species (Aox) is the oxidizing agent (oxidant)."
     },
     {
       "id": "q29",
       "type": "mcq",
-      "topic": "Biological Oxidation & Redox Potential",
-      "question": "Standard reduction potential (E0', measured in volts at pH 7) quantifies electron affinity. Given E0' values for NAD+/NADH (-0.320 V), FAD/FADH2 (-0.219 V), and 1/2 O2/H2O (+0.816 V), which statement accurately describes electron flow and redox strength?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "Which statement correctly summarizes standard reduction potential (E0', in volts at pH 7) and spontaneous electron flow?",
       "options": [
-        "A more negative E0' indicates a stronger oxidizing agent with higher electron affinity",
-        "Hydrogen has the highest electron affinity in biological systems, while oxygen has the lowest",
-        "Electrons flow spontaneously from higher (more positive) E0' to lower (more negative) E0', so H2O donates electrons directly to NAD+",
-        "Electrons flow spontaneously from lower (more negative) E0' to higher (more positive) E0', making O2 the strongest oxidizing agent (highest electron affinity) and H2/NADH strong reductants"
+        "Hydrogen has the highest electron affinity and oxygen has the lowest",
+        "More negative E0' means a stronger oxidizing agent; electrons flow from more positive to more negative E0'",
+        "Redox potential is measured in kilocalories and does not influence electron flow direction",
+        "More positive E0' means higher electron affinity/stronger oxidant (highest = O2, +0.816 V); more negative E0' means stronger reductant (lowest = H2); electrons flow from lower to higher E0'"
       ],
       "correctIndex": 3,
-      "explanation": "A more positive E0' signifies higher electron affinity (stronger oxidizing agent), with oxygen (+0.816 V) being the highest and hydrogen having the lowest electron affinity (strong reducing power). Electrons always flow spontaneously from a more negative E0' couple toward a more positive E0' couple."
+      "explanation": "Higher (more positive) E0' signifies stronger electron affinity/oxidant power (O2 is highest), while lower (more negative) E0' signifies stronger reducing power (H2 is lowest). Electrons always flow from a lower E0' couple to a higher E0' couple."
     },
     {
       "id": "q30",
       "type": "mcq",
-      "topic": "Biological Oxidation & Redox Potential",
-      "question": "Combining hydrogen directly with oxygen (2H2 + O2 -> 2H2O) in a laboratory vessel causes a violent, explosive release of energy, yet the same net reaction powers human cells safely every second. How do living cells prevent an explosive energy burst?",
+      "topic": "Calorimetry & Biological Oxidation",
+      "question": "Why do living cells transfer hydrogen to oxygen gradually through multiple steps rather than via direct combination (2H2 + O2 -> 2H2O)?",
       "options": [
-        "Cells eliminate oxygen from mitochondria and run the reaction completely anaerobically",
-        "Cells reverse the redox potential so oxygen donates electrons to hydrogen instead",
-        "Cells transfer hydrogen and electrons from substrates to oxygen gradually through multiple sequential redox carriers, liberating small packets of energy for ATP storage",
-        "Cells convert all hydrogen atoms directly into carbon dioxide before they reach oxygen"
+        "Hydrogen cannot react with oxygen at normal body temperature",
+        "Direct combination produces zero free energy",
+        "Gradual transfer eliminates water formation completely",
+        "Direct reaction causes a massive destructive energy explosion, whereas gradual transfer liberates small energy packets safely stored as ATP"
       ],
-      "correctIndex": 2,
-      "explanation": "Instead of transferring hydrogen directly to oxygen in one explosive step, cells pass electrons gradually along sequential redox couples of increasing E0' (the electron transport chain), allowing small, controlled fractions of energy to be conserved as ATP."
+      "correctIndex": 3,
+      "explanation": "Direct oxidation of H2 by O2 releases energy explosively. Living cells pass hydrogen/electrons to O2 in gradual steps so small fractions of energy are safely liberated and conserved for cellular use."
     }
   ]
 }
