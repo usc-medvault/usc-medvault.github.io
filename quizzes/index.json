@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "biochem-lec1",
+    "title": "Lecture 1: Bioenergetics & Free Energy Changes",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "lectures",
+    "date": "2026-12-24",
+    "questionCount": 30,
+    "file": "biochem-lec1.json"
+  }
+]
