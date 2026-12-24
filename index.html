@@ -2362,12 +2362,16 @@
     }
 
     function computeQuestionBaseKey(q) {
-      if (q && q.id !== undefined && q.id !== null && String(q.id).trim() !== '') {
-        return 'id_' + String(q.id).trim();
-      }
       const normType = q && q.type === 'essay' ? 'essay' : 'mcq';
       const normText = String((q && q.question) || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      return hashString(normType + '|' + normText);
+      if (normType === 'mcq' && Array.isArray(q.options)) {
+        const normOpts = q.options
+          .map(o => String(o || '').trim().toLowerCase().replace(/\s+/g, ' '))
+          .join('||');
+        return hashString('v3|mcq|' + normText + '|' + normOpts + '|' + q.correctIndex);
+      }
+      const normModel = String((q && q.modelAnswer) || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      return hashString('v3|essay|' + normText + '|' + normModel);
     }
 
     function ensureQuestionKeys(questions) {
@@ -2389,46 +2393,59 @@
       if (!prog.bookmarks) prog.bookmarks = {};
       if (!prog.essayNotes) prog.essayNotes = {};
       if (!Array.isArray(prog.history)) prog.history = [];
-      if (prog.keyFormat === 'v2') return false;
 
       const validKeys = new Set(quiz.questions.map(q => q.key));
-      const resolveKey = (rawKey) => {
-        if (validKeys.has(rawKey)) return rawKey;
-        if (/^\d+$/.test(rawKey)) {
-          const idx = parseInt(rawKey, 10);
-          if (idx >= 0 && idx < quiz.questions.length) return quiz.questions[idx].key;
-        }
-        return null;
-      };
+      const quizRev = quiz.rev || null;
+      const needsKeyUpgrade = prog.keyFormat !== 'v3';
+      const revChanged = !!(quizRev && prog.catalogRev !== quizRev);
+      const hasStaleKeys =
+        Object.keys(prog.answers).some(k => !validKeys.has(k)) ||
+        Object.keys(prog.bookmarks).some(k => !validKeys.has(k)) ||
+        Object.keys(prog.essayNotes).some(k => !validKeys.has(k)) ||
+        (prog.lastQuestionKey && !validKeys.has(prog.lastQuestionKey));
+
+      if (!needsKeyUpgrade && !revChanged && !hasStaleKeys) return false;
 
       const newAnswers = {};
       Object.entries(prog.answers).forEach(([k, val]) => {
-        const mapped = resolveKey(k);
-        if (mapped && val !== undefined) newAnswers[mapped] = val;
+        if (validKeys.has(k) && val !== undefined) newAnswers[k] = val;
       });
 
       const newBookmarks = {};
       Object.entries(prog.bookmarks).forEach(([k, val]) => {
-        if (!val) return;
-        const mapped = resolveKey(k);
-        if (mapped) newBookmarks[mapped] = true;
+        if (val && validKeys.has(k)) newBookmarks[k] = true;
       });
 
       const newEssayNotes = {};
       Object.entries(prog.essayNotes).forEach(([k, val]) => {
-        if (typeof val !== 'string' || !val) return;
-        const mapped = resolveKey(k);
-        if (mapped) newEssayNotes[mapped] = val;
+        if (typeof val === 'string' && val && validKeys.has(k)) newEssayNotes[k] = val;
       });
-
-      if (typeof prog.lastIndex === 'number' && quiz.questions[prog.lastIndex]) {
-        prog.lastQuestionKey = quiz.questions[prog.lastIndex].key;
-      }
 
       prog.answers = newAnswers;
       prog.bookmarks = newBookmarks;
       prog.essayNotes = newEssayNotes;
-      prog.keyFormat = 'v2';
+      prog.keyFormat = 'v3';
+      if (quizRev) prog.catalogRev = quizRev;
+
+      if (prog.lastQuestionKey && !validKeys.has(prog.lastQuestionKey)) {
+        prog.lastQuestionKey = null;
+        prog.lastIndex = 0;
+      }
+
+      if (Object.keys(prog.answers).length === 0) {
+        prog.mode = 'study';
+        prog.submitted = true;
+        prog.attemptRecorded = false;
+        prog.lastIndex = 0;
+        prog.lastQuestionKey = null;
+        if (Object.keys(prog.bookmarks).length === 0) {
+          delete prog.lastAccessedAt;
+          if (localStorage.getItem(RECENT_KEY) === quiz.id) {
+            localStorage.removeItem(RECENT_KEY);
+          }
+        }
+      }
+
       return true;
     }
 
@@ -2522,7 +2539,7 @@
           lastIndex: 0,
           currentAttemptId: Date.now(),
           attemptRecorded: false,
-          keyFormat: 'v2'
+          keyFormat: 'v3'
         };
       }
       if (!progressMap[quizId].answers) progressMap[quizId].answers = {};
@@ -2924,6 +2941,44 @@
       else if (openModuleName) renderModuleView();
       if (activeTab === 'discover') renderDiscover();
       if (activeTab === 'saved') renderSaved();
+      await reconcileUpdatedQuizzes();
+    }
+
+    async function reconcileUpdatedQuizzes() {
+      const allItems = getAllCatalogItems();
+      const staleItems = allItems.filter(item => {
+        const prog = progressMap[item.id];
+        if (!prog) return false;
+        const hasStoredState =
+          getProgAnsweredCount(prog) > 0 ||
+          Object.keys(prog.answers || {}).length > 0 ||
+          Object.keys(prog.bookmarks || {}).length > 0 ||
+          Object.keys(prog.essayNotes || {}).length > 0;
+        if (!hasStoredState) return false;
+        return prog.keyFormat !== 'v3' || (item.rev && prog.catalogRev !== item.rev);
+      });
+      if (staleItems.length === 0) return;
+
+      let changed = false;
+      await Promise.all(staleItems.map(async (item) => {
+        try {
+          const quiz = await fetchQuizData(item.id, item.isLocal);
+          const prog = progressMap[item.id];
+          if (quiz && prog && migrateQuizProgress(quiz, prog)) {
+            syncQuizStats(quiz);
+            changed = true;
+          }
+        } catch {}
+      }));
+
+      if (changed) {
+        saveProgress();
+        renderHome();
+        if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
+        else if (openModuleName) renderModuleView();
+        if (activeTab === 'discover') renderDiscover();
+        if (activeTab === 'saved') renderSaved();
+      }
     }
 
     function getAllCatalogItems() {
@@ -2935,6 +2990,7 @@
         bank: normalizeBank(item.bank),
         date: item.date || '',
         questionCount: item.questionCount || null,
+        rev: item.rev || null,
         file: item.file,
         isLocal: false
       }));
@@ -2946,6 +3002,7 @@
         bank: normalizeBank(q.bank),
         date: q.date || '',
         questionCount: q.questions.length,
+        rev: null,
         isLocal: true
       }));
       return [...remote, ...local];
@@ -3631,7 +3688,8 @@
       if (quizDataCache[id]) return quizDataCache[id];
       const meta = remoteCatalog.find(q => (q.id || q.file) === id);
       if (!meta) return null;
-      const res = await fetch(`quizzes/${meta.file}?v=${Math.floor(Date.now() / 60000)}`);
+      const cacheParam = meta.rev ? `r=${encodeURIComponent(meta.rev)}` : `v=${Math.floor(Date.now() / 60000)}`;
+      const res = await fetch(`quizzes/${meta.file}?${cacheParam}`);
       if (!res.ok) throw new Error('Failed to load quiz file.');
       const raw = await res.json();
       const sanitized = sanitizeQuestionsDetailed(raw.questions);
@@ -3644,6 +3702,7 @@
         module: normalizeModule(meta.module || raw.module),
         subject: raw.subject || meta.subject || 'General',
         bank: normalizeBank(meta.bank || raw.bank),
+        rev: meta.rev || null,
         questions: sanitized.questions
       };
       quizDataCache[id] = quizObj;
@@ -3840,11 +3899,13 @@
         activeTopic = 'ALL';
         filterIndices = null;
         filterLabel = '';
-        localStorage.setItem(RECENT_KEY, activeQuiz.id);
         applyQuizBankTheme(activeQuiz.bank === 'doctors');
 
         const prog = getProgress(activeQuiz.id);
         migrateQuizProgress(activeQuiz, prog);
+        if (activeQuiz.rev) prog.catalogRev = activeQuiz.rev;
+        syncQuizStats(activeQuiz);
+        localStorage.setItem(RECENT_KEY, activeQuiz.id);
         prog.lastAccessedAt = Date.now();
 
         if (startMode && getProgAnsweredCount(prog) === 0 && Object.keys(prog.answers).length === 0) {
@@ -4807,7 +4868,8 @@
         lastAccessedAt: Date.now(),
         currentAttemptId: Date.now(),
         attemptRecorded: false,
-        keyFormat: 'v2',
+        keyFormat: 'v3',
+        catalogRev: activeQuiz.rev || null,
         totalCount: activeQuiz.questions.length,
         answeredCount: 0,
         gradedCount: 0,

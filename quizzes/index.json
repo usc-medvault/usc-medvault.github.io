@@ -7,7 +7,8 @@
     "bank": "lectures",
     "date": "2026-12-24",
     "questionCount": 30,
-    "file": "biochem-lec1.json"
+    "file": "biochem-lec1.json",
+    "rev": "6afb4a81"
   },
   {
     "id": "biochem-lec2",
@@ -17,7 +18,8 @@
     "bank": "lectures",
     "date": "2026-12-24",
     "questionCount": 30,
-    "file": "biochem-lec2.json"
+    "file": "biochem-lec2.json",
+    "rev": "54458d5c"
   },
   {
     "id": "biochem-lec3",
@@ -27,7 +29,8 @@
     "bank": "lectures",
     "date": "2026-12-24",
     "questionCount": 30,
-    "file": "biochem-lec3.json"
+    "file": "biochem-lec3.json",
+    "rev": "7966bd11"
   },
   {
     "id": "biochem-lec4",
@@ -37,6 +40,7 @@
     "bank": "lectures",
     "date": "2026-12-24",
     "questionCount": 30,
-    "file": "biochem-lec4.json"
+    "file": "biochem-lec4.json",
+    "rev": "c2cb5feb"
   }
 ]
