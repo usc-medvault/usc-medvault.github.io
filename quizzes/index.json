@@ -18,5 +18,15 @@
     "date": "2026-12-24",
     "questionCount": 30,
     "file": "biochem-lec2.json"
+  },
+  {
+    "id": "biochem-lec3",
+    "title": "Lecture 3: ATP Synthesis & SLP",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "lectures",
+    "date": "2026-12-24",
+    "questionCount": 30,
+    "file": "biochem-lec3.json"
   }
 ]
