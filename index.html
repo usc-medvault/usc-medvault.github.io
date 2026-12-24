@@ -84,6 +84,15 @@
       min-height: 100vh;
     }
 
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+
     .app-shell {
       max-width: 680px;
       margin: 0 auto;
@@ -728,6 +737,32 @@
       position: relative;
       overflow: hidden;
     }
+    #quiz-view.doctors-theme .quiz-purple-backdrop {
+      background: linear-gradient(150deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    #quiz-view.doctors-theme .quiz-topic-pills .pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 164, 38, 0.28);
+    }
+    #quiz-view.doctors-theme .topic-chip {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+    #quiz-view.doctors-theme .btn-next-pill {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      box-shadow: var(--shadow-gold);
+    }
+    #quiz-map-modal.doctors-theme .nav-dot.current {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-soft);
+    }
+    #quiz-map-modal.doctors-theme #map-finish-btn {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
     .quiz-purple-backdrop::before {
       content: '';
       position: absolute;
@@ -1178,6 +1213,20 @@
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       text-align: center;
+    }
+    #result-view.doctors-theme .result-hero {
+      background: linear-gradient(150deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    #result-view.doctors-theme #res-retest-btn {
+      background: var(--gold);
+    }
+    #result-view.doctors-theme #res-retest-btn:hover:not(:disabled) {
+      background: var(--gold-dark);
+    }
+    #result-view.doctors-theme .btn-soft {
+      background: var(--gold-soft);
+      color: var(--gold-text);
     }
     .result-ring-wrap {
       position: relative;
@@ -1717,11 +1766,107 @@
         importedQuizzes = [];
       }
 
+      // Ensure imported quizzes have stable question keys and migrate any legacy index-based progress
+      let migratedLocal = false;
+      importedQuizzes.forEach(quiz => {
+        if (quiz && Array.isArray(quiz.questions)) {
+          ensureQuestionKeys(quiz.questions);
+          if (progressMap[quiz.id] && migrateQuizProgress(quiz, progressMap[quiz.id])) {
+            syncQuizStats(quiz);
+            migratedLocal = true;
+          }
+        }
+      });
+      if (migratedLocal) saveProgress();
+
       await loadCatalog(false);
     };
 
     function normalizeBank(val) {
       return String(val || '').toLowerCase() === 'doctors' ? 'doctors' : 'lectures';
+    }
+
+    function hashString(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return 'q_' + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
+    }
+
+    function computeQuestionBaseKey(q) {
+      if (q && q.id !== undefined && q.id !== null && String(q.id).trim() !== '') {
+        return 'id_' + String(q.id).trim();
+      }
+      const normType = q && q.type === 'essay' ? 'essay' : 'mcq';
+      const normText = String((q && q.question) || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      return hashString(normType + '|' + normText);
+    }
+
+    function ensureQuestionKeys(questions) {
+      if (!Array.isArray(questions)) return questions;
+      const seen = {};
+      questions.forEach(q => {
+        if (!q) return;
+        const base = computeQuestionBaseKey(q);
+        const count = (seen[base] || 0) + 1;
+        seen[base] = count;
+        q.key = count === 1 ? base : `${base}_${count}`;
+      });
+      return questions;
+    }
+
+    function migrateQuizProgress(quiz, prog) {
+      if (!quiz || !prog) return false;
+      if (!prog.answers) prog.answers = {};
+      if (!prog.bookmarks) prog.bookmarks = {};
+      if (!prog.essayNotes) prog.essayNotes = {};
+      if (prog.keyFormat === 'v2') return false;
+
+      const validKeys = new Set(quiz.questions.map(q => q.key));
+      const resolveKey = (rawKey) => {
+        if (validKeys.has(rawKey)) return rawKey;
+        if (/^\d+$/.test(rawKey)) {
+          const idx = parseInt(rawKey, 10);
+          if (idx >= 0 && idx < quiz.questions.length) return quiz.questions[idx].key;
+        }
+        return null;
+      };
+
+      const newAnswers = {};
+      Object.entries(prog.answers).forEach(([k, val]) => {
+        const mapped = resolveKey(k);
+        if (mapped && val !== undefined) newAnswers[mapped] = val;
+      });
+
+      const newBookmarks = {};
+      Object.entries(prog.bookmarks).forEach(([k, val]) => {
+        if (!val) return;
+        const mapped = resolveKey(k);
+        if (mapped) newBookmarks[mapped] = true;
+      });
+
+      const newEssayNotes = {};
+      Object.entries(prog.essayNotes).forEach(([k, val]) => {
+        if (typeof val !== 'string' || !val) return;
+        const mapped = resolveKey(k);
+        if (mapped) newEssayNotes[mapped] = val;
+      });
+
+      if (typeof prog.lastIndex === 'number' && quiz.questions[prog.lastIndex]) {
+        prog.lastQuestionKey = quiz.questions[prog.lastIndex].key;
+      }
+
+      prog.answers = newAnswers;
+      prog.bookmarks = newBookmarks;
+      prog.essayNotes = newEssayNotes;
+      prog.keyFormat = 'v2';
+      return true;
     }
 
     function isAnswerGraded(q, ans) {
@@ -1734,6 +1879,18 @@
       if (!q || ans === undefined) return false;
       if (q.type === 'essay') return ans === 'correct';
       return ans === q.correctIndex;
+    }
+
+    function getProgAnsweredCount(prog) {
+      if (!prog) return 0;
+      if (typeof prog.answeredCount === 'number') return prog.answeredCount;
+      return Object.keys(prog.answers || {}).length;
+    }
+
+    function hasUngradedEssays(prog) {
+      if (!prog) return false;
+      if (typeof prog.ungradedEssayCount === 'number') return prog.ungradedEssayCount > 0;
+      return Object.values(prog.answers || {}).includes('written');
     }
 
     function syncThemeUI() {
@@ -1775,7 +1932,15 @@
 
     function getProgress(quizId) {
       if (!progressMap[quizId]) {
-        progressMap[quizId] = { answers: {}, bookmarks: {}, essayNotes: {}, mode: 'study', submitted: true, lastIndex: 0 };
+        progressMap[quizId] = {
+          answers: {},
+          bookmarks: {},
+          essayNotes: {},
+          mode: 'study',
+          submitted: true,
+          lastIndex: 0,
+          keyFormat: 'v2'
+        };
       }
       if (!progressMap[quizId].answers) progressMap[quizId].answers = {};
       if (!progressMap[quizId].bookmarks) progressMap[quizId].bookmarks = {};
@@ -1784,26 +1949,41 @@
     }
 
     function isExamActive(quizId) {
-      const p = getProgress(quizId);
-      return p.mode === 'exam' && !p.submitted;
+      const p = progressMap[quizId];
+      return !!(p && p.mode === 'exam' && !p.submitted);
+    }
+
+    function applyQuizBankTheme(isDoctors) {
+      document.getElementById('quiz-view').classList.toggle('doctors-theme', !!isDoctors);
+      document.getElementById('quiz-map-modal').classList.toggle('doctors-theme', !!isDoctors);
+      document.getElementById('result-view').classList.toggle('doctors-theme', !!isDoctors);
     }
 
     function syncQuizStats(quiz) {
       if (!quiz) return;
       const prog = getProgress(quiz.id);
+      const examRunning = isExamActive(quiz.id);
       prog.totalCount = quiz.questions.length;
-      if (!isExamActive(quiz.id)) {
-        let graded = 0, correct = 0;
-        Object.entries(prog.answers).forEach(([idx, ans]) => {
-          const q = quiz.questions[idx];
-          if (q && isAnswerGraded(q, ans)) {
+
+      let answered = 0, graded = 0, correct = 0, ungradedEssays = 0;
+      quiz.questions.forEach(q => {
+        const ans = prog.answers[q.key];
+        if (ans === undefined) return;
+        answered++;
+        if (!examRunning) {
+          if (q.type === 'essay' && ans === 'written') {
+            ungradedEssays++;
+          } else if (isAnswerGraded(q, ans)) {
             graded++;
             if (isAnswerCorrect(q, ans)) correct++;
           }
-        });
-        prog.gradedCount = graded;
-        prog.correctCount = correct;
-      }
+        }
+      });
+
+      prog.answeredCount = answered;
+      prog.gradedCount = examRunning ? 0 : graded;
+      prog.correctCount = examRunning ? 0 : correct;
+      prog.ungradedEssayCount = examRunning ? 0 : ungradedEssays;
     }
 
     /* ================= SCREEN & TAB ROUTING ================= */
@@ -1905,10 +2085,12 @@
 
     function getItemStatus(item) {
       const prog = progressMap[item.id];
-      const answered = prog ? Object.keys(prog.answers || {}).length : 0;
+      const answered = getProgAnsweredCount(prog);
       const total = item.questionCount || (prog && prog.totalCount) || 0;
       if (answered === 0) return 'NEW';
-      if (total > 0 && answered >= total && !isExamActive(item.id)) return 'COMPLETED';
+      if (isExamActive(item.id) || hasUngradedEssays(prog)) return 'IN_PROGRESS';
+      const graded = prog && typeof prog.gradedCount === 'number' ? prog.gradedCount : answered;
+      if (total > 0 && graded >= total) return 'COMPLETED';
       return 'IN_PROGRESS';
     }
 
@@ -1926,8 +2108,8 @@
       allItems.forEach(item => {
         const prog = progressMap[item.id];
         if (!prog) return;
-        totalSolved += Object.keys(prog.answers || {}).length;
-        if (typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number') {
+        totalSolved += getProgAnsweredCount(prog);
+        if (!isExamActive(item.id) && typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number') {
           totalGraded += prog.gradedCount;
           totalCorrect += prog.correctCount;
         }
@@ -1945,31 +2127,57 @@
         ? "Doctors' Banks by Subject"
         : 'Lecture Subjects';
 
-      // Recent Quiz Card (scoped to active bank if available)
+      // Recent Quiz Card (scoped to active bank by most recent access timestamp)
       const recentCard = document.getElementById('recent-quiz-card');
       const recentId = localStorage.getItem(RECENT_KEY);
-      let recentItem = currentItems.find(i => i.id === recentId);
-      if (!recentItem) {
-        recentItem = currentItems.find(i => progressMap[i.id] && Object.keys(progressMap[i.id].answers || {}).length > 0);
-      }
+      const recentCandidates = currentItems.filter(i => {
+        const p = progressMap[i.id];
+        return i.id === recentId || (p && (p.lastAccessedAt || getProgAnsweredCount(p) > 0));
+      });
+      recentCandidates.sort((a, b) => {
+        const pa = progressMap[a.id] || {};
+        const pb = progressMap[b.id] || {};
+        const ta = typeof pa.lastAccessedAt === 'number' ? pa.lastAccessedAt : (a.id === recentId ? 1 : 0);
+        const tb = typeof pb.lastAccessedAt === 'number' ? pb.lastAccessedAt : (b.id === recentId ? 1 : 0);
+        return tb - ta;
+      });
+      const recentItem = recentCandidates[0] || null;
 
       if (recentItem) {
         const prog = progressMap[recentItem.id];
-        const answered = prog ? Object.keys(prog.answers || {}).length : 0;
+        const answered = getProgAnsweredCount(prog);
         const total = recentItem.questionCount || (prog && prog.totalCount) || 0;
         const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : 0;
+        const recentStatus = getItemStatus(recentItem);
+        const needsGrading = !isExamActive(recentItem.id) && hasUngradedEssays(prog);
 
         recentCard.classList.toggle('doctors-recent', isDoctors);
-        document.getElementById('recent-quiz-tag').textContent = isDoctors
-          ? "Continue • Doctors' Bank"
-          : 'Continue Studying';
-        document.getElementById('recent-quiz-title').textContent = recentItem.title;
+        if (recentStatus === 'COMPLETED') {
+          document.getElementById('recent-quiz-tag').textContent = isDoctors
+            ? "Completed • Doctors' Bank"
+            : 'Completed • View Results';
+        } else if (needsGrading) {
+          document.getElementById('recent-quiz-tag').textContent = isDoctors
+            ? "Needs Grading • Doctors' Bank"
+            : 'Needs Grading';
+        } else {
+          document.getElementById('recent-quiz-tag').textContent = isDoctors
+            ? "Continue • Doctors' Bank"
+            : 'Continue Studying';
+        }
+        document.getElementById('recent-quiz-title').innerHTML = formatMedicalHtml(recentItem.title);
         document.getElementById('recent-quiz-meta').textContent = `${recentItem.subject} • ${answered}${total ? '/' + total : ''} solved`;
         document.getElementById('recent-quiz-pct').textContent = pct + '%';
         document.getElementById('recent-quiz-ring').style.strokeDashoffset = 138.23 - (138.23 * pct / 100);
         recentCard.onclick = () => {
           openSubjectName = null;
-          openCatalogItem(recentItem.id, recentItem.isLocal, answered > 0 ? null : 'study');
+          if (recentStatus === 'COMPLETED') {
+            openCatalogItem(recentItem.id, recentItem.isLocal, null, 'results');
+          } else if (needsGrading && total > 0 && answered >= total) {
+            openCatalogItem(recentItem.id, recentItem.isLocal, null, 'ungraded_essay');
+          } else {
+            openCatalogItem(recentItem.id, recentItem.isLocal, answered > 0 ? null : 'study');
+          }
         };
         recentCard.classList.remove('hidden');
       } else {
@@ -2037,16 +2245,19 @@
 
     function createLectureCard(item, showSubjectTag, showBankTag) {
       const prog = progressMap[item.id];
-      const answered = prog ? Object.keys(prog.answers || {}).length : 0;
+      const answered = getProgAnsweredCount(prog);
       const total = item.questionCount || (prog && prog.totalCount) || 0;
       const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : 0;
       const status = getItemStatus(item);
       const isDoctors = item.bank === 'doctors';
+      const examRunning = isExamActive(item.id);
+      const needsGrading = !examRunning && hasUngradedEssays(prog);
 
       let chipHtml = '<span class="status-chip status-new">Not Started</span>';
       if (status === 'COMPLETED') chipHtml = '<span class="status-chip status-done">Completed</span>';
       else if (status === 'IN_PROGRESS') {
-        chipHtml = `<span class="status-chip status-progress">${isExamActive(item.id) ? 'Exam Active' : 'In Progress'}</span>`;
+        const chipLabel = examRunning ? 'Exam Active' : (needsGrading ? 'Needs Grading' : 'In Progress');
+        chipHtml = `<span class="status-chip status-progress">${chipLabel}</span>`;
       }
 
       const tagsHtml = (showSubjectTag || (showBankTag && isDoctors))
@@ -2062,7 +2273,7 @@
         <div class="lecture-top">
           <div style="min-width:0;">
             ${tagsHtml}
-            <h3 class="lecture-title">${escapeHtml(item.title)}</h3>
+            <h3 class="lecture-title">${formatMedicalHtml(item.title)}</h3>
           </div>
           ${chipHtml}
         </div>
@@ -2082,8 +2293,16 @@
       if (answered > 0) {
         const resumeBtn = document.createElement('button');
         resumeBtn.className = primaryBtnClass;
-        resumeBtn.textContent = status === 'COMPLETED' ? 'Review / Results' : 'Resume';
-        resumeBtn.onclick = () => openCatalogItem(item.id, item.isLocal, null);
+        if (status === 'COMPLETED') {
+          resumeBtn.textContent = 'Review / Results';
+          resumeBtn.onclick = () => openCatalogItem(item.id, item.isLocal, null, 'results');
+        } else if (needsGrading && total > 0 && answered >= total) {
+          resumeBtn.textContent = 'Grade Written Answers';
+          resumeBtn.onclick = () => openCatalogItem(item.id, item.isLocal, null, 'ungraded_essay');
+        } else {
+          resumeBtn.textContent = 'Resume';
+          resumeBtn.onclick = () => openCatalogItem(item.id, item.isLocal, null);
+        }
         actions.appendChild(resumeBtn);
       } else {
         const studyBtn = document.createElement('button');
@@ -2217,7 +2436,7 @@
                 <span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>
                 ${isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
               </div>
-              <h3 class="lecture-title">${escapeHtml(item.title)}</h3>
+              <h3 class="lecture-title">${formatMedicalHtml(item.title)}</h3>
             </div>
             <span class="status-chip status-progress">${count} saved</span>
           </div>
@@ -2243,18 +2462,25 @@
         let quizData = null;
         if (isLocal) {
           quizData = importedQuizzes.find(q => q.id === id);
+          if (quizData && Array.isArray(quizData.questions)) {
+            ensureQuestionKeys(quizData.questions);
+          }
         } else {
           const meta = remoteCatalog.find(q => (q.id || q.file) === id);
           if (!meta) return;
           const res = await fetch(`quizzes/${meta.file}?v=${Math.floor(Date.now() / 60000)}`);
           if (!res.ok) throw new Error('Failed to load quiz file.');
           const raw = await res.json();
+          const sanitized = sanitizeQuestionsDetailed(raw.questions);
+          if (sanitized.skippedCount > 0) {
+            console.warn(`[MedVault] Skipped ${sanitized.skippedCount} malformed question(s) in ${meta.file}:`, sanitized.warnings);
+          }
           quizData = {
             id: meta.id || meta.file,
             title: raw.title || meta.title,
             subject: raw.subject || meta.subject || 'General',
             bank: normalizeBank(meta.bank || raw.bank),
-            questions: sanitizeQuestions(raw.questions)
+            questions: sanitized.questions
           };
         }
 
@@ -2267,24 +2493,48 @@
         filterIndices = null;
         filterLabel = '';
         localStorage.setItem(RECENT_KEY, activeQuiz.id);
+        applyQuizBankTheme(activeQuiz.bank === 'doctors');
 
         const prog = getProgress(activeQuiz.id);
-        if (startMode && Object.keys(prog.answers).length === 0) {
+        migrateQuizProgress(activeQuiz, prog);
+        prog.lastAccessedAt = Date.now();
+
+        if (startMode && getProgAnsweredCount(prog) === 0 && Object.keys(prog.answers).length === 0) {
           prog.mode = startMode;
           prog.submitted = startMode !== 'exam';
         }
         syncQuizStats(activeQuiz);
         saveProgress();
 
+        if (initialReviewMode === 'results') {
+          showResults();
+          return;
+        }
+
         if (initialReviewMode === 'bookmarked') {
           const bmIndices = activeQuiz.questions
-            .map((_, i) => (prog.bookmarks[i] ? i : -1))
+            .map((q, i) => (prog.bookmarks[q.key] ? i : -1))
             .filter(i => i !== -1);
           if (bmIndices.length > 0) {
             filterIndices = bmIndices;
             filterLabel = `Saved Questions (${bmIndices.length})`;
             prog.lastIndex = 0;
           }
+        } else if (initialReviewMode === 'ungraded_essay') {
+          const ungradedIndices = activeQuiz.questions
+            .map((q, i) => (q.type === 'essay' && prog.answers[q.key] === 'written' ? i : -1))
+            .filter(i => i !== -1);
+          if (ungradedIndices.length > 0) {
+            filterIndices = ungradedIndices;
+            filterLabel = `Self-Grading Written Answers (${ungradedIndices.length})`;
+            ungradedIndices.forEach(i => {
+              essayRevealed[activeQuiz.id + '_' + activeQuiz.questions[i].key] = true;
+            });
+            prog.lastIndex = 0;
+          }
+        } else if (prog.lastQuestionKey) {
+          const foundPos = activeQuiz.questions.findIndex(q => q.key === prog.lastQuestionKey);
+          if (foundPos !== -1) prog.lastIndex = foundPos;
         }
 
         showScreen('quiz');
@@ -2295,35 +2545,95 @@
       }
     }
 
-    function sanitizeQuestions(rawQuestions) {
-      if (!Array.isArray(rawQuestions)) return [];
-      return rawQuestions
-        .filter(q => q && typeof q.question === 'string' && (
-          (Array.isArray(q.options) && q.options.length >= 2 && q.type !== 'essay') ||
-          q.type === 'essay' || typeof q.modelAnswer === 'string' || typeof q.answer === 'string'
-        ))
-        .map(q => {
-          const isEssay = q.type === 'essay' || !Array.isArray(q.options) || q.options.length < 2;
-          if (isEssay) {
-            return {
-              type: 'essay',
-              topic: String(q.topic || 'General').trim(),
-              question: q.question.trim(),
-              modelAnswer: String(q.modelAnswer || q.answer || q.explanation || 'No model answer provided.').trim()
-            };
+    function sanitizeQuestionsDetailed(rawQuestions) {
+      if (!Array.isArray(rawQuestions)) {
+        return { questions: [], skippedCount: 0, warnings: ['Questions field is not an array.'] };
+      }
+
+      const questions = [];
+      const warnings = [];
+      let skippedCount = 0;
+
+      rawQuestions.forEach((q, rawPos) => {
+        const label = `Q#${rawPos + 1}`;
+        if (!q || typeof q.question !== 'string' || !q.question.trim()) {
+          skippedCount++;
+          warnings.push(`${label}: missing question text`);
+          return;
+        }
+
+        const isExplicitEssay = q.type === 'essay';
+        const hasOptions = Array.isArray(q.options) && q.options.length > 0;
+        const isEssay = isExplicitEssay || (!hasOptions && (typeof q.modelAnswer === 'string' || typeof q.answer === 'string'));
+
+        if (isEssay) {
+          const modelAns = String(q.modelAnswer || q.answer || q.explanation || '').trim();
+          if (!modelAns) {
+            skippedCount++;
+            warnings.push(`${label}: essay question is missing a model answer`);
+            return;
           }
-          const cleanOptions = q.options.map(o => String(o).trim()).filter(Boolean);
-          let idx = parseInt(q.correctIndex, 10);
-          if (isNaN(idx) || idx < 0 || idx >= cleanOptions.length) idx = 0;
-          return {
-            type: 'mcq',
+          questions.push({
+            id: q.id !== undefined && q.id !== null && String(q.id).trim() ? String(q.id).trim() : undefined,
+            type: 'essay',
             topic: String(q.topic || 'General').trim(),
             question: q.question.trim(),
-            options: cleanOptions,
-            correctIndex: idx,
-            explanation: String(q.explanation || 'No explanation provided.').trim()
-          };
+            modelAnswer: modelAns
+          });
+          return;
+        }
+
+        if (!Array.isArray(q.options) || q.options.length < 2) {
+          skippedCount++;
+          warnings.push(`${label}: MCQ must have at least 2 options`);
+          return;
+        }
+
+        const rawIdx = typeof q.correctIndex === 'number'
+          ? q.correctIndex
+          : (typeof q.correctIndex === 'string' && /^\d+$/.test(q.correctIndex.trim())
+            ? parseInt(q.correctIndex.trim(), 10)
+            : NaN);
+
+        if (!Number.isInteger(rawIdx) || rawIdx < 0 || rawIdx >= q.options.length) {
+          skippedCount++;
+          warnings.push(`${label}: invalid correctIndex (${q.correctIndex})`);
+          return;
+        }
+
+        const mappedOptions = [];
+        let adjustedCorrectIdx = -1;
+        q.options.forEach((o, oi) => {
+          const trimmed = String(o ?? '').trim();
+          if (trimmed) {
+            if (oi === rawIdx) adjustedCorrectIdx = mappedOptions.length;
+            mappedOptions.push(trimmed);
+          }
         });
+
+        if (mappedOptions.length < 2 || adjustedCorrectIdx === -1) {
+          skippedCount++;
+          warnings.push(`${label}: answer choice is empty or fewer than 2 valid options`);
+          return;
+        }
+
+        questions.push({
+          id: q.id !== undefined && q.id !== null && String(q.id).trim() ? String(q.id).trim() : undefined,
+          type: 'mcq',
+          topic: String(q.topic || 'General').trim(),
+          question: q.question.trim(),
+          options: mappedOptions,
+          correctIndex: adjustedCorrectIdx,
+          explanation: String(q.explanation || 'No explanation provided.').trim()
+        });
+      });
+
+      ensureQuestionKeys(questions);
+      return { questions, skippedCount, warnings };
+    }
+
+    function sanitizeQuestions(rawQuestions) {
+      return sanitizeQuestionsDetailed(rawQuestions).questions;
     }
 
     /* ================= QUIZ LOGIC & RENDER ================= */
@@ -2351,7 +2661,7 @@
       topics.forEach(topic => {
         const btn = document.createElement('button');
         btn.className = 'pill' + (activeTopic === topic && !filterIndices ? ' active' : '');
-        btn.textContent = topic === 'ALL' ? `All (${activeQuiz.questions.length})` : topic;
+        btn.innerHTML = topic === 'ALL' ? `All (${activeQuiz.questions.length})` : formatMedicalHtml(topic);
         btn.onclick = () => {
           activeTopic = topic;
           filterIndices = null;
@@ -2377,12 +2687,12 @@
       if (!activeQuiz) return;
       const prog = getProgress(activeQuiz.id);
       const examRunning = isExamActive(activeQuiz.id);
-      const answeredCount = Object.keys(prog.answers).length;
+      const answeredCount = activeQuiz.questions.filter(q => prog.answers[q.key] !== undefined).length;
       if (examRunning) {
         document.getElementById('quiz-score-inline').textContent = `Answered: ${answeredCount}/${activeQuiz.questions.length}`;
       } else {
-        const correctCount = Object.entries(prog.answers).filter(
-          ([idx, ans]) => isAnswerCorrect(activeQuiz.questions[idx], ans)
+        const correctCount = activeQuiz.questions.filter(
+          q => isAnswerCorrect(q, prog.answers[q.key])
         ).length;
         document.getElementById('quiz-score-inline').textContent = `Score: ${correctCount}/${activeQuiz.questions.length}`;
       }
@@ -2390,7 +2700,9 @@
 
     function revealEssayAnswer(realIdx) {
       if (!activeQuiz) return;
-      essayRevealed[activeQuiz.id + '_' + realIdx] = true;
+      const q = activeQuiz.questions[realIdx];
+      if (!q) return;
+      essayRevealed[activeQuiz.id + '_' + q.key] = true;
       renderQuestion();
     }
 
@@ -2402,11 +2714,17 @@
       if (prog.lastIndex >= list.length || prog.lastIndex < 0) prog.lastIndex = 0;
       const realIdx = list[prog.lastIndex];
       const q = activeQuiz.questions[realIdx];
-      const userAns = prog.answers[realIdx];
+      const qKey = q.key;
+      const userAns = prog.answers[qKey];
       const examRunning = isExamActive(activeQuiz.id);
 
+      if (!filterIndices && activeTopic === 'ALL') {
+        prog.lastQuestionKey = qKey;
+      }
+
+      applyQuizBankTheme(activeQuiz.bank === 'doctors');
       document.getElementById('quiz-counter-top').textContent = `${prog.lastIndex + 1} / ${list.length}`;
-      document.getElementById('quiz-title-bar').textContent = activeQuiz.title;
+      document.getElementById('quiz-title-bar').innerHTML = formatMedicalHtml(activeQuiz.title);
       const modeText = examRunning ? 'Exam Mode' : 'Study Mode';
       document.getElementById('quiz-mode-pill').innerHTML = activeQuiz.bank === 'doctors'
         ? `${modeText} <span class="quiz-bank-pill">Dr. Bank</span>`
@@ -2424,15 +2742,15 @@
         banner.classList.add('hidden');
       }
 
-      document.getElementById('quiz-q-topic').textContent = q.topic || 'General';
+      document.getElementById('quiz-q-topic').innerHTML = formatMedicalHtml(q.topic || 'General');
       document.getElementById('quiz-essay-chip').classList.toggle('hidden', q.type !== 'essay');
 
       const bmBtn = document.getElementById('quiz-bookmark-btn');
-      const isBm = !!prog.bookmarks[realIdx];
+      const isBm = !!prog.bookmarks[qKey];
       bmBtn.classList.toggle('active', isBm);
       document.getElementById('quiz-bookmark-lbl').textContent = isBm ? 'Saved' : 'Save';
 
-      document.getElementById('quiz-question-text').textContent = q.question;
+      document.getElementById('quiz-question-text').innerHTML = formatMedicalHtml(q.question);
 
       const optionsBox = document.getElementById('quiz-options-box');
       const expBox = document.getElementById('quiz-explanation-box');
@@ -2446,12 +2764,15 @@
         const ta = document.createElement('textarea');
         ta.className = 'essay-input';
         ta.placeholder = 'Write your answer or key points here (optional — or recall mentally)...';
-        ta.value = prog.essayNotes[realIdx] || '';
+        ta.value = prog.essayNotes[qKey] || '';
         ta.oninput = () => {
-          prog.essayNotes[realIdx] = ta.value;
+          if (ta.value) prog.essayNotes[qKey] = ta.value;
+          else delete prog.essayNotes[qKey];
+          prog.lastAccessedAt = Date.now();
           if (examRunning) {
-            if (ta.value.trim()) prog.answers[realIdx] = 'written';
-            else delete prog.answers[realIdx];
+            if (ta.value.trim()) prog.answers[qKey] = 'written';
+            else delete prog.answers[qKey];
+            syncQuizStats(activeQuiz);
             updateQuizScoreInline();
             renderNavGrid();
           }
@@ -2470,15 +2791,17 @@
           markBtn.style.width = '100%';
           markBtn.textContent = userAns === 'written' ? '✓ Marked as Answered' : 'Mark as Answered';
           markBtn.onclick = () => {
-            if (prog.answers[realIdx] === 'written') delete prog.answers[realIdx];
-            else prog.answers[realIdx] = 'written';
+            if (prog.answers[qKey] === 'written') delete prog.answers[qKey];
+            else prog.answers[qKey] = 'written';
+            prog.lastAccessedAt = Date.now();
+            syncQuizStats(activeQuiz);
             saveProgress();
             renderQuestion();
           };
           optionsBox.appendChild(markBtn);
           expBox.classList.add('hidden');
         } else {
-          const revealKey = activeQuiz.id + '_' + realIdx;
+          const revealKey = activeQuiz.id + '_' + qKey;
           const isRevealed = !!essayRevealed[revealKey] || isAnswerGraded(q, userAns);
 
           if (!isRevealed) {
@@ -2490,7 +2813,7 @@
             expBox.classList.add('hidden');
           } else {
             expBox.classList.add('model-answer-style');
-            expBox.innerHTML = `<span class="explanation-label">Model Answer</span>${escapeHtml(q.modelAnswer)}`;
+            expBox.innerHTML = `<span class="explanation-label">Model Answer</span>${formatMedicalHtml(q.modelAnswer)}`;
             expBox.classList.remove('hidden');
 
             selfGradeBox.className = 'self-grade-wrap';
@@ -2531,50 +2854,79 @@
             btn.onclick = () => selectAnswer(realIdx, i);
           }
 
-          btn.innerHTML = `<span class="option-check">${checkContent}</span><span>${escapeHtml(opt)}</span>`;
+          btn.innerHTML = `<span class="option-check">${checkContent}</span><span>${formatMedicalHtml(opt)}</span>`;
           optionsBox.appendChild(btn);
         });
 
         if (!examRunning && userAns !== undefined) {
-          expBox.innerHTML = `<span class="explanation-label">Explanation</span>${escapeHtml(q.explanation)}`;
+          expBox.innerHTML = `<span class="explanation-label">Explanation</span>${formatMedicalHtml(q.explanation)}`;
           expBox.classList.remove('hidden');
         } else {
           expBox.classList.add('hidden');
         }
       }
 
+      const isFilteredExamEnd = examRunning && (activeTopic !== 'ALL' || !!filterIndices);
       document.getElementById('quiz-prev-btn').disabled = prog.lastIndex === 0;
       document.getElementById('quiz-next-btn').textContent = prog.lastIndex === list.length - 1
-        ? (examRunning ? 'Submit Exam' : 'View Results')
+        ? (isFilteredExamEnd ? 'All Questions' : (examRunning ? 'Submit Exam' : 'View Results'))
         : 'Next';
 
       renderNavGrid();
     }
 
     function selectAnswer(realIdx, optVal) {
+      if (!activeQuiz) return;
+      const q = activeQuiz.questions[realIdx];
+      if (!q) return;
       const prog = getProgress(activeQuiz.id);
-      prog.answers[realIdx] = optVal;
+      prog.answers[q.key] = optVal;
+      prog.lastAccessedAt = Date.now();
       syncQuizStats(activeQuiz);
       saveProgress();
       renderQuestion();
     }
 
     function toggleBookmark() {
+      if (!activeQuiz) return;
       const prog = getProgress(activeQuiz.id);
       const realIdx = getActiveList()[prog.lastIndex];
-      prog.bookmarks[realIdx] = !prog.bookmarks[realIdx];
+      const q = activeQuiz.questions[realIdx];
+      if (!q) return;
+      if (prog.bookmarks[q.key]) delete prog.bookmarks[q.key];
+      else prog.bookmarks[q.key] = true;
+      prog.lastAccessedAt = Date.now();
       saveProgress();
       renderQuestion();
     }
 
     function navigate(step) {
+      if (!activeQuiz) return;
       const list = getActiveList();
       const prog = getProgress(activeQuiz.id);
       if (prog.lastIndex + step >= list.length) {
+        if (isExamActive(activeQuiz.id) && (activeTopic !== 'ALL' || !!filterIndices)) {
+          activeTopic = 'ALL';
+          filterIndices = null;
+          filterLabel = '';
+          const firstUnanswered = activeQuiz.questions.findIndex(q => prog.answers[q.key] === undefined);
+          prog.lastIndex = firstUnanswered !== -1 ? firstUnanswered : 0;
+          prog.lastQuestionKey = activeQuiz.questions[prog.lastIndex].key;
+          prog.lastAccessedAt = Date.now();
+          saveProgress();
+          renderTopicPills();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         finishOrResults();
         return;
       }
       prog.lastIndex = Math.max(0, prog.lastIndex + step);
+      if (!filterIndices && activeTopic === 'ALL' && activeQuiz.questions[list[prog.lastIndex]]) {
+        prog.lastQuestionKey = activeQuiz.questions[list[prog.lastIndex]].key;
+      }
+      prog.lastAccessedAt = Date.now();
       saveProgress();
       renderQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2595,7 +2947,7 @@
 
       list.forEach((realIdx, pos) => {
         const q = activeQuiz.questions[realIdx];
-        const ans = prog.answers[realIdx];
+        const ans = prog.answers[q.key];
         const dot = document.createElement('button');
         dot.className = 'nav-dot';
         dot.textContent = pos + 1;
@@ -2607,9 +2959,13 @@
             dot.classList.add(isAnswerCorrect(q, ans) ? 'is-correct' : 'is-wrong');
           }
         }
-        if (prog.bookmarks[realIdx]) dot.classList.add('is-bookmarked');
+        if (prog.bookmarks[q.key]) dot.classList.add('is-bookmarked');
         dot.onclick = () => {
           prog.lastIndex = pos;
+          if (!filterIndices && activeTopic === 'ALL') {
+            prog.lastQuestionKey = q.key;
+          }
+          prog.lastAccessedAt = Date.now();
           saveProgress();
           toggleMapModal(false);
           renderQuestion();
@@ -2622,12 +2978,14 @@
     function finishOrResults() {
       const prog = getProgress(activeQuiz.id);
       if (isExamActive(activeQuiz.id)) {
-        const unanswered = activeQuiz.questions.length - Object.keys(prog.answers).length;
+        const answeredCount = activeQuiz.questions.filter(q => prog.answers[q.key] !== undefined).length;
+        const unanswered = activeQuiz.questions.length - answeredCount;
         const msg = unanswered > 0
           ? `You have ${unanswered} unanswered question(s). Submit exam and view results now?`
           : 'Submit exam and view your score and explanations?';
         if (!confirm(msg)) return;
         prog.submitted = true;
+        prog.lastAccessedAt = Date.now();
         syncQuizStats(activeQuiz);
         saveProgress();
       }
@@ -2635,16 +2993,17 @@
     }
 
     function showResults() {
+      applyQuizBankTheme(activeQuiz.bank === 'doctors');
       const prog = getProgress(activeQuiz.id);
       const total = activeQuiz.questions.length;
       let correct = 0, wrong = 0, unanswered = 0, ungradedEssays = 0;
       const topicStats = {};
 
-      activeQuiz.questions.forEach((q, i) => {
+      activeQuiz.questions.forEach((q) => {
         const t = q.topic || 'General';
         if (!topicStats[t]) topicStats[t] = { total: 0, correct: 0 };
         topicStats[t].total++;
-        const ans = prog.answers[i];
+        const ans = prog.answers[q.key];
         if (q.type === 'essay' && ans === 'written') {
           ungradedEssays++;
           unanswered++;
@@ -2659,7 +3018,7 @@
       });
 
       const pct = total ? Math.round((correct / total) * 100) : 0;
-      document.getElementById('res-title').textContent = activeQuiz.title;
+      document.getElementById('res-title').innerHTML = formatMedicalHtml(activeQuiz.title);
       document.getElementById('res-pct').textContent = pct + '%';
       document.getElementById('res-ring').style.strokeDashoffset = 276.46 - (276.46 * pct / 100);
       document.getElementById('res-correct').textContent = correct;
@@ -2688,7 +3047,7 @@
         row.className = 'topic-row';
         row.innerHTML = `
           <div class="topic-row-head">
-            <span>${escapeHtml(item.name)}</span>
+            <span>${formatMedicalHtml(item.name)}</span>
             <span>${item.correct}/${item.total} (${item.pct}%)</span>
           </div>
           <div class="topic-bar">
@@ -2705,11 +3064,11 @@
       const prog = getProgress(activeQuiz.id);
       const indices = [];
       activeQuiz.questions.forEach((q, i) => {
-        const ans = prog.answers[i];
+        const ans = prog.answers[q.key];
         if (mode === 'all') indices.push(i);
         else if (mode === 'wrong' && isAnswerGraded(q, ans) && !isAnswerCorrect(q, ans)) indices.push(i);
-        else if (mode === 'bookmarked' && prog.bookmarks[i]) indices.push(i);
-        else if (mode === 'ungraded_essay' && q.type === 'essay' && !isAnswerGraded(q, ans)) indices.push(i);
+        else if (mode === 'bookmarked' && prog.bookmarks[q.key]) indices.push(i);
+        else if (mode === 'ungraded_essay' && q.type === 'essay' && ans === 'written') indices.push(i);
       });
       if (indices.length === 0) return alert('No questions found in this category.');
 
@@ -2719,13 +3078,14 @@
       } else if (mode === 'ungraded_essay') {
         filterIndices = indices;
         filterLabel = `Self-Grading Written Answers (${indices.length})`;
-        indices.forEach(i => { essayRevealed[activeQuiz.id + '_' + i] = true; });
+        indices.forEach(i => { essayRevealed[activeQuiz.id + '_' + activeQuiz.questions[i].key] = true; });
       } else {
         filterIndices = indices;
         filterLabel = mode === 'wrong' ? `Reviewing Mistakes (${indices.length})` : `Saved Questions (${indices.length})`;
       }
       activeTopic = 'ALL';
       prog.lastIndex = 0;
+      prog.lastAccessedAt = Date.now();
       saveProgress();
       showScreen('quiz');
       renderTopicPills();
@@ -2736,18 +3096,21 @@
       const prog = getProgress(activeQuiz.id);
       const wrongIndices = [];
       activeQuiz.questions.forEach((q, i) => {
-        if (isAnswerGraded(q, prog.answers[i]) && !isAnswerCorrect(q, prog.answers[i])) wrongIndices.push(i);
+        const ans = prog.answers[q.key];
+        if (isAnswerGraded(q, ans) && !isAnswerCorrect(q, ans)) wrongIndices.push(i);
       });
       if (wrongIndices.length === 0) return;
 
       wrongIndices.forEach(i => {
-        delete prog.answers[i];
-        delete prog.essayNotes[i];
-        delete essayRevealed[activeQuiz.id + '_' + i];
+        const qKey = activeQuiz.questions[i].key;
+        delete prog.answers[qKey];
+        delete prog.essayNotes[qKey];
+        delete essayRevealed[activeQuiz.id + '_' + qKey];
       });
       prog.mode = 'study';
       prog.submitted = true;
       prog.lastIndex = 0;
+      prog.lastAccessedAt = Date.now();
       syncQuizStats(activeQuiz);
       saveProgress();
 
@@ -2761,7 +3124,7 @@
 
     function retakeQuiz(mode) {
       if (!confirm('Reset your answers for this quiz and start over?')) return;
-      activeQuiz.questions.forEach((_, i) => delete essayRevealed[activeQuiz.id + '_' + i]);
+      activeQuiz.questions.forEach(q => delete essayRevealed[activeQuiz.id + '_' + q.key]);
       progressMap[activeQuiz.id] = {
         answers: {},
         bookmarks: getProgress(activeQuiz.id).bookmarks || {},
@@ -2769,9 +3132,14 @@
         mode: mode,
         submitted: mode !== 'exam',
         lastIndex: 0,
+        lastQuestionKey: null,
+        lastAccessedAt: Date.now(),
+        keyFormat: 'v2',
         totalCount: activeQuiz.questions.length,
+        answeredCount: 0,
         gradedCount: 0,
-        correctCount: 0
+        correctCount: 0,
+        ungradedEssayCount: 0
       };
       filterIndices = null;
       filterLabel = '';
@@ -2790,8 +3158,12 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          const validQuestions = sanitizeQuestions(parsed.questions);
-          if (validQuestions.length === 0) throw new Error('File contains no valid questions.');
+          const sanitized = sanitizeQuestionsDetailed(parsed.questions);
+          const validQuestions = sanitized.questions;
+          if (validQuestions.length === 0) {
+            const detail = sanitized.warnings.length > 0 ? ` (${sanitized.warnings[0]})` : '';
+            throw new Error(`File contains no valid questions${detail}.`);
+          }
           const imported = {
             id: 'local_' + Date.now(),
             title: String(parsed.title || file.name.replace(/\.json$/i, '')),
@@ -2802,6 +3174,9 @@
           };
           importedQuizzes.unshift(imported);
           saveImported();
+          if (sanitized.skippedCount > 0) {
+            alert(`Imported ${validQuestions.length} question(s). Skipped ${sanitized.skippedCount} invalid question(s) (missing text or invalid answer key).`);
+          }
           openSubjectName = null;
           openCatalogItem(imported.id, true, 'study');
         } catch (err) {
@@ -2836,21 +3211,36 @@
 
     /* ================= KEYBOARD SHORTCUTS ================= */
     document.addEventListener('keydown', (e) => {
+      const mapModal = document.getElementById('quiz-map-modal');
+      if (mapModal && !mapModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          toggleMapModal(false);
+        }
+        return;
+      }
+
       if (!activeQuiz || document.getElementById('quiz-view').classList.contains('hidden')) return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const list = getActiveList();
       if (list.length === 0) return;
       const prog = getProgress(activeQuiz.id);
       const realIdx = list[prog.lastIndex || 0];
       const q = activeQuiz.questions[realIdx];
+      if (!q) return;
 
-      if (q.type !== 'essay' && ['1', '2', '3', '4'].includes(e.key)) {
+      if (q.type !== 'essay' && ['1', '2', '3', '4', '5'].includes(e.key)) {
         const optIdx = parseInt(e.key, 10) - 1;
-        if (optIdx < q.options.length && (isExamActive(activeQuiz.id) || prog.answers[realIdx] === undefined)) {
+        if (optIdx < q.options.length && (isExamActive(activeQuiz.id) || prog.answers[q.key] === undefined)) {
           selectAnswer(realIdx, optIdx);
         }
-      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        navigate(1);
+      } else if (e.key === 'Enter') {
+        if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
         e.preventDefault();
         navigate(1);
       } else if (e.key === 'ArrowLeft') {
@@ -2865,6 +3255,38 @@
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function formatMedicalHtml(str) {
+      let html = escapeHtml(str);
+      // Chemical reaction arrows flanked by spaces
+      html = html.replace(/ &lt;-&gt; /g, ' ↔ ');
+      html = html.replace(/ -&gt; /g, ' → ');
+      // Multi-atom chemical & physiological formulas
+      html = html.replace(/\bH2CO3\b/g, 'H<sub>2</sub>CO<sub>3</sub>');
+      html = html.replace(/\bNaHCO3\b/g, 'NaHCO<sub>3</sub>');
+      html = html.replace(/\bKHCO3\b/g, 'KHCO<sub>3</sub>');
+      html = html.replace(/\bHCO3-(?![A-Za-z0-9])/g, 'HCO<sub>3</sub><sup>−</sup>');
+      html = html.replace(/\bHCO3\b/g, 'HCO<sub>3</sub>');
+      html = html.replace(/\bcmH2O\b/g, 'cmH<sub>2</sub>O');
+      html = html.replace(/\bH2O\b/g, 'H<sub>2</sub>O');
+      html = html.replace(/\bHbO2\b/g, 'HbO<sub>2</sub>');
+      html = html.replace(/\b(P?N)2O\b/g, '$1<sub>2</sub>O');
+      html = html.replace(/\bNH4\+(?![A-Za-z0-9])/g, 'NH<sub>4</sub><sup>+</sup>');
+      html = html.replace(/\bNH3\b/g, 'NH<sub>3</sub>');
+      // Respiratory gases & partial pressures (keeps hyphenated O2-Hb, PO2-PCO2 intact)
+      html = html.replace(/\b(Pa|PA|Pv|Et|P)?CO2\b/g, '$1CO<sub>2</sub>');
+      html = html.replace(/\b(Pa|PA|Pv|DL|Sa|Sp|Sv|Fi|FI|P|S)?O2\b/g, '$1O<sub>2</sub>');
+      // Physiological indices
+      html = html.replace(/\bP50\b/g, 'P<sub>50</sub>');
+      html = html.replace(/\bFEV1\b/g, 'FEV<sub>1</sub>');
+      // Common physiological ions (negative lookahead avoids hyphenated prefixes like Hb-bound)
+      html = html.replace(/\b(Ca|Mg|Fe)(2|3)\+(?![A-Za-z0-9])/g, '$1<sup>$2+</sup>');
+      html = html.replace(/\b(H|Na|K)\+(?![A-Za-z0-9])/g, '$1<sup>+</sup>');
+      html = html.replace(/\b(Cl|OH|Hb)-(?![A-Za-z0-9])/g, '$1<sup>−</sup>');
+      // Squared/cubed metric units preceded by a number (e.g. 70 m2 -> 70 m²)
+      html = html.replace(/(\d\s*)(c?m|mm)([23])\b/g, '$1$2<sup>$3</sup>');
+      return html;
     }
   </script>
 </body>
