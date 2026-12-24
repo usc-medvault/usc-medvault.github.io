@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>USC MedVault</title>
+  <meta name="description" content="Medical lecture quizzes and Doctors' Banks for USC students" />
+  <meta name="theme-color" content="#6c4ce6" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MedVault" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1381,6 +1389,232 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius-md);
     }
+
+    /* ================= BATCH 2: MISTAKES, HISTORY, IMAGES, PWA, TOAST ================= */
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      margin-bottom: 12px;
+    }
+
+    .mistakes-quick-card {
+      background: var(--surface);
+      border: 1.5px solid var(--wrong-bg);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+    .mistakes-quick-card:hover { border-color: var(--wrong); }
+    .mistakes-quick-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mistakes-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mistakes-title { font-size: 0.93rem; font-weight: 800; color: var(--text); }
+    .mistakes-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+    .mistakes-pill-btn {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .saved-action-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .source-quiz-chip {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .best-score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .history-delta {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .history-delta.up { background: var(--correct-bg); color: var(--correct); }
+    .history-delta.down { background: var(--wrong-bg); color: var(--wrong); }
+    .history-delta.same { background: var(--border); color: var(--text-secondary); }
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+    .history-row:first-of-type { border-top: none; padding-top: 2px; }
+    .history-row-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .history-num { font-weight: 800; color: var(--text); }
+    .history-mode-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+    .history-date { font-size: 0.75rem; color: var(--text-secondary); }
+    .history-score { font-weight: 800; white-space: nowrap; }
+
+    /* Optional Question / Explanation Diagram Images & Lightbox */
+    .q-image-wrap {
+      margin: 0 0 16px;
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      cursor: zoom-in;
+    }
+    .explanation-box .q-image-wrap {
+      margin: 12px 0 0;
+      background: var(--surface);
+    }
+    .q-image {
+      display: block;
+      max-width: 100%;
+      max-height: 270px;
+      width: auto;
+      margin: 0 auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .q-image-caption {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 7px;
+      font-weight: 600;
+    }
+    .q-image-error {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding: 14px 8px;
+    }
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 9, 20, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+    }
+    .lightbox-caption {
+      color: #f4f4fb;
+      font-size: 0.84rem;
+      margin-top: 12px;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #191825;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 90;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      animation: fadeSlide 0.2s ease;
+    }
+    body.dark .toast-banner {
+      background: #f4f4fb;
+      color: #191825;
+    }
   </style>
 </head>
 <body>
@@ -1401,6 +1635,8 @@
             <div class="avatar-badge" id="avatar-initial" title="Edit Profile" onclick="switchTab('settings')">D</div>
           </div>
         </div>
+
+        <div id="offline-pill" class="offline-pill hidden">Offline Mode • Using cached quizzes</div>
 
         <div class="stats-banner">
           <div class="stat-item">
@@ -1468,6 +1704,19 @@
           </div>
         </div>
 
+        <div id="mistakes-quick-card" class="mistakes-quick-card hidden" onclick="openGlobalMistakes('retest')">
+          <div class="mistakes-quick-left">
+            <div class="mistakes-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="mistakes-title">Global Mistakes Bank</div>
+              <div class="mistakes-sub" id="mistakes-quick-sub">0 mistakes to retest</div>
+            </div>
+          </div>
+          <span class="mistakes-pill-btn">Practice</span>
+        </div>
+
         <div class="section-head">
           <h2 class="section-title" id="home-section-title">Lecture Subjects</h2>
           <button class="text-link-btn" onclick="seeAllActiveBank()">See all</button>
@@ -1498,14 +1747,15 @@
         <div id="discover-list" class="content-pad"></div>
       </section>
 
-      <!-- TAB 3: SAVED (BOOKMARKS) -->
+      <!-- TAB 3: SAVED & MISTAKES -->
       <section id="tab-saved" class="hidden">
         <div class="purple-top-header">
           <div class="purple-header-row">
-            <h2 class="purple-header-title">Saved Questions</h2>
+            <h2 class="purple-header-title">Saved &amp; Mistakes</h2>
           </div>
-          <div class="purple-header-sub">Quickly review questions you bookmarked for revision</div>
+          <div class="purple-header-sub">Review bookmarked questions and retest mistakes across all quizzes</div>
         </div>
+        <div id="saved-subtabs" class="pills-row"></div>
         <div id="saved-list" class="content-pad"></div>
       </section>
 
@@ -1551,10 +1801,30 @@
           </div>
 
           <div class="settings-card">
+            <div style="font-weight:700; margin-bottom:4px;">Backup &amp; Restore Progress</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Save your answers, bookmarks, notes, and attempt history as a file to transfer or restore later</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="exportProgressBackup()">Export Backup</button>
+              <button class="btn-soft" onclick="document.getElementById('restore-backup-input').click()">Restore Backup</button>
+            </div>
+            <input type="file" id="restore-backup-input" class="hidden" accept=".json" onchange="importProgressBackup(event)" />
+          </div>
+
+          <div class="settings-card" id="pwa-settings-card">
+            <div class="settings-row">
+              <div>
+                <div style="font-weight:700;">Offline Study Mode</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary);" id="pwa-status-text">Quizzes are cached automatically for offline study</div>
+              </div>
+              <button class="btn-soft hidden" id="pwa-install-btn" style="flex:0 0 auto; min-width:auto;" onclick="promptInstallApp()">Install App</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
             <div class="settings-row">
               <div>
                 <div style="font-weight:700; color:var(--wrong);">Reset All Progress</div>
-                <div style="font-size:0.8rem; color:var(--text-secondary);">Clears all saved answers and bookmarks on this device</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary);">Clears all saved answers, bookmarks, and history on this device</div>
               </div>
               <button class="btn-danger-outline" onclick="resetAllProgress()">Reset</button>
             </div>
@@ -1613,6 +1883,8 @@
 
           <div id="quiz-topic-pills" class="quiz-topic-pills"></div>
 
+          <div id="quiz-source-chip" class="source-quiz-chip hidden"></div>
+
           <div class="question-meta-row">
             <div class="meta-chips-left">
               <span class="topic-chip" id="quiz-q-topic">General</span>
@@ -1625,6 +1897,7 @@
           </div>
 
           <div class="question-text" id="quiz-question-text"></div>
+          <div id="quiz-image-wrap" class="hidden"></div>
           <div id="quiz-options-box"></div>
           <div id="quiz-explanation-box" class="explanation-box hidden"></div>
           <div id="quiz-selfgrade-box" class="hidden"></div>
@@ -1651,6 +1924,16 @@
       </div>
     </div>
 
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="image-lightbox-modal" class="lightbox-overlay hidden" onclick="if(event.target===this) closeImageLightbox()">
+      <button class="lightbox-close" title="Close" onclick="closeImageLightbox()">✕</button>
+      <img id="lightbox-img" class="lightbox-img" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption hidden"></div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
     <!-- ==================== RESULTS VIEW ==================== -->
     <section id="result-view" class="hidden" style="padding-bottom:32px;">
       <div class="result-hero">
@@ -1659,7 +1942,9 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
           <span style="font-weight:800; font-size:1.05rem;">Quiz Summary</span>
-          <div style="width:38px;"></div>
+          <button class="back-btn-light" id="res-share-btn" title="Copy Quiz Link" onclick="copyQuizLink()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
         </div>
 
         <div class="result-ring-wrap">
@@ -1688,16 +1973,17 @@
       </div>
 
       <div class="topic-card" id="res-topics"></div>
+      <div class="topic-card hidden" id="res-history"></div>
 
       <div class="content-pad" style="display:flex; flex-direction:column; gap:10px;">
         <button class="btn-gold hidden" id="res-grade-essays-btn" onclick="startReview('ungraded_essay')">Grade Written Answers</button>
         <button class="btn-primary" id="res-retest-btn" onclick="retestWrong()">Retest Mistakes</button>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn-soft" onclick="startReview('wrong')">Review Mistakes</button>
-          <button class="btn-soft" onclick="startReview('bookmarked')">Bookmarked</button>
+          <button class="btn-soft" id="res-review-wrong-btn" onclick="startReview('wrong')">Review Mistakes</button>
+          <button class="btn-soft" id="res-review-bm-btn" onclick="startReview('bookmarked')">Bookmarked</button>
         </div>
         <button class="btn-outline" onclick="startReview('all')">Review All Questions</button>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
+        <div id="res-restart-row" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
           <button class="btn-outline" onclick="retakeQuiz('study')">Restart (Study)</button>
           <button class="btn-outline" onclick="retakeQuiz('exam')">Restart (Exam)</button>
         </div>
@@ -1730,13 +2016,17 @@
     const IMPORTED_KEY = 'student_imported_quizzes_v1';
     const NAME_KEY = 'student_quiz_name_v1';
     const RECENT_KEY = 'student_quiz_recent_v1';
+    const CATALOG_CACHE_KEY = 'student_quiz_catalog_cache_v1';
 
     let remoteCatalog = [];
     let importedQuizzes = [];
     let progressMap = {};
+    let quizDataCache = {};
     let essayRevealed = {};
     let activeQuiz = null;
+    let virtualSession = null; // { kind, answers, lastIndex }
     let activeTab = 'home';
+    let savedSubtab = 'bookmarks'; // 'bookmarks' | 'mistakes'
     let activeHomeBank = 'lectures'; // 'lectures' | 'doctors'
     let openSubjectName = null;
     let openSubjectBank = 'lectures';
@@ -1746,6 +2036,9 @@
     let activeTopic = 'ALL';
     let filterIndices = null;
     let filterLabel = '';
+    let isHandlingHash = false;
+    let toastTimer = null;
+    let deferredInstallPrompt = null;
 
     const SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
     const MOON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
@@ -1757,6 +2050,8 @@
       }
       syncThemeUI();
       loadDisplayName();
+      syncOfflineUI();
+      registerServiceWorker();
 
       try {
         progressMap = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
@@ -1780,7 +2075,65 @@
       if (migratedLocal) saveProgress();
 
       await loadCatalog(false);
+      await applyRouteFromHash(true);
     };
+
+    window.addEventListener('online', syncOfflineUI);
+    window.addEventListener('offline', syncOfflineUI);
+    window.addEventListener('popstate', () => {
+      if (!isHandlingHash) applyRouteFromHash(false);
+    });
+    window.addEventListener('hashchange', () => {
+      if (!isHandlingHash) applyRouteFromHash(false);
+    });
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.add('hidden');
+      showToast('USC MedVault installed!');
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function syncOfflineUI() {
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const pill = document.getElementById('offline-pill');
+      if (pill) pill.classList.toggle('hidden', !offline);
+      const statusTxt = document.getElementById('pwa-status-text');
+      if (statusTxt) {
+        statusTxt.textContent = offline
+          ? 'Currently offline — studying from cached quizzes'
+          : 'Quizzes are cached automatically for offline study';
+      }
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    }
+
+    async function promptInstallApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch {}
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.add('hidden');
+    }
 
     function normalizeBank(val) {
       return String(val || '').toLowerCase() === 'doctors' ? 'doctors' : 'lectures';
@@ -1826,6 +2179,7 @@
       if (!prog.answers) prog.answers = {};
       if (!prog.bookmarks) prog.bookmarks = {};
       if (!prog.essayNotes) prog.essayNotes = {};
+      if (!Array.isArray(prog.history)) prog.history = [];
       if (prog.keyFormat === 'v2') return false;
 
       const validKeys = new Set(quiz.questions.map(q => q.key));
@@ -1887,6 +2241,21 @@
       return Object.keys(prog.answers || {}).length;
     }
 
+    function getProgWrongCount(prog) {
+      if (!prog) return 0;
+      if (prog.mode === 'exam' && !prog.submitted) return 0;
+      if (typeof prog.wrongCount === 'number') return prog.wrongCount;
+      if (typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number') {
+        return Math.max(0, prog.gradedCount - prog.correctCount);
+      }
+      return 0;
+    }
+
+    function getBestAttemptPct(prog) {
+      if (!prog || !Array.isArray(prog.history) || prog.history.length === 0) return null;
+      return prog.history.reduce((best, h) => Math.max(best, typeof h.pct === 'number' ? h.pct : 0), 0);
+    }
+
     function hasUngradedEssays(prog) {
       if (!prog) return false;
       if (typeof prog.ungradedEssayCount === 'number') return prog.ungradedEssayCount > 0;
@@ -1897,6 +2266,8 @@
       const isDark = document.body.classList.contains('dark');
       document.getElementById('theme-icon-btn').innerHTML = isDark ? SUN_SVG : MOON_SVG;
       document.getElementById('dark-mode-switch').checked = isDark;
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f1021' : '#6c4ce6');
     }
 
     function toggleTheme() {
@@ -1936,19 +2307,25 @@
           answers: {},
           bookmarks: {},
           essayNotes: {},
+          history: [],
           mode: 'study',
           submitted: true,
           lastIndex: 0,
+          currentAttemptId: Date.now(),
+          attemptRecorded: false,
           keyFormat: 'v2'
         };
       }
       if (!progressMap[quizId].answers) progressMap[quizId].answers = {};
       if (!progressMap[quizId].bookmarks) progressMap[quizId].bookmarks = {};
       if (!progressMap[quizId].essayNotes) progressMap[quizId].essayNotes = {};
+      if (!Array.isArray(progressMap[quizId].history)) progressMap[quizId].history = [];
+      if (!progressMap[quizId].currentAttemptId) progressMap[quizId].currentAttemptId = Date.now();
       return progressMap[quizId];
     }
 
     function isExamActive(quizId) {
+      if (activeQuiz && activeQuiz.isVirtual && quizId === activeQuiz.id) return false;
       const p = progressMap[quizId];
       return !!(p && p.mode === 'exam' && !p.submitted);
     }
@@ -1960,12 +2337,12 @@
     }
 
     function syncQuizStats(quiz) {
-      if (!quiz) return;
+      if (!quiz || quiz.isVirtual) return;
       const prog = getProgress(quiz.id);
       const examRunning = isExamActive(quiz.id);
       prog.totalCount = quiz.questions.length;
 
-      let answered = 0, graded = 0, correct = 0, ungradedEssays = 0;
+      let answered = 0, graded = 0, correct = 0, wrong = 0, ungradedEssays = 0;
       quiz.questions.forEach(q => {
         const ans = prog.answers[q.key];
         if (ans === undefined) return;
@@ -1976,6 +2353,7 @@
           } else if (isAnswerGraded(q, ans)) {
             graded++;
             if (isAnswerCorrect(q, ans)) correct++;
+            else wrong++;
           }
         }
       });
@@ -1983,10 +2361,170 @@
       prog.answeredCount = answered;
       prog.gradedCount = examRunning ? 0 : graded;
       prog.correctCount = examRunning ? 0 : correct;
+      prog.wrongCount = examRunning ? 0 : wrong;
       prog.ungradedEssayCount = examRunning ? 0 : ungradedEssays;
     }
 
-    /* ================= SCREEN & TAB ROUTING ================= */
+    function recordQuizAttempt(quiz, prog) {
+      if (!quiz || quiz.isVirtual || !prog) return;
+      if (isExamActive(quiz.id)) return;
+      const total = quiz.questions.length;
+      if (total === 0) return;
+
+      let correct = 0, wrong = 0, unanswered = 0;
+      quiz.questions.forEach(q => {
+        const ans = prog.answers[q.key];
+        if (!isAnswerGraded(q, ans)) unanswered++;
+        else if (isAnswerCorrect(q, ans)) correct++;
+        else wrong++;
+      });
+
+      if (correct + wrong === 0) return;
+
+      if (!Array.isArray(prog.history)) prog.history = [];
+      if (!prog.currentAttemptId) prog.currentAttemptId = Date.now();
+
+      const entry = {
+        id: prog.currentAttemptId,
+        timestamp: Date.now(),
+        mode: prog.mode || 'study',
+        correct,
+        wrong,
+        unanswered,
+        total,
+        pct: Math.round((correct / total) * 100)
+      };
+
+      const existingIdx = prog.history.findIndex(h => h.id === prog.currentAttemptId);
+      if (existingIdx !== -1) {
+        entry.timestamp = prog.history[existingIdx].timestamp || entry.timestamp;
+        prog.history[existingIdx] = entry;
+      } else {
+        prog.history.push(entry);
+        if (prog.history.length > 20) prog.history = prog.history.slice(-20);
+      }
+      prog.attemptRecorded = true;
+    }
+
+    function formatShortDate(ts) {
+      try {
+        return new Date(ts).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    /* ================= SCREEN, TAB & DEEP-LINK ROUTING ================= */
+    let lastAppliedHash = null;
+
+    function pushRouteHash(hash, replace = false) {
+      if (isHandlingHash) return;
+      const target = hash.startsWith('#') ? hash : ('#' + hash);
+      if (window.location.hash === target) {
+        lastAppliedHash = target;
+        return;
+      }
+      lastAppliedHash = target;
+      try {
+        if (replace) history.replaceState(null, '', target);
+        else history.pushState(null, '', target);
+      } catch {
+        isHandlingHash = true;
+        window.location.hash = target;
+        setTimeout(() => { isHandlingHash = false; }, 0);
+      }
+    }
+
+    function parseRouteHash(rawHash) {
+      const clean = String(rawHash || '').replace(/^#/, '').trim();
+      if (!clean || clean === 'home') return { type: 'tab', tab: 'home' };
+      if (clean === 'discover') return { type: 'tab', tab: 'discover' };
+      if (clean === 'saved') return { type: 'tab', tab: 'saved', subtab: 'bookmarks' };
+      if (clean === 'saved/mistakes') return { type: 'tab', tab: 'saved', subtab: 'mistakes' };
+      if (clean === 'settings') return { type: 'tab', tab: 'settings' };
+      if (clean === 'mistakes') return { type: 'virtual', kind: 'mistakes_retest' };
+      if (clean === 'saved-practice') return { type: 'virtual', kind: 'saved' };
+
+      const params = new URLSearchParams(clean);
+      if (params.has('quiz')) {
+        return {
+          type: 'quiz',
+          id: params.get('quiz'),
+          view: params.get('view') || null,
+          mode: params.get('mode') || null
+        };
+      }
+      if (params.has('subject')) {
+        return {
+          type: 'subject',
+          subject: params.get('subject'),
+          bank: normalizeBank(params.get('bank'))
+        };
+      }
+      return { type: 'tab', tab: 'home' };
+    }
+
+    async function applyRouteFromHash(isInitial) {
+      if (isHandlingHash) return;
+      const curHash = window.location.hash || '#home';
+      if (!isInitial && curHash === lastAppliedHash) return;
+      lastAppliedHash = curHash;
+      isHandlingHash = true;
+      try {
+        toggleMapModal(false);
+        closeImageLightbox();
+        const route = parseRouteHash(window.location.hash);
+
+        if (route.type === 'tab') {
+          activeQuiz = null;
+          virtualSession = null;
+          openSubjectName = null;
+          if (route.tab === 'saved' && route.subtab) savedSubtab = route.subtab;
+          switchTab(route.tab, { skipHash: true });
+        } else if (route.type === 'subject') {
+          activeQuiz = null;
+          virtualSession = null;
+          selectHomeBank(route.bank, { skipRender: true });
+          openSubjectView(route.subject, route.bank, { skipHash: true });
+        } else if (route.type === 'quiz') {
+          const allItems = getAllCatalogItems();
+          const found = allItems.find(i => i.id === route.id);
+          if (!found) {
+            if (!isInitial) switchTab('home', { skipHash: true });
+            else {
+              switchTab('home', { skipHash: true });
+              showToast('Quiz link not found.');
+            }
+          } else if (activeQuiz && !activeQuiz.isVirtual && activeQuiz.id === found.id) {
+            if (route.view === 'results') showResults({ skipHash: true });
+            else {
+              showScreen('quiz');
+              renderTopicPills();
+              renderQuestion();
+            }
+          } else {
+            const startMode = route.mode === 'exam' ? 'exam' : 'study';
+            const reviewMode = route.view === 'results' ? 'results'
+              : (route.view === 'bookmarked' ? 'bookmarked' : null);
+            await openCatalogItem(found.id, found.isLocal, startMode, reviewMode, { skipHash: true });
+          }
+        } else if (route.type === 'virtual') {
+          if (route.kind === 'mistakes_retest') {
+            await openGlobalMistakes('retest', { skipHash: true });
+          } else {
+            await openGlobalSaved({ skipHash: true });
+          }
+        }
+      } finally {
+        isHandlingHash = false;
+      }
+    }
+
     function showScreen(screen) {
       document.getElementById('tabs-shell').classList.toggle('hidden', screen !== 'tabs');
       document.getElementById('bottom-nav').classList.toggle('hidden', screen !== 'tabs');
@@ -1996,7 +2534,7 @@
       window.scrollTo(0, 0);
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, opts = {}) {
       activeTab = tab;
       ['home', 'discover', 'saved', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
@@ -2005,16 +2543,20 @@
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       showScreen('tabs');
+      if (!opts.skipHash) {
+        const hash = tab === 'saved' && savedSubtab === 'mistakes' ? '#saved/mistakes' : ('#' + tab);
+        pushRouteHash(hash);
+      }
       if (tab === 'home') renderHome();
       else if (tab === 'discover') renderDiscover();
       else if (tab === 'saved') renderSaved();
     }
 
-    function selectHomeBank(bank) {
+    function selectHomeBank(bank, opts = {}) {
       activeHomeBank = bank;
       document.getElementById('bank-btn-lectures').classList.toggle('active', bank === 'lectures');
       document.getElementById('bank-btn-doctors').classList.toggle('active', bank === 'doctors');
-      renderHome();
+      if (!opts.skipRender) renderHome();
     }
 
     function seeAllActiveBank() {
@@ -2030,8 +2572,10 @@
     }
 
     function exitQuizView() {
+      const wasVirtual = !!(activeQuiz && activeQuiz.isVirtual);
       activeQuiz = null;
-      if (openSubjectName) {
+      virtualSession = null;
+      if (!wasVirtual && openSubjectName) {
         openSubjectView(openSubjectName, openSubjectBank);
       } else {
         switchTab(activeTab);
@@ -2042,19 +2586,25 @@
     async function loadCatalog(forceRefresh) {
       const statusEl = document.getElementById('home-status');
       statusEl.textContent = 'Loading quizzes...';
+      if (forceRefresh) quizDataCache = {};
       try {
         const cacheBuster = forceRefresh ? `?t=${Date.now()}` : `?v=${Math.floor(Date.now() / 60000)}`;
         const res = await fetch(`quizzes/index.json${cacheBuster}`);
         if (!res.ok) throw new Error('Catalog not found');
         const data = await res.json();
         remoteCatalog = Array.isArray(data) ? data : [];
+        try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(remoteCatalog)); } catch {}
         statusEl.textContent = '';
+        if (forceRefresh) showToast('Online bank refreshed');
       } catch {
-        remoteCatalog = [];
-        statusEl.textContent = importedQuizzes.length === 0
+        let cached = [];
+        try { cached = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || '[]'); } catch {}
+        remoteCatalog = Array.isArray(cached) ? cached : [];
+        statusEl.textContent = remoteCatalog.length === 0 && importedQuizzes.length === 0
           ? 'No published quizzes yet. Go to Settings to import a JSON quiz.'
           : '';
       }
+      syncOfflineUI();
       renderHome();
       if (activeTab === 'discover') renderDiscover();
       if (activeTab === 'saved') renderSaved();
@@ -2103,8 +2653,8 @@
       document.getElementById('count-lectures').textContent = lectureItems.length;
       document.getElementById('count-doctors').textContent = doctorItems.length;
 
-      // Global Stats Banner
-      let totalSolved = 0, totalGraded = 0, totalCorrect = 0;
+      // Global Stats Banner + Mistakes Quick Card
+      let totalSolved = 0, totalGraded = 0, totalCorrect = 0, totalWrong = 0, wrongQuizzes = 0;
       allItems.forEach(item => {
         const prog = progressMap[item.id];
         if (!prog) return;
@@ -2113,11 +2663,25 @@
           totalGraded += prog.gradedCount;
           totalCorrect += prog.correctCount;
         }
+        const wc = getProgWrongCount(prog);
+        if (wc > 0) {
+          totalWrong += wc;
+          wrongQuizzes++;
+        }
       });
       document.getElementById('stat-total-solved').textContent = totalSolved;
       document.getElementById('stat-accuracy').textContent = totalGraded > 0
         ? Math.round((totalCorrect / totalGraded) * 100) + '%'
         : '--';
+
+      const mistakesCard = document.getElementById('mistakes-quick-card');
+      if (totalWrong > 0) {
+        document.getElementById('mistakes-quick-sub').textContent =
+          `${totalWrong} ${totalWrong === 1 ? 'question' : 'questions'} across ${wrongQuizzes} ${wrongQuizzes === 1 ? 'quiz' : 'quizzes'}`;
+        mistakesCard.classList.remove('hidden');
+      } else {
+        mistakesCard.classList.add('hidden');
+      }
 
       // Filter items for the selected Home Bank
       const currentItems = activeHomeBank === 'doctors' ? doctorItems : lectureItems;
@@ -2226,7 +2790,7 @@
       });
     }
 
-    function openSubjectView(subjectName, bank) {
+    function openSubjectView(subjectName, bank, opts = {}) {
       openSubjectName = subjectName;
       openSubjectBank = bank || activeHomeBank;
       const isDoctors = openSubjectBank === 'doctors';
@@ -2239,8 +2803,15 @@
 
       const container = document.getElementById('subject-lecture-list');
       container.innerHTML = '';
-      items.forEach(item => container.appendChild(createLectureCard(item, false, false)));
+      if (items.length === 0) {
+        container.innerHTML = '<div class="empty-state">No quizzes found in this subject yet.</div>';
+      } else {
+        items.forEach(item => container.appendChild(createLectureCard(item, false, false)));
+      }
       showScreen('subject');
+      if (!opts.skipHash) {
+        pushRouteHash(`#subject=${encodeURIComponent(subjectName)}&bank=${encodeURIComponent(openSubjectBank)}`);
+      }
     }
 
     function createLectureCard(item, showSubjectTag, showBankTag) {
@@ -2252,6 +2823,7 @@
       const isDoctors = item.bank === 'doctors';
       const examRunning = isExamActive(item.id);
       const needsGrading = !examRunning && hasUngradedEssays(prog);
+      const bestPct = getBestAttemptPct(prog);
 
       let chipHtml = '<span class="status-chip status-new">Not Started</span>';
       if (status === 'COMPLETED') chipHtml = '<span class="status-chip status-done">Completed</span>';
@@ -2280,6 +2852,7 @@
         <div class="lecture-meta">
           <span>${total ? `${answered}/${total} answered` : `${answered} answered`}</span>
           ${item.date ? `<span>• ${escapeHtml(item.date)}</span>` : ''}
+          ${bestPct !== null ? `<span class="best-score-chip">Best ${bestPct}%</span>` : ''}
         </div>
         ${answered > 0 ? `<div class="mini-progress"><div class="mini-progress-fill" style="width:${pct}%"></div></div>` : ''}
       `;
@@ -2408,20 +2981,96 @@
       filtered.forEach(item => listEl.appendChild(createLectureCard(item, true, true)));
     }
 
-    /* ================= SAVED TAB ================= */
+    /* ================= SAVED & MISTAKES TAB ================= */
     function renderSaved() {
-      const container = document.getElementById('saved-list');
-      container.innerHTML = '';
       const allItems = getAllCatalogItems();
       const withBookmarks = allItems.filter(item => {
         const prog = progressMap[item.id];
         return prog && Object.values(prog.bookmarks || {}).some(Boolean);
       });
+      const totalBookmarks = withBookmarks.reduce((sum, item) => {
+        return sum + Object.values(progressMap[item.id].bookmarks || {}).filter(Boolean).length;
+      }, 0);
+
+      const withMistakes = allItems.filter(item => getProgWrongCount(progressMap[item.id]) > 0);
+      const totalMistakes = withMistakes.reduce((sum, item) => sum + getProgWrongCount(progressMap[item.id]), 0);
+
+      const subtabsBox = document.getElementById('saved-subtabs');
+      subtabsBox.innerHTML = '';
+      [
+        { k: 'bookmarks', l: `Bookmarked (${totalBookmarks})` },
+        { k: 'mistakes', l: `Mistakes Bank (${totalMistakes})` }
+      ].forEach(st => {
+        const btn = document.createElement('button');
+        btn.className = 'pill' + (savedSubtab === st.k ? ' active' : '');
+        btn.textContent = st.l;
+        btn.onclick = () => {
+          savedSubtab = st.k;
+          pushRouteHash(st.k === 'mistakes' ? '#saved/mistakes' : '#saved');
+          renderSaved();
+        };
+        subtabsBox.appendChild(btn);
+      });
+
+      const container = document.getElementById('saved-list');
+      container.innerHTML = '';
+
+      if (savedSubtab === 'mistakes') {
+        if (withMistakes.length === 0) {
+          container.innerHTML = '<div class="empty-state">No mistakes to review right now!<br>Incorrect answers from any lecture or Doctors\' Bank will collect here automatically.</div>';
+          return;
+        }
+
+        const actionBar = document.createElement('div');
+        actionBar.className = 'saved-action-bar';
+        actionBar.innerHTML = `
+          <button class="btn-primary" onclick="openGlobalMistakes('retest')">Retest All Mistakes (${totalMistakes})</button>
+          <button class="btn-soft" onclick="openGlobalMistakes('review')">Review All</button>
+        `;
+        container.appendChild(actionBar);
+
+        withMistakes.forEach(item => {
+          const count = getProgWrongCount(progressMap[item.id]);
+          const isDoctors = item.bank === 'doctors';
+          const card = document.createElement('div');
+          card.className = 'lecture-card' + (isDoctors ? ' doctors-lecture' : '');
+          card.innerHTML = `
+            <div class="lecture-top">
+              <div style="min-width:0;">
+                <div class="tags-row">
+                  <span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>
+                  ${isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
+                </div>
+                <h3 class="lecture-title">${formatMedicalHtml(item.title)}</h3>
+              </div>
+              <span class="status-chip" style="background:var(--wrong-bg); color:var(--wrong);">${count} wrong</span>
+            </div>
+          `;
+          const actions = document.createElement('div');
+          actions.className = 'lecture-actions';
+          const btn = document.createElement('button');
+          btn.className = isDoctors ? 'btn-gold' : 'btn-primary';
+          btn.textContent = 'Review Mistakes';
+          btn.onclick = () => {
+            openSubjectName = null;
+            openCatalogItem(item.id, item.isLocal, null, 'wrong');
+          };
+          actions.appendChild(btn);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+        return;
+      }
 
       if (withBookmarks.length === 0) {
         container.innerHTML = '<div class="empty-state">No bookmarked questions yet.<br>Tap <strong>Save</strong> inside any quiz to collect tricky questions here.</div>';
         return;
       }
+
+      const actionBar = document.createElement('div');
+      actionBar.className = 'saved-action-bar';
+      actionBar.innerHTML = `<button class="btn-primary" onclick="openGlobalSaved()">Practice All Saved (${totalBookmarks})</button>`;
+      container.appendChild(actionBar);
 
       withBookmarks.forEach(item => {
         const prog = progressMap[item.id];
@@ -2456,39 +3105,178 @@
       });
     }
 
-    /* ================= OPEN QUIZ ================= */
-    async function openCatalogItem(id, isLocal, startMode, initialReviewMode) {
+    /* ================= QUIZ LOADING & CROSS-QUIZ BANKS ================= */
+    async function fetchQuizData(id, isLocal) {
+      if (isLocal) {
+        const localQuiz = importedQuizzes.find(q => q.id === id);
+        if (localQuiz && Array.isArray(localQuiz.questions)) {
+          ensureQuestionKeys(localQuiz.questions);
+        }
+        return localQuiz || null;
+      }
+      if (quizDataCache[id]) return quizDataCache[id];
+      const meta = remoteCatalog.find(q => (q.id || q.file) === id);
+      if (!meta) return null;
+      const res = await fetch(`quizzes/${meta.file}?v=${Math.floor(Date.now() / 60000)}`);
+      if (!res.ok) throw new Error('Failed to load quiz file.');
+      const raw = await res.json();
+      const sanitized = sanitizeQuestionsDetailed(raw.questions);
+      if (sanitized.skippedCount > 0) {
+        console.warn(`[MedVault] Skipped ${sanitized.skippedCount} malformed question(s) in ${meta.file}:`, sanitized.warnings);
+      }
+      const quizObj = {
+        id: meta.id || meta.file,
+        title: raw.title || meta.title,
+        subject: raw.subject || meta.subject || 'General',
+        bank: normalizeBank(meta.bank || raw.bank),
+        questions: sanitized.questions
+      };
+      quizDataCache[id] = quizObj;
+      return quizObj;
+    }
+
+    async function openGlobalMistakes(mode = 'retest', opts = {}) {
       try {
-        let quizData = null;
-        if (isLocal) {
-          quizData = importedQuizzes.find(q => q.id === id);
-          if (quizData && Array.isArray(quizData.questions)) {
-            ensureQuestionKeys(quizData.questions);
-          }
-        } else {
-          const meta = remoteCatalog.find(q => (q.id || q.file) === id);
-          if (!meta) return;
-          const res = await fetch(`quizzes/${meta.file}?v=${Math.floor(Date.now() / 60000)}`);
-          if (!res.ok) throw new Error('Failed to load quiz file.');
-          const raw = await res.json();
-          const sanitized = sanitizeQuestionsDetailed(raw.questions);
-          if (sanitized.skippedCount > 0) {
-            console.warn(`[MedVault] Skipped ${sanitized.skippedCount} malformed question(s) in ${meta.file}:`, sanitized.warnings);
-          }
-          quizData = {
-            id: meta.id || meta.file,
-            title: raw.title || meta.title,
-            subject: raw.subject || meta.subject || 'General',
-            bank: normalizeBank(meta.bank || raw.bank),
-            questions: sanitized.questions
-          };
+        const allItems = getAllCatalogItems();
+        const candidateItems = allItems.filter(item => getProgWrongCount(progressMap[item.id]) > 0);
+        if (candidateItems.length === 0) {
+          showToast('No mistakes to practice right now!');
+          return;
         }
 
+        const loaded = await Promise.all(
+          candidateItems.map(item => fetchQuizData(item.id, item.isLocal).catch(() => null))
+        );
+
+        const combined = [];
+        loaded.forEach(quiz => {
+          if (!quiz) return;
+          const prog = getProgress(quiz.id);
+          if (migrateQuizProgress(quiz, prog)) syncQuizStats(quiz);
+          if (isExamActive(quiz.id)) return;
+          quiz.questions.forEach(q => {
+            const ans = prog.answers[q.key];
+            if (isAnswerGraded(q, ans) && !isAnswerCorrect(q, ans)) {
+              combined.push({
+                ...q,
+                _sourceQuizId: quiz.id,
+                _sourceQuizTitle: quiz.title,
+                _sourceSubject: quiz.subject,
+                _sourceBank: quiz.bank,
+                _sourceQuiz: quiz
+              });
+            }
+          });
+        });
+
+        saveProgress();
+        if (combined.length === 0) {
+          showToast('All mistakes have been cleared!');
+          renderHome();
+          if (activeTab === 'saved') renderSaved();
+          return;
+        }
+
+        const kind = mode === 'review' ? 'mistakes_review' : 'mistakes_retest';
+        activeQuiz = {
+          id: '__virtual_mistakes__',
+          isVirtual: true,
+          virtualKind: kind,
+          title: kind === 'mistakes_retest' ? 'Global Mistakes Bank' : 'Review All Mistakes',
+          subject: 'All Subjects',
+          bank: 'lectures',
+          questions: combined
+        };
+        virtualSession = { kind, answers: {}, lastIndex: 0 };
+        activeTopic = 'ALL';
+        filterIndices = null;
+        filterLabel = '';
+        applyQuizBankTheme(false);
+        if (!opts.skipHash) pushRouteHash('#mistakes');
+
+        showScreen('quiz');
+        renderTopicPills();
+        renderQuestion();
+      } catch (err) {
+        alert('Could not load mistakes bank: ' + err.message);
+      }
+    }
+
+    async function openGlobalSaved(opts = {}) {
+      try {
+        const allItems = getAllCatalogItems();
+        const candidateItems = allItems.filter(item => {
+          const p = progressMap[item.id];
+          return p && Object.values(p.bookmarks || {}).some(Boolean);
+        });
+        if (candidateItems.length === 0) {
+          showToast('No bookmarked questions yet.');
+          return;
+        }
+
+        const loaded = await Promise.all(
+          candidateItems.map(item => fetchQuizData(item.id, item.isLocal).catch(() => null))
+        );
+
+        const combined = [];
+        loaded.forEach(quiz => {
+          if (!quiz) return;
+          const prog = getProgress(quiz.id);
+          if (migrateQuizProgress(quiz, prog)) syncQuizStats(quiz);
+          quiz.questions.forEach(q => {
+            if (prog.bookmarks[q.key]) {
+              combined.push({
+                ...q,
+                _sourceQuizId: quiz.id,
+                _sourceQuizTitle: quiz.title,
+                _sourceSubject: quiz.subject,
+                _sourceBank: quiz.bank,
+                _sourceQuiz: quiz
+              });
+            }
+          });
+        });
+
+        saveProgress();
+        if (combined.length === 0) {
+          showToast('No bookmarked questions found.');
+          return;
+        }
+
+        activeQuiz = {
+          id: '__virtual_saved__',
+          isVirtual: true,
+          virtualKind: 'saved',
+          title: 'All Saved Questions',
+          subject: 'All Subjects',
+          bank: 'lectures',
+          questions: combined
+        };
+        virtualSession = { kind: 'saved', answers: {}, lastIndex: 0 };
+        activeTopic = 'ALL';
+        filterIndices = null;
+        filterLabel = '';
+        applyQuizBankTheme(false);
+        if (!opts.skipHash) pushRouteHash('#saved-practice');
+
+        showScreen('quiz');
+        renderTopicPills();
+        renderQuestion();
+      } catch (err) {
+        alert('Could not load saved questions: ' + err.message);
+      }
+    }
+
+    /* ================= OPEN QUIZ ================= */
+    async function openCatalogItem(id, isLocal, startMode, initialReviewMode, opts = {}) {
+      try {
+        const quizData = await fetchQuizData(id, isLocal);
         if (!quizData || quizData.questions.length === 0) {
           throw new Error('This quiz file contains no valid questions.');
         }
 
         activeQuiz = quizData;
+        virtualSession = null;
         activeTopic = 'ALL';
         filterIndices = null;
         filterLabel = '';
@@ -2507,7 +3295,7 @@
         saveProgress();
 
         if (initialReviewMode === 'results') {
-          showResults();
+          showResults({ skipHash: opts.skipHash });
           return;
         }
 
@@ -2518,6 +3306,15 @@
           if (bmIndices.length > 0) {
             filterIndices = bmIndices;
             filterLabel = `Saved Questions (${bmIndices.length})`;
+            prog.lastIndex = 0;
+          }
+        } else if (initialReviewMode === 'wrong') {
+          const wrongIndices = activeQuiz.questions
+            .map((q, i) => (isAnswerGraded(q, prog.answers[q.key]) && !isAnswerCorrect(q, prog.answers[q.key]) ? i : -1))
+            .filter(i => i !== -1);
+          if (wrongIndices.length > 0) {
+            filterIndices = wrongIndices;
+            filterLabel = `Reviewing Mistakes (${wrongIndices.length})`;
             prog.lastIndex = 0;
           }
         } else if (initialReviewMode === 'ungraded_essay') {
@@ -2537,12 +3334,33 @@
           if (foundPos !== -1) prog.lastIndex = foundPos;
         }
 
+        if (!opts.skipHash) {
+          pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
+        }
+
         showScreen('quiz');
         renderTopicPills();
         renderQuestion();
       } catch (err) {
         alert(err.message);
       }
+    }
+
+    function sanitizeImageUrl(url) {
+      if (typeof url !== 'string') return null;
+      const trimmed = url.trim();
+      if (!trimmed) return null;
+      if (/^data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i.test(trimmed)) {
+        return trimmed;
+      }
+      if (/^https?:\/\//i.test(trimmed)) {
+        return trimmed;
+      }
+      // Allow clean relative paths inside repo (e.g. images/nose.png) and reject schemes or parent traversal
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && !trimmed.includes('..') && !trimmed.startsWith('//')) {
+        return trimmed;
+      }
+      return null;
     }
 
     function sanitizeQuestionsDetailed(rawQuestions) {
@@ -2562,6 +3380,10 @@
           return;
         }
 
+        const safeImage = sanitizeImageUrl(q.image);
+        const safeExpImage = sanitizeImageUrl(q.explanationImage);
+        const imageAlt = typeof q.imageAlt === 'string' && q.imageAlt.trim() ? q.imageAlt.trim() : '';
+
         const isExplicitEssay = q.type === 'essay';
         const hasOptions = Array.isArray(q.options) && q.options.length > 0;
         const isEssay = isExplicitEssay || (!hasOptions && (typeof q.modelAnswer === 'string' || typeof q.answer === 'string'));
@@ -2573,13 +3395,17 @@
             warnings.push(`${label}: essay question is missing a model answer`);
             return;
           }
-          questions.push({
+          const essayObj = {
             id: q.id !== undefined && q.id !== null && String(q.id).trim() ? String(q.id).trim() : undefined,
             type: 'essay',
             topic: String(q.topic || 'General').trim(),
             question: q.question.trim(),
             modelAnswer: modelAns
-          });
+          };
+          if (safeImage) essayObj.image = safeImage;
+          if (imageAlt) essayObj.imageAlt = imageAlt;
+          if (safeExpImage) essayObj.explanationImage = safeExpImage;
+          questions.push(essayObj);
           return;
         }
 
@@ -2617,7 +3443,7 @@
           return;
         }
 
-        questions.push({
+        const mcqObj = {
           id: q.id !== undefined && q.id !== null && String(q.id).trim() ? String(q.id).trim() : undefined,
           type: 'mcq',
           topic: String(q.topic || 'General').trim(),
@@ -2625,7 +3451,11 @@
           options: mappedOptions,
           correctIndex: adjustedCorrectIdx,
           explanation: String(q.explanation || 'No explanation provided.').trim()
-        });
+        };
+        if (safeImage) mcqObj.image = safeImage;
+        if (imageAlt) mcqObj.imageAlt = imageAlt;
+        if (safeExpImage) mcqObj.explanationImage = safeExpImage;
+        questions.push(mcqObj);
       });
 
       ensureQuestionKeys(questions);
@@ -2637,6 +3467,133 @@
     }
 
     /* ================= QUIZ LOGIC & RENDER ================= */
+    function getActiveIndex() {
+      if (!activeQuiz) return 0;
+      if (activeQuiz.isVirtual && virtualSession) return virtualSession.lastIndex || 0;
+      return getProgress(activeQuiz.id).lastIndex || 0;
+    }
+
+    function setActiveIndex(idx) {
+      if (!activeQuiz) return;
+      if (activeQuiz.isVirtual && virtualSession) {
+        virtualSession.lastIndex = idx;
+      } else {
+        getProgress(activeQuiz.id).lastIndex = idx;
+      }
+    }
+
+    function getQuestionAnswer(q, realIdx) {
+      if (!activeQuiz || !q) return undefined;
+      if (activeQuiz.isVirtual && virtualSession) {
+        if (virtualSession.kind === 'mistakes_retest') {
+          return virtualSession.answers[realIdx];
+        }
+        return getProgress(q._sourceQuizId).answers[q.key];
+      }
+      return getProgress(activeQuiz.id).answers[q.key];
+    }
+
+    function setQuestionAnswer(q, realIdx, val) {
+      if (!activeQuiz || !q) return;
+      if (activeQuiz.isVirtual && virtualSession) {
+        if (virtualSession.kind === 'mistakes_retest') {
+          if (val === undefined) delete virtualSession.answers[realIdx];
+          else virtualSession.answers[realIdx] = val;
+        }
+        const sp = getProgress(q._sourceQuizId);
+        if (val === undefined) delete sp.answers[q.key];
+        else sp.answers[q.key] = val;
+        sp.lastAccessedAt = Date.now();
+        syncQuizStats(q._sourceQuiz);
+        if (sp.attemptRecorded && !isExamActive(q._sourceQuizId)) {
+          recordQuizAttempt(q._sourceQuiz, sp);
+        }
+        return;
+      }
+
+      const prog = getProgress(activeQuiz.id);
+      if (val === undefined) delete prog.answers[q.key];
+      else prog.answers[q.key] = val;
+      prog.lastAccessedAt = Date.now();
+      syncQuizStats(activeQuiz);
+
+      if (!isExamActive(activeQuiz.id)) {
+        const allGraded = prog.gradedCount >= activeQuiz.questions.length && !hasUngradedEssays(prog);
+        if (allGraded || prog.attemptRecorded) {
+          recordQuizAttempt(activeQuiz, prog);
+        }
+      }
+    }
+
+    function getQuestionBookmark(q) {
+      if (!activeQuiz || !q) return false;
+      const prog = activeQuiz.isVirtual ? getProgress(q._sourceQuizId) : getProgress(activeQuiz.id);
+      return !!prog.bookmarks[q.key];
+    }
+
+    function getQuestionEssayNote(q) {
+      if (!activeQuiz || !q) return '';
+      const prog = activeQuiz.isVirtual ? getProgress(q._sourceQuizId) : getProgress(activeQuiz.id);
+      return prog.essayNotes[q.key] || '';
+    }
+
+    function setQuestionEssayNote(q, text) {
+      if (!activeQuiz || !q) return;
+      const prog = activeQuiz.isVirtual ? getProgress(q._sourceQuizId) : getProgress(activeQuiz.id);
+      if (text) prog.essayNotes[q.key] = text;
+      else delete prog.essayNotes[q.key];
+      prog.lastAccessedAt = Date.now();
+    }
+
+    function getEssayRevealKey(q) {
+      if (!activeQuiz || !q) return '';
+      return (activeQuiz.isVirtual ? q._sourceQuizId : activeQuiz.id) + '_' + q.key;
+    }
+
+    function createImageFigure(url, altText) {
+      const wrap = document.createElement('div');
+      wrap.className = 'q-image-wrap';
+      const img = document.createElement('img');
+      img.className = 'q-image';
+      img.loading = 'lazy';
+      img.src = url;
+      img.alt = altText || 'Question diagram';
+      img.onerror = () => {
+        wrap.innerHTML = '<div class="q-image-error">Diagram unavailable offline or file not found.</div>';
+        wrap.style.cursor = 'default';
+        wrap.onclick = null;
+      };
+      wrap.appendChild(img);
+
+      const cap = document.createElement('div');
+      cap.className = 'q-image-caption';
+      cap.textContent = altText ? `${altText} • Tap to zoom` : 'Tap image to zoom';
+      wrap.appendChild(cap);
+
+      wrap.onclick = () => openImageLightbox(url, altText);
+      return wrap;
+    }
+
+    function openImageLightbox(url, altText) {
+      const modal = document.getElementById('image-lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = url;
+      img.alt = altText || 'Zoomed diagram';
+      if (altText) {
+        cap.textContent = altText;
+        cap.classList.remove('hidden');
+      } else {
+        cap.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     function getActiveList() {
       if (!activeQuiz) return [];
       if (filterIndices) return filterIndices;
@@ -2649,7 +3606,10 @@
     function renderTopicPills() {
       const container = document.getElementById('quiz-topic-pills');
       container.innerHTML = '';
-      if (!activeQuiz) return;
+      if (!activeQuiz || activeQuiz.isVirtual) {
+        container.classList.add('hidden');
+        return;
+      }
 
       const topics = ['ALL', ...new Set(activeQuiz.questions.map(q => q.topic || 'General'))];
       if (topics.length <= 2) {
@@ -2666,7 +3626,7 @@
           activeTopic = topic;
           filterIndices = null;
           filterLabel = '';
-          getProgress(activeQuiz.id).lastIndex = 0;
+          setActiveIndex(0);
           saveProgress();
           renderTopicPills();
           renderQuestion();
@@ -2678,21 +3638,20 @@
     function exitFilterMode() {
       filterIndices = null;
       filterLabel = '';
-      if (activeQuiz) getProgress(activeQuiz.id).lastIndex = 0;
+      if (activeQuiz) setActiveIndex(0);
       renderTopicPills();
       renderQuestion();
     }
 
     function updateQuizScoreInline() {
       if (!activeQuiz) return;
-      const prog = getProgress(activeQuiz.id);
       const examRunning = isExamActive(activeQuiz.id);
-      const answeredCount = activeQuiz.questions.filter(q => prog.answers[q.key] !== undefined).length;
+      const answeredCount = activeQuiz.questions.filter((q, i) => getQuestionAnswer(q, i) !== undefined).length;
       if (examRunning) {
         document.getElementById('quiz-score-inline').textContent = `Answered: ${answeredCount}/${activeQuiz.questions.length}`;
       } else {
         const correctCount = activeQuiz.questions.filter(
-          q => isAnswerCorrect(q, prog.answers[q.key])
+          (q, i) => isAnswerCorrect(q, getQuestionAnswer(q, i))
         ).length;
         document.getElementById('quiz-score-inline').textContent = `Score: ${correctCount}/${activeQuiz.questions.length}`;
       }
@@ -2702,7 +3661,7 @@
       if (!activeQuiz) return;
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
-      essayRevealed[activeQuiz.id + '_' + q.key] = true;
+      essayRevealed[getEssayRevealKey(q)] = true;
       renderQuestion();
     }
 
@@ -2710,27 +3669,36 @@
       const list = getActiveList();
       if (!activeQuiz || list.length === 0) return;
 
-      const prog = getProgress(activeQuiz.id);
-      if (prog.lastIndex >= list.length || prog.lastIndex < 0) prog.lastIndex = 0;
-      const realIdx = list[prog.lastIndex];
+      let curIdx = getActiveIndex();
+      if (curIdx >= list.length || curIdx < 0) {
+        curIdx = 0;
+        setActiveIndex(0);
+      }
+      const realIdx = list[curIdx];
       const q = activeQuiz.questions[realIdx];
-      const qKey = q.key;
-      const userAns = prog.answers[qKey];
+      const userAns = getQuestionAnswer(q, realIdx);
       const examRunning = isExamActive(activeQuiz.id);
 
-      if (!filterIndices && activeTopic === 'ALL') {
-        prog.lastQuestionKey = qKey;
+      if (!activeQuiz.isVirtual && !filterIndices && activeTopic === 'ALL') {
+        getProgress(activeQuiz.id).lastQuestionKey = q.key;
       }
 
-      applyQuizBankTheme(activeQuiz.bank === 'doctors');
-      document.getElementById('quiz-counter-top').textContent = `${prog.lastIndex + 1} / ${list.length}`;
+      const isDoctorsTheme = activeQuiz.isVirtual ? (q._sourceBank === 'doctors') : (activeQuiz.bank === 'doctors');
+      applyQuizBankTheme(isDoctorsTheme);
+      document.getElementById('quiz-counter-top').textContent = `${curIdx + 1} / ${list.length}`;
       document.getElementById('quiz-title-bar').innerHTML = formatMedicalHtml(activeQuiz.title);
-      const modeText = examRunning ? 'Exam Mode' : 'Study Mode';
-      document.getElementById('quiz-mode-pill').innerHTML = activeQuiz.bank === 'doctors'
+
+      let modeText = examRunning ? 'Exam Mode' : 'Study Mode';
+      if (activeQuiz.isVirtual) {
+        modeText = activeQuiz.virtualKind === 'mistakes_retest'
+          ? 'Mistakes Retest'
+          : (activeQuiz.virtualKind === 'mistakes_review' ? 'Mistakes Review' : 'Saved Practice');
+      }
+      document.getElementById('quiz-mode-pill').innerHTML = isDoctorsTheme
         ? `${modeText} <span class="quiz-bank-pill">Dr. Bank</span>`
         : modeText;
       document.getElementById('map-finish-btn').textContent = examRunning ? 'Submit Exam' : 'View Results';
-      document.getElementById('quiz-progress-fill').style.width = `${((prog.lastIndex + 1) / list.length) * 100}%`;
+      document.getElementById('quiz-progress-fill').style.width = `${((curIdx + 1) / list.length) * 100}%`;
 
       updateQuizScoreInline();
 
@@ -2742,15 +3710,32 @@
         banner.classList.add('hidden');
       }
 
+      const sourceChip = document.getElementById('quiz-source-chip');
+      if (activeQuiz.isVirtual && q._sourceQuizTitle) {
+        sourceChip.innerHTML = `${escapeHtml(q._sourceSubject || '')} • ${formatMedicalHtml(q._sourceQuizTitle)}`;
+        sourceChip.classList.remove('hidden');
+      } else {
+        sourceChip.classList.add('hidden');
+      }
+
       document.getElementById('quiz-q-topic').innerHTML = formatMedicalHtml(q.topic || 'General');
       document.getElementById('quiz-essay-chip').classList.toggle('hidden', q.type !== 'essay');
 
       const bmBtn = document.getElementById('quiz-bookmark-btn');
-      const isBm = !!prog.bookmarks[qKey];
+      const isBm = getQuestionBookmark(q);
       bmBtn.classList.toggle('active', isBm);
       document.getElementById('quiz-bookmark-lbl').textContent = isBm ? 'Saved' : 'Save';
 
       document.getElementById('quiz-question-text').innerHTML = formatMedicalHtml(q.question);
+
+      const imgWrap = document.getElementById('quiz-image-wrap');
+      imgWrap.innerHTML = '';
+      if (q.image) {
+        imgWrap.appendChild(createImageFigure(q.image, q.imageAlt));
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
 
       const optionsBox = document.getElementById('quiz-options-box');
       const expBox = document.getElementById('quiz-explanation-box');
@@ -2764,15 +3749,11 @@
         const ta = document.createElement('textarea');
         ta.className = 'essay-input';
         ta.placeholder = 'Write your answer or key points here (optional — or recall mentally)...';
-        ta.value = prog.essayNotes[qKey] || '';
+        ta.value = getQuestionEssayNote(q);
         ta.oninput = () => {
-          if (ta.value) prog.essayNotes[qKey] = ta.value;
-          else delete prog.essayNotes[qKey];
-          prog.lastAccessedAt = Date.now();
+          setQuestionEssayNote(q, ta.value);
           if (examRunning) {
-            if (ta.value.trim()) prog.answers[qKey] = 'written';
-            else delete prog.answers[qKey];
-            syncQuizStats(activeQuiz);
+            setQuestionAnswer(q, realIdx, ta.value.trim() ? 'written' : undefined);
             updateQuizScoreInline();
             renderNavGrid();
           }
@@ -2791,17 +3772,14 @@
           markBtn.style.width = '100%';
           markBtn.textContent = userAns === 'written' ? '✓ Marked as Answered' : 'Mark as Answered';
           markBtn.onclick = () => {
-            if (prog.answers[qKey] === 'written') delete prog.answers[qKey];
-            else prog.answers[qKey] = 'written';
-            prog.lastAccessedAt = Date.now();
-            syncQuizStats(activeQuiz);
+            setQuestionAnswer(q, realIdx, userAns === 'written' ? undefined : 'written');
             saveProgress();
             renderQuestion();
           };
           optionsBox.appendChild(markBtn);
           expBox.classList.add('hidden');
         } else {
-          const revealKey = activeQuiz.id + '_' + qKey;
+          const revealKey = getEssayRevealKey(q);
           const isRevealed = !!essayRevealed[revealKey] || isAnswerGraded(q, userAns);
 
           if (!isRevealed) {
@@ -2814,6 +3792,9 @@
           } else {
             expBox.classList.add('model-answer-style');
             expBox.innerHTML = `<span class="explanation-label">Model Answer</span>${formatMedicalHtml(q.modelAnswer)}`;
+            if (q.explanationImage) {
+              expBox.appendChild(createImageFigure(q.explanationImage, 'Model answer diagram'));
+            }
             expBox.classList.remove('hidden');
 
             selfGradeBox.className = 'self-grade-wrap';
@@ -2860,6 +3841,9 @@
 
         if (!examRunning && userAns !== undefined) {
           expBox.innerHTML = `<span class="explanation-label">Explanation</span>${formatMedicalHtml(q.explanation)}`;
+          if (q.explanationImage) {
+            expBox.appendChild(createImageFigure(q.explanationImage, 'Explanation diagram'));
+          }
           expBox.classList.remove('hidden');
         } else {
           expBox.classList.add('hidden');
@@ -2867,8 +3851,8 @@
       }
 
       const isFilteredExamEnd = examRunning && (activeTopic !== 'ALL' || !!filterIndices);
-      document.getElementById('quiz-prev-btn').disabled = prog.lastIndex === 0;
-      document.getElementById('quiz-next-btn').textContent = prog.lastIndex === list.length - 1
+      document.getElementById('quiz-prev-btn').disabled = curIdx === 0;
+      document.getElementById('quiz-next-btn').textContent = curIdx === list.length - 1
         ? (isFilteredExamEnd ? 'All Questions' : (examRunning ? 'Submit Exam' : 'View Results'))
         : 'Next';
 
@@ -2879,20 +3863,18 @@
       if (!activeQuiz) return;
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
-      const prog = getProgress(activeQuiz.id);
-      prog.answers[q.key] = optVal;
-      prog.lastAccessedAt = Date.now();
-      syncQuizStats(activeQuiz);
+      setQuestionAnswer(q, realIdx, optVal);
       saveProgress();
       renderQuestion();
     }
 
     function toggleBookmark() {
       if (!activeQuiz) return;
-      const prog = getProgress(activeQuiz.id);
-      const realIdx = getActiveList()[prog.lastIndex];
+      const list = getActiveList();
+      const realIdx = list[getActiveIndex()];
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
+      const prog = activeQuiz.isVirtual ? getProgress(q._sourceQuizId) : getProgress(activeQuiz.id);
       if (prog.bookmarks[q.key]) delete prog.bookmarks[q.key];
       else prog.bookmarks[q.key] = true;
       prog.lastAccessedAt = Date.now();
@@ -2903,15 +3885,17 @@
     function navigate(step) {
       if (!activeQuiz) return;
       const list = getActiveList();
-      const prog = getProgress(activeQuiz.id);
-      if (prog.lastIndex + step >= list.length) {
+      const curIdx = getActiveIndex();
+      if (curIdx + step >= list.length) {
         if (isExamActive(activeQuiz.id) && (activeTopic !== 'ALL' || !!filterIndices)) {
+          const prog = getProgress(activeQuiz.id);
           activeTopic = 'ALL';
           filterIndices = null;
           filterLabel = '';
           const firstUnanswered = activeQuiz.questions.findIndex(q => prog.answers[q.key] === undefined);
-          prog.lastIndex = firstUnanswered !== -1 ? firstUnanswered : 0;
-          prog.lastQuestionKey = activeQuiz.questions[prog.lastIndex].key;
+          const nextIdx = firstUnanswered !== -1 ? firstUnanswered : 0;
+          setActiveIndex(nextIdx);
+          prog.lastQuestionKey = activeQuiz.questions[nextIdx].key;
           prog.lastAccessedAt = Date.now();
           saveProgress();
           renderTopicPills();
@@ -2922,12 +3906,16 @@
         finishOrResults();
         return;
       }
-      prog.lastIndex = Math.max(0, prog.lastIndex + step);
-      if (!filterIndices && activeTopic === 'ALL' && activeQuiz.questions[list[prog.lastIndex]]) {
-        prog.lastQuestionKey = activeQuiz.questions[list[prog.lastIndex]].key;
+      const nextIdx = Math.max(0, curIdx + step);
+      setActiveIndex(nextIdx);
+      if (!activeQuiz.isVirtual) {
+        const prog = getProgress(activeQuiz.id);
+        if (!filterIndices && activeTopic === 'ALL' && activeQuiz.questions[list[nextIdx]]) {
+          prog.lastQuestionKey = activeQuiz.questions[list[nextIdx]].key;
+        }
+        prog.lastAccessedAt = Date.now();
+        saveProgress();
       }
-      prog.lastAccessedAt = Date.now();
-      saveProgress();
       renderQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2941,17 +3929,17 @@
       const grid = document.getElementById('quiz-nav-grid');
       if (!activeQuiz) return;
       const list = getActiveList();
-      const prog = getProgress(activeQuiz.id);
+      const curIdx = getActiveIndex();
       const examRunning = isExamActive(activeQuiz.id);
       grid.innerHTML = '';
 
       list.forEach((realIdx, pos) => {
         const q = activeQuiz.questions[realIdx];
-        const ans = prog.answers[q.key];
+        const ans = getQuestionAnswer(q, realIdx);
         const dot = document.createElement('button');
         dot.className = 'nav-dot';
         dot.textContent = pos + 1;
-        if (pos === prog.lastIndex) dot.classList.add('current');
+        if (pos === curIdx) dot.classList.add('current');
         if (ans !== undefined) {
           if (examRunning || (q.type === 'essay' && ans === 'written')) {
             dot.classList.add('is-answered');
@@ -2959,14 +3947,17 @@
             dot.classList.add(isAnswerCorrect(q, ans) ? 'is-correct' : 'is-wrong');
           }
         }
-        if (prog.bookmarks[q.key]) dot.classList.add('is-bookmarked');
+        if (getQuestionBookmark(q)) dot.classList.add('is-bookmarked');
         dot.onclick = () => {
-          prog.lastIndex = pos;
-          if (!filterIndices && activeTopic === 'ALL') {
-            prog.lastQuestionKey = q.key;
+          setActiveIndex(pos);
+          if (!activeQuiz.isVirtual) {
+            const prog = getProgress(activeQuiz.id);
+            if (!filterIndices && activeTopic === 'ALL') {
+              prog.lastQuestionKey = q.key;
+            }
+            prog.lastAccessedAt = Date.now();
+            saveProgress();
           }
-          prog.lastAccessedAt = Date.now();
-          saveProgress();
           toggleMapModal(false);
           renderQuestion();
         };
@@ -2976,8 +3967,9 @@
 
     /* ================= RESULTS & REVIEW ================= */
     function finishOrResults() {
-      const prog = getProgress(activeQuiz.id);
-      if (isExamActive(activeQuiz.id)) {
+      if (!activeQuiz) return;
+      if (!activeQuiz.isVirtual && isExamActive(activeQuiz.id)) {
+        const prog = getProgress(activeQuiz.id);
         const answeredCount = activeQuiz.questions.filter(q => prog.answers[q.key] !== undefined).length;
         const unanswered = activeQuiz.questions.length - answeredCount;
         const msg = unanswered > 0
@@ -2987,23 +3979,26 @@
         prog.submitted = true;
         prog.lastAccessedAt = Date.now();
         syncQuizStats(activeQuiz);
+        recordQuizAttempt(activeQuiz, prog);
         saveProgress();
       }
       showResults();
     }
 
-    function showResults() {
-      applyQuizBankTheme(activeQuiz.bank === 'doctors');
-      const prog = getProgress(activeQuiz.id);
+    function showResults(opts = {}) {
+      if (!activeQuiz) return;
+      const isVirtual = !!activeQuiz.isVirtual;
+      applyQuizBankTheme(!isVirtual && activeQuiz.bank === 'doctors');
+      const prog = isVirtual ? null : getProgress(activeQuiz.id);
       const total = activeQuiz.questions.length;
       let correct = 0, wrong = 0, unanswered = 0, ungradedEssays = 0;
       const topicStats = {};
 
-      activeQuiz.questions.forEach((q) => {
-        const t = q.topic || 'General';
-        if (!topicStats[t]) topicStats[t] = { total: 0, correct: 0 };
-        topicStats[t].total++;
-        const ans = prog.answers[q.key];
+      activeQuiz.questions.forEach((q, i) => {
+        const groupName = isVirtual ? (q._sourceQuizTitle || q.topic || 'General') : (q.topic || 'General');
+        if (!topicStats[groupName]) topicStats[groupName] = { total: 0, correct: 0 };
+        topicStats[groupName].total++;
+        const ans = getQuestionAnswer(q, i);
         if (q.type === 'essay' && ans === 'written') {
           ungradedEssays++;
           unanswered++;
@@ -3011,11 +4006,18 @@
           unanswered++;
         } else if (isAnswerCorrect(q, ans)) {
           correct++;
-          topicStats[t].correct++;
+          topicStats[groupName].correct++;
         } else {
           wrong++;
         }
       });
+
+      if (!isVirtual && prog && !isExamActive(activeQuiz.id)) {
+        if ((correct + wrong >= total && ungradedEssays === 0) || prog.attemptRecorded) {
+          recordQuizAttempt(activeQuiz, prog);
+          saveProgress();
+        }
+      }
 
       const pct = total ? Math.round((correct / total) * 100) : 0;
       document.getElementById('res-title').innerHTML = formatMedicalHtml(activeQuiz.title);
@@ -3026,6 +4028,13 @@
       document.getElementById('res-unanswered').textContent = unanswered;
       document.getElementById('res-unanswered-lbl').textContent = ungradedEssays > 0 ? 'Ungraded / Skipped' : 'Skipped';
       document.getElementById('res-retest-btn').disabled = wrong === 0;
+
+      const isLocalQuiz = !isVirtual && importedQuizzes.some(q => q.id === activeQuiz.id);
+      const shareBtn = document.getElementById('res-share-btn');
+      if (shareBtn) shareBtn.style.visibility = (!isVirtual && !isLocalQuiz) ? 'visible' : 'hidden';
+
+      const restartRow = document.getElementById('res-restart-row');
+      if (restartRow) restartRow.classList.toggle('hidden', isVirtual);
 
       const gradeBtn = document.getElementById('res-grade-essays-btn');
       if (ungradedEssays > 0) {
@@ -3040,7 +4049,7 @@
         .map(([name, s]) => ({ name, ...s, pct: Math.round((s.correct / s.total) * 100) }))
         .sort((a, b) => a.pct - b.pct);
 
-      breakdownEl.innerHTML = '<div style="font-weight:800; font-size:0.94rem; margin-bottom:12px;">Performance by Topic</div>';
+      breakdownEl.innerHTML = `<div style="font-weight:800; font-size:0.94rem; margin-bottom:12px;">${isVirtual ? 'Performance by Quiz' : 'Performance by Topic'}</div>`;
       entries.forEach(item => {
         const color = item.pct >= 75 ? 'var(--correct)' : item.pct >= 50 ? 'var(--gold)' : 'var(--wrong)';
         const row = document.createElement('div');
@@ -3057,17 +4066,91 @@
         breakdownEl.appendChild(row);
       });
 
+      // Attempt History Card (for real quizzes)
+      const historyEl = document.getElementById('res-history');
+      if (!isVirtual && prog && Array.isArray(prog.history) && prog.history.length > 0) {
+        const history = prog.history;
+        const latest = history[history.length - 1];
+        let deltaHtml = '';
+        if (history.length >= 2) {
+          const prev = history[history.length - 2];
+          const diff = latest.pct - prev.pct;
+          const cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'same');
+          const txt = diff > 0 ? `+${diff}% vs prev` : (diff < 0 ? `${diff}% vs prev` : 'Same as prev');
+          deltaHtml = `<span class="history-delta ${cls}">${txt}</span>`;
+        }
+        const rowsHtml = [...history].reverse().slice(0, 6).map((h, revIdx) => {
+          const attemptNum = history.length - revIdx;
+          const color = h.pct >= 75 ? 'var(--correct)' : h.pct >= 50 ? 'var(--gold-text)' : 'var(--wrong)';
+          const modeLabel = h.mode === 'exam' ? 'Exam' : 'Study';
+          return `
+            <div class="history-row">
+              <div class="history-row-left">
+                <span class="history-num">Attempt #${attemptNum}</span>
+                <span class="history-mode-tag">${modeLabel}</span>
+                <span class="history-date">${escapeHtml(formatShortDate(h.timestamp))}</span>
+              </div>
+              <span class="history-score" style="color:${color};">${h.correct}/${h.total} (${h.pct}%)</span>
+            </div>
+          `;
+        }).join('');
+
+        historyEl.innerHTML = `
+          <div class="history-head">
+            <div style="font-weight:800; font-size:0.94rem;">Attempt History</div>
+            ${deltaHtml}
+          </div>
+          ${rowsHtml}
+        `;
+        historyEl.classList.remove('hidden');
+      } else {
+        historyEl.classList.add('hidden');
+      }
+
+      if (!opts.skipHash && !isVirtual) {
+        pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}&view=results`);
+      }
+
       showScreen('result');
     }
 
+    function copyQuizLink() {
+      if (!activeQuiz || activeQuiz.isVirtual) return;
+      const url = `${window.location.origin}${window.location.pathname}#quiz=${encodeURIComponent(activeQuiz.id)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('Quiz link copied!'))
+          .catch(() => fallbackCopyText(url));
+      } else {
+        fallbackCopyText(url);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Quiz link copied!');
+      } catch {
+        prompt('Copy this quiz link:', text);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
     function startReview(mode) {
-      const prog = getProgress(activeQuiz.id);
+      if (!activeQuiz) return;
       const indices = [];
       activeQuiz.questions.forEach((q, i) => {
-        const ans = prog.answers[q.key];
+        const ans = getQuestionAnswer(q, i);
         if (mode === 'all') indices.push(i);
         else if (mode === 'wrong' && isAnswerGraded(q, ans) && !isAnswerCorrect(q, ans)) indices.push(i);
-        else if (mode === 'bookmarked' && prog.bookmarks[q.key]) indices.push(i);
+        else if (mode === 'bookmarked' && getQuestionBookmark(q)) indices.push(i);
         else if (mode === 'ungraded_essay' && q.type === 'essay' && ans === 'written') indices.push(i);
       });
       if (indices.length === 0) return alert('No questions found in this category.');
@@ -3078,41 +4161,56 @@
       } else if (mode === 'ungraded_essay') {
         filterIndices = indices;
         filterLabel = `Self-Grading Written Answers (${indices.length})`;
-        indices.forEach(i => { essayRevealed[activeQuiz.id + '_' + activeQuiz.questions[i].key] = true; });
+        indices.forEach(i => { essayRevealed[getEssayRevealKey(activeQuiz.questions[i])] = true; });
       } else {
         filterIndices = indices;
         filterLabel = mode === 'wrong' ? `Reviewing Mistakes (${indices.length})` : `Saved Questions (${indices.length})`;
       }
       activeTopic = 'ALL';
-      prog.lastIndex = 0;
-      prog.lastAccessedAt = Date.now();
-      saveProgress();
+      setActiveIndex(0);
+      if (!activeQuiz.isVirtual) {
+        getProgress(activeQuiz.id).lastAccessedAt = Date.now();
+        saveProgress();
+        pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
+      }
       showScreen('quiz');
       renderTopicPills();
       renderQuestion();
     }
 
     function retestWrong() {
-      const prog = getProgress(activeQuiz.id);
+      if (!activeQuiz) return;
       const wrongIndices = [];
       activeQuiz.questions.forEach((q, i) => {
-        const ans = prog.answers[q.key];
+        const ans = getQuestionAnswer(q, i);
         if (isAnswerGraded(q, ans) && !isAnswerCorrect(q, ans)) wrongIndices.push(i);
       });
       if (wrongIndices.length === 0) return;
 
-      wrongIndices.forEach(i => {
-        const qKey = activeQuiz.questions[i].key;
-        delete prog.answers[qKey];
-        delete prog.essayNotes[qKey];
-        delete essayRevealed[activeQuiz.id + '_' + qKey];
-      });
-      prog.mode = 'study';
-      prog.submitted = true;
-      prog.lastIndex = 0;
-      prog.lastAccessedAt = Date.now();
-      syncQuizStats(activeQuiz);
-      saveProgress();
+      if (activeQuiz.isVirtual && virtualSession) {
+        virtualSession.kind = 'mistakes_retest';
+        activeQuiz.virtualKind = 'mistakes_retest';
+        wrongIndices.forEach(i => {
+          delete virtualSession.answers[i];
+          delete essayRevealed[getEssayRevealKey(activeQuiz.questions[i])];
+        });
+        setActiveIndex(0);
+      } else {
+        const prog = getProgress(activeQuiz.id);
+        wrongIndices.forEach(i => {
+          const q = activeQuiz.questions[i];
+          delete prog.answers[q.key];
+          delete prog.essayNotes[q.key];
+          delete essayRevealed[getEssayRevealKey(q)];
+        });
+        prog.mode = 'study';
+        prog.submitted = true;
+        prog.lastIndex = 0;
+        prog.lastAccessedAt = Date.now();
+        syncQuizStats(activeQuiz);
+        saveProgress();
+        pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
+      }
 
       filterIndices = wrongIndices;
       filterLabel = `Retesting Mistakes (${wrongIndices.length})`;
@@ -3123,34 +4221,137 @@
     }
 
     function retakeQuiz(mode) {
+      if (!activeQuiz || activeQuiz.isVirtual) return;
       if (!confirm('Reset your answers for this quiz and start over?')) return;
-      activeQuiz.questions.forEach(q => delete essayRevealed[activeQuiz.id + '_' + q.key]);
+
+      const prevProg = getProgress(activeQuiz.id);
+      if (!isExamActive(activeQuiz.id) && !prevProg.attemptRecorded && (prevProg.gradedCount || 0) > 0) {
+        recordQuizAttempt(activeQuiz, prevProg);
+      }
+      const preservedHistory = Array.isArray(prevProg.history) ? [...prevProg.history] : [];
+      const preservedBookmarks = prevProg.bookmarks || {};
+
+      activeQuiz.questions.forEach(q => delete essayRevealed[getEssayRevealKey(q)]);
       progressMap[activeQuiz.id] = {
         answers: {},
-        bookmarks: getProgress(activeQuiz.id).bookmarks || {},
+        bookmarks: preservedBookmarks,
         essayNotes: {},
+        history: preservedHistory,
         mode: mode,
         submitted: mode !== 'exam',
         lastIndex: 0,
         lastQuestionKey: null,
         lastAccessedAt: Date.now(),
+        currentAttemptId: Date.now(),
+        attemptRecorded: false,
         keyFormat: 'v2',
         totalCount: activeQuiz.questions.length,
         answeredCount: 0,
         gradedCount: 0,
         correctCount: 0,
+        wrongCount: 0,
         ungradedEssayCount: 0
       };
       filterIndices = null;
       filterLabel = '';
       activeTopic = 'ALL';
       saveProgress();
+      pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       showScreen('quiz');
       renderTopicPills();
       renderQuestion();
     }
 
-    /* ================= IMPORT, DELETE & RESET ================= */
+    /* ================= BACKUP, RESTORE, IMPORT, DELETE & RESET ================= */
+    function exportProgressBackup() {
+      const payload = {
+        app: 'USC MedVault',
+        backupVersion: 1,
+        exportedAt: new Date().toISOString(),
+        displayName: (localStorage.getItem(NAME_KEY) || '').trim(),
+        theme: document.body.classList.contains('dark') ? 'dark' : 'light',
+        recentQuizId: localStorage.getItem(RECENT_KEY) || '',
+        progressMap,
+        importedQuizzes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `usc-medvault-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Progress backup downloaded!');
+    }
+
+    function importProgressBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Invalid backup file format.');
+          }
+          if (Array.isArray(parsed.questions) && !parsed.progressMap) {
+            throw new Error('That looks like a quiz file, not a progress backup. Use "Import Local Quiz" above instead.');
+          }
+          if (!parsed.progressMap || typeof parsed.progressMap !== 'object' || Array.isArray(parsed.progressMap)) {
+            throw new Error('Backup file is missing valid progress data.');
+          }
+
+          const quizCount = Object.keys(parsed.progressMap).length;
+          const importedList = Array.isArray(parsed.importedQuizzes) ? parsed.importedQuizzes : [];
+          const dateLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleDateString('en-US') : 'this file';
+          const ok = confirm(
+            `Restore backup from ${dateLabel} (${quizCount} quiz record${quizCount === 1 ? '' : 's'}${importedList.length ? ', ' + importedList.length + ' local quiz(zes)' : ''})?\nThis will replace your current progress on this device.`
+          );
+          if (!ok) return;
+
+          progressMap = parsed.progressMap;
+          importedQuizzes = importedList.filter(q => q && q.id && Array.isArray(q.questions));
+          importedQuizzes.forEach(quiz => {
+            ensureQuestionKeys(quiz.questions);
+            if (progressMap[quiz.id]) {
+              migrateQuizProgress(quiz, progressMap[quiz.id]);
+              syncQuizStats(quiz);
+            }
+          });
+          essayRevealed = {};
+
+          if (typeof parsed.displayName === 'string') {
+            localStorage.setItem(NAME_KEY, parsed.displayName.trim());
+          }
+          if (parsed.theme === 'dark' || parsed.theme === 'light') {
+            document.body.classList.toggle('dark', parsed.theme === 'dark');
+            localStorage.setItem('theme', parsed.theme);
+          }
+          if (typeof parsed.recentQuizId === 'string' && parsed.recentQuizId) {
+            localStorage.setItem(RECENT_KEY, parsed.recentQuizId);
+          } else {
+            localStorage.removeItem(RECENT_KEY);
+          }
+
+          saveProgress();
+          saveImported();
+          syncThemeUI();
+          loadDisplayName();
+          renderHome();
+          if (activeTab === 'saved') renderSaved();
+          showToast('Progress restored successfully!');
+        } catch (err) {
+          alert('Restore failed: ' + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function importQuizJSON(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -3194,23 +4395,32 @@
       delete progressMap[id];
       saveImported();
       saveProgress();
-      if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank);
+      if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, { skipHash: true });
       else if (activeTab === 'discover') renderDiscover();
       else renderHome();
     }
 
     function resetAllProgress() {
-      if (!confirm('Clear all saved answers and bookmarks across every quiz on this device?')) return;
+      if (!confirm('Clear all saved answers, bookmarks, and history across every quiz on this device?')) return;
       progressMap = {};
       essayRevealed = {};
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
       renderHome();
-      alert('All progress cleared.');
+      showToast('All progress cleared.');
     }
 
     /* ================= KEYBOARD SHORTCUTS ================= */
     document.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('image-lightbox-modal');
+      if (lightbox && !lightbox.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeImageLightbox();
+        }
+        return;
+      }
+
       const mapModal = document.getElementById('quiz-map-modal');
       if (mapModal && !mapModal.classList.contains('hidden')) {
         if (e.key === 'Escape') {
@@ -3226,14 +4436,13 @@
 
       const list = getActiveList();
       if (list.length === 0) return;
-      const prog = getProgress(activeQuiz.id);
-      const realIdx = list[prog.lastIndex || 0];
+      const realIdx = list[getActiveIndex()];
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
 
       if (q.type !== 'essay' && ['1', '2', '3', '4', '5'].includes(e.key)) {
         const optIdx = parseInt(e.key, 10) - 1;
-        if (optIdx < q.options.length && (isExamActive(activeQuiz.id) || prog.answers[q.key] === undefined)) {
+        if (optIdx < q.options.length && (isExamActive(activeQuiz.id) || getQuestionAnswer(q, realIdx) === undefined)) {
           selectAnswer(realIdx, optIdx);
         }
       } else if (e.key === 'ArrowRight') {
