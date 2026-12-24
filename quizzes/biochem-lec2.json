@@ -1,0 +1,429 @@
+{
+  "title": "Lecture 2: Oxidative Phosphorylation",
+  "module": "Metabolism",
+  "subject": "Biochemistry",
+  "bank": "lectures",
+  "date": "2026-12-24",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "A biochemistry student argues that the electron transport chain (ETC) and ATP synthesis are the exact same enzymatic process inside mitochondria. Which statement best corrects this misconception regarding oxidative phosphorylation?",
+      "options": [
+        "The ETC directly phosphorylates ADP using oxygen, whereas ATP synthase transfers electrons from NADH to water",
+        "The ETC operates in the cytosol to produce NADH, whereas ATP synthase operates in the outer mitochondrial membrane",
+        "Oxidative phosphorylation requires only ATP synthase and proceeds independently of electron transfer",
+        "The ETC transfers electrons from NADH and FADH2 to O2 to generate a proton gradient, whereas ATP synthase separately uses that gradient to synthesize ATP"
+      ],
+      "correctIndex": 3,
+      "explanation": "Electron transport (oxidation) and ATP synthesis (phosphorylation) are tightly coupled but distinct processes: Complexes I-IV transfer electrons to O2 to build an electrochemical H+ gradient, and Complex V (ATP synthase) harnesses that gradient to make ATP from ADP + Pi."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "During active aerobic respiration in a cardiomyocyte, which pairing accurately describes the physiological environment of the mitochondrial compartments across the inner mitochondrial membrane?",
+      "options": [
+        "Intermembrane space: low H+, alkaline, negative; Matrix: high H+, acidic, positive",
+        "Intermembrane space: site of the TCA cycle; Outer mitochondrial membrane: site of Complexes I-V",
+        "Intermembrane space: high H+, acidic, relatively positive; Matrix: low H+, alkaline, relatively negative and site of TCA cycle NADH/FADH2 generation",
+        "Intermembrane space: freely permeable to H+ across the inner membrane; Matrix: lacks reduced electron carriers"
+      ],
+      "correctIndex": 2,
+      "explanation": "The TCA cycle and fuel oxidation generate NADH and FADH2 in the mitochondrial matrix. Electron transport along the inner mitochondrial membrane pumps H+ out of the matrix into the intermembrane space, making the intermembrane space high in H+ (acidic, positive) and the matrix low in H+ (alkaline, negative)."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "A pair of electrons from mitochondrial NADH enters the respiratory chain at Complex I (NADH dehydrogenase). What is the exact sequence of internal redox centers and the resulting proton translocation at Complex I?",
+      "options": [
+        "NADH -> Fe-S centers -> Complex II -> Ubiquinone (Q -> QH2), pumping 0 H+",
+        "NADH -> FMN -> Fe-S centers -> Ubiquinone (Q -> QH2), pumping ~4 H+ from the matrix to the intermembrane space",
+        "NADH -> FMN -> Cytochrome bc1 -> Ubiquinol (QH2), pumping ~6 H+ into the matrix",
+        "NADH -> FAD -> Cytochrome c -> O2, pumping ~2 H+ from the intermembrane space to the matrix"
+      ],
+      "correctIndex": 1,
+      "explanation": "Complex I oxidizes NADH to NAD+ (releasing 2 e-), passes electrons through flavin mononucleotide (FMN) and iron-sulfur (Fe-S) centers to reduce ubiquinone (Q) to ubiquinol (QH2), and uses the released energy to pump ~4 H+ into the intermembrane space."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "Which characteristic uniquely distinguishes Complex II (succinate dehydrogenase) from Complexes I, III, and IV of the mitochondrial electron transport chain?",
+      "options": [
+        "It directly reduces molecular oxygen (O2) to water without using cytochrome c",
+        "It sits freely dissolved in the intermembrane space rather than in the inner membrane",
+        "It oxidizes NADH into NAD+ and pumps 4 protons across the inner membrane",
+        "It is a TCA cycle enzyme that oxidizes succinate to fumarate, transfers electrons via FAD and Fe-S centers to Coenzyme Q, and pumps 0 protons"
+      ],
+      "correctIndex": 3,
+      "explanation": "Complex II (succinate dehydrogenase) links the TCA cycle directly to the ETC by oxidizing succinate to fumarate and passing electrons through enzyme-bound FAD and Fe-S centers to Coenzyme Q. Unlike Complexes I, III, and IV, it does not pump protons."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "In the respiratory chain, electrons do NOT travel sequentially from Complex I to Complex II. How are Complexes I and II actually arranged relative to Coenzyme Q and Complex III?",
+      "options": [
+        "Complexes I and II act as parallel entry points that independently deliver electrons to Coenzyme Q, which then feeds Complex III",
+        "Complex II passes electrons backward to Complex I before they reach Coenzyme Q",
+        "Complex I transfers electrons directly to Complex III without Coenzyme Q, whereas Complex II transfers electrons directly to Complex IV",
+        "Complex II functions only after Complex I has pumped 10 protons into the intermembrane space"
+      ],
+      "correctIndex": 0,
+      "explanation": "Complex I (for NADH) and Complex II (for FADH2/succinate) are parallel entry routes into the ETC. Both independently reduce the mobile carrier Coenzyme Q (to QH2), which converges their electrons onto Complex III."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "Which combination of biochemical properties accurately contrasts the two mobile electron carriers of the electron transport chain—Coenzyme Q (ubiquinone) and cytochrome c?",
+      "options": [
+        "Coenzyme Q is water-soluble and carries 1 e- at a time; cytochrome c is lipid-soluble and carries 2 e- + 2 H+",
+        "Coenzyme Q links Complex III to Complex IV; cytochrome c links Complexes I and II to Complex III",
+        "Coenzyme Q is lipid-soluble within the inner membrane and carries 2 e- + 2 H+ (Q -> QH2); cytochrome c is a water-soluble peripheral protein (~12 kDa) on the outer surface of the inner membrane carrying 1 e- at a time",
+        "Both Coenzyme Q and cytochrome c are lipid-soluble carriers embedded deep inside the inner membrane bilayer"
+      ],
+      "correctIndex": 2,
+      "explanation": "Coenzyme Q is hydrophobic (lipid-soluble) inside the inner membrane bilayer, accepting 2 e- and 2 H+ to form QH2 and linking Complexes I/II to III. Cytochrome c is a small (~12 kDa) water-soluble peripheral protein facing the intermembrane space that transfers 1 e- at a time from Complex III to IV."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "When one molecule of reduced ubiquinol (QH2) delivers its pair of electrons to Complex III (cytochrome bc1), how are those electrons transferred downstream and how many protons are pumped?",
+      "options": [
+        "Two electrons are transferred sequentially to two cytochrome c molecules (1 e- each), with net translocation of ~4 H+ into the intermembrane space",
+        "Two electrons are sent back to Complex II, with no net proton translocation",
+        "Two electrons are transferred together to a single cytochrome c molecule, with translocation of ~2 H+ into the matrix",
+        "Two electrons are passed directly to O2 to form water, with translocation of ~4 H+ into the intermembrane space"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because cytochrome c can carry only one electron at a time, Complex III (cytochrome bc1) transfers the 2 electrons from QH2 to two cytochrome c molecules (1 e- each) while translocating ~4 H+ per electron pair to the intermembrane space."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "Complex IV (cytochrome c oxidase) catalyzes the terminal step of the electron transport chain. Which overall reaction and proton-pumping stoichiometry occur at Complex IV per pair of electrons?",
+      "options": [
+        "1/2 O2 + 2 e- + 2 H+ -> H2O, receiving 1 e- at a time from cytochrome c and pumping ~2 H+ into the intermembrane space",
+        "1/2 O2 + 2 e- + 2 H+ -> H2O, pumping 0 H+ across the inner membrane",
+        "NADH + Q -> NAD+ + QH2, pumping ~4 H+ into the intermembrane space",
+        "2 H2O -> O2 + 4 H+ + 4 e-, pumping ~4 H+ into the matrix"
+      ],
+      "correctIndex": 0,
+      "explanation": "Complex IV receives electrons one at a time from cytochrome c, transfers them to the final electron acceptor O2 to form H2O (1/2 O2 + 2 e- + 2 H+ -> H2O), and pumps ~2 H+ into the intermembrane space per pair of electrons."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "Why is Complex IV specifically named 'cytochrome c oxidase'?",
+      "options": [
+        "Because it synthesizes cytochrome c from heme and amino acids",
+        "Because it oxidizes reduced cytochrome c by removing its electrons and transferring them to reduce O2 into H2O",
+        "Because it adds oxygen atoms directly onto cytochrome c inside the matrix",
+        "Because it oxidizes O2 into superoxide while reducing cytochrome c"
+      ],
+      "correctIndex": 1,
+      "explanation": "Complex IV removes electrons from reduced cytochrome c (oxidizing cytochrome c) and donates them to molecular oxygen (reducing O2 to H2O), hence the name cytochrome c oxidase."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "ETC Architecture & Complexes",
+      "question": "During acute severe hypoxia, oxygen supply to myocardial mitochondria drops to near zero. What happens immediately to the redox state of the electron transport chain carriers and to oxidative ATP production?",
+      "options": [
+        "Complex IV switches to using CO2 as its final electron acceptor so ATP synthesis continues normally",
+        "Protons continue to be pumped by Complexes I and III even after electron flow stops",
+        "Electron transfer halts, upstream ETC carriers accumulate in a highly reduced state, and oxidative ATP production ceases",
+        "All ETC carriers become completely oxidized, and ATP production increases via Complex II"
+      ],
+      "correctIndex": 2,
+      "explanation": "Because O2 is the final electron acceptor at Complex IV, oxygen deprivation prevents electrons from exiting the chain. Carriers back up in a highly reduced state, electron flow and proton pumping halt, and oxidative ATP production stops."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Chemiosmosis & ATP Synthase",
+      "question": "According to Peter Mitchell's chemiosmotic theory, which two components combine across the inner mitochondrial membrane to form the proton-motive force (PMF)?",
+      "options": [
+        "A chemical gradient (ΔpH, more acidic intermembrane space) and an electrical gradient (Δψ, positive intermembrane space vs. negative matrix)",
+        "A Coenzyme Q gradient and a cytochrome c concentration gradient across the cristae",
+        "An oxygen pressure gradient and a heat gradient between the cytosol and the nucleus",
+        "A glucose concentration gradient and a sodium-potassium pump gradient across the outer mitochondrial membrane"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proton pumping into the intermembrane space establishes both a chemical gradient (ΔpH: acidic outside, alkaline matrix) and an electrical gradient (Δψ: positive outside, negative matrix), which together constitute the proton-motive force."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Chemiosmosis & ATP Synthase",
+      "question": "Why is the strict impermeability of the inner mitochondrial membrane to protons (H+) essential for oxidative phosphorylation?",
+      "options": [
+        "It preserves the stored electrochemical potential energy (like water behind a dam) so protons can only return through the controlled route of ATP synthase",
+        "It traps NADH inside the intermembrane space so it cannot enter the matrix",
+        "It stops electrons from moving between Complex I and Complex III",
+        "It prevents O2 from diffusing into the mitochondrial matrix"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because the inner mitochondrial membrane is normally impermeable to H+, pumped protons cannot leak freely back into the matrix. Potential energy is stored in the gradient and channeled exclusively through ATP synthase to drive ATP formation."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Chemiosmosis & ATP Synthase",
+      "question": "How do the two functional domains of ATP synthase (Complex V) cooperate to convert the proton-motive force into chemical energy?",
+      "options": [
+        "F1 forms the membrane proton channel that transfers electrons to O2, while F0 hydrolyzes ATP in the intermembrane space",
+        "Both F0 and F1 are located entirely on the outer mitochondrial membrane and require direct contact with Coenzyme Q",
+        "H+ flows back into the matrix through the membrane-embedded F0 proton channel/rotor, causing rotation that drives conformational changes in the matrix-facing F1 catalytic (alpha/beta) subunits to synthesize ATP",
+        "F0 binds ADP and Pi in the intermembrane space, while F1 pumps H+ out of the matrix"
+      ],
+      "correctIndex": 2,
+      "explanation": "ATP synthase consists of F0 (membrane-embedded proton channel/rotor) and F1 (matrix-facing catalytic head containing catalytic beta subunits). Proton return through F0 induces mechanical rotation that drives conformational changes in F1 to form ATP from ADP + Pi."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Chemiosmosis & ATP Synthase",
+      "question": "ATP synthase (Complex V) catalyzes ATP formation on its matrix-facing catalytic head using ADP and inorganic phosphate (Pi) originating from the cytosol. How do these substrates reach the site of synthesis?",
+      "options": [
+        "They are imported into the mitochondrial matrix via specific transport proteins in the inner membrane",
+        "They are carried across the membrane bound to cytochrome c",
+        "They enter through the F0 proton channel simultaneously with returning H+ ions",
+        "They pass freely through the lipid bilayer of the inner mitochondrial membrane by simple diffusion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cytosolic ADP and inorganic phosphate (Pi) cannot cross the impermeable inner mitochondrial membrane freely; they enter the mitochondrial matrix through dedicated transport proteins to supply ATP synthase."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Chemiosmosis & ATP Synthase",
+      "question": "If the inner mitochondrial membrane suddenly develops an abnormal proton-permeable pore that lets H+ bypass Complex V completely, what happens to the electrochemical gradient and ATP synthase activity?",
+      "options": [
+        "Complex V reverses direction to start transferring electrons directly from NADH to O2",
+        "Protons stop entering the matrix entirely, causing extreme matrix alkalinity",
+        "The electrochemical gradient doubles and ATP synthesis accelerates proportionally",
+        "The electrochemical gradient dissipates and ATP synthesis via Complex V stops, even though the ETC can still transfer electrons"
+      ],
+      "correctIndex": 3,
+      "explanation": "ATP synthesis strictly depends on protons returning through Complex V down an intact proton-motive force. An alternate leak collapses both ΔpH and Δψ, halting phosphorylation even while electron transport continues."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Chemiosmosis & ATP Synthase",
+      "question": "Approximately how many protons (H+) must flow back through the F0/F1 ATP synthase machinery to drive the synthesis of 1 molecule of ATP?",
+      "options": [
+        "1 H+",
+        "2 H+",
+        "4 H+",
+        "10 H+"
+      ],
+      "correctIndex": 2,
+      "explanation": "Approximately 4 H+ returning through Complex V generate 1 ATP, which explains why 10 H+ pumped per mitochondrial NADH yields ~2.5 ATP (10 / 4) and 6 H+ pumped per FADH2 yields ~1.5 ATP (6 / 4)."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "ATP Yield & Cytosolic Shuttles",
+      "question": "Trace the complete proton-pumping count and approximate ATP yield when one pair of electrons from mitochondrial matrix NADH traverses the respiratory chain to O2.",
+      "options": [
+        "Complex I (2 H+) + Complex III (2 H+) + Complex IV (2 H+) = 6 H+ -> ~1.5 ATP",
+        "Complex I (4 H+) + Complex II (4 H+) + Complex III (4 H+) + Complex IV (2 H+) = 14 H+ -> ~3.5 ATP",
+        "Complex I (4 H+) + Complex IV (2 H+) = 6 H+ -> ~1.5 ATP",
+        "Complex I (4 H+) + Complex III (4 H+) + Complex IV (2 H+) = 10 H+ -> ~2.5 ATP"
+      ],
+      "correctIndex": 3,
+      "explanation": "NADH-linked flow (NADH -> I -> Q -> III -> Cyt c -> IV -> O2) pumps 4 H+ at Complex I, 4 H+ at Complex III, and 2 H+ at Complex IV, totaling ~10 H+ per electron pair and yielding ~2.5 ATP."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "ATP Yield & Cytosolic Shuttles",
+      "question": "Why does oxidation of succinate (FADH2-linked entry via Complex II) yield fewer ATP molecules (~1.5 ATP) than oxidation of mitochondrial NADH (~2.5 ATP)?",
+      "options": [
+        "FADH2 donates only 1 electron to the respiratory chain instead of 2",
+        "Electrons from FADH2 bypass both Complex III and Complex IV",
+        "FADH2 partially inhibits the F1 catalytic subunit of ATP synthase",
+        "Electrons from FADH2 enter at Complex II (which pumps 0 H+), bypassing Complex I, so only 6 H+ are pumped (4 at Complex III + 2 at Complex IV)"
+      ],
+      "correctIndex": 3,
+      "explanation": "FADH2 enters via Complex II (succinate dehydrogenase), which does not pump protons. Electrons then flow through Q -> III (4 H+) -> Cyt c -> IV (2 H+) -> O2, pumping only 6 H+ total (~1.5 ATP) instead of 10 H+ (~2.5 ATP)."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "ATP Yield & Cytosolic Shuttles",
+      "question": "Cytosolic NADH produced during glycolysis cannot directly cross the inner mitochondrial membrane. When a tissue uses the malate-aspartate shuttle to import its reducing equivalents, where do those electrons enter the ETC and what is the approximate yield?",
+      "options": [
+        "Mitochondrial NADH is regenerated so electrons enter at Complex I, yielding ~2.5 ATP per cytosolic NADH",
+        "Electrons are transferred directly to cytochrome c, yielding ~0.5 ATP per cytosolic NADH",
+        "Electrons are transferred to mitochondrial FAD and Coenzyme Q (bypassing Complex I), yielding ~1.5 ATP per cytosolic NADH",
+        "Electrons enter at Complex IV without pumping any protons, yielding 0 ATP"
+      ],
+      "correctIndex": 0,
+      "explanation": "The malate-aspartate shuttle transfers reducing equivalents from cytosolic NADH to regenerate mitochondrial matrix NADH. Those electrons enter the ETC at Complex I (10 H+ pumped), yielding ~2.5 ATP per cytosolic NADH."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "ATP Yield & Cytosolic Shuttles",
+      "question": "In a tissue relying on the glycerol-3-phosphate shuttle to process cytosolic NADH from glycolysis, how are electrons delivered to the respiratory chain and what is the resulting ATP yield?",
+      "options": [
+        "Electrons regenerate matrix NADH and enter Complex I, yielding ~2.5 ATP",
+        "Electrons are transferred to mitochondrial FAD and then Coenzyme Q (bypassing Complex I), yielding ~1.5 ATP per cytosolic NADH",
+        "Electrons bypass Coenzyme Q and enter directly at Complex III, yielding ~2.5 ATP",
+        "Electrons enter Complex V directly without using the ETC, yielding ~3.0 ATP"
+      ],
+      "correctIndex": 1,
+      "explanation": "The glycerol-3-phosphate shuttle hands electrons from cytosolic NADH to mitochondrial FAD and then to Coenzyme Q, bypassing Complex I's 4 H+ pumping step and producing ~1.5 ATP per cytosolic NADH."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "ATP Yield & Cytosolic Shuttles",
+      "question": "Medical textbooks state that complete aerobic oxidation of one molecule of glucose produces approximately 30 to 32 ATP rather than a single universal integer. Which physiological factor directly accounts for this 2-ATP range?",
+      "options": [
+        "ATP synthase requires 4 H+ in the heart but 8 H+ in the brain",
+        "Oxygen switches between accepting 2 electrons and 4 electrons depending on blood pH",
+        "Complex II randomly pumps 4 protons in liver cells but 0 protons in skeletal muscle",
+        "Different tissues use different cytosolic NADH shuttles (malate-aspartate yielding ~2.5 ATP vs. glycerol-3-phosphate yielding ~1.5 ATP per cytosolic NADH)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Because the two cytosolic NADH molecules from glycolysis yield ~2.5 ATP each via the malate-aspartate shuttle (~32 ATP total) versus ~1.5 ATP each via the glycerol-3-phosphate shuttle (~30 ATP total), tissue shuttle preference explains the 30-32 ATP range."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "An experimental toxin selectively blocks electron transfer through Complex III (cytochrome bc1) in isolated respiring mitochondria. What happens to the redox state of electron carriers located upstream (before Complex III) versus downstream (after Complex III)?",
+      "options": [
+        "Carriers before Complex III become oxidized; carriers after Complex III become reduced",
+        "Both upstream and downstream carriers remain fully reduced with unchanged O2 consumption",
+        "Carriers before Complex III (NADH, Complex I, Coenzyme Q) accumulate in the reduced state; carriers after Complex III (cytochrome c, Complex IV) remain oxidized",
+        "Both upstream and downstream carriers become completely oxidized because O2 keeps pulling electrons"
+      ],
+      "correctIndex": 2,
+      "explanation": "Blocking an ETC complex causes electrons to pile up behind the roadblock (leaving upstream carriers reduced) while starving everything past the block of electrons (leaving downstream carriers oxidized)."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "A laboratory researcher adds rotenone (or amytal) to a suspension of healthy mitochondria supplied with both NADH-linked substrates and succinate. What is the expected effect on electron transport and oxygen consumption?",
+      "options": [
+        "Complex III is blocked, preventing both Complex I and Complex II from passing electrons to cytochrome c",
+        "Complex I is blocked, halting NADH-linked electron flow, while succinate can still donate electrons via Complex II to Coenzyme Q, III, and IV so respiration partially continues",
+        "Complex IV is blocked, immediately stopping both NADH-linked and succinate-linked oxygen consumption",
+        "The inner membrane becomes leaky to protons, causing oxygen consumption to surge dramatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rotenone and amytal inhibit Complex I (blocking NADH -> Q). Because Complex II is a parallel entry point feeding Coenzyme Q directly, succinate-driven electron flow (II -> Q -> III -> Cyt c -> IV -> O2) can still proceed."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "Antimycin A is added to a mitochondrial preparation fueled by both NADH and succinate (FADH2). Where does antimycin A act, and how does it affect the two pathways?",
+      "options": [
+        "It inhibits Complex II, stopping only succinate oxidation while sparing NADH oxidation",
+        "It inhibits Complex III (cytochrome bc1), blocking electron flow from both NADH-linked and FADH2-linked pathways",
+        "It inhibits Complex I, stopping only the NADH pathway while sparing succinate oxidation",
+        "It uncouples Complex V, increasing O2 consumption for both pathways"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because both Complex I and Complex II converge at Coenzyme Q before Complex III, inhibiting Complex III with antimycin A blocks electron flow from both NADH and FADH2 pathways."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "A family is brought to the emergency department during winter after exposure to fumes from a faulty gas water heater (carbon monoxide poisoning). A similar cellular mechanism occurs in cyanide (CN-) toxicity. Which ETC site do both poisons block, and what is the direct result?",
+      "options": [
+        "They inhibit the malate-aspartate shuttle, reducing glucose yield from 32 to 30 ATP",
+        "They act as uncouplers that increase oxygen consumption and dissipate the proton gradient as heat",
+        "They inhibit Complex IV (cytochrome c oxidase), preventing oxygen utilization at the final step of the ETC and halting ATP production",
+        "They inhibit Complex I, allowing FADH2 to maintain normal ATP synthesis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both cyanide (CN-) and carbon monoxide (CO) inhibit Complex IV (cytochrome c oxidase), blocking electron transfer to O2, stopping O2 utilization, and shutting down oxidative ATP production."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "When oligomycin is added to actively respiring mitochondria, it directly blocks the proton (H+) channel of ATP synthase (Complex V). What happens to the proton gradient, electron transport, and oxygen consumption?",
+      "options": [
+        "The proton gradient immediately collapses to zero, and O2 consumption increases markedly while generating intense heat",
+        "ATP synthesis stops immediately, the proton gradient builds up initially, and electron transport and O2 consumption slow/decrease secondarily due to proton back-pressure",
+        "ATP synthesis stops, but electron transport and O2 consumption continue indefinitely at maximal speed",
+        "Complex IV releases O2 into the matrix while Complex I reverses to synthesize NADH"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oligomycin blocks Complex V's H+ channel rather than an ETC complex. Protons cannot return to the matrix, so ATP synthesis halts, the H+ gradient builds up initially, and back-pressure secondarily slows electron transport and lowers O2 consumption."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "A patient secretly takes an illicit weight-loss compound containing 2,4-dinitrophenol (DNP) and presents to the emergency room with profuse sweating, severe hyperthermia (high fever), rapid oxygen consumption, and profound fatigue. What is the biochemical mechanism of DNP?",
+      "options": [
+        "It accelerates ATP synthase rotation to produce toxic levels of excess ATP",
+        "It inhibits Complex V's F0 channel like oligomycin, trapping protons in the intermembrane space",
+        "It blocks Complex IV like cyanide, halting oxygen consumption and dropping body temperature",
+        "It acts as an uncoupler carrying H+ across the inner mitochondrial membrane bypassing ATP synthase, dissipating the proton gradient so O2 consumption rises, ATP falls, and energy escapes as heat"
+      ],
+      "correctIndex": 3,
+      "explanation": "2,4-Dinitrophenol (DNP) is a synthetic uncoupler (like laboratory FCCP) that ferries H+ across the inner membrane without passing through ATP synthase. Because oxidation continues uncoupled from phosphorylation, O2 consumption rises, ATP drops, and energy is liberated as dangerous heat."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "A newborn infant exposed to a cold delivery room maintains core body temperature using brown adipose tissue (brown fat). Which physiological protein mediates this non-shivering thermogenesis and how does it work?",
+      "options": [
+        "Succinate dehydrogenase; it hydrolyzes excess ATP directly into heat",
+        "Malate-aspartate shuttle; it diverts NADH away from Complex I to slow metabolism",
+        "Cytochrome c oxidase; it blocks O2 consumption to conserve metabolic heat",
+        "Thermogenin (UCP1); a natural uncoupling protein in brown fat that allows controlled H+ leak back into the matrix, releasing proton-gradient energy as heat instead of ATP"
+      ],
+      "correctIndex": 3,
+      "explanation": "Thermogenin (UCP1) is an endogenous uncoupling protein abundant in newborn brown fat. It creates a proton-leak pathway across the inner mitochondrial membrane so energy from the H+ gradient is released as warmth rather than ATP."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "In a mitochondrial physiology experiment, adding Drug X causes ATP synthesis to plummet, yet oxygen consumption simultaneously increases and the suspension warms up. Adding oligomycin before Drug X had halted O2 consumption, and adding Drug X afterward restores O2 consumption without restoring ATP synthesis. How should Drug X be classified?",
+      "options": [
+        "An uncoupler such as 2,4-dinitrophenol (DNP) or FCCP",
+        "A Complex I inhibitor such as rotenone",
+        "A Complex V inhibitor such as oligomycin",
+        "A Complex IV inhibitor such as cyanide"
+      ],
+      "correctIndex": 0,
+      "explanation": "An uncoupler (DNP or FCCP) dissipates the proton gradient that builds up behind oligomycin, relieving back-pressure so electron transport and O2 consumption resume (and increase) while ATP synthesis remains suppressed and heat rises."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Inhibitors & Uncouplers",
+      "question": "When comparing an ETC inhibitor (e.g., antimycin A), an uncoupler (e.g., FCCP), and oligomycin across key mitochondrial parameters, which single outcome is shared by ALL THREE agents?",
+      "options": [
+        "Initial buildup of the proton gradient",
+        "Decreased ATP synthesis",
+        "Increased heat production",
+        "Increased oxygen consumption"
+      ],
+      "correctIndex": 1,
+      "explanation": "Although their mechanisms differ—ETC inhibitors halt electron flow and O2 uptake, oligomycin blocks Complex V causing H+ buildup and secondary ETC slowing, and uncouplers dissipate the H+ gradient with rising O2 uptake and heat—all three ultimately decrease ATP synthesis."
+    }
+  ]
+}
