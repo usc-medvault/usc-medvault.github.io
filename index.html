@@ -3256,7 +3256,7 @@
               </span>
               <div style="min-width:0;">
                 <div class="stats-tea-title">Tea Cup Trophies</div>
-                <div class="stats-tea-sub" id="home-tea-sub">Finish quizzes to collect cups</div>
+                <div class="stats-tea-sub" id="home-tea-sub">Finish quizzes with 75%+ to earn cups</div>
               </div>
             </div>
             <div class="stats-tea-right">
@@ -4476,11 +4476,23 @@
       });
     }
 
+    const TEA_CUP_MIN_PCT = 75;
+
     function hasEarnedCup(item, prog) {
       const p = prog !== undefined ? prog : (item ? progressMap[item.id] : null);
       if (!p) return false;
-      if (p.cupEarned) return true;
-      return !!(item && getItemStatus(item) === 'COMPLETED');
+      if (typeof p.cupEarnedPct === 'number' && p.cupEarnedPct >= TEA_CUP_MIN_PCT) return true;
+      const hasPassingHistory = Array.isArray(p.history) && p.history.some(h =>
+        h && (h.unanswered === 0 || h.unanswered === undefined) && typeof h.pct === 'number' && h.pct >= TEA_CUP_MIN_PCT
+      );
+      if (hasPassingHistory) return true;
+      const isCompleted = !!(item && getItemStatus(item) === 'COMPLETED');
+      const total = (item && (item.questionCount || (Array.isArray(item.questions) ? item.questions.length : 0)))
+        || p.totalCount || p.gradedCount || 0;
+      const currentCompletedPct = (isCompleted && total > 0 && typeof p.correctCount === 'number')
+        ? Math.round((p.correctCount / total) * 100)
+        : null;
+      return currentCompletedPct !== null && currentCompletedPct >= TEA_CUP_MIN_PCT;
     }
 
     function getTeaCupSummary(items) {
@@ -4524,7 +4536,7 @@
       document.getElementById('tea-trophy-hero').innerHTML = `
         <div class="trophy-hero-icon" aria-hidden="true">${TEA_CUP_FILLED_MD}</div>
         <div class="trophy-hero-count">${summary.earned} / ${summary.total} Tea ${summary.total === 1 ? 'Cup' : 'Cups'}</div>
-        <div class="trophy-hero-meta">${escapeHtml(userName)} • ${pct}% collected • ${accText}</div>
+        <div class="trophy-hero-meta">${escapeHtml(userName)} • ${pct}% collected • ${accText} • ${TEA_CUP_MIN_PCT}%+ required</div>
         <div class="trophy-progress-track">
           <div class="trophy-progress-fill" style="width:${pct}%"></div>
         </div>
@@ -4541,6 +4553,23 @@
           const p = progressMap[item.id];
           const answered = getProgAnsweredCount(p);
           const total = item.questionCount || (p && p.totalCount) || 0;
+          const isCompleted = getItemStatus(item) === 'COMPLETED';
+          const bestPct = getBestAttemptPct(p);
+          const displayPct = bestPct !== null
+            ? bestPct
+            : (isCompleted && total > 0 && p && typeof p.correctCount === 'number'
+              ? Math.round((p.correctCount / total) * 100)
+              : null);
+          const subStatus = earned
+            ? 'Cup earned'
+            : (isCompleted
+              ? `${displayPct !== null ? displayPct + '% • ' : ''}Need ${TEA_CUP_MIN_PCT}%+`
+              : `${answered}/${total} answered`);
+          const chipHtml = earned
+            ? '<span class="status-chip status-done">Earned</span>'
+            : (isCompleted
+              ? '<span class="status-chip status-progress">Retry</span>'
+              : '<span class="status-chip status-new">Open</span>');
           const row = document.createElement('button');
           row.type = 'button';
           row.className = 'trophy-row' + (earned ? ' earned' : '');
@@ -4549,16 +4578,14 @@
               <span class="trophy-cup-slot" aria-hidden="true">${earned ? TEA_CUP_FILLED_MD : TEA_CUP_EMPTY_MD}</span>
               <div style="min-width:0;">
                 <div class="trophy-row-title">${formatMedicalHtml(item.title)}</div>
-                <div class="trophy-row-sub">${escapeHtml(item.module)} • ${escapeHtml(item.subject)} • ${earned ? 'Cup earned' : `${answered}/${total} answered`}</div>
+                <div class="trophy-row-sub">${escapeHtml(item.module)} • ${escapeHtml(item.subject)} • ${subStatus}</div>
               </div>
             </div>
-            ${earned
-              ? '<span class="status-chip status-done">Earned</span>'
-              : '<span class="status-chip status-new">Open</span>'}
+            ${chipHtml}
           `;
           row.onclick = () => {
             toggleTeaTrophyModal(false);
-            openCatalogItem(item.id, item.isLocal, null, earned && getItemStatus(item) === 'COMPLETED' ? 'results' : null);
+            openCatalogItem(item.id, item.isLocal, null, isCompleted ? 'results' : null);
           };
           listEl.appendChild(row);
         });
@@ -4592,6 +4619,7 @@
     function syncQuizStats(quiz, opts = {}) {
       if (!quiz || quiz.isVirtual) return;
       const prog = getProgress(quiz.id);
+      const hadCupBefore = hasEarnedCup(quiz, prog);
       prog.totalCount = quiz.questions.length;
 
       let answered = 0, graded = 0, correct = 0, wrong = 0, ungradedEssays = 0;
@@ -4615,12 +4643,21 @@
       prog.ungradedEssayCount = ungradedEssays;
 
       if (quiz.questions.length > 0 && answered >= quiz.questions.length && ungradedEssays === 0) {
-        const newlyEarned = !prog.cupEarned;
-        prog.cupEarned = true;
-        if (!prog.cupEarnedAt) prog.cupEarnedAt = Date.now();
-        if (newlyEarned && opts.celebrate) {
-          const sum = getTeaCupSummary();
-          showToast(`Tea Cup earned! (${sum.earned}/${sum.total} collected)`);
+        const pct = Math.round((correct / quiz.questions.length) * 100);
+        if (pct >= TEA_CUP_MIN_PCT) {
+          const newlyEarned = !hadCupBefore;
+          prog.cupEarned = true;
+          if (!prog.cupEarnedAt) prog.cupEarnedAt = Date.now();
+          prog.cupEarnedPct = Math.max(prog.cupEarnedPct || 0, pct);
+          if (newlyEarned && opts.celebrate) {
+            const sum = getTeaCupSummary();
+            showToast(`Tea Cup earned! (${sum.earned}/${sum.total} collected)`);
+          }
+        } else if (!hadCupBefore) {
+          prog.cupEarned = false;
+          if (opts.celebrate) {
+            showToast(`Quiz complete (${pct}%) — reach ${TEA_CUP_MIN_PCT}%+ to earn the Tea Cup!`);
+          }
         }
       }
     }
@@ -5387,9 +5424,9 @@
       if (teaCountEl) teaCountEl.textContent = `${cupSummary.earned} / ${cupSummary.total}`;
       if (teaSubEl) {
         if (cupSummary.total === 0) {
-          teaSubEl.textContent = 'Finish quizzes to collect cups';
+          teaSubEl.textContent = `Finish quizzes with ${TEA_CUP_MIN_PCT}%+ to earn cups`;
         } else if (cupSummary.earned === 0) {
-          teaSubEl.textContent = 'Finish any quiz to earn your first cup';
+          teaSubEl.textContent = `Finish any quiz with ${TEA_CUP_MIN_PCT}%+ to earn a cup`;
         } else if (cupSummary.earned >= cupSummary.total) {
           teaSubEl.textContent = 'All Tea Cups collected — tap to share!';
         } else {
@@ -6964,18 +7001,20 @@
         }
       });
 
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
       if (!isVirtual && prog) {
         if ((correct + wrong >= total && ungradedEssays === 0) || prog.attemptRecorded) {
-          if (correct + wrong >= total && ungradedEssays === 0 && total > 0 && !prog.cupEarned) {
+          if (correct + wrong >= total && ungradedEssays === 0 && total > 0 && pct >= TEA_CUP_MIN_PCT) {
             prog.cupEarned = true;
-            prog.cupEarnedAt = Date.now();
+            if (!prog.cupEarnedAt) prog.cupEarnedAt = Date.now();
+            prog.cupEarnedPct = Math.max(prog.cupEarnedPct || 0, pct);
           }
           recordQuizAttempt(activeQuiz, prog);
           saveProgress();
         }
       }
 
-      const pct = total ? Math.round((correct / total) * 100) : 0;
       document.getElementById('res-title').innerHTML = formatMedicalHtml(activeQuiz.title);
       const pctEl = document.getElementById('res-pct');
       pctEl.dataset.animVal = '0';
@@ -7004,7 +7043,7 @@
           trophyEl.classList.add('hidden');
         } else {
           const cupSum = getTeaCupSummary();
-          const earnedNow = !!(prog && prog.cupEarned);
+          const earnedNow = hasEarnedCup(activeQuiz, prog);
           trophyEl.classList.remove('hidden', 'is-visible');
           trophyEl.classList.toggle('earned', earnedNow);
           if (earnedNow) {
@@ -7018,12 +7057,23 @@
               </div>
               <button class="qotd-open-btn" onclick="openTeaTrophyModal()"><span>Collection</span><span aria-hidden="true">→</span></button>
             `;
+          } else if (unanswered === 0 && ungradedEssays === 0) {
+            trophyEl.innerHTML = `
+              <div class="res-tea-left">
+                <span class="res-tea-badge" aria-hidden="true">${TEA_CUP_EMPTY_MD}</span>
+                <div style="min-width:0;">
+                  <div class="res-tea-title">Score ${TEA_CUP_MIN_PCT}%+ to earn this Tea Cup</div>
+                  <div class="res-tea-sub">You scored ${pct}% — retest mistakes or restart to reach ${TEA_CUP_MIN_PCT}%</div>
+                </div>
+              </div>
+              <button class="qotd-open-btn" onclick="openTeaTrophyModal()"><span>${cupSum.earned}/${cupSum.total}</span></button>
+            `;
           } else {
             trophyEl.innerHTML = `
               <div class="res-tea-left">
                 <span class="res-tea-badge" aria-hidden="true">${TEA_CUP_EMPTY_MD}</span>
                 <div style="min-width:0;">
-                  <div class="res-tea-title">Finish to earn this Tea Cup</div>
+                  <div class="res-tea-title">Finish with ${TEA_CUP_MIN_PCT}%+ to earn this Tea Cup</div>
                   <div class="res-tea-sub">${unanswered} ${unanswered === 1 ? 'question' : 'questions'} left to collect cup #${cupSum.earned + 1}</div>
                 </div>
               </div>
@@ -7233,8 +7283,11 @@
       }
       const preservedHistory = Array.isArray(prevProg.history) ? [...prevProg.history] : [];
       const preservedBookmarks = prevProg.bookmarks || {};
-      const preservedCup = !!prevProg.cupEarned;
-      const preservedCupAt = prevProg.cupEarnedAt || null;
+      const preservedCup = hasEarnedCup(activeQuiz, prevProg);
+      const preservedCupAt = preservedCup ? (prevProg.cupEarnedAt || Date.now()) : null;
+      const preservedCupPct = preservedCup
+        ? (prevProg.cupEarnedPct || Math.max(TEA_CUP_MIN_PCT, getBestAttemptPct(prevProg) || TEA_CUP_MIN_PCT))
+        : null;
 
       activeQuiz.questions.forEach(q => delete essayRevealed[getEssayRevealKey(q)]);
       progressMap[activeQuiz.id] = {
@@ -7251,6 +7304,7 @@
         attemptRecorded: false,
         cupEarned: preservedCup,
         cupEarnedAt: preservedCupAt,
+        cupEarnedPct: preservedCupPct,
         keyFormat: 'v3',
         catalogRev: activeQuiz.rev || null,
         totalCount: activeQuiz.questions.length,
