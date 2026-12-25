@@ -35,6 +35,12 @@
       --gold-soft: #fbf3e2;
       --gold-text: #8a6526;
       --on-gold: #1c1512;
+      --teal: #1d6f74;
+      --teal-dark: #145054;
+      --teal-light: #278a90;
+      --teal-soft: #e3f2f3;
+      --teal-text: #155c61;
+      --on-teal: #f5f0ea;
       --recent-bg-1: #fbf3f5;
       --recent-bg-2: #f8f1e6;
       --recent-text: #8a1c3a;
@@ -48,6 +54,7 @@
       --shadow-md: 0 10px 30px rgba(31, 26, 29, 0.08);
       --shadow-purple: 0 10px 24px rgba(138, 28, 58, 0.26);
       --shadow-gold: 0 10px 24px rgba(201, 160, 90, 0.28);
+      --shadow-teal: 0 10px 24px rgba(29, 111, 116, 0.26);
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -72,6 +79,12 @@
       --gold-soft: #302619;
       --gold-text: #d9b26a;
       --on-gold: #171210;
+      --teal: #1f7a80;
+      --teal-dark: #15565b;
+      --teal-light: #2b949b;
+      --teal-soft: #172e31;
+      --teal-text: #6cd0d5;
+      --on-teal: #f5f0ea;
       --recent-bg-1: #241c20;
       --recent-bg-2: #1f1a1d;
       --recent-text: #d9b26a;
@@ -85,6 +98,7 @@
       --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.44);
       --shadow-purple: 0 10px 24px rgba(138, 28, 58, 0.36);
       --shadow-gold: 0 10px 24px rgba(217, 178, 106, 0.22);
+      --shadow-teal: 0 10px 24px rgba(31, 122, 128, 0.34);
     }
 
     * {
@@ -255,7 +269,7 @@
     .bank-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
     }
     .bank-card {
@@ -277,6 +291,9 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .bank-text-col {
+      min-width: 0;
+    }
     .bank-icon {
       width: 40px;
       height: 40px;
@@ -290,6 +307,10 @@
       background: var(--primary-soft);
       color: var(--accent-text);
     }
+    .bank-card.sections .bank-icon {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
     .bank-card.doctors .bank-icon {
       background: var(--gold-soft);
       color: var(--gold-text);
@@ -302,6 +323,7 @@
       background: var(--bg);
       color: var(--text-secondary);
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
     .bank-title {
       font-size: 0.94rem;
@@ -315,7 +337,30 @@
       margin-top: 2px;
     }
 
-    /* Active State: Lecture Quizzes (Purple) */
+    @media (max-width: 899px) {
+      .bank-card.doctors {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+      }
+      .bank-card.doctors .bank-card-top {
+        display: contents;
+      }
+      .bank-card.doctors .bank-icon {
+        order: 1;
+      }
+      .bank-card.doctors .bank-text-col {
+        order: 2;
+        flex: 1;
+      }
+      .bank-card.doctors .bank-count-pill {
+        order: 3;
+      }
+    }
+
+    /* Active State: Lecture Quizzes (Burgundy) */
     .bank-card.lectures.active {
       background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
       border-color: var(--primary);
@@ -335,6 +380,27 @@
       color: #ffffff;
     }
     .bank-card.lectures.active .bank-sub { opacity: 0.88; }
+
+    /* Active State: Sections (Clinical Teal) */
+    .bank-card.sections.active {
+      background: linear-gradient(145deg, var(--teal-light), var(--teal-dark));
+      border-color: var(--teal);
+      box-shadow: var(--shadow-teal);
+    }
+    .bank-card.sections.active .bank-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--on-teal);
+    }
+    .bank-card.sections.active .bank-count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--on-teal);
+      border-color: transparent;
+    }
+    .bank-card.sections.active .bank-title,
+    .bank-card.sections.active .bank-sub {
+      color: var(--on-teal);
+    }
+    .bank-card.sections.active .bank-sub { opacity: 0.88; }
 
     /* Active State: Doctors' Banks (Gold) */
     .bank-card.doctors.active {
@@ -371,6 +437,9 @@
       box-shadow: var(--shadow-sm);
       cursor: pointer;
     }
+    .recent-card.sections-recent {
+      background: linear-gradient(135deg, var(--teal-soft), var(--surface-soft));
+    }
     .recent-card.doctors-recent {
       background: linear-gradient(135deg, var(--gold-soft), var(--surface-soft));
     }
@@ -382,6 +451,7 @@
       color: var(--recent-text);
       margin-bottom: 4px;
     }
+    .recent-card.sections-recent .recent-tag { color: var(--teal-text); }
     .recent-card.doctors-recent .recent-tag { color: var(--gold-text); }
     .recent-title {
       font-size: 1rem;
@@ -2616,9 +2686,126 @@
       letter-spacing: 0;
     }
 
+    /* Sections Bank Theme (Clinical Teal) */
+    .purple-top-header.sections-header {
+      background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 58%, var(--teal-dark) 100%);
+      color: var(--on-teal);
+    }
+    .subject-card.sections-card .subject-letter {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    .pill.teal-active {
+      background: var(--teal);
+      color: var(--on-teal);
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(29, 111, 116, 0.28);
+    }
+    .module-pill.teal {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    .bank-tag-sections {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    .lecture-card.sections-lecture .mini-progress-fill {
+      background: var(--teal);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--on-teal);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      flex: 1;
+      min-width: 105px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-teal:hover:not(:disabled) { background: var(--teal-dark); }
+    .btn-soft-teal {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      flex: 1;
+      min-width: 105px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-teal svg,
+    .btn-soft-teal svg {
+      flex-shrink: 0;
+    }
+
+    #quiz-view.sections-theme .quiz-purple-backdrop {
+      background: linear-gradient(150deg, var(--teal-light) 0%, var(--teal) 52%, var(--teal-dark) 100%);
+      color: var(--on-teal);
+    }
+    #quiz-view.sections-theme .quiz-topic-pills .pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--on-teal);
+      box-shadow: 0 4px 12px rgba(29, 111, 116, 0.28);
+    }
+    #quiz-view.sections-theme .topic-chip {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    #quiz-view.sections-theme .btn-next-pill {
+      background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+      color: var(--on-teal);
+      box-shadow: var(--shadow-teal);
+    }
+    #quiz-map-modal.sections-theme .nav-dot.current {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    #quiz-map-modal.sections-theme #map-finish-btn {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    #result-view.sections-theme .result-hero {
+      background: linear-gradient(150deg, var(--teal-light) 0%, var(--teal) 52%, var(--teal-dark) 100%);
+      color: var(--on-teal);
+    }
+    #result-view.sections-theme #res-retest-btn {
+      background: var(--teal);
+      color: var(--on-teal);
+    }
+    #result-view.sections-theme #res-retest-btn:hover:not(:disabled) {
+      background: var(--teal-dark);
+    }
+    #result-view.sections-theme .btn-soft {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+
     @media (min-width: 900px) {
       .settings-footer-wrap {
         padding-top: 0;
+      }
+      .bank-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      body:not(.in-focus-view) .purple-top-header.sections-header {
+        box-shadow: var(--shadow-teal);
       }
     }
 
@@ -2860,7 +3047,7 @@
           </div>
           <div class="search-wrap">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="discover-search" class="search-input-purple" placeholder="Search by module, lecture, or subject..." oninput="renderDiscover()" />
+            <input type="text" id="discover-search" class="search-input-purple" placeholder="Search by module, lecture, section, or subject..." oninput="renderDiscover()" />
           </div>
         </div>
 
@@ -3016,7 +3203,7 @@
       </div>
 
       <div class="content-pad">
-        <!-- TWO BANK CHOICE CARDS (SCOPED TO THIS MODULE) -->
+        <!-- THREE BANK CHOICE CARDS (SCOPED TO THIS MODULE) -->
         <div class="bank-grid">
           <button class="bank-card lectures active" id="mod-bank-btn-lectures" onclick="selectModuleBank('lectures')">
             <div class="bank-card-top">
@@ -3025,9 +3212,22 @@
               </div>
               <span class="bank-count-pill" id="mod-count-lectures">0</span>
             </div>
-            <div>
+            <div class="bank-text-col">
               <div class="bank-title">Lecture Quizzes</div>
               <div class="bank-sub">Practice &amp; clinical cases</div>
+            </div>
+          </button>
+
+          <button class="bank-card sections" id="mod-bank-btn-sections" onclick="selectModuleBank('sections')">
+            <div class="bank-card-top">
+              <div class="bank-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+              </div>
+              <span class="bank-count-pill" id="mod-count-sections">0</span>
+            </div>
+            <div class="bank-text-col">
+              <div class="bank-title">Sections</div>
+              <div class="bank-sub">Practical &amp; lab sessions</div>
             </div>
           </button>
 
@@ -3038,7 +3238,7 @@
               </div>
               <span class="bank-count-pill" id="mod-count-doctors">0</span>
             </div>
-            <div>
+            <div class="bank-text-col">
               <div class="bank-title">Doctors' Banks</div>
               <div class="bank-sub">Official exam questions</div>
             </div>
@@ -3290,11 +3490,11 @@
     let savedSubtab = 'bookmarks'; // 'bookmarks' | 'mistakes'
     let openModuleName = null;
     let lastVisitedModule = null;
-    let activeModuleBank = 'lectures'; // 'lectures' | 'doctors'
+    let activeModuleBank = 'lectures'; // 'lectures' | 'sections' | 'doctors'
     let openSubjectName = null;
     let openSubjectBank = 'lectures';
     let discoverModule = 'ALL';
-    let discoverBank = 'ALL'; // 'ALL' | 'lectures' | 'doctors'
+    let discoverBank = 'ALL'; // 'ALL' | 'lectures' | 'sections' | 'doctors'
     let discoverSubject = 'ALL';
     let discoverStatus = 'ALL';
     let savedModule = null; // auto-selects active/most-recent module when 2+ modules exist
@@ -3308,6 +3508,7 @@
     const SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
     const MOON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     const SHIELD_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    const LAB_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>';
     const CHECK_DRAW_SVG = '<svg class="check-draw-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="check-path" d="M5 13l4.5 4.5L19 7.5"/></svg>';
     const WRONG_X_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
     const BOOK_BTN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
@@ -3596,7 +3797,10 @@
     }
 
     function normalizeBank(val) {
-      return String(val || '').toLowerCase() === 'doctors' ? 'doctors' : 'lectures';
+      const s = String(val || '').trim().toLowerCase();
+      if (s === 'doctors') return 'doctors';
+      if (s === 'sections' || s === 'section' || s === 'practical') return 'sections';
+      return 'lectures';
     }
 
     function normalizeModule(val) {
@@ -3924,10 +4128,14 @@
       return !!(p && p.mode === 'exam' && !p.submitted);
     }
 
-    function applyQuizBankTheme(isDoctors) {
-      document.getElementById('quiz-view').classList.toggle('doctors-theme', !!isDoctors);
-      document.getElementById('quiz-map-modal').classList.toggle('doctors-theme', !!isDoctors);
-      document.getElementById('result-view').classList.toggle('doctors-theme', !!isDoctors);
+    function applyQuizBankTheme(bank) {
+      const isDoctors = bank === true || bank === 'doctors';
+      const isSections = bank === 'sections';
+      ['quiz-view', 'quiz-map-modal', 'result-view'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.toggle('doctors-theme', isDoctors);
+        el.classList.toggle('sections-theme', isSections);
+      });
     }
 
     function syncQuizStats(quiz) {
@@ -4221,17 +4429,18 @@
       openSubjectName = null;
 
       const modItems = getAllCatalogItems().filter(i => i.module === resolved);
-      if (bank === 'doctors' || bank === 'lectures') {
+      if (bank === 'doctors' || bank === 'sections' || bank === 'lectures') {
         activeModuleBank = bank;
       } else {
         const hasLectures = modItems.some(i => i.bank === 'lectures');
+        const hasSections = modItems.some(i => i.bank === 'sections');
         const hasDoctors = modItems.some(i => i.bank === 'doctors');
-        activeModuleBank = (!hasLectures && hasDoctors) ? 'doctors' : 'lectures';
+        activeModuleBank = hasLectures ? 'lectures' : (hasSections ? 'sections' : (hasDoctors ? 'doctors' : 'lectures'));
       }
 
       renderModuleView();
       if (!opts.skipHash) {
-        const bankSuffix = activeModuleBank === 'doctors' ? '&bank=doctors' : '';
+        const bankSuffix = activeModuleBank !== 'lectures' ? `&bank=${encodeURIComponent(activeModuleBank)}` : '';
         pushRouteHash(`#module=${encodeURIComponent(resolved)}${bankSuffix}`, !!opts.replaceHash);
       }
       showScreen('module');
@@ -4240,7 +4449,7 @@
     function selectModuleBank(bank, opts = {}) {
       activeModuleBank = normalizeBank(bank);
       if (!opts.skipHash && openModuleName) {
-        const bankSuffix = activeModuleBank === 'doctors' ? '&bank=doctors' : '';
+        const bankSuffix = activeModuleBank !== 'lectures' ? `&bank=${encodeURIComponent(activeModuleBank)}` : '';
         pushRouteHash(`#module=${encodeURIComponent(openModuleName)}${bankSuffix}`, true);
       }
       if (!opts.skipRender) renderModuleView();
@@ -4427,15 +4636,23 @@
       const recentStatus = getItemStatus(recentItem);
       const needsGrading = !isExamActive(recentItem.id) && hasUngradedEssays(prog);
       const isDoctors = recentItem.bank === 'doctors';
+      const isSections = recentItem.bank === 'sections';
 
       card.classList.toggle('doctors-recent', isDoctors);
+      card.classList.toggle('sections-recent', isSections);
       const tagEl = document.getElementById(prefix + '-tag');
       if (recentStatus === 'COMPLETED') {
-        tagEl.textContent = isDoctors ? "Completed • Doctors' Bank" : 'Completed • View Results';
+        tagEl.textContent = isDoctors
+          ? "Completed • Doctors' Bank"
+          : (isSections ? 'Completed • Section' : 'Completed • View Results');
       } else if (needsGrading) {
-        tagEl.textContent = isDoctors ? "Needs Grading • Doctors' Bank" : 'Needs Grading';
+        tagEl.textContent = isDoctors
+          ? "Needs Grading • Doctors' Bank"
+          : (isSections ? 'Needs Grading • Section' : 'Needs Grading');
       } else {
-        tagEl.textContent = isDoctors ? "Continue • Doctors' Bank" : 'Continue Studying';
+        tagEl.textContent = isDoctors
+          ? "Continue • Doctors' Bank"
+          : (isSections ? 'Continue • Section' : 'Continue Studying');
       }
 
       document.getElementById(prefix + '-title').innerHTML = formatMedicalHtml(recentItem.title);
@@ -4735,6 +4952,7 @@
       Object.entries(grouped).forEach(([modName, items]) => {
         const subjectCount = new Set(items.map(i => i.subject)).size;
         const lectureCount = items.filter(i => i.bank === 'lectures').length;
+        const sectionCount = items.filter(i => i.bank === 'sections').length;
         const doctorCount = items.filter(i => i.bank === 'doctors').length;
         const totalQs = items.reduce((sum, i) => sum + (i.questionCount || (progressMap[i.id] && progressMap[i.id].totalCount) || 0), 0);
         const modAnswered = items.reduce((sum, i) => sum + getProgAnsweredCount(progressMap[i.id]), 0);
@@ -4743,6 +4961,9 @@
         const badges = [];
         if (lectureCount > 0) {
           badges.push(`<span class="module-pill">${lectureCount} ${lectureCount === 1 ? 'lecture' : 'lectures'}</span>`);
+        }
+        if (sectionCount > 0) {
+          badges.push(`<span class="module-pill teal">${LAB_SM} ${sectionCount} ${sectionCount === 1 ? 'section' : 'sections'}</span>`);
         }
         if (doctorCount > 0) {
           badges.push(`<span class="module-pill gold">${SHIELD_SM} ${doctorCount} ${doctorCount === 1 ? 'Dr. bank' : 'Dr. banks'}</span>`);
@@ -4767,7 +4988,8 @@
           ${badges.length > 0 ? `<div class="module-badges-row">${badges.join('')}</div>` : ''}
           ${modAnswered > 0 && totalQs > 0 ? `<div class="mini-progress" style="margin-top:10px;"><div class="mini-progress-fill" style="width:0%" data-bar-width="${Math.max(modPct, 2)}%"></div></div>` : ''}
         `;
-        card.onclick = () => openModuleView(modName, lectureCount === 0 && doctorCount > 0 ? 'doctors' : 'lectures');
+        const defaultModBank = lectureCount > 0 ? 'lectures' : (sectionCount > 0 ? 'sections' : (doctorCount > 0 ? 'doctors' : 'lectures'));
+        card.onclick = () => openModuleView(modName, defaultModBank);
         listEl.appendChild(card);
       });
       renderDailyQuestion();
@@ -4784,24 +5006,30 @@
       const allItems = getAllCatalogItems();
       const modItems = allItems.filter(i => i.module === openModuleName);
       const lectureItems = modItems.filter(i => i.bank === 'lectures');
+      const sectionItems = modItems.filter(i => i.bank === 'sections');
       const doctorItems = modItems.filter(i => i.bank === 'doctors');
       const isDoctors = activeModuleBank === 'doctors';
+      const isSections = activeModuleBank === 'sections';
 
       const totalSubjects = new Set(modItems.map(i => i.subject)).size;
       const totalQs = modItems.reduce((sum, i) => sum + (i.questionCount || (progressMap[i.id] && progressMap[i.id].totalCount) || 0), 0);
 
-      document.getElementById('module-view-header').classList.toggle('gold-header', isDoctors);
+      const modHeaderEl = document.getElementById('module-view-header');
+      modHeaderEl.classList.toggle('gold-header', isDoctors);
+      modHeaderEl.classList.toggle('sections-header', isSections);
       document.getElementById('module-view-title').textContent = openModuleName;
       document.getElementById('module-view-sub').textContent =
         `${totalSubjects} ${totalSubjects === 1 ? 'subject' : 'subjects'} • ${modItems.length} ${modItems.length === 1 ? 'quiz' : 'quizzes'}${totalQs ? ' • ' + totalQs + ' questions' : ''}`;
 
-      document.getElementById('mod-bank-btn-lectures').classList.toggle('active', !isDoctors);
+      document.getElementById('mod-bank-btn-lectures').classList.toggle('active', !isDoctors && !isSections);
+      document.getElementById('mod-bank-btn-sections').classList.toggle('active', isSections);
       document.getElementById('mod-bank-btn-doctors').classList.toggle('active', isDoctors);
       document.getElementById('mod-count-lectures').textContent = lectureItems.length;
+      document.getElementById('mod-count-sections').textContent = sectionItems.length;
       document.getElementById('mod-count-doctors').textContent = doctorItems.length;
 
       // Per-module Continue Studying (scoped to this module & selected bank)
-      const currentItems = isDoctors ? doctorItems : lectureItems;
+      const currentItems = isDoctors ? doctorItems : (isSections ? sectionItems : lectureItems);
       populateRecentCard('mod-recent', currentItems, false, () => {
         openSubjectName = null;
       });
@@ -4827,7 +5055,7 @@
 
       document.getElementById('mod-section-title').textContent = isDoctors
         ? "Doctors' Banks by Subject"
-        : 'Lecture Subjects';
+        : (isSections ? 'Section Subjects' : 'Lecture Subjects');
 
       const listEl = document.getElementById('mod-subjects-list');
       listEl.innerHTML = '';
@@ -4835,7 +5063,9 @@
       if (currentItems.length === 0) {
         listEl.innerHTML = isDoctors
           ? `<div class="empty-state"><strong>No Doctors' Banks in ${escapeHtml(openModuleName)} yet</strong><br>Official doctor-authored question banks for this module will appear here once added.</div>`
-          : `<div class="empty-state"><strong>No Lecture Quizzes in ${escapeHtml(openModuleName)} yet</strong><br>Lecture quizzes for this module will appear here once published.</div>`;
+          : (isSections
+            ? `<div class="empty-state"><strong>No Sections in ${escapeHtml(openModuleName)} yet</strong><br>Practical and lab section quizzes for this module will appear here once added.</div>`
+            : `<div class="empty-state"><strong>No Lecture Quizzes in ${escapeHtml(openModuleName)} yet</strong><br>Lecture quizzes for this module will appear here once published.</div>`);
         refreshMotionReveals(document.getElementById('module-view'));
         return;
       }
@@ -4850,10 +5080,12 @@
         const subjQs = items.reduce((sum, i) => sum + (i.questionCount || 0), 0);
         const unitLabel = isDoctors
           ? (items.length === 1 ? 'bank' : 'banks')
-          : (items.length === 1 ? 'lecture' : 'lectures');
+          : (isSections
+            ? (items.length === 1 ? 'section' : 'sections')
+            : (items.length === 1 ? 'lecture' : 'lectures'));
 
         const card = document.createElement('div');
-        card.className = 'subject-card reveal-item' + (isDoctors ? ' doctors-card' : '');
+        card.className = 'subject-card reveal-item' + (isDoctors ? ' doctors-card' : (isSections ? ' sections-card' : ''));
         card.innerHTML = `
           <div class="subject-left">
             <div class="subject-letter" aria-hidden="true">${getSubjectIconSvg(subj)}</div>
@@ -4878,15 +5110,18 @@
         if (moduleName) lastVisitedModule = moduleName;
       }
       const isDoctors = openSubjectBank === 'doctors';
+      const isSections = openSubjectBank === 'sections';
       const items = getAllCatalogItems().filter(i =>
         i.subject === subjectName &&
         i.bank === openSubjectBank &&
         (!openModuleName || i.module === openModuleName)
       );
 
-      document.getElementById('subject-view-header').classList.toggle('gold-header', isDoctors);
+      const subjHeaderEl = document.getElementById('subject-view-header');
+      subjHeaderEl.classList.toggle('gold-header', isDoctors);
+      subjHeaderEl.classList.toggle('sections-header', isSections);
       document.getElementById('subject-view-title').textContent = subjectName;
-      const bankLabel = isDoctors ? "Doctors' Banks" : 'Lecture Quizzes';
+      const bankLabel = isDoctors ? "Doctors' Banks" : (isSections ? 'Sections' : 'Lecture Quizzes');
       const modPrefix = openModuleName ? `${openModuleName} • ` : '';
       document.getElementById('subject-view-count').textContent = `${modPrefix}${bankLabel} • ${items.length} ${items.length === 1 ? 'quiz' : 'quizzes'}`;
 
@@ -4911,6 +5146,7 @@
       const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : 0;
       const status = getItemStatus(item);
       const isDoctors = item.bank === 'doctors';
+      const isSections = item.bank === 'sections';
       const examRunning = isExamActive(item.id);
       const needsGrading = !examRunning && hasUngradedEssays(prog);
       const bestPct = getBestAttemptPct(prog);
@@ -4922,16 +5158,17 @@
         chipHtml = `<span class="status-chip status-progress">${chipLabel}</span>`;
       }
 
-      const tagsHtml = (showModuleTag || showSubjectTag || (showBankTag && isDoctors))
+      const tagsHtml = (showModuleTag || showSubjectTag || (showBankTag && (isDoctors || isSections)))
         ? `<div class="tags-row">
             ${showModuleTag ? `<span class="module-tag-chip">${escapeHtml(item.module)}</span>` : ''}
             ${showSubjectTag ? `<span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>` : ''}
             ${showBankTag && isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
+            ${showBankTag && isSections ? `<span class="bank-tag-sections">${LAB_SM} Section</span>` : ''}
            </div>`
         : '';
 
       const card = document.createElement('div');
-      card.className = 'lecture-card reveal-item' + (isDoctors ? ' doctors-lecture' : '');
+      card.className = 'lecture-card reveal-item' + (isDoctors ? ' doctors-lecture' : (isSections ? ' sections-lecture' : ''));
       card.innerHTML = `
         <div class="lecture-top">
           <div style="min-width:0;">
@@ -4951,8 +5188,8 @@
       const actions = document.createElement('div');
       actions.className = 'lecture-actions';
 
-      const primaryBtnClass = isDoctors ? 'btn-gold' : 'btn-primary';
-      const softBtnClass = isDoctors ? 'btn-soft-gold' : 'btn-soft';
+      const primaryBtnClass = isDoctors ? 'btn-gold' : (isSections ? 'btn-teal' : 'btn-primary');
+      const softBtnClass = isDoctors ? 'btn-soft-gold' : (isSections ? 'btn-soft-teal' : 'btn-soft');
 
       if (answered > 0) {
         const resumeBtn = document.createElement('button');
@@ -5033,11 +5270,14 @@
       const banks = [
         { k: 'ALL', l: 'All Banks' },
         { k: 'lectures', l: 'Lecture Quizzes' },
+        { k: 'sections', l: 'Sections' },
         { k: 'doctors', l: "Doctors' Banks" }
       ];
       banks.forEach(b => {
         const btn = document.createElement('button');
-        const activeClass = discoverBank === b.k ? (b.k === 'doctors' ? ' gold-active' : ' active') : '';
+        const activeClass = discoverBank === b.k
+          ? (b.k === 'doctors' ? ' gold-active' : (b.k === 'sections' ? ' teal-active' : ' active'))
+          : '';
         btn.className = 'pill' + activeClass;
         btn.textContent = b.l;
         btn.onclick = () => {
@@ -5179,7 +5419,7 @@
       if (savedSubtab === 'mistakes') {
         if (withMistakes.length === 0) {
           const scopeLabel = effectiveModule ? ` in ${escapeHtml(effectiveModule)}` : '';
-          container.innerHTML = `<div class="empty-state">No mistakes to review${scopeLabel} right now!<br>Incorrect answers from lectures or Doctors' Banks will collect here automatically.</div>`;
+          container.innerHTML = `<div class="empty-state">No mistakes to review${scopeLabel} right now!<br>Incorrect answers from lectures, sections, or Doctors' Banks will collect here automatically.</div>`;
           return;
         }
 
@@ -5207,8 +5447,9 @@
         withMistakes.forEach(item => {
           const count = getProgWrongCount(progressMap[item.id]);
           const isDoctors = item.bank === 'doctors';
+          const isSections = item.bank === 'sections';
           const card = document.createElement('div');
-          card.className = 'lecture-card reveal-item' + (isDoctors ? ' doctors-lecture' : '');
+          card.className = 'lecture-card reveal-item' + (isDoctors ? ' doctors-lecture' : (isSections ? ' sections-lecture' : ''));
           card.innerHTML = `
             <div class="lecture-top">
               <div style="min-width:0;">
@@ -5216,6 +5457,7 @@
                   ${showModuleChip ? `<span class="module-tag-chip">${escapeHtml(item.module)}</span>` : ''}
                   <span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>
                   ${isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
+                  ${isSections ? `<span class="bank-tag-sections">${LAB_SM} Section</span>` : ''}
                 </div>
                 <h3 class="lecture-title">${formatMedicalHtml(item.title)}</h3>
               </div>
@@ -5225,7 +5467,7 @@
           const actions = document.createElement('div');
           actions.className = 'lecture-actions';
           const btn = document.createElement('button');
-          btn.className = isDoctors ? 'btn-gold' : 'btn-primary';
+          btn.className = isDoctors ? 'btn-gold' : (isSections ? 'btn-teal' : 'btn-primary');
           btn.innerHTML = `${BOOK_BTN_SVG}<span>Review Mistakes</span>`;
           btn.onclick = () => {
             openModuleName = null;
@@ -5264,8 +5506,9 @@
         const prog = progressMap[item.id];
         const count = Object.values(prog.bookmarks || {}).filter(Boolean).length;
         const isDoctors = item.bank === 'doctors';
+        const isSections = item.bank === 'sections';
         const card = document.createElement('div');
-        card.className = 'lecture-card reveal-item' + (isDoctors ? ' doctors-lecture' : '');
+        card.className = 'lecture-card reveal-item' + (isDoctors ? ' doctors-lecture' : (isSections ? ' sections-lecture' : ''));
         card.innerHTML = `
           <div class="lecture-top">
             <div style="min-width:0;">
@@ -5273,6 +5516,7 @@
                 ${showModuleChip ? `<span class="module-tag-chip">${escapeHtml(item.module)}</span>` : ''}
                 <span class="lecture-subject-tag">${escapeHtml(item.subject)}</span>
                 ${isDoctors ? `<span class="bank-tag-doctors">${SHIELD_SM} Dr. Bank</span>` : ''}
+                ${isSections ? `<span class="bank-tag-sections">${LAB_SM} Section</span>` : ''}
               </div>
               <h3 class="lecture-title">${formatMedicalHtml(item.title)}</h3>
             </div>
@@ -5282,7 +5526,7 @@
         const actions = document.createElement('div');
         actions.className = 'lecture-actions';
         const btn = document.createElement('button');
-        btn.className = isDoctors ? 'btn-gold' : 'btn-primary';
+        btn.className = isDoctors ? 'btn-gold' : (isSections ? 'btn-teal' : 'btn-primary');
         btn.innerHTML = `${BOOK_BTN_SVG}<span>Review Saved Questions</span>`;
         btn.onclick = () => {
           openModuleName = null;
@@ -5523,7 +5767,7 @@
         activeTopic = 'ALL';
         filterIndices = null;
         filterLabel = '';
-        applyQuizBankTheme(activeQuiz.bank === 'doctors');
+        applyQuizBankTheme(activeQuiz.bank);
 
         const prog = getProgress(activeQuiz.id);
         migrateQuizProgress(activeQuiz, prog);
@@ -5928,8 +6172,8 @@
         getProgress(activeQuiz.id).lastQuestionKey = q.key;
       }
 
-      const isDoctorsTheme = activeQuiz.isVirtual ? (q._sourceBank === 'doctors') : (activeQuiz.bank === 'doctors');
-      applyQuizBankTheme(isDoctorsTheme);
+      const themeBank = activeQuiz.isVirtual ? normalizeBank(q._sourceBank) : normalizeBank(activeQuiz.bank);
+      applyQuizBankTheme(themeBank);
       document.getElementById('quiz-counter-top').textContent = `${curIdx + 1} / ${list.length}`;
       document.getElementById('quiz-title-bar').innerHTML = formatMedicalHtml(activeQuiz.title);
 
@@ -5939,9 +6183,9 @@
           ? 'Mistakes Retest'
           : (activeQuiz.virtualKind === 'mistakes_review' ? 'Mistakes Review' : 'Saved Practice');
       }
-      document.getElementById('quiz-mode-pill').innerHTML = isDoctorsTheme
+      document.getElementById('quiz-mode-pill').innerHTML = themeBank === 'doctors'
         ? `${modeText} <span class="quiz-bank-pill">Dr. Bank</span>`
-        : modeText;
+        : (themeBank === 'sections' ? `${modeText} <span class="quiz-bank-pill">Section</span>` : modeText);
       document.getElementById('map-finish-btn').textContent = examRunning ? 'Submit Exam' : 'View Results';
       document.getElementById('quiz-progress-fill').style.width = `${((curIdx + 1) / list.length) * 100}%`;
 
@@ -6243,7 +6487,7 @@
     function showResults(opts = {}) {
       if (!activeQuiz) return;
       const isVirtual = !!activeQuiz.isVirtual;
-      applyQuizBankTheme(!isVirtual && activeQuiz.bank === 'doctors');
+      applyQuizBankTheme(!isVirtual ? activeQuiz.bank : 'lectures');
       const prog = isVirtual ? null : getProgress(activeQuiz.id);
       const total = activeQuiz.questions.length;
       let correct = 0, wrong = 0, unanswered = 0, ungradedEssays = 0;
