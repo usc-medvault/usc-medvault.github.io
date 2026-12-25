@@ -1,0 +1,289 @@
+{
+  "title": "Lecture 1: Salivary Glands",
+  "module": "Metabolism",
+  "subject": "Histology",
+  "bank": "lectures",
+  "date": "2026-12-25",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Classification & General Structure",
+      "question": "The major salivary glands are described as:",
+      "options": [
+        "Bilateral compound tubulo-alveolar glands",
+        "Compound acinar glands without ducts",
+        "Simple tubular glands",
+        "Single branched tubule-alveolar glands"
+      ],
+      "correctIndex": 0,
+      "explanation": "The main salivary glands are bilateral compound tubulo-alveolar glands."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Classification & General Structure",
+      "question": "Which of the following is a pure serous major salivary gland?",
+      "options": [
+        "Sublingual",
+        "Parotid",
+        "Submandibular",
+        "None of them"
+      ],
+      "correctIndex": 1,
+      "explanation": "The parotid is pure serous; the submandibular and sublingual are mixed."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Classification & General Structure",
+      "question": "The submandibular gland is:",
+      "options": [
+        "Pure mucous",
+        "Mixed, with more mucous than serous",
+        "Pure serous",
+        "Mixed, with more serous than mucous"
+      ],
+      "correctIndex": 3,
+      "explanation": "The submandibular gland is mixed but with more serous than mucous components."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Classification & General Structure",
+      "question": "The sublingual gland is:",
+      "options": [
+        "Pure serous",
+        "Mixed, with more serous than mucous",
+        "Pure mucous",
+        "Mixed, with more mucous than serous"
+      ],
+      "correctIndex": 3,
+      "explanation": "The sublingual gland is mixed with more mucous than serous components."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Classification & General Structure",
+      "question": "The stroma of a major salivary gland is formed of:",
+      "options": [
+        "Smooth muscle and elastic fibers",
+        "Adipose tissue only",
+        "A connective tissue capsule, trabeculae and reticular connective tissue",
+        "Only reticular fibers"
+      ],
+      "correctIndex": 2,
+      "explanation": "The stroma is a CT capsule, trabeculae (septa) and reticular CT, dividing the gland into lobes and lobules."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Classification & General Structure",
+      "question": "The parenchyma of a major salivary gland consists of:",
+      "options": [
+        "Islets of Langerhans and acini",
+        "Only ducts",
+        "Hepatocytes and sinusoids",
+        "Secretory acini and a duct system"
+      ],
+      "correctIndex": 3,
+      "explanation": "The parenchyma is formed of secretory acini, which may be serous, mucous or mixed, and the duct system."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "Glands located close to the oral cavity secrete mainly:",
+      "options": [
+        "A mixture rich in enzymes",
+        "Mucous secretion",
+        "Serous secretion",
+        "No secretion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Glands near the oral cavity have mainly mucous acini, while those away from it have mainly serous acini."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "Which feature belongs to the mucous acinus?",
+      "options": [
+        "Wide lumen and cuboidal cells with a flat basal nucleus",
+        "Acidophilic apex with zymogen granules",
+        "Central round nucleus and deep basophilia",
+        "Narrow lumen and pyramidal cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "The mucous acinus has a large diameter, wide lumen, cuboidal cells, a flat basal nucleus, a distinct cell membrane and vacuolated pale cytoplasm."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "Which feature belongs to the serous acinus?",
+      "options": [
+        "Wide lumen and flat basal nuclei",
+        "Numerous basket cells and viscid secretion",
+        "Pyramidal cells with a central round nucleus and basal basophilia",
+        "Vacuolated cytoplasm and indistinct cell membrane"
+      ],
+      "correctIndex": 2,
+      "explanation": "The serous acinus has a small diameter, narrow lumen, pyramidal cells, a central round nucleus, an ill-defined membrane, deep basal basophilic cytoplasm and an acidophilic apex."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "Basket cells are more numerous in:",
+      "options": [
+        "Serous acini",
+        "Interlobar ducts",
+        "Mucous acini",
+        "Striated ducts"
+      ],
+      "correctIndex": 2,
+      "explanation": "Basket (myoepithelial) cells are more numerous around mucous acini."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "The crescent of Gianuzzi is formed of:",
+      "options": [
+        "A group of serous cells at one side of a mucous acinus under its basement membrane",
+        "The lining of the intercalated duct",
+        "A group of mucous cells around a serous acinus",
+        "The basal striations of striated ducts"
+      ],
+      "correctIndex": 0,
+      "explanation": "A mucoserous acinus is a mucous acinus with serous demilunes, the crescent of Gianuzzi, lying under the basement membrane."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "The secretion of the cells of the crescent of Gianuzzi reaches the lumen through:",
+      "options": [
+        "The main duct directly",
+        "Intercellular spaces",
+        "Secretory canaliculi",
+        "The space of Disse"
+      ],
+      "correctIndex": 2,
+      "explanation": "Serous demilune cells reach the lumen through secretory canaliculi and secrete antibacterial enzymes."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Secretory Acini & Myoepithelial Cells",
+      "question": "Myoepithelial (basket) cells are found:",
+      "options": [
+        "Inside the acinar lumen",
+        "Around the main duct only",
+        "In the interlobar septa",
+        "Between the basal lamina and the basal plasma membrane of secretory end pieces and intercalated ducts"
+      ],
+      "correctIndex": 3,
+      "explanation": "Myoepithelial cells lie between the basal lamina and the basal plasma membrane of secretory end pieces and intercalated ducts."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Duct System",
+      "question": "The first ducts arising from the acini of the parotid are the:",
+      "options": [
+        "Striated ducts",
+        "Intercalated ducts",
+        "Interlobar ducts",
+        "Main duct"
+      ],
+      "correctIndex": 1,
+      "explanation": "Intercalated ducts are the smallest and first ducts; they are lined by simple squamous or simple cuboidal epithelium."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Duct System",
+      "question": "The striated ducts are lined by:",
+      "options": [
+        "Stratified squamous epithelium",
+        "Simple cuboidal epithelium with acidophilic granular cytoplasm and basal striations",
+        "Simple squamous epithelium",
+        "Pseudostratified columnar epithelium"
+      ],
+      "correctIndex": 1,
+      "explanation": "Striated (secretory) ducts are intralobular, lined by simple cuboidal cells with basal striations rich in RNA and rER."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Duct System",
+      "question": "The striated ducts are called secretory ducts because:",
+      "options": [
+        "They have a secretory function in addition to conduction",
+        "They only store saliva",
+        "They are lined by stratified squamous epithelium",
+        "They are found between the lobes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Striated ducts have a secretory function, which is why they are called secretory ducts."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Gland Comparison & Clinical Correlates",
+      "question": "Which gland has a thick capsule rich in fat cells and well apparent lobulation?",
+      "options": [
+        "Sublingual",
+        "Pancreas",
+        "Submandibular",
+        "Parotid"
+      ],
+      "correctIndex": 3,
+      "explanation": "The parotid has a well developed stroma with a thick capsule rich in fat cells and thick septa giving clear lobulation."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Gland Comparison & Clinical Correlates",
+      "question": "The sublingual gland has:",
+      "options": [
+        "A thin capsule and septa with indistinct lobulation",
+        "A thick capsule with clear lobulation",
+        "No capsule",
+        "A capsule rich in fat cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "The sublingual gland has a thin capsule and septa with ill-distinct lobulation, and is mixed with more mucous than serous."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Gland Comparison & Clinical Correlates",
+      "question": "Painful swelling of the parotid gland in a child, worst around the ear and the angle of the jaw, is classically caused by:",
+      "options": [
+        "A stone in the submandibular duct",
+        "Atrophy of the serous acini",
+        "The mumps virus",
+        "A bacterial abscess of the sublingual gland"
+      ],
+      "correctIndex": 2,
+      "explanation": "The lecture points to the mumps virus attacking the parotid and causing swelling on one or both sides near the ears."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Gland Comparison & Clinical Correlates",
+      "question": "When examining the parotid duct opening in the cheek, the opening lies:",
+      "options": [
+        "Behind the last lower molar",
+        "Opposite the upper molar teeth",
+        "On the floor of the mouth beside the tongue",
+        "Under the tip of the tongue"
+      ],
+      "correctIndex": 1,
+      "explanation": "The parotid duct opens inside the cheek opposite the upper molars, which is why the mouth is opened wide to inspect it."
+    }
+  ]
+}

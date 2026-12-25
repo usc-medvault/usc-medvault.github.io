@@ -42,5 +42,16 @@
     "questionCount": 34,
     "file": "biochem-lec4.json",
     "rev": "b99f37c1"
+  },
+  {
+    "id": "histo-lec1",
+    "title": "Lecture 1: Salivary Glands",
+    "module": "Metabolism",
+    "subject": "Histology",
+    "bank": "lectures",
+    "date": "2026-12-25",
+    "questionCount": 20,
+    "file": "histo-lec1.json",
+    "rev": "0ecc6b13"
   }
 ]
