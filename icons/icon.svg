@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#896cf7"/>
-      <stop offset="55%" stop-color="#6c4ce6"/>
-      <stop offset="100%" stop-color="#5636d1"/>
+      <stop offset="0%" stop-color="#a8304f"/>
+      <stop offset="55%" stop-color="#8a1c3a"/>
+      <stop offset="100%" stop-color="#5e1026"/>
     </linearGradient>
     <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f4c857"/>
-      <stop offset="100%" stop-color="#d9a426"/>
+      <stop offset="0%" stop-color="#e6c88f"/>
+      <stop offset="100%" stop-color="#d9b26a"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
