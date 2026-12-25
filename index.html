@@ -2372,6 +2372,325 @@
       }
     }
 
+    /* ================= STUDY STREAK, QUESTION OF THE DAY & PLATFORM FOOTER ================= */
+    .streak-pill {
+      height: 42px;
+      padding: 0 12px 0 10px;
+      border-radius: 99px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .streak-pill .streak-flame {
+      color: var(--text-secondary);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+    .streak-pill.is-lit {
+      background: var(--gold-soft);
+      border-color: rgba(217, 178, 106, 0.45);
+      color: var(--gold-text);
+    }
+    .streak-pill.is-lit .streak-flame {
+      color: var(--gold);
+    }
+    .streak-pill:hover .streak-flame {
+      transform: scale(1.14);
+    }
+
+    .sidebar-streak-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .sidebar-streak-card:hover {
+      border-color: var(--gold-rim);
+    }
+    .sidebar-streak-card.is-lit {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+      border-color: rgba(217, 178, 106, 0.4);
+    }
+    .sidebar-streak-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-streak-card.is-lit .sidebar-streak-icon {
+      background: rgba(217, 178, 106, 0.16);
+      color: var(--gold);
+    }
+    .sidebar-streak-val {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .sidebar-streak-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Question of the Day Widget */
+    .qotd-section {
+      margin-top: 26px;
+    }
+    .qotd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .qotd-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary-light));
+      opacity: 0.85;
+    }
+    .qotd-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 12px;
+    }
+    .qotd-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+    .qotd-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 2px 0 0;
+      white-space: nowrap;
+    }
+    .qotd-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .qotd-question {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.58;
+      color: var(--text);
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+    .qotd-options .option-btn {
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      border-radius: 14px;
+    }
+    .qotd-options .option-btn:last-child {
+      margin-bottom: 0;
+    }
+    .qotd-footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .qotd-source {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      min-width: 0;
+    }
+    .qotd-open-btn {
+      background: var(--primary-soft);
+      color: var(--accent-text);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .qotd-open-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Credible Platform Footer & Trust Strip */
+    .platform-footer-wrap {
+      margin-top: 30px;
+      padding-bottom: 8px;
+    }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .trust-desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .platform-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .footer-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .footer-brand-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .footer-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      border: 1px solid rgba(217, 178, 106, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-brand-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .footer-brand-bio {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.5;
+      max-width: 440px;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-action-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-action-btn svg {
+      color: var(--gold-text);
+      flex-shrink: 0;
+    }
+    .footer-action-btn:hover {
+      border-color: var(--gold-rim);
+      background: var(--surface-soft);
+    }
+    .footer-bottom-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 900px) {
+      .trust-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .footer-top-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal-item {
         opacity: 1 !important;
@@ -2440,6 +2759,16 @@
       </button>
     </div>
 
+    <button class="sidebar-streak-card" id="sidebar-streak-card" onclick="showStreakInfo()" title="Daily Study Streak">
+      <span class="sidebar-streak-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      </span>
+      <div style="min-width:0;">
+        <div class="sidebar-streak-val" id="sidebar-streak-val">0-day streak</div>
+        <div class="sidebar-streak-sub" id="sidebar-streak-sub">Solve 1 question today</div>
+      </div>
+    </button>
+
     <div class="sidebar-footer">
       <div class="sidebar-profile" onclick="switchTab('settings')">
         <div class="avatar-badge avatar-sm" id="sidebar-avatar-initial">D</div>
@@ -2469,6 +2798,10 @@
             <div class="greeting-sub">Choose your module to begin studying</div>
           </div>
           <div class="top-right-actions">
+            <button class="streak-pill" id="home-streak-pill" title="Daily Study Streak" onclick="showStreakInfo()">
+              <svg class="streak-flame" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span id="home-streak-count">0</span>
+            </button>
             <button class="icon-circle-btn" id="theme-icon-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
             <div class="avatar-badge" id="avatar-initial" title="Edit Profile" onclick="switchTab('settings')">D</div>
           </div>
@@ -2530,6 +2863,103 @@
 
         <div id="home-status" style="font-size:0.84rem; color:var(--text-secondary); text-align:center; padding:8px;"></div>
         <div id="home-modules-list" class="cards-grid"></div>
+
+        <!-- QUESTION OF THE DAY -->
+        <div id="daily-q-section" class="qotd-section hidden">
+          <div class="qotd-card reveal-item" id="daily-q-card">
+            <div class="qotd-top">
+              <div>
+                <div class="qotd-eyebrow">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span>Daily Challenge</span>
+                </div>
+                <h3 class="qotd-heading">Question of the Day</h3>
+              </div>
+              <div class="qotd-badges">
+                <span class="lecture-subject-tag" id="daily-q-subject"></span>
+                <span class="status-chip status-done hidden" id="daily-q-done-chip">Completed ✓</span>
+              </div>
+            </div>
+
+            <div class="qotd-question" id="daily-q-text"></div>
+            <div id="daily-q-image" class="hidden"></div>
+            <div class="qotd-options" id="daily-q-options"></div>
+            <div id="daily-q-explanation" class="explanation-box hidden"></div>
+
+            <div class="qotd-footer-bar">
+              <span class="qotd-source" id="daily-q-source"></span>
+              <button class="qotd-open-btn" id="daily-q-open-btn" onclick="openDailyQuestionQuiz()">
+                <span>Open Lecture</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREDIBLE PLATFORM FOOTER & TRUST STRIP -->
+        <div id="home-platform-footer" class="platform-footer-wrap">
+          <div class="trust-strip">
+            <div class="trust-item reveal-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.16"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <div class="trust-title">Saved on Your Device</div>
+                <div class="trust-desc">Progress stays private with instant JSON backup</div>
+              </div>
+            </div>
+            <div class="trust-item reveal-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <div>
+                <div class="trust-title">Works Offline</div>
+                <div class="trust-desc">Automatic PWA caching for study anywhere</div>
+              </div>
+            </div>
+            <div class="trust-item reveal-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.14"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </span>
+              <div>
+                <div class="trust-title">Curated USC Banks</div>
+                <div class="trust-desc">Structured lecture quizzes &amp; Doctors' Banks</div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="platform-footer reveal-item">
+            <div class="footer-top-row">
+              <div class="footer-brand-block">
+                <span class="footer-crest" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.2V15.8C27 22.4 22.3 27.6 16 29.6C9.7 27.6 5 22.4 5 15.8V7.2L16 3Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.8"/><rect x="14.3" y="10.2" width="3.4" height="11.2" rx="1.2" fill="#F5F0EA"/><rect x="10.4" y="14.1" width="11.2" height="3.4" rx="1.2" fill="#F5F0EA"/></svg>
+                </span>
+                <div>
+                  <div class="footer-brand-title">USC MedVault</div>
+                  <div class="footer-brand-bio">Dedicated medical question bank for USC students — organized by module, subject, and exam bank with zero distractions.</div>
+                </div>
+              </div>
+              <div class="footer-actions">
+                <button class="footer-action-btn" onclick="exportProgressBackup()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Backup JSON</span>
+                </button>
+                <button class="footer-action-btn" onclick="switchTab('settings')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Import Quiz</span>
+                </button>
+                <button class="footer-action-btn" onclick="toggleTheme()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                  <span>Theme</span>
+                </button>
+              </div>
+            </div>
+            <div class="footer-bottom-meta">
+              <span>© 2026 USC MedVault • Medical Study Platform</span>
+              <span>Offline-Ready • Local Privacy First</span>
+            </div>
+          </footer>
+        </div>
       </section>
 
       <!-- TAB 2: DISCOVER -->
@@ -2942,10 +3372,16 @@
     const NAME_KEY = 'student_quiz_name_v1';
     const RECENT_KEY = 'student_quiz_recent_v1';
     const CATALOG_CACHE_KEY = 'student_quiz_catalog_cache_v1';
+    const STREAK_KEY = 'student_study_streak_v1';
+    const QOTD_KEY = 'student_qotd_v1';
 
     let remoteCatalog = [];
     let importedQuizzes = [];
     let progressMap = {};
+    let studyStreak = { count: 0, best: 0, lastDate: null };
+    let dailyQState = null;
+    let dailyQActive = null;
+    let dailyQLoadSeq = 0;
     let quizDataCache = {};
     let essayRevealed = {};
     let activeQuiz = null;
@@ -3166,10 +3602,23 @@
       try {
         progressMap = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
         importedQuizzes = JSON.parse(localStorage.getItem(IMPORTED_KEY) || '[]');
+        const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
+        if (savedStreak && typeof savedStreak === 'object') {
+          studyStreak = {
+            count: Number(savedStreak.count) || 0,
+            best: Number(savedStreak.best) || 0,
+            lastDate: typeof savedStreak.lastDate === 'string' ? savedStreak.lastDate : null
+          };
+        }
+        const savedQotd = JSON.parse(localStorage.getItem(QOTD_KEY) || 'null');
+        if (savedQotd && typeof savedQotd === 'object' && typeof savedQotd.date === 'string') {
+          dailyQState = savedQotd;
+        }
       } catch {
         progressMap = {};
         importedQuizzes = [];
       }
+      renderStreakUI();
 
       // Ensure imported quizzes have stable question keys and migrate any legacy index-based progress
       let migratedLocal = false;
@@ -4108,8 +4557,233 @@
       card.classList.remove('hidden');
     }
 
+    /* ================= STUDY STREAK & QUESTION OF THE DAY ================= */
+    function getLocalDayKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getYesterdayDayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return getLocalDayKey(d);
+    }
+
+    function getEffectiveStreak() {
+      const today = getLocalDayKey();
+      const yesterday = getYesterdayDayKey();
+      const best = Number(studyStreak.best) || 0;
+      if (studyStreak.lastDate === today) {
+        const count = Math.max(1, Number(studyStreak.count) || 1);
+        return { count, best: Math.max(best, count), activeToday: true };
+      }
+      if (studyStreak.lastDate === yesterday) {
+        const count = Math.max(1, Number(studyStreak.count) || 1);
+        return { count, best: Math.max(best, count), activeToday: false };
+      }
+      return { count: 0, best, activeToday: false };
+    }
+
+    function saveStreak() {
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify(studyStreak)); } catch {}
+    }
+
+    function recordStudyActivity() {
+      const today = getLocalDayKey();
+      const yesterday = getYesterdayDayKey();
+      if (studyStreak.lastDate === today) {
+        if ((Number(studyStreak.count) || 0) < 1) {
+          studyStreak.count = 1;
+          studyStreak.best = Math.max(Number(studyStreak.best) || 0, 1);
+          saveStreak();
+          renderStreakUI();
+        }
+        return;
+      }
+      const nextCount = studyStreak.lastDate === yesterday
+        ? (Number(studyStreak.count) || 0) + 1
+        : 1;
+      studyStreak = {
+        count: nextCount,
+        best: Math.max(Number(studyStreak.best) || 0, nextCount),
+        lastDate: today
+      };
+      saveStreak();
+      renderStreakUI();
+      showToast(nextCount === 1 ? '1-day study streak started!' : `${nextCount}-day study streak! Keep going!`);
+    }
+
+    function renderStreakUI() {
+      const st = getEffectiveStreak();
+      const pill = document.getElementById('home-streak-pill');
+      const countEl = document.getElementById('home-streak-count');
+      if (pill && countEl) {
+        countEl.textContent = st.count;
+        pill.classList.toggle('is-lit', st.activeToday);
+      }
+      const sideCard = document.getElementById('sidebar-streak-card');
+      const sideVal = document.getElementById('sidebar-streak-val');
+      const sideSub = document.getElementById('sidebar-streak-sub');
+      if (sideCard && sideVal && sideSub) {
+        sideCard.classList.toggle('is-lit', st.activeToday);
+        sideVal.textContent = st.count === 1 ? '1-day streak' : `${st.count}-day streak`;
+        if (st.activeToday) {
+          sideSub.textContent = st.best > st.count ? `Active today • Best ${st.best}d` : 'Active today • On track';
+        } else if (st.count > 0) {
+          sideSub.textContent = 'Solve 1 question to keep it';
+        } else {
+          sideSub.textContent = st.best > 0 ? `Best: ${st.best}d • Solve 1 today` : 'Solve 1 question today';
+        }
+      }
+    }
+
+    function showStreakInfo() {
+      const st = getEffectiveStreak();
+      if (st.activeToday) {
+        showToast(`${st.count}-day study streak active today! Best: ${st.best} day${st.best === 1 ? '' : 's'}.`);
+      } else if (st.count > 0) {
+        showToast(`${st.count}-day streak at risk — answer 1 question today to extend it!`);
+      } else {
+        showToast(st.best > 0 ? `Best streak: ${st.best} day${st.best === 1 ? '' : 's'}. Answer a question today to restart!` : 'Answer any question today to start your study streak!');
+      }
+    }
+
+    function hashToUint(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    async function renderDailyQuestion() {
+      const section = document.getElementById('daily-q-section');
+      if (!section) return;
+      const pool = remoteCatalog.length > 0 ? remoteCatalog : getAllCatalogItems();
+      if (pool.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      const seq = ++dailyQLoadSeq;
+      const today = getLocalDayKey();
+      const startIdx = hashToUint('qotd-quiz|' + today) % pool.length;
+
+      let chosenItem = null;
+      let chosenQ = null;
+
+      for (let offset = 0; offset < pool.length; offset++) {
+        const item = pool[(startIdx + offset) % pool.length];
+        try {
+          const data = await fetchQuizData(item.id, item.isLocal);
+          if (seq !== dailyQLoadSeq) return;
+          if (!data || !Array.isArray(data.questions)) continue;
+          const mcqs = data.questions.filter(q =>
+            q && q.type !== 'essay' && Array.isArray(q.options) && q.options.length >= 2 &&
+            typeof q.correctIndex === 'number' && q.correctIndex >= 0 && q.correctIndex < q.options.length
+          );
+          if (mcqs.length > 0) {
+            chosenItem = item;
+            chosenQ = mcqs[hashToUint('qotd-q|' + today + '|' + item.id) % mcqs.length];
+            break;
+          }
+        } catch {
+          continue;
+        }
+      }
+
+      if (seq !== dailyQLoadSeq) return;
+      if (!chosenItem || !chosenQ) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      dailyQActive = { date: today, item: chosenItem, question: chosenQ };
+      drawDailyQuestionCard(false);
+      section.classList.remove('hidden');
+      refreshMotionReveals(section);
+    }
+
+    function drawDailyQuestionCard(justAnswered) {
+      if (!dailyQActive) return;
+      const { date, item, question: q } = dailyQActive;
+      const answeredToday = dailyQState && dailyQState.date === date && dailyQState.qKey === q.key
+        ? dailyQState.selectedIndex
+        : undefined;
+
+      document.getElementById('daily-q-subject').textContent = item.subject || item.module || 'Medicine';
+      document.getElementById('daily-q-done-chip').classList.toggle('hidden', answeredToday === undefined);
+      document.getElementById('daily-q-text').innerHTML = formatMedicalHtml(q.question);
+
+      const imgWrap = document.getElementById('daily-q-image');
+      imgWrap.innerHTML = '';
+      if (q.image) {
+        imgWrap.appendChild(createImageFigure(q.image, q.imageAlt));
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      const optBox = document.getElementById('daily-q-options');
+      optBox.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        let checkContent = letters[i] || (i + 1);
+        if (answeredToday !== undefined) {
+          btn.disabled = true;
+          if (i === q.correctIndex) {
+            btn.classList.add('correct');
+            if (justAnswered) btn.classList.add('just-answered');
+            checkContent = CHECK_DRAW_SVG;
+          } else if (i === answeredToday) {
+            btn.classList.add('wrong');
+            if (justAnswered) btn.classList.add('just-wrong');
+            checkContent = WRONG_X_SVG;
+          }
+        } else {
+          btn.onclick = () => answerDailyQuestion(i);
+        }
+        btn.innerHTML = `<span class="option-check">${checkContent}</span><span>${formatMedicalHtml(opt)}</span>`;
+        optBox.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('daily-q-explanation');
+      if (answeredToday !== undefined && q.explanation) {
+        expBox.innerHTML = `<span class="explanation-label">Explanation</span>${formatMedicalHtml(q.explanation)}`;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('daily-q-source').innerHTML = `${escapeHtml(item.module)} • ${formatMedicalHtml(item.title)}`;
+    }
+
+    function answerDailyQuestion(optIdx) {
+      if (!dailyQActive) return;
+      const { date, item, question: q } = dailyQActive;
+      dailyQState = { date, quizId: item.id, qKey: q.key, selectedIndex: optIdx };
+      try { localStorage.setItem(QOTD_KEY, JSON.stringify(dailyQState)); } catch {}
+      recordStudyActivity();
+      drawDailyQuestionCard(true);
+    }
+
+    function openDailyQuestionQuiz() {
+      if (!dailyQActive || !dailyQActive.item) return;
+      const item = dailyQActive.item;
+      openModuleName = item.module;
+      openSubjectName = item.subject;
+      openSubjectBank = item.bank;
+      openCatalogItem(item.id, item.isLocal, 'study');
+    }
+
     /* ================= HOME RENDERING (MODULES) ================= */
     function renderHome() {
+      renderStreakUI();
       const allItems = getAllCatalogItems();
 
       // Global Stats Banner
@@ -4147,6 +4821,8 @@
         if (!statusTxt) {
           listEl.innerHTML = '<div class="empty-state"><strong>No study modules yet</strong><br>New modules and quizzes will appear here once published, or import a JSON file from Settings.</div>';
         }
+        document.getElementById('daily-q-section').classList.add('hidden');
+        refreshMotionReveals(document.getElementById('tab-home'));
         return;
       }
 
@@ -4194,6 +4870,7 @@
         card.onclick = () => openModuleView(modName, lectureCount === 0 && doctorCount > 0 ? 'doctors' : 'lectures');
         listEl.appendChild(card);
       });
+      renderDailyQuestion();
       refreshMotionReveals(document.getElementById('tab-home'));
     }
 
@@ -5542,6 +6219,7 @@
       lastAnsweredRealIdx = realIdx;
       setQuestionAnswer(q, realIdx, optVal);
       saveProgress();
+      recordStudyActivity();
       renderQuestion();
     }
 
@@ -5962,6 +6640,8 @@
         displayName: (localStorage.getItem(NAME_KEY) || '').trim(),
         theme: document.body.classList.contains('dark') ? 'dark' : 'light',
         recentQuizId: localStorage.getItem(RECENT_KEY) || '',
+        studyStreak,
+        dailyQState,
         progressMap,
         importedQuizzes
       };
@@ -6016,6 +6696,19 @@
           essayRevealed = {};
           savedModule = null;
 
+          if (parsed.studyStreak && typeof parsed.studyStreak === 'object') {
+            studyStreak = {
+              count: Number(parsed.studyStreak.count) || 0,
+              best: Number(parsed.studyStreak.best) || 0,
+              lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
+            };
+            saveStreak();
+          }
+          if (parsed.dailyQState && typeof parsed.dailyQState === 'object' && typeof parsed.dailyQState.date === 'string') {
+            dailyQState = parsed.dailyQState;
+            try { localStorage.setItem(QOTD_KEY, JSON.stringify(dailyQState)); } catch {}
+          }
+
           if (typeof parsed.displayName === 'string') {
             localStorage.setItem(NAME_KEY, parsed.displayName.trim());
           }
@@ -6033,6 +6726,7 @@
           saveImported();
           syncThemeUI();
           loadDisplayName();
+          renderStreakUI();
           renderHome();
           if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
           else if (openModuleName) renderModuleView();
@@ -6115,8 +6809,13 @@
       progressMap = {};
       essayRevealed = {};
       savedModule = null;
+      studyStreak = { count: 0, best: 0, lastDate: null };
+      dailyQState = null;
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
+      localStorage.removeItem(STREAK_KEY);
+      localStorage.removeItem(QOTD_KEY);
+      renderStreakUI();
       renderHome();
       showToast('All progress cleared.');
     }
