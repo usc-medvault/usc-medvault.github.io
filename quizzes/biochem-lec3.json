@@ -714,15 +714,15 @@
       "id": "q52",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
-      "question": "Complete oxidation of glucose to pyruvate in liver produces:",
+      "question": "Complete oxidation of glucose to pyruvate in the liver yields:",
       "options": [
+        "7 ATP",
+        "12 ATP",
         "8 ATP",
-        "2 ATP",
-        "38 ATP",
-        "12 ATP"
+        "38 ATP"
       ],
       "correctIndex": 0,
-      "explanation": "Aerobic glycolysis in liver gives 2 ATP plus 2 NADH, counted as 8 ATP."
+      "explanation": "2 ATP from glycolysis plus 2 NADH at 2.5 each."
     },
     {
       "id": "q53",
@@ -1010,14 +1010,15 @@
       "id": "q73",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
-      "question": "Complete oxidation of acetyl-CoA, pyruvate, and glucose produces (ATP):",
+      "question": "The number of ATP molecules produced by complete oxidation of acetyl-CoA, pyruvate and glucose respectively is:",
       "options": [
-        "15, 12, 36 to 38",
-        "12, 15, 36 to 38",
-        "36 to 38, 15, 12"
+        "15, 12 and 36-38 ATP",
+        "12, 15 and 36-38 ATP",
+        "36-38, 15 and 12 ATP",
+        "10, 12.5 and 30-32 ATP"
       ],
-      "correctIndex": 1,
-      "explanation": "Acetyl-CoA gives 12, pyruvate 15 and glucose 36-38 ATP."
+      "correctIndex": 3,
+      "explanation": "Acetyl-CoA gives 10, which is 3 NADH at 2.5, 1 FADH2 at 1.5 and 1 GTP. Pyruvate adds one more NADH so 12.5, and glucose is 30-32."
     },
     {
       "id": "q74",
