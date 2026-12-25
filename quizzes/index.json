@@ -28,9 +28,9 @@
     "subject": "Biochemistry",
     "bank": "lectures",
     "date": "2026-12-24",
-    "questionCount": 81,
+    "questionCount": 71,
     "file": "biochem-lec3.json",
-    "rev": "9696976b"
+    "rev": "9ce55b69"
   },
   {
     "id": "biochem-lec4",
@@ -39,9 +39,9 @@
     "subject": "Biochemistry",
     "bank": "lectures",
     "date": "2026-12-24",
-    "questionCount": 34,
+    "questionCount": 33,
     "file": "biochem-lec4.json",
-    "rev": "b99f37c1"
+    "rev": "c20d2a0b"
   },
   {
     "id": "histo-lec1",
