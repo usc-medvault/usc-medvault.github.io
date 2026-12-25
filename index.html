@@ -2857,6 +2857,255 @@
       }
     }
 
+    /* Tea Cup Trophies (Home Shelf, Chips, Results Banner & Collection Modal) */
+    .stats-tea-bar {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: rgba(18, 12, 14, 0.28);
+      border: 1px solid rgba(217, 178, 106, 0.28);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .stats-tea-bar:hover {
+      background: rgba(18, 12, 14, 0.38);
+      border-color: rgba(217, 178, 106, 0.5);
+    }
+    .stats-tea-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .stats-tea-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(217, 178, 106, 0.2);
+      border: 1px solid rgba(217, 178, 106, 0.36);
+      color: #f2ddb2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stats-tea-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f5f0ea;
+      line-height: 1.2;
+    }
+    .stats-tea-sub {
+      font-size: 0.72rem;
+      color: rgba(245, 240, 234, 0.8);
+      margin-top: 2px;
+    }
+    .stats-tea-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: #f2ddb2;
+    }
+    .stats-tea-count {
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(217, 178, 106, 0.2);
+      border: 1px solid rgba(217, 178, 106, 0.38);
+      color: #f7e6bf;
+    }
+
+    .tea-cup-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border: 1px solid rgba(217, 178, 106, 0.32);
+    }
+
+    .res-tea-trophy {
+      margin: 0 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .res-tea-trophy.earned {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+      border-color: rgba(217, 178, 106, 0.45);
+    }
+    .res-tea-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .res-tea-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .res-tea-trophy.earned .res-tea-badge {
+      background: rgba(217, 178, 106, 0.2);
+      border-color: rgba(217, 178, 106, 0.45);
+      color: var(--gold-text);
+    }
+    .res-tea-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .res-tea-trophy.earned .res-tea-title {
+      color: var(--gold-text);
+    }
+    .res-tea-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Tea Trophy Collection Modal */
+    .trophy-hero-card {
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      border: 1px solid rgba(217, 178, 106, 0.34);
+      border-radius: 18px;
+      padding: 18px;
+      color: #f5f0ea;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .trophy-hero-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: rgba(217, 178, 106, 0.2);
+      border: 1px solid rgba(217, 178, 106, 0.45);
+      color: #f5dfae;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .trophy-hero-count {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .trophy-hero-meta {
+      font-size: 0.8rem;
+      color: rgba(245, 240, 234, 0.85);
+      margin-top: 4px;
+    }
+    .trophy-progress-track {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .trophy-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e5c689, #f5dfae);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .trophy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .trophy-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      transition: border-color 0.16s ease;
+    }
+    .trophy-row:hover {
+      border-color: var(--gold-rim);
+    }
+    .trophy-row.earned {
+      border-color: rgba(217, 178, 106, 0.36);
+      background: linear-gradient(135deg, var(--gold-soft), var(--bg));
+    }
+    .trophy-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .trophy-cup-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trophy-row.earned .trophy-cup-slot {
+      background: rgba(217, 178, 106, 0.18);
+      border-color: rgba(217, 178, 106, 0.42);
+      color: var(--gold-text);
+    }
+    .trophy-row-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trophy-row-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal-item {
         opacity: 1 !important;
@@ -3000,6 +3249,21 @@
               <div class="stat-lbl">Overall Accuracy</div>
             </div>
           </div>
+          <button type="button" class="stats-tea-bar" id="home-tea-shelf" onclick="openTeaTrophyModal()" title="View Tea Cup Trophies">
+            <div class="stats-tea-left">
+              <span class="stats-tea-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.34" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>
+              </span>
+              <div style="min-width:0;">
+                <div class="stats-tea-title">Tea Cup Trophies</div>
+                <div class="stats-tea-sub" id="home-tea-sub">Finish quizzes to collect cups</div>
+              </div>
+            </div>
+            <div class="stats-tea-right">
+              <span class="stats-tea-count" id="stat-tea-cups">0 / 0</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+          </button>
         </div>
 
         <div id="recent-quiz-card" class="recent-card hidden reveal-item">
@@ -3440,6 +3704,21 @@
       <div id="lightbox-caption" class="lightbox-caption hidden"></div>
     </div>
 
+    <!-- TEA CUP TROPHIES MODAL -->
+    <div id="tea-trophy-modal" class="modal-overlay hidden" onclick="if(event.target===this) toggleTeaTrophyModal(false)">
+      <div class="modal-sheet">
+        <div class="section-head" style="margin-bottom:12px; gap:8px;">
+          <h3 class="section-title" style="white-space:nowrap;">Tea Cup Trophies</h3>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn-soft" style="flex:0; min-width:auto; padding:6px 12px; white-space:nowrap;" onclick="copyTeaTrophySummary()">Copy Score</button>
+            <button class="btn-outline" style="padding:6px 11px; white-space:nowrap;" onclick="toggleTeaTrophyModal(false)">Close</button>
+          </div>
+        </div>
+        <div id="tea-trophy-hero" class="trophy-hero-card"></div>
+        <div id="tea-trophy-list" class="trophy-list"></div>
+      </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
@@ -3482,6 +3761,8 @@
         </div>
       </div>
 
+      <div id="res-tea-trophy" class="res-tea-trophy hidden reveal-item"></div>
+
       <div class="topic-card reveal-item" id="res-topics"></div>
       <div class="topic-card hidden reveal-item" id="res-history"></div>
 
@@ -3493,10 +3774,7 @@
           <button class="btn-soft" id="res-review-bm-btn" onclick="startReview('bookmarked')">Bookmarked</button>
         </div>
         <button class="btn-outline" onclick="startReview('all')">Review All Questions</button>
-        <div id="res-restart-row" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
-          <button class="btn-outline" onclick="retakeQuiz('study')">Restart (Study)</button>
-          <button class="btn-outline" onclick="retakeQuiz('exam')">Restart (Exam)</button>
-        </div>
+        <button class="btn-outline" id="res-restart-row" onclick="retakeQuiz()" style="margin-top:4px;">Restart Quiz</button>
       </div>
     </section>
 
@@ -3568,7 +3846,9 @@
     const CHECK_DRAW_SVG = '<svg class="check-draw-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="check-path" d="M5 13l4.5 4.5L19 7.5"/></svg>';
     const WRONG_X_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
     const BOOK_BTN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
-    const EXAM_BTN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg>';
+    const TEA_CUP_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 7c-.6-1 .6-2 0-3"/><path d="M14.2 7c-.6-1 .6-2 0-3"/><path d="M7.3 13h9.4l-.72 5.6H8.02L7.3 13Z" fill="currentColor" fill-opacity="0.34" stroke="none"/><path d="M6.4 9.6h11.2l-1.35 10.1a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.6Z"/></svg>';
+    const TEA_CUP_FILLED_MD = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.36" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>';
+    const TEA_CUP_EMPTY_MD = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.5"/></svg>';
     const PLAY_BTN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
     const RESULTS_BTN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>';
 
@@ -4167,6 +4447,7 @@
           lastIndex: 0,
           currentAttemptId: Date.now(),
           attemptRecorded: false,
+          cupEarned: false,
           keyFormat: 'v3'
         };
       }
@@ -4175,13 +4456,14 @@
       if (!progressMap[quizId].essayNotes) progressMap[quizId].essayNotes = {};
       if (!Array.isArray(progressMap[quizId].history)) progressMap[quizId].history = [];
       if (!progressMap[quizId].currentAttemptId) progressMap[quizId].currentAttemptId = Date.now();
+      // Normalize any legacy exam-mode records now that Exam Mode is removed
+      progressMap[quizId].mode = 'study';
+      progressMap[quizId].submitted = true;
       return progressMap[quizId];
     }
 
-    function isExamActive(quizId) {
-      if (activeQuiz && activeQuiz.isVirtual && quizId === activeQuiz.id) return false;
-      const p = progressMap[quizId];
-      return !!(p && p.mode === 'exam' && !p.submitted);
+    function isExamActive() {
+      return false;
     }
 
     function applyQuizBankTheme(bank) {
@@ -4194,10 +4476,122 @@
       });
     }
 
-    function syncQuizStats(quiz) {
+    function hasEarnedCup(item, prog) {
+      const p = prog !== undefined ? prog : (item ? progressMap[item.id] : null);
+      if (!p) return false;
+      if (p.cupEarned) return true;
+      return !!(item && getItemStatus(item) === 'COMPLETED');
+    }
+
+    function getTeaCupSummary(items) {
+      const list = Array.isArray(items) ? items : getAllCatalogItems();
+      const earnedItems = [];
+      const pendingItems = [];
+      list.forEach(item => {
+        if (hasEarnedCup(item)) earnedItems.push(item);
+        else pendingItems.push(item);
+      });
+      return {
+        earned: earnedItems.length,
+        total: list.length,
+        earnedItems,
+        pendingItems
+      };
+    }
+
+    function toggleTeaTrophyModal(show) {
+      document.getElementById('tea-trophy-modal').classList.toggle('hidden', !show);
+    }
+
+    function openTeaTrophyModal() {
+      const allItems = getAllCatalogItems();
+      const summary = getTeaCupSummary(allItems);
+      const pct = summary.total > 0 ? Math.round((summary.earned / summary.total) * 100) : 0;
+      const userName = localStorage.getItem(NAME_KEY) || 'Doctor';
+
+      let totalSolved = 0, totalGraded = 0, totalCorrect = 0;
+      allItems.forEach(item => {
+        const p = progressMap[item.id];
+        if (!p) return;
+        totalSolved += getProgAnsweredCount(p);
+        if (typeof p.gradedCount === 'number' && typeof p.correctCount === 'number') {
+          totalGraded += p.gradedCount;
+          totalCorrect += p.correctCount;
+        }
+      });
+      const accText = totalGraded > 0 ? `${Math.round((totalCorrect / totalGraded) * 100)}% accuracy` : `${totalSolved} solved`;
+
+      document.getElementById('tea-trophy-hero').innerHTML = `
+        <div class="trophy-hero-icon" aria-hidden="true">${TEA_CUP_FILLED_MD}</div>
+        <div class="trophy-hero-count">${summary.earned} / ${summary.total} Tea ${summary.total === 1 ? 'Cup' : 'Cups'}</div>
+        <div class="trophy-hero-meta">${escapeHtml(userName)} • ${pct}% collected • ${accText}</div>
+        <div class="trophy-progress-track">
+          <div class="trophy-progress-fill" style="width:${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById('tea-trophy-list');
+      listEl.innerHTML = '';
+      if (allItems.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}No quizzes available yet.</div>`;
+      } else {
+        const ordered = [...summary.earnedItems, ...summary.pendingItems];
+        ordered.forEach(item => {
+          const earned = hasEarnedCup(item);
+          const p = progressMap[item.id];
+          const answered = getProgAnsweredCount(p);
+          const total = item.questionCount || (p && p.totalCount) || 0;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'trophy-row' + (earned ? ' earned' : '');
+          row.innerHTML = `
+            <div class="trophy-row-left">
+              <span class="trophy-cup-slot" aria-hidden="true">${earned ? TEA_CUP_FILLED_MD : TEA_CUP_EMPTY_MD}</span>
+              <div style="min-width:0;">
+                <div class="trophy-row-title">${formatMedicalHtml(item.title)}</div>
+                <div class="trophy-row-sub">${escapeHtml(item.module)} • ${escapeHtml(item.subject)} • ${earned ? 'Cup earned' : `${answered}/${total} answered`}</div>
+              </div>
+            </div>
+            ${earned
+              ? '<span class="status-chip status-done">Earned</span>'
+              : '<span class="status-chip status-new">Open</span>'}
+          `;
+          row.onclick = () => {
+            toggleTeaTrophyModal(false);
+            openCatalogItem(item.id, item.isLocal, null, earned && getItemStatus(item) === 'COMPLETED' ? 'results' : null);
+          };
+          listEl.appendChild(row);
+        });
+      }
+      toggleTeaTrophyModal(true);
+    }
+
+    function copyTeaTrophySummary() {
+      const allItems = getAllCatalogItems();
+      const summary = getTeaCupSummary(allItems);
+      const userName = localStorage.getItem(NAME_KEY) || 'Doctor';
+      let totalSolved = 0, totalGraded = 0, totalCorrect = 0;
+      allItems.forEach(item => {
+        const p = progressMap[item.id];
+        if (!p) return;
+        totalSolved += getProgAnsweredCount(p);
+        if (typeof p.gradedCount === 'number' && typeof p.correctCount === 'number') {
+          totalGraded += p.gradedCount;
+          totalCorrect += p.correctCount;
+        }
+      });
+      const accPart = totalGraded > 0 ? ` • ${Math.round((totalCorrect / totalGraded) * 100)}% accuracy` : '';
+      const text = `USC MedVault • ${userName}: ${summary.earned}/${summary.total} Tea Cups collected (${totalSolved} questions solved${accPart})`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Tea Cup score copied!'), () => prompt('Copy your Tea Cup score:', text));
+      } else {
+        prompt('Copy your Tea Cup score:', text);
+      }
+    }
+
+    function syncQuizStats(quiz, opts = {}) {
       if (!quiz || quiz.isVirtual) return;
       const prog = getProgress(quiz.id);
-      const examRunning = isExamActive(quiz.id);
       prog.totalCount = quiz.questions.length;
 
       let answered = 0, graded = 0, correct = 0, wrong = 0, ungradedEssays = 0;
@@ -4205,22 +4599,30 @@
         const ans = prog.answers[q.key];
         if (ans === undefined) return;
         answered++;
-        if (!examRunning) {
-          if (q.type === 'essay' && ans === 'written') {
-            ungradedEssays++;
-          } else if (isAnswerGraded(q, ans)) {
-            graded++;
-            if (isAnswerCorrect(q, ans)) correct++;
-            else wrong++;
-          }
+        if (q.type === 'essay' && ans === 'written') {
+          ungradedEssays++;
+        } else if (isAnswerGraded(q, ans)) {
+          graded++;
+          if (isAnswerCorrect(q, ans)) correct++;
+          else wrong++;
         }
       });
 
       prog.answeredCount = answered;
-      prog.gradedCount = examRunning ? 0 : graded;
-      prog.correctCount = examRunning ? 0 : correct;
-      prog.wrongCount = examRunning ? 0 : wrong;
-      prog.ungradedEssayCount = examRunning ? 0 : ungradedEssays;
+      prog.gradedCount = graded;
+      prog.correctCount = correct;
+      prog.wrongCount = wrong;
+      prog.ungradedEssayCount = ungradedEssays;
+
+      if (quiz.questions.length > 0 && answered >= quiz.questions.length && ungradedEssays === 0) {
+        const newlyEarned = !prog.cupEarned;
+        prog.cupEarned = true;
+        if (!prog.cupEarnedAt) prog.cupEarnedAt = Date.now();
+        if (newlyEarned && opts.celebrate) {
+          const sum = getTeaCupSummary();
+          showToast(`Tea Cup earned! (${sum.earned}/${sum.total} collected)`);
+        }
+      }
     }
 
     function recordQuizAttempt(quiz, prog) {
@@ -4979,6 +5381,22 @@
         accEl.textContent = '--';
       }
 
+      const cupSummary = getTeaCupSummary(allItems);
+      const teaCountEl = document.getElementById('stat-tea-cups');
+      const teaSubEl = document.getElementById('home-tea-sub');
+      if (teaCountEl) teaCountEl.textContent = `${cupSummary.earned} / ${cupSummary.total}`;
+      if (teaSubEl) {
+        if (cupSummary.total === 0) {
+          teaSubEl.textContent = 'Finish quizzes to collect cups';
+        } else if (cupSummary.earned === 0) {
+          teaSubEl.textContent = 'Finish any quiz to earn your first cup';
+        } else if (cupSummary.earned >= cupSummary.total) {
+          teaSubEl.textContent = 'All Tea Cups collected — tap to share!';
+        } else {
+          teaSubEl.textContent = 'Tap to view & share your collection';
+        }
+      }
+
       // Global Continue Studying Card (most recent quiz across all modules)
       populateRecentCard('recent-quiz', allItems, true, () => {
         openModuleName = null;
@@ -5010,6 +5428,7 @@
         const lectureCount = items.filter(i => i.bank === 'lectures').length;
         const sectionCount = items.filter(i => i.bank === 'sections').length;
         const doctorCount = items.filter(i => i.bank === 'doctors').length;
+        const modEarnedCups = items.filter(i => hasEarnedCup(i)).length;
         const totalQs = items.reduce((sum, i) => sum + (i.questionCount || (progressMap[i.id] && progressMap[i.id].totalCount) || 0), 0);
         const modAnswered = items.reduce((sum, i) => sum + getProgAnsweredCount(progressMap[i.id]), 0);
         const modPct = totalQs > 0 ? Math.min(100, Math.round((modAnswered / totalQs) * 100)) : 0;
@@ -5023,6 +5442,9 @@
         }
         if (doctorCount > 0) {
           badges.push(`<span class="module-pill gold">${SHIELD_SM} ${doctorCount} ${doctorCount === 1 ? 'Dr. bank' : 'Dr. banks'}</span>`);
+        }
+        if (modEarnedCups > 0) {
+          badges.push(`<span class="module-pill gold">${TEA_CUP_SM} ${modEarnedCups}/${items.length} ${modEarnedCups === 1 ? 'cup' : 'cups'}</span>`);
         }
         if (modAnswered > 0) {
           badges.push(`<span class="module-pill done">${modAnswered}${totalQs ? '/' + totalQs : ''} solved</span>`);
@@ -5203,14 +5625,14 @@
       const status = getItemStatus(item);
       const isDoctors = item.bank === 'doctors';
       const isSections = item.bank === 'sections';
-      const examRunning = isExamActive(item.id);
-      const needsGrading = !examRunning && hasUngradedEssays(prog);
+      const needsGrading = hasUngradedEssays(prog);
       const bestPct = getBestAttemptPct(prog);
+      const cupEarned = hasEarnedCup(item, prog);
 
       let chipHtml = '<span class="status-chip status-new">Not Started</span>';
       if (status === 'COMPLETED') chipHtml = '<span class="status-chip status-done">Completed</span>';
       else if (status === 'IN_PROGRESS') {
-        const chipLabel = examRunning ? 'Exam Active' : (needsGrading ? 'Needs Grading' : 'In Progress');
+        const chipLabel = needsGrading ? 'Needs Grading' : 'In Progress';
         chipHtml = `<span class="status-chip status-progress">${chipLabel}</span>`;
       }
 
@@ -5237,6 +5659,7 @@
           <span>${total ? `${answered}/${total} answered` : `${answered} answered`}</span>
           ${item.date ? `<span>• ${escapeHtml(item.date)}</span>` : ''}
           ${bestPct !== null ? `<span class="best-score-chip">Best ${bestPct}%</span>` : ''}
+          ${cupEarned ? `<span class="tea-cup-chip">${TEA_CUP_SM} Tea Cup</span>` : ''}
         </div>
         ${answered > 0 ? `<div class="mini-progress"><div class="mini-progress-fill" style="width:0%" data-bar-width="${pct}%"></div></div>` : ''}
       `;
@@ -5245,7 +5668,6 @@
       actions.className = 'lecture-actions';
 
       const primaryBtnClass = isDoctors ? 'btn-gold' : (isSections ? 'btn-teal' : 'btn-primary');
-      const softBtnClass = isDoctors ? 'btn-soft-gold' : (isSections ? 'btn-soft-teal' : 'btn-soft');
 
       if (answered > 0) {
         const resumeBtn = document.createElement('button');
@@ -5262,18 +5684,11 @@
         }
         actions.appendChild(resumeBtn);
       } else {
-        const studyBtn = document.createElement('button');
-        studyBtn.className = primaryBtnClass;
-        studyBtn.innerHTML = `${BOOK_BTN_SVG}<span>Study Mode</span>`;
-        studyBtn.onclick = () => openCatalogItem(item.id, item.isLocal, 'study');
-
-        const examBtn = document.createElement('button');
-        examBtn.className = softBtnClass;
-        examBtn.innerHTML = `${EXAM_BTN_SVG}<span>Exam Mode</span>`;
-        examBtn.onclick = () => openCatalogItem(item.id, item.isLocal, 'exam');
-
-        actions.appendChild(studyBtn);
-        actions.appendChild(examBtn);
+        const startBtn = document.createElement('button');
+        startBtn.className = primaryBtnClass;
+        startBtn.innerHTML = `${PLAY_BTN_SVG}<span>Start Quiz</span>`;
+        startBtn.onclick = () => openCatalogItem(item.id, item.isLocal, 'study');
+        actions.appendChild(startBtn);
       }
 
       if (item.isLocal) {
@@ -5832,10 +6247,8 @@
         localStorage.setItem(RECENT_KEY, activeQuiz.id);
         prog.lastAccessedAt = Date.now();
 
-        if (startMode && getProgAnsweredCount(prog) === 0 && Object.keys(prog.answers).length === 0) {
-          prog.mode = startMode;
-          prog.submitted = startMode !== 'exam';
-        }
+        prog.mode = 'study';
+        prog.submitted = true;
         syncQuizStats(activeQuiz);
         saveProgress();
 
@@ -6049,8 +6462,8 @@
         if (val === undefined) delete sp.answers[q.key];
         else sp.answers[q.key] = val;
         sp.lastAccessedAt = Date.now();
-        syncQuizStats(q._sourceQuiz);
-        if (sp.attemptRecorded && !isExamActive(q._sourceQuizId)) {
+        syncQuizStats(q._sourceQuiz, { celebrate: true });
+        if (sp.attemptRecorded) {
           recordQuizAttempt(q._sourceQuiz, sp);
         }
         return;
@@ -6060,13 +6473,11 @@
       if (val === undefined) delete prog.answers[q.key];
       else prog.answers[q.key] = val;
       prog.lastAccessedAt = Date.now();
-      syncQuizStats(activeQuiz);
+      syncQuizStats(activeQuiz, { celebrate: true });
 
-      if (!isExamActive(activeQuiz.id)) {
-        const allGraded = prog.gradedCount >= activeQuiz.questions.length && !hasUngradedEssays(prog);
-        if (allGraded || prog.attemptRecorded) {
-          recordQuizAttempt(activeQuiz, prog);
-        }
+      const allGraded = prog.gradedCount >= activeQuiz.questions.length && !hasUngradedEssays(prog);
+      if (allGraded || prog.attemptRecorded) {
+        recordQuizAttempt(activeQuiz, prog);
       }
     }
 
@@ -6233,7 +6644,7 @@
       document.getElementById('quiz-counter-top').textContent = `${curIdx + 1} / ${list.length}`;
       document.getElementById('quiz-title-bar').innerHTML = formatMedicalHtml(activeQuiz.title);
 
-      let modeText = examRunning ? 'Exam Mode' : 'Study Mode';
+      let modeText = 'Practice';
       if (activeQuiz.isVirtual) {
         modeText = activeQuiz.virtualKind === 'mistakes_retest'
           ? 'Mistakes Retest'
@@ -6242,7 +6653,7 @@
       document.getElementById('quiz-mode-pill').innerHTML = themeBank === 'doctors'
         ? `${modeText} <span class="quiz-bank-pill">Dr. Bank</span>`
         : (themeBank === 'sections' ? `${modeText} <span class="quiz-bank-pill">Section</span>` : modeText);
-      document.getElementById('map-finish-btn').textContent = examRunning ? 'Submit Exam' : 'View Results';
+      document.getElementById('map-finish-btn').textContent = 'View Results';
       document.getElementById('quiz-progress-fill').style.width = `${((curIdx + 1) / list.length) * 100}%`;
 
       updateQuizScoreInline();
@@ -6417,9 +6828,9 @@
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
       lastAnsweredRealIdx = realIdx;
+      recordStudyActivity();
       setQuestionAnswer(q, realIdx, optVal);
       saveProgress();
-      recordStudyActivity();
       renderQuestion();
     }
 
@@ -6523,20 +6934,6 @@
     /* ================= RESULTS & REVIEW ================= */
     function finishOrResults() {
       if (!activeQuiz) return;
-      if (!activeQuiz.isVirtual && isExamActive(activeQuiz.id)) {
-        const prog = getProgress(activeQuiz.id);
-        const answeredCount = activeQuiz.questions.filter(q => prog.answers[q.key] !== undefined).length;
-        const unanswered = activeQuiz.questions.length - answeredCount;
-        const msg = unanswered > 0
-          ? `You have ${unanswered} unanswered question(s). Submit exam and view results now?`
-          : 'Submit exam and view your score and explanations?';
-        if (!confirm(msg)) return;
-        prog.submitted = true;
-        prog.lastAccessedAt = Date.now();
-        syncQuizStats(activeQuiz);
-        recordQuizAttempt(activeQuiz, prog);
-        saveProgress();
-      }
       showResults();
     }
 
@@ -6567,8 +6964,12 @@
         }
       });
 
-      if (!isVirtual && prog && !isExamActive(activeQuiz.id)) {
+      if (!isVirtual && prog) {
         if ((correct + wrong >= total && ungradedEssays === 0) || prog.attemptRecorded) {
+          if (correct + wrong >= total && ungradedEssays === 0 && total > 0 && !prog.cupEarned) {
+            prog.cupEarned = true;
+            prog.cupEarnedAt = Date.now();
+          }
           recordQuizAttempt(activeQuiz, prog);
           saveProgress();
         }
@@ -6595,6 +6996,42 @@
       animateStatValue(resUna, unanswered);
       document.getElementById('res-unanswered-lbl').textContent = ungradedEssays > 0 ? 'Ungraded / Skipped' : 'Skipped';
       document.getElementById('res-retest-btn').disabled = wrong === 0;
+
+      // Tea Cup Trophy Banner (for real quizzes)
+      const trophyEl = document.getElementById('res-tea-trophy');
+      if (trophyEl) {
+        if (isVirtual) {
+          trophyEl.classList.add('hidden');
+        } else {
+          const cupSum = getTeaCupSummary();
+          const earnedNow = !!(prog && prog.cupEarned);
+          trophyEl.classList.remove('hidden', 'is-visible');
+          trophyEl.classList.toggle('earned', earnedNow);
+          if (earnedNow) {
+            trophyEl.innerHTML = `
+              <div class="res-tea-left">
+                <span class="res-tea-badge" aria-hidden="true">${TEA_CUP_FILLED_MD}</span>
+                <div style="min-width:0;">
+                  <div class="res-tea-title">Tea Cup Earned!</div>
+                  <div class="res-tea-sub">${cupSum.earned} of ${cupSum.total} Tea Cups collected</div>
+                </div>
+              </div>
+              <button class="qotd-open-btn" onclick="openTeaTrophyModal()"><span>Collection</span><span aria-hidden="true">→</span></button>
+            `;
+          } else {
+            trophyEl.innerHTML = `
+              <div class="res-tea-left">
+                <span class="res-tea-badge" aria-hidden="true">${TEA_CUP_EMPTY_MD}</span>
+                <div style="min-width:0;">
+                  <div class="res-tea-title">Finish to earn this Tea Cup</div>
+                  <div class="res-tea-sub">${unanswered} ${unanswered === 1 ? 'question' : 'questions'} left to collect cup #${cupSum.earned + 1}</div>
+                </div>
+              </div>
+              <button class="qotd-open-btn" onclick="openTeaTrophyModal()"><span>${cupSum.earned}/${cupSum.total}</span></button>
+            `;
+          }
+        }
+      }
 
       const isLocalQuiz = !isVirtual && importedQuizzes.some(q => q.id === activeQuiz.id);
       const shareBtn = document.getElementById('res-share-btn');
@@ -6650,12 +7087,10 @@
         const rowsHtml = [...history].reverse().slice(0, 6).map((h, revIdx) => {
           const attemptNum = history.length - revIdx;
           const color = h.pct >= 75 ? 'var(--correct)' : h.pct >= 50 ? 'var(--gold-text)' : 'var(--wrong)';
-          const modeLabel = h.mode === 'exam' ? 'Exam' : 'Study';
           return `
             <div class="history-row">
               <div class="history-row-left">
                 <span class="history-num">Attempt #${attemptNum}</span>
-                <span class="history-mode-tag">${modeLabel}</span>
                 <span class="history-date">${escapeHtml(formatShortDate(h.timestamp))}</span>
               </div>
               <span class="history-score" style="color:${color};">${h.correct}/${h.total} (${h.pct}%)</span>
@@ -6788,16 +7223,18 @@
       renderQuestion();
     }
 
-    function retakeQuiz(mode) {
+    function retakeQuiz() {
       if (!activeQuiz || activeQuiz.isVirtual) return;
       if (!confirm('Reset your answers for this quiz and start over?')) return;
 
       const prevProg = getProgress(activeQuiz.id);
-      if (!isExamActive(activeQuiz.id) && !prevProg.attemptRecorded && (prevProg.gradedCount || 0) > 0) {
+      if (!prevProg.attemptRecorded && (prevProg.gradedCount || 0) > 0) {
         recordQuizAttempt(activeQuiz, prevProg);
       }
       const preservedHistory = Array.isArray(prevProg.history) ? [...prevProg.history] : [];
       const preservedBookmarks = prevProg.bookmarks || {};
+      const preservedCup = !!prevProg.cupEarned;
+      const preservedCupAt = prevProg.cupEarnedAt || null;
 
       activeQuiz.questions.forEach(q => delete essayRevealed[getEssayRevealKey(q)]);
       progressMap[activeQuiz.id] = {
@@ -6805,13 +7242,15 @@
         bookmarks: preservedBookmarks,
         essayNotes: {},
         history: preservedHistory,
-        mode: mode,
-        submitted: mode !== 'exam',
+        mode: 'study',
+        submitted: true,
         lastIndex: 0,
         lastQuestionKey: null,
         lastAccessedAt: Date.now(),
         currentAttemptId: Date.now(),
         attemptRecorded: false,
+        cupEarned: preservedCup,
+        cupEarnedAt: preservedCupAt,
         keyFormat: 'v3',
         catalogRev: activeQuiz.rev || null,
         totalCount: activeQuiz.questions.length,
@@ -7036,6 +7475,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           toggleMapModal(false);
+        }
+        return;
+      }
+
+      const trophyModal = document.getElementById('tea-trophy-modal');
+      if (trophyModal && !trophyModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          toggleTeaTrophyModal(false);
         }
         return;
       }
