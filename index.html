@@ -2459,20 +2459,48 @@
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
-    .streak-pill .streak-flame {
+    .streak-pill .streak-tea-svg {
       color: var(--text-secondary);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
     }
     .streak-pill.is-lit {
       background: var(--gold-soft);
       border-color: rgba(217, 178, 106, 0.45);
       color: var(--gold-text);
     }
-    .streak-pill.is-lit .streak-flame {
+    .streak-pill.is-lit .streak-tea-svg {
       color: var(--gold);
     }
-    .streak-pill:hover .streak-flame {
-      transform: scale(1.14);
+    .streak-pill:hover .streak-tea-svg,
+    .sidebar-streak-card:hover .streak-tea-svg {
+      transform: translateY(-1px) scale(1.1);
+    }
+    .streak-tea-svg .tea-liquid {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .streak-tea-svg .tea-steam {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .streak-pill.is-lit .streak-tea-svg .tea-liquid,
+    .sidebar-streak-card.is-lit .streak-tea-svg .tea-liquid {
+      opacity: 0.38;
+    }
+    .streak-pill.is-lit .streak-tea-svg .tea-steam,
+    .sidebar-streak-card.is-lit .streak-tea-svg .tea-steam {
+      opacity: 0.95;
+      animation: teaSteamFloat 2.4s ease-in-out infinite;
+    }
+    .streak-pill.is-lit .streak-tea-svg .tea-steam-2,
+    .sidebar-streak-card.is-lit .streak-tea-svg .tea-steam-2 {
+      animation-delay: 0.65s;
+    }
+    @keyframes teaSteamFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(-1.8px); opacity: 1; }
     }
 
     .sidebar-streak-card {
@@ -2678,12 +2706,32 @@
     }
     .footer-tea-signature {
       margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       text-align: center;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-secondary);
       font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
       letter-spacing: 0;
+    }
+    .footer-tea-icon {
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+    .empty-tea-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 15px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 178, 106, 0.22);
+      color: var(--gold-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Sections Bank Theme (Clinical Teal) */
@@ -2822,7 +2870,8 @@
       .result-ring-fg,
       .option-btn.just-answered,
       .option-btn.just-wrong,
-      .option-btn.just-answered .check-draw-svg .check-path {
+      .option-btn.just-answered .check-draw-svg .check-path,
+      .streak-tea-svg .tea-steam {
         animation: none !important;
         transition: none !important;
       }
@@ -2839,7 +2888,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
         <span class="sticky-crest" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.2V15.8C27 22.4 22.3 27.6 16 29.6C9.7 27.6 5 22.4 5 15.8V7.2L16 3Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.8"/><rect x="14.3" y="10.2" width="3.4" height="11.2" rx="1.2" fill="#F5F0EA"/><rect x="10.4" y="14.1" width="11.2" height="3.4" rx="1.2" fill="#F5F0EA"/></svg>
+          <svg width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/><path d="M12.1 21.8H19.9" stroke="#F5F0EA" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></svg>
         </span>
         <span id="sticky-scroll-title" class="sticky-scroll-title">USC MedVault</span>
       </div>
@@ -2850,7 +2899,7 @@
   <aside id="desktop-sidebar" class="desktop-sidebar" aria-label="Primary Navigation">
     <div class="sidebar-brand" onclick="switchTab('home')">
       <div class="brand-crest-tile">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M16 2.5L27.5 6.8V15.8C27.5 22.6 22.6 28 16 30C9.4 28 4.5 22.6 4.5 15.8V6.8L16 2.5Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.7"/><rect x="14.2" y="10" width="3.6" height="11.5" rx="1.2" fill="#F5F0EA"/><rect x="10.2" y="14" width="11.6" height="3.6" rx="1.2" fill="#F5F0EA"/><circle cx="24.2" cy="24.2" r="3.4" fill="#D9B26A" stroke="#191518" stroke-width="1.4"/></svg>
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/><path d="M12.1 21.8H19.9" stroke="#F5F0EA" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></svg>
       </div>
       <div style="min-width:0;">
         <div class="sidebar-brand-name">USC MedVault</div>
@@ -2879,7 +2928,7 @@
 
     <button class="sidebar-streak-card" id="sidebar-streak-card" onclick="showStreakInfo()" title="Daily Study Streak">
       <span class="sidebar-streak-icon" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <svg class="streak-tea-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path class="tea-steam tea-steam-1" d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path class="tea-steam tea-steam-2" d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path class="tea-liquid" d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>
       </span>
       <div style="min-width:0;">
         <div class="sidebar-streak-val" id="sidebar-streak-val">0-day streak</div>
@@ -2909,7 +2958,7 @@
         <div class="home-top">
           <div class="home-identity">
             <div class="brand-lockup">
-              <svg class="brand-crest-sm" width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.2V15.8C27 22.4 22.3 27.6 16 29.6C9.7 27.6 5 22.4 5 15.8V7.2L16 3Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.8"/><rect x="14.3" y="10.2" width="3.4" height="11.2" rx="1.2" fill="#F5F0EA"/><rect x="10.4" y="14.1" width="11.2" height="3.4" rx="1.2" fill="#F5F0EA"/></svg>
+              <svg class="brand-crest-sm" width="21" height="21" viewBox="0 0 32 32" fill="none"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/><path d="M12.1 21.8H19.9" stroke="#F5F0EA" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></svg>
               <span class="brand-eyebrow">USC MedVault</span>
             </div>
             <h1 class="greeting-title">Hi <span id="greeting-name">Doctor</span></h1>
@@ -2917,7 +2966,7 @@
           </div>
           <div class="top-right-actions">
             <button class="streak-pill" id="home-streak-pill" title="Daily Study Streak" onclick="showStreakInfo()">
-              <svg class="streak-flame" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <svg class="streak-tea-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tea-steam tea-steam-1" d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path class="tea-steam tea-steam-2" d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path class="tea-liquid" d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>
               <span id="home-streak-count">0</span>
             </button>
             <button class="icon-circle-btn" id="theme-icon-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
@@ -3019,7 +3068,7 @@
           <footer class="platform-footer reveal-item">
             <div class="footer-brand-block">
               <span class="footer-crest" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.2V15.8C27 22.4 22.3 27.6 16 29.6C9.7 27.6 5 22.4 5 15.8V7.2L16 3Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.8"/><rect x="14.3" y="10.2" width="3.4" height="11.2" rx="1.2" fill="#F5F0EA"/><rect x="10.4" y="14.1" width="11.2" height="3.4" rx="1.2" fill="#F5F0EA"/></svg>
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/><path d="M12.1 21.8H19.9" stroke="#F5F0EA" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></svg>
               </span>
               <div class="footer-brand-title">USC MedVault</div>
             </div>
@@ -3028,7 +3077,10 @@
               <span>Offline-Ready • Local Privacy First</span>
             </div>
           </footer>
-          <div class="footer-tea-signature reveal-item" dir="rtl" lang="ar">مع تحيات حزب الشاي</div>
+          <div class="footer-tea-signature reveal-item" dir="rtl" lang="ar">
+            <svg class="footer-tea-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.8 7c-.6-1 .6-2 0-3"/><path d="M14.2 7c-.6-1 .6-2 0-3"/><path d="M7.3 13h9.4l-.72 5.6H8.02L7.3 13Z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M6.4 9.6h11.2l-1.35 10.1a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.6Z"/><path d="M8.1 18.6h7.8" opacity="0.6"/></svg>
+            <span>مع تحيات حزب الشاي</span>
+          </div>
         </div>
       </section>
 
@@ -3174,7 +3226,7 @@
           <footer class="platform-footer reveal-item">
             <div class="footer-brand-block">
               <span class="footer-crest" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.2V15.8C27 22.4 22.3 27.6 16 29.6C9.7 27.6 5 22.4 5 15.8V7.2L16 3Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.8"/><rect x="14.3" y="10.2" width="3.4" height="11.2" rx="1.2" fill="#F5F0EA"/><rect x="10.4" y="14.1" width="11.2" height="3.4" rx="1.2" fill="#F5F0EA"/></svg>
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/><path d="M12.1 21.8H19.9" stroke="#F5F0EA" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></svg>
               </span>
               <div class="footer-brand-title">USC MedVault</div>
             </div>
@@ -3183,7 +3235,10 @@
               <span>Offline-Ready • Local Privacy First</span>
             </div>
           </footer>
-          <div class="footer-tea-signature reveal-item" dir="rtl" lang="ar">مع تحيات حزب الشاي</div>
+          <div class="footer-tea-signature reveal-item" dir="rtl" lang="ar">
+            <svg class="footer-tea-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.8 7c-.6-1 .6-2 0-3"/><path d="M14.2 7c-.6-1 .6-2 0-3"/><path d="M7.3 13h9.4l-.72 5.6H8.02L7.3 13Z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M6.4 9.6h11.2l-1.35 10.1a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.6Z"/><path d="M8.1 18.6h7.8" opacity="0.6"/></svg>
+            <span>مع تحيات حزب الشاي</span>
+          </div>
         </div>
       </section>
     </div>
@@ -3509,6 +3564,7 @@
     const MOON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     const SHIELD_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
     const LAB_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>';
+    const EMPTY_TEA_ICON = '<div class="empty-tea-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 7c-.6-1 .6-2 0-3" opacity="0.7"/><path d="M14.2 7c-.6-1 .6-2 0-3" opacity="0.7"/><path d="M7.3 13h9.4l-.72 5.6H8.02L7.3 13Z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M6.4 9.6h11.2l-1.35 10.1a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.6Z"/><path d="M8.1 18.6h7.8" opacity="0.55"/></svg></div>';
     const CHECK_DRAW_SVG = '<svg class="check-draw-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="check-path" d="M5 13l4.5 4.5L19 7.5"/></svg>';
     const WRONG_X_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
     const BOOK_BTN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
@@ -4936,7 +4992,7 @@
       if (allItems.length === 0) {
         const statusTxt = (document.getElementById('home-status')?.textContent || '').trim();
         if (!statusTxt) {
-          listEl.innerHTML = '<div class="empty-state"><strong>No study modules yet</strong><br>New modules and quizzes will appear here once published, or import a JSON file from Settings.</div>';
+          listEl.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}<strong>No study modules yet</strong><br>New modules and quizzes will appear here once published, or import a JSON file from Settings.</div>`;
         }
         document.getElementById('daily-q-section').classList.add('hidden');
         refreshMotionReveals(document.getElementById('tab-home'));
@@ -5062,10 +5118,10 @@
 
       if (currentItems.length === 0) {
         listEl.innerHTML = isDoctors
-          ? `<div class="empty-state"><strong>No Doctors' Banks in ${escapeHtml(openModuleName)} yet</strong><br>Official doctor-authored question banks for this module will appear here once added.</div>`
+          ? `<div class="empty-state">${EMPTY_TEA_ICON}<strong>No Doctors' Banks in ${escapeHtml(openModuleName)} yet</strong><br>Official doctor-authored question banks for this module will appear here once added.</div>`
           : (isSections
-            ? `<div class="empty-state"><strong>No Sections in ${escapeHtml(openModuleName)} yet</strong><br>Practical and lab section quizzes for this module will appear here once added.</div>`
-            : `<div class="empty-state"><strong>No Lecture Quizzes in ${escapeHtml(openModuleName)} yet</strong><br>Lecture quizzes for this module will appear here once published.</div>`);
+            ? `<div class="empty-state">${EMPTY_TEA_ICON}<strong>No Sections in ${escapeHtml(openModuleName)} yet</strong><br>Practical and lab section quizzes for this module will appear here once added.</div>`
+            : `<div class="empty-state">${EMPTY_TEA_ICON}<strong>No Lecture Quizzes in ${escapeHtml(openModuleName)} yet</strong><br>Lecture quizzes for this module will appear here once published.</div>`);
         refreshMotionReveals(document.getElementById('module-view'));
         return;
       }
@@ -5128,7 +5184,7 @@
       const container = document.getElementById('subject-lecture-list');
       container.innerHTML = '';
       if (items.length === 0) {
-        container.innerHTML = '<div class="empty-state">No quizzes found in this subject yet.</div>';
+        container.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}No quizzes found in this subject yet.</div>`;
       } else {
         items.forEach(item => container.appendChild(createLectureCard(item, false, false, false)));
       }
@@ -5337,7 +5393,7 @@
       const listEl = document.getElementById('discover-list');
       listEl.innerHTML = '';
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">No quizzes match your current filter.</div>';
+        listEl.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}No quizzes match your current filter.</div>`;
         return;
       }
       const showModuleTag = uniqueModules.length > 1 && discoverModule === 'ALL';
@@ -5419,7 +5475,7 @@
       if (savedSubtab === 'mistakes') {
         if (withMistakes.length === 0) {
           const scopeLabel = effectiveModule ? ` in ${escapeHtml(effectiveModule)}` : '';
-          container.innerHTML = `<div class="empty-state">No mistakes to review${scopeLabel} right now!<br>Incorrect answers from lectures, sections, or Doctors' Banks will collect here automatically.</div>`;
+          container.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}No mistakes to review${scopeLabel} right now!<br>Incorrect answers from lectures, sections, or Doctors' Banks will collect here automatically.</div>`;
           return;
         }
 
@@ -5485,7 +5541,7 @@
 
       if (withBookmarks.length === 0) {
         const scopeLabel = effectiveModule ? ` in ${escapeHtml(effectiveModule)}` : '';
-        container.innerHTML = `<div class="empty-state">No bookmarked questions${scopeLabel} yet.<br>Tap <strong>Save</strong> inside any quiz to collect tricky questions here.</div>`;
+        container.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}No bookmarked questions${scopeLabel} yet.<br>Tap <strong>Save</strong> inside any quiz to collect tricky questions here.</div>`;
         return;
       }
 
