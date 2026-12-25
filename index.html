@@ -2558,6 +2558,111 @@
       color: var(--on-primary);
     }
 
+    /* Credible Platform Footer (Home) & Trust Strip (Settings) */
+    .platform-footer-wrap {
+      margin-top: 26px;
+      padding-bottom: 10px;
+    }
+    .platform-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .footer-brand-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .footer-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      border: 1px solid rgba(217, 178, 106, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-brand-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .footer-brand-bio {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+    .footer-bottom-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .settings-trust-wrap {
+      padding-top: 0;
+    }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .trust-desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    @media (min-width: 900px) {
+      .settings-trust-wrap {
+        padding-top: 0;
+      }
+      .trust-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal-item {
         opacity: 1 !important;
@@ -2762,6 +2867,25 @@
             </div>
           </div>
         </div>
+
+        <!-- CREDIBLE PLATFORM FOOTER (HOME ONLY) -->
+        <div id="home-platform-footer" class="platform-footer-wrap">
+          <footer class="platform-footer reveal-item">
+            <div class="footer-brand-block">
+              <span class="footer-crest" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.2V15.8C27 22.4 22.3 27.6 16 29.6C9.7 27.6 5 22.4 5 15.8V7.2L16 3Z" fill="#8A1C3A" stroke="#D9B26A" stroke-width="1.8"/><rect x="14.3" y="10.2" width="3.4" height="11.2" rx="1.2" fill="#F5F0EA"/><rect x="10.4" y="14.1" width="11.2" height="3.4" rx="1.2" fill="#F5F0EA"/></svg>
+              </span>
+              <div>
+                <div class="footer-brand-title">USC MedVault</div>
+                <div class="footer-brand-bio">Dedicated medical question bank for USC students — organized by module, subject, and exam bank with zero distractions.</div>
+              </div>
+            </div>
+            <div class="footer-bottom-meta">
+              <span>© 2026 USC MedVault • Medical Study Platform</span>
+              <span>Offline-Ready • Local Privacy First</span>
+            </div>
+          </footer>
+        </div>
       </section>
 
       <!-- TAB 2: DISCOVER -->
@@ -2897,6 +3021,38 @@
                 </div>
               </div>
               <button class="btn-danger-outline" onclick="resetAllProgress()">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="settings-trust-strip" class="content-pad settings-trust-wrap">
+          <div class="trust-strip">
+            <div class="trust-item reveal-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.16"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <div class="trust-title">Saved on Your Device</div>
+                <div class="trust-desc">Progress stays private with instant JSON backup</div>
+              </div>
+            </div>
+            <div class="trust-item reveal-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <div>
+                <div class="trust-title">Works Offline</div>
+                <div class="trust-desc">Automatic PWA caching for study anywhere</div>
+              </div>
+            </div>
+            <div class="trust-item reveal-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.14"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </span>
+              <div>
+                <div class="trust-title">Curated USC Banks</div>
+                <div class="trust-desc">Structured lecture quizzes &amp; Doctors' Banks</div>
+              </div>
             </div>
           </div>
         </div>
