@@ -114,18 +114,6 @@
       "id": "q9",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Substrate of glucokinase:",
-      "options": [
-        "Glucose only",
-        "Glucose & other hexoses"
-      ],
-      "correctIndex": 0,
-      "explanation": "Glucokinase acts on glucose only, while hexokinase also phosphorylates other hexoses."
-    },
-    {
-      "id": "q10",
-      "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "Which of the following is true?",
       "options": [
         "Hexokinase is not a constitutive enzyme",
@@ -137,7 +125,7 @@
       "explanation": "Glucokinase is the inducible enzyme: it rises with high glucose and insulin, while hexokinase is constitutive."
     },
     {
-      "id": "q11",
+      "id": "q10",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "Which of the following is false?",
@@ -151,35 +139,7 @@
       "explanation": "Hexokinase has a high affinity (low Km) for glucose, so this statement is the false one."
     },
     {
-      "id": "q12",
-      "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which of the following is not related to glucokinase?",
-      "options": [
-        "Not inhibited by glucose-6-phosphate",
-        "Increased by feeding",
-        "Inhibited by fasting",
-        "Not affected by hormones"
-      ],
-      "correctIndex": 3,
-      "explanation": "Glucokinase is affected by hormones (insulin induces it), so this statement is the one not related to it."
-    },
-    {
-      "id": "q13",
-      "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which of the following is related to hexokinase?",
-      "options": [
-        "Induced by insulin",
-        "Allosterically inhibited by glucose-6-phosphate",
-        "Inhibited by fasting",
-        "Not inhibited by glucose-6-phosphate"
-      ],
-      "correctIndex": 1,
-      "explanation": "Hexokinase is allosterically inhibited by glucose-6-phosphate."
-    },
-    {
-      "id": "q14",
+      "id": "q11",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Which of the following is an NAD+ dependent enzyme?",
@@ -193,21 +153,7 @@
       "explanation": "Glyceraldehyde-3-phosphate dehydrogenase is the NAD+-dependent step that produces NADH."
     },
     {
-      "id": "q15",
-      "type": "mcq",
-      "topic": "RBCs, Lactate & Clinical Correlates",
-      "question": "Which of the following is false?",
-      "options": [
-        "Fluoride irreversibly inhibits enolase enzyme",
-        "Addition of fluoride to toothpaste to prevent fermentation and dental caries is important",
-        "Pyruvate kinase deficiency leads to hemolytic anemia",
-        "None of the above"
-      ],
-      "correctIndex": 3,
-      "explanation": "All three statements are true, so none of the above is the false one."
-    },
-    {
-      "id": "q16",
+      "id": "q12",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "Lactate formation is an obligatory end product of glycolytic pathway in which of the following?",
@@ -221,7 +167,7 @@
       "explanation": "RBCs, retina and exercising skeletal muscle all rely on lactate formation."
     },
     {
-      "id": "q17",
+      "id": "q13",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "To convert glucose-6-phosphate into fructose-6-phosphate which enzyme catalyzes this reaction?",
@@ -235,7 +181,7 @@
       "explanation": "Phosphohexose isomerase converts glucose-6-phosphate to fructose-6-phosphate."
     },
     {
-      "id": "q18",
+      "id": "q14",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Substrate level phosphorylation in glycolysis occurs at the level of:",
@@ -251,7 +197,7 @@
       "explanation": "Substrate-level phosphorylation occurs at phosphoglycerate kinase and at pyruvate kinase."
     },
     {
-      "id": "q19",
+      "id": "q15",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "The rate of glycolysis is regulated by controlling the rate of which enzymes?",
@@ -265,7 +211,7 @@
       "explanation": "Hexokinase, PFK-1 and pyruvate kinase are all regulatory and all control the rate."
     },
     {
-      "id": "q20",
+      "id": "q16",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Which of the following is false?",
@@ -280,21 +226,7 @@
       "explanation": "Fructose-1,6-bisphosphate activates pyruvate kinase; it does not inhibit it."
     },
     {
-      "id": "q21",
-      "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "It means that aerobic oxidation of glucose via Krebs cycle inhibits the anaerobic degradation of glucose via glycolysis and consequently inhibiting phosphofructokinase-1 causing accumulation of G6P with consequence allosteric inhibition of hexokinase:",
-      "options": [
-        "Somogyi effect",
-        "Bohr effect",
-        "Hook effect",
-        "Pasteur effect"
-      ],
-      "correctIndex": 3,
-      "explanation": "The Pasteur effect is the inhibition of glycolysis by aerobic oxidation through the Krebs cycle."
-    },
-    {
-      "id": "q22",
+      "id": "q17",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Stimulates synthesis of all key enzymes of glycolysis except hexokinase:",
@@ -307,7 +239,7 @@
       "explanation": "Insulin induces the synthesis of the key glycolytic enzymes except hexokinase."
     },
     {
-      "id": "q23",
+      "id": "q18",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Inhibits the synthesis of key enzymes of glycolysis except hexokinase:",
@@ -319,7 +251,7 @@
       "explanation": "Glucagon inhibits the synthesis of the key glycolytic enzymes except hexokinase."
     },
     {
-      "id": "q24",
+      "id": "q19",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "GLUT 2 is present in:",
@@ -333,7 +265,7 @@
       "explanation": "GLUT 2 is the insulin-independent transporter of the liver."
     },
     {
-      "id": "q25",
+      "id": "q20",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "Glucose uptake in skeletal muscle is affected by:",
@@ -347,7 +279,7 @@
       "explanation": "Skeletal muscle uses GLUT 4, which is not among the options."
     },
     {
-      "id": "q26",
+      "id": "q21",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Regarding the payoff phase of glycolysis which is correct?",
@@ -361,7 +293,7 @@
       "explanation": "The payoff phase is the energy-producing phase; the first phase is the priming stage."
     },
     {
-      "id": "q27",
+      "id": "q22",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "During glycolysis, which enzyme requires NAD+ / produces NADH + H+?",
@@ -375,21 +307,7 @@
       "explanation": "Glyceraldehyde-3-phosphate dehydrogenase requires NAD+ and produces NADH."
     },
     {
-      "id": "q28",
-      "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which is correct regarding glucokinase?",
-      "options": [
-        "It is a constitutive enzyme",
-        "It is not affected by feeding",
-        "It is affected by insulin",
-        "None of the above"
-      ],
-      "correctIndex": 2,
-      "explanation": "Glucokinase is induced by insulin; it is not constitutive."
-    },
-    {
-      "id": "q29",
+      "id": "q23",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "Pyruvate kinase deficiency leads to:",
@@ -403,7 +321,7 @@
       "explanation": "Pyruvate kinase deficiency causes hemolytic anemia because RBCs depend on glycolysis."
     },
     {
-      "id": "q30",
+      "id": "q24",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "The reaction catalyzed by 1,3-diphosphoglycerate kinase produces 2 ATPs by:",
@@ -417,7 +335,7 @@
       "explanation": "Phosphoglycerate kinase makes ATP by substrate-level phosphorylation."
     },
     {
-      "id": "q31",
+      "id": "q25",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Glycolysis under anaerobic conditions gives a net gain of ..... ATP:",
@@ -431,7 +349,7 @@
       "explanation": "Anaerobic glycolysis gives a net gain of 2 ATP per glucose."
     },
     {
-      "id": "q32",
+      "id": "q26",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Substrate level phosphorylation in glycolysis occurs at the level of:",
@@ -445,7 +363,7 @@
       "explanation": "Pyruvate kinase is the substrate-level phosphorylation step among these options."
     },
     {
-      "id": "q33",
+      "id": "q27",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "3-phosphoglycerate is a metabolic intermediate in glycolysis and it can give:",
@@ -459,7 +377,7 @@
       "explanation": "3-phosphoglycerate is the precursor of serine."
     },
     {
-      "id": "q34",
+      "id": "q28",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Which of the following is an irreversible enzyme?",
@@ -473,7 +391,7 @@
       "explanation": "Hexokinase, PFK-1 and pyruvate kinase all catalyze irreversible steps."
     },
     {
-      "id": "q35",
+      "id": "q29",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "PFK-1 is allosterically inhibited by:",
@@ -487,21 +405,7 @@
       "explanation": "PFK-1 is inhibited by both ATP and citrate."
     },
     {
-      "id": "q36",
-      "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Which of the following is a bifunctional enzyme?",
-      "options": [
-        "Hexokinase",
-        "PFK-2",
-        "PFK-1",
-        "Pyruvate kinase"
-      ],
-      "correctIndex": 1,
-      "explanation": "PFK-2 is the bifunctional enzyme, with kinase and phosphatase activities."
-    },
-    {
-      "id": "q37",
+      "id": "q30",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "ATP allosterically inhibits:",
@@ -515,7 +419,7 @@
       "explanation": "ATP allosterically inhibits both PFK-1 and pyruvate kinase."
     },
     {
-      "id": "q38",
+      "id": "q31",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Pyruvate kinase is allosterically activated by:",
@@ -529,21 +433,7 @@
       "explanation": "Pyruvate kinase is allosterically activated by fructose-1,6-bisphosphate."
     },
     {
-      "id": "q39",
-      "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Insulin stimulates the synthesis of all key enzymes of glycolysis except:",
-      "options": [
-        "Hexokinase",
-        "Glucokinase",
-        "Pyruvate kinase",
-        "PFK-1"
-      ],
-      "correctIndex": 0,
-      "explanation": "Insulin induces glucokinase, PFK-1 and pyruvate kinase, but not hexokinase."
-    },
-    {
-      "id": "q40",
+      "id": "q32",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH is found in:",
@@ -557,7 +447,7 @@
       "explanation": "PDH is a matrix enzyme, though it is bound to the inner membrane."
     },
     {
-      "id": "q41",
+      "id": "q33",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH deficiency can lead to:",
@@ -571,7 +461,7 @@
       "explanation": "PDH deficiency blocks pyruvate entry into the TCA cycle, so pyruvate becomes lactate."
     },
     {
-      "id": "q42",
+      "id": "q34",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "The product of glycolysis in erythrocytes is:",
@@ -585,21 +475,7 @@
       "explanation": "Erythrocytes have no mitochondria, so glycolysis ends at lactate."
     },
     {
-      "id": "q43",
-      "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Glucokinase is more active after a meal, because:",
-      "options": [
-        "It is present in all tissues",
-        "It has more affinity to glucose than hexokinase",
-        "Can act on all monosaccharides",
-        "It is an inducible enzyme"
-      ],
-      "correctIndex": 3,
-      "explanation": "Glucokinase is inducible: it rises after a meal with insulin."
-    },
-    {
-      "id": "q44",
+      "id": "q35",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "All the dehydrogenases listed below are NAD+ dependent, EXCEPT:",
@@ -613,21 +489,7 @@
       "explanation": "Glucose-6-phosphate dehydrogenase uses NADP+, not NAD+."
     },
     {
-      "id": "q45",
-      "type": "mcq",
-      "topic": "RBCs, Lactate & Clinical Correlates",
-      "question": "Which enzyme in glycolytic pathway is inhibited by fluoride ions?",
-      "options": [
-        "Enolase",
-        "Aldolase",
-        "Hexokinase",
-        "Phosphofructokinase"
-      ],
-      "correctIndex": 0,
-      "explanation": "Fluoride inhibits enolase."
-    },
-    {
-      "id": "q46",
+      "id": "q36",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "During anaerobic glycolysis NAD+ is regenerated from NADH by:",
@@ -641,7 +503,7 @@
       "explanation": "Lactate dehydrogenase regenerates NAD+ from NADH in anaerobic glycolysis."
     },
     {
-      "id": "q47",
+      "id": "q37",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "All the enzymes listed below are regulatory enzymes, EXCEPT:",
@@ -655,7 +517,7 @@
       "explanation": "Lactate dehydrogenase is not a regulatory enzyme."
     },
     {
-      "id": "q48",
+      "id": "q38",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "The key enzyme of glycolysis is:",
@@ -669,7 +531,7 @@
       "explanation": "Phosphofructokinase is the key enzyme of glycolysis."
     },
     {
-      "id": "q49",
+      "id": "q39",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Catalytic activity of phosphofructokinase is increased by all the following EXCEPT:",
@@ -683,7 +545,7 @@
       "explanation": "ATP inhibits phosphofructokinase; it does not increase its activity."
     },
     {
-      "id": "q50",
+      "id": "q40",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "In glycolysis, the following reactions are irreversible EXCEPT that catalyzed by:",
@@ -697,7 +559,7 @@
       "explanation": "Phosphoglycerate kinase catalyzes a reversible step; the irreversible ones are hexokinase/glucokinase, PFK-1 and pyruvate kinase."
     },
     {
-      "id": "q51",
+      "id": "q41",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "The following reaction produces ATP at the substrate level:",
@@ -711,7 +573,7 @@
       "explanation": "Phosphoglycerate kinase produces ATP at the substrate level."
     },
     {
-      "id": "q52",
+      "id": "q42",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Complete oxidation of glucose to pyruvate in the liver yields:",
@@ -725,7 +587,7 @@
       "explanation": "2 ATP from glycolysis plus 2 NADH at 2.5 each."
     },
     {
-      "id": "q53",
+      "id": "q43",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "Oxidation of glucose in RBCs gives:",
@@ -739,7 +601,7 @@
       "explanation": "RBC glycolysis gives 2 ATP per glucose."
     },
     {
-      "id": "q54",
+      "id": "q44",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "PFK-1 is inhibited by all EXCEPT:",
@@ -753,7 +615,7 @@
       "explanation": "AMP activates PFK-1; ATP, citrate and glucagon all inhibit it."
     },
     {
-      "id": "q55",
+      "id": "q45",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "Pyruvate dehydrogenase complex requires all, EXCEPT:",
@@ -767,7 +629,7 @@
       "explanation": "The PDH complex needs NAD+, CoA, TPP, lipoate and FAD, not ATP."
     },
     {
-      "id": "q56",
+      "id": "q46",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "Pyruvate is converted to acetyl CoA by:",
@@ -781,7 +643,7 @@
       "explanation": "Pyruvate is converted to acetyl-CoA by oxidative decarboxylation."
     },
     {
-      "id": "q57",
+      "id": "q47",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "The enzyme not involved in glycolysis is:",
@@ -796,7 +658,7 @@
       "explanation": "Alpha-phosphoglycerate dehydrogenase is not a glycolytic enzyme."
     },
     {
-      "id": "q58",
+      "id": "q48",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Fructose-2,6-bisphosphate:",
@@ -811,7 +673,7 @@
       "explanation": "Fructose-2,6-bisphosphate activates PFK-1; it is not a glycolytic intermediate."
     },
     {
-      "id": "q59",
+      "id": "q49",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "Oxidation of glucose by red blood cells gives:",
@@ -826,7 +688,7 @@
       "explanation": "RBC glycolysis ends with lactate and regenerated NAD+."
     },
     {
-      "id": "q60",
+      "id": "q50",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Phosphofructokinase-1:",
@@ -841,7 +703,7 @@
       "explanation": "PFK-1 is activated by a high level of AMP."
     },
     {
-      "id": "q61",
+      "id": "q51",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "The enzymes of glycolysis are located in the:",
@@ -855,7 +717,7 @@
       "explanation": "The glycolytic enzymes are cytosolic."
     },
     {
-      "id": "q62",
+      "id": "q52",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "The rate limiting enzyme for glycolysis is:",
@@ -869,7 +731,7 @@
       "explanation": "PFK-1 is the rate-limiting enzyme of glycolysis."
     },
     {
-      "id": "q63",
+      "id": "q53",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Irreversible steps of Glycolysis are catalyzed by:",
@@ -883,7 +745,7 @@
       "explanation": "Hexokinase, PFK-1 and pyruvate kinase catalyze the irreversible steps."
     },
     {
-      "id": "q64",
+      "id": "q54",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "Glycolysis occurs in:",
@@ -897,7 +759,7 @@
       "explanation": "Glycolysis takes place in the cytosol."
     },
     {
-      "id": "q65",
+      "id": "q55",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "True statement about glycolysis is:",
@@ -911,7 +773,7 @@
       "explanation": "Glycolysis converts the 6-carbon glucose into two 3-carbon units; it is not complete breakdown."
     },
     {
-      "id": "q66",
+      "id": "q56",
       "type": "mcq",
       "topic": "RBCs, Lactate & Clinical Correlates",
       "question": "The number of ATPs produced by glycolysis in RBC is:",
@@ -925,7 +787,7 @@
       "explanation": "RBC glycolysis yields a net 2 ATP."
     },
     {
-      "id": "q67",
+      "id": "q57",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH is found in:",
@@ -939,7 +801,7 @@
       "explanation": "PDH is located in the mitochondrial matrix."
     },
     {
-      "id": "q68",
+      "id": "q58",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH deficiency can lead to:",
@@ -953,7 +815,7 @@
       "explanation": "PDH deficiency leads to lactic acidosis."
     },
     {
-      "id": "q69",
+      "id": "q59",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Complete oxidation of glucose occurs in:",
@@ -966,7 +828,7 @@
       "explanation": "Glycolysis is cytosolic and the rest of glucose oxidation is mitochondrial."
     },
     {
-      "id": "q70",
+      "id": "q60",
       "type": "mcq",
       "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
       "question": "Glycolysis occurs in:",
@@ -979,7 +841,7 @@
       "explanation": "Glycolysis runs in the cytosol."
     },
     {
-      "id": "q71",
+      "id": "q61",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "How many NADH molecules are produced per pyruvate molecule by the PDH complex?",
@@ -993,7 +855,7 @@
       "explanation": "The PDH complex produces one NADH per pyruvate."
     },
     {
-      "id": "q72",
+      "id": "q62",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "How many coenzymes and proteins are in the pyruvate multienzyme complex?",
@@ -1007,7 +869,7 @@
       "explanation": "The pyruvate multienzyme complex has 5 coenzymes and 3 enzymes."
     },
     {
-      "id": "q73",
+      "id": "q63",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "The number of ATP molecules produced by complete oxidation of acetyl-CoA, pyruvate and glucose respectively is:",
@@ -1021,7 +883,7 @@
       "explanation": "Acetyl-CoA gives 10, which is 3 NADH at 2.5, 1 FADH2 at 1.5 and 1 GTP. Pyruvate adds one more NADH so 12.5, and glucose is 30-32."
     },
     {
-      "id": "q74",
+      "id": "q64",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "Which of the following activates the pyruvate dehydrogenase complex allosterically?",
@@ -1035,7 +897,7 @@
       "explanation": "Pyruvate allosterically activates the PDH complex."
     },
     {
-      "id": "q75",
+      "id": "q65",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "Which molecules inhibit the PDH complex through product inhibition?",
@@ -1049,7 +911,7 @@
       "explanation": "Acetyl-CoA and NADH inhibit PDH by product inhibition."
     },
     {
-      "id": "q76",
+      "id": "q66",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "What is the active form of pyruvate dehydrogenase?",
@@ -1063,7 +925,7 @@
       "explanation": "Dephosphorylated PDH is the active form."
     },
     {
-      "id": "q77",
+      "id": "q67",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH kinase phosphorylates and inactivates PDH. Which of the following activates PDH kinase?",
@@ -1077,7 +939,7 @@
       "explanation": "ATP, NADH and acetyl-CoA activate PDH kinase, which switches PDH off."
     },
     {
-      "id": "q78",
+      "id": "q68",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH phosphatase is stimulated by all of the following EXCEPT:",
@@ -1091,7 +953,7 @@
       "explanation": "NADH is not a stimulator of PDH phosphatase; calcium, magnesium and insulin are."
     },
     {
-      "id": "q79",
+      "id": "q69",
       "type": "mcq",
       "topic": "PDH Complex & Regulation",
       "question": "PDH kinase is inhibited by all the following EXCEPT:",
@@ -1106,7 +968,7 @@
       "explanation": "Acetyl-CoA does not inhibit PDH kinase; pyruvate, NAD+, ADP and dichloroacetate do."
     },
     {
-      "id": "q80",
+      "id": "q70",
       "type": "mcq",
       "topic": "Glycolysis Regulation",
       "question": "Citrate inhibits which key regulatory enzyme of glycolysis?",
@@ -1120,7 +982,7 @@
       "explanation": "Citrate inhibits PFK-1, the key enzyme of glycolysis."
     },
     {
-      "id": "q81",
+      "id": "q71",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
       "question": "Which cofactor required by glyceraldehyde-3-phosphate dehydrogenase is provided by the malate shuttle?",

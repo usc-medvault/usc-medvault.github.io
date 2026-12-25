@@ -161,20 +161,6 @@
     {
       "id": "q12",
       "type": "mcq",
-      "topic": "TCA Steps & Enzymes",
-      "question": "Which of the following is true regarding isocitrate dehydrogenase?",
-      "options": [
-        "There is one NAD+-specific form in mitochondria, and two NADP+-specific forms in mitochondria and cytosol",
-        "All forms use NAD+ as a coenzyme",
-        "It is the rate-limiting enzyme of glycolysis",
-        "Only exists in the cytosol"
-      ],
-      "correctIndex": 0,
-      "explanation": "There is one NAD+-specific form in mitochondria and two NADP+-specific forms."
-    },
-    {
-      "id": "q13",
-      "type": "mcq",
       "topic": "TCA Inhibitors",
       "question": "Which TCA cycle enzyme is inhibited by arsenate, leading to alpha-ketoglutarate accumulation?",
       "options": [
@@ -187,7 +173,7 @@
       "explanation": "Arsenate blocks alpha-ketoglutarate dehydrogenase, so alpha-ketoglutarate accumulates."
     },
     {
-      "id": "q14",
+      "id": "q13",
       "type": "mcq",
       "topic": "TCA Steps & Enzymes",
       "question": "Which of the following TCA cycle enzymes is irreversible under physiological conditions?",
@@ -201,7 +187,7 @@
       "explanation": "Citrate synthase and alpha-ketoglutarate dehydrogenase are the irreversible TCA enzymes."
     },
     {
-      "id": "q15",
+      "id": "q14",
       "type": "mcq",
       "topic": "Pyruvate & TCA Overview",
       "question": "Why is the citric acid cycle considered a major energy source in cells?",
@@ -215,7 +201,7 @@
       "explanation": "The cycle generates NADH and FADH2 that drive ATP production."
     },
     {
-      "id": "q16",
+      "id": "q15",
       "type": "mcq",
       "topic": "Pyruvate & TCA Overview",
       "question": "Which type of cells do NOT utilize the citric acid cycle for energy production?",
@@ -229,7 +215,7 @@
       "explanation": "Red blood cells have no mitochondria, so they do not run the TCA cycle."
     },
     {
-      "id": "q17",
+      "id": "q16",
       "type": "mcq",
       "topic": "Pyruvate & TCA Overview",
       "question": "The citric acid cycle is considered an amphibolic pathway because:",
@@ -243,7 +229,7 @@
       "explanation": "Amphibolic means it integrates catabolic and anabolic processes."
     },
     {
-      "id": "q18",
+      "id": "q17",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "The main regulatory mechanism of the citric acid cycle is:",
@@ -257,7 +243,7 @@
       "explanation": "The TCA cycle is mainly regulated by respiratory control, that is by oxygen availability and the NADH/NAD+ ratio."
     },
     {
-      "id": "q19",
+      "id": "q18",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Oxygen availability regulates the TCA cycle primarily by:",
@@ -271,7 +257,7 @@
       "explanation": "Oxygen allows the ETC to regenerate NAD+ and FAD."
     },
     {
-      "id": "q20",
+      "id": "q19",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Which of the following is necessary for continued operation of the TCA cycle?",
@@ -285,7 +271,7 @@
       "explanation": "The cycle needs oxidized NAD+ and FAD to keep turning."
     },
     {
-      "id": "q21",
+      "id": "q20",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "The availability of which molecule reflects the energy demand of the cell and influences the rate of the TCA cycle?",
@@ -299,7 +285,7 @@
       "explanation": "ADP reflects the energy demand of the cell and sets the rate."
     },
     {
-      "id": "q22",
+      "id": "q21",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Citrate synthase is stimulated by all the following except:",
@@ -313,7 +299,7 @@
       "explanation": "ATP and NADH inhibit citrate synthase rather than stimulate it."
     },
     {
-      "id": "q23",
+      "id": "q22",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Citrate synthase is inhibited by all the following except:",
@@ -328,7 +314,7 @@
       "explanation": "ADP and NAD+ are not inhibitors of citrate synthase."
     },
     {
-      "id": "q24",
+      "id": "q23",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Which of the following molecules allosterically inhibits isocitrate dehydrogenase?",
@@ -342,7 +328,7 @@
       "explanation": "ATP and NADH allosterically inhibit isocitrate dehydrogenase."
     },
     {
-      "id": "q25",
+      "id": "q24",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Which of the following activates isocitrate dehydrogenase?",
@@ -356,7 +342,7 @@
       "explanation": "ADP and NAD+ activate isocitrate dehydrogenase."
     },
     {
-      "id": "q26",
+      "id": "q25",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Which of the following activates alpha-ketoglutarate dehydrogenase?",
@@ -370,7 +356,7 @@
       "explanation": "ADP and NAD+ activate alpha-ketoglutarate dehydrogenase."
     },
     {
-      "id": "q27",
+      "id": "q26",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "Which of the following inhibits alpha-ketoglutarate dehydrogenase?",
@@ -384,7 +370,7 @@
       "explanation": "ATP, NADH and succinyl-CoA inhibit alpha-ketoglutarate dehydrogenase."
     },
     {
-      "id": "q28",
+      "id": "q27",
       "type": "mcq",
       "topic": "TCA Inhibitors",
       "question": "Succinate dehydrogenase is competitively inhibited by:",
@@ -398,7 +384,7 @@
       "explanation": "Malonate competitively inhibits succinate dehydrogenase."
     },
     {
-      "id": "q29",
+      "id": "q28",
       "type": "mcq",
       "topic": "TCA Inhibitors",
       "question": "In addition to malonate, which molecule also inhibits succinate dehydrogenase?",
@@ -412,7 +398,7 @@
       "explanation": "Oxaloacetate also inhibits succinate dehydrogenase."
     },
     {
-      "id": "q30",
+      "id": "q29",
       "type": "mcq",
       "topic": "TCA Regulation & Respiratory Control",
       "question": "High levels of ATP have what effect on the citric acid cycle?",
@@ -426,7 +412,7 @@
       "explanation": "High ATP inhibits the cycle, sparing fuel when energy is plentiful."
     },
     {
-      "id": "q31",
+      "id": "q30",
       "type": "mcq",
       "topic": "Pyruvate & TCA Overview",
       "question": "Why is glucose important for maintaining the citric acid cycle?",
@@ -440,7 +426,7 @@
       "explanation": "Glucose is the main source of pyruvate, which feeds acetyl-CoA into the cycle."
     },
     {
-      "id": "q32",
+      "id": "q31",
       "type": "mcq",
       "topic": "TCA Steps & Enzymes",
       "question": "Acetyl-CoA is condensed with oxaloacetate to form:",
@@ -454,7 +440,7 @@
       "explanation": "Acetyl-CoA condenses with oxaloacetate to form citrate."
     },
     {
-      "id": "q33",
+      "id": "q32",
       "type": "mcq",
       "topic": "TCA Steps & Enzymes",
       "question": "The following enzyme of citric acid cycle is a member of electron transport chain (ETC):",
@@ -468,7 +454,7 @@
       "explanation": "Succinate dehydrogenase is Complex II of the electron transport chain."
     },
     {
-      "id": "q34",
+      "id": "q33",
       "type": "mcq",
       "topic": "TCA Inhibitors",
       "question": "Fluoroacetate inhibits:",
