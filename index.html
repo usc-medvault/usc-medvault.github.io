@@ -4880,10 +4880,6 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               <span>Edit Profile</span>
             </button>
-            <button type="button" class="profile-btn-ghost" onclick="openDecorationsModal()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 3v3"/><path d="M20.5 4.5h-3"/></svg>
-              <span>Decorations</span>
-            </button>
             <button type="button" class="profile-btn-gold" onclick="shareProfileStats()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               <span>Share Stats</span>
@@ -5573,6 +5569,7 @@
     let essayRevealed = {};
     let activeQuiz = null;
     let virtualSession = null; // { kind, answers, lastIndex }
+    let retestPendingKeys = new Set();
     let activeTab = 'home';
     let savedSubtab = 'bookmarks'; // 'bookmarks' | 'mistakes'
     let openModuleName = null;
@@ -6745,6 +6742,45 @@
       switchTab(profileReturnTab || 'home');
     }
 
+    function getQuizAccuracyCounters(item, prog) {
+      if (!prog || isExamActive(item.id)) return { graded: 0, correct: 0, wrong: 0 };
+      const total = item.questionCount || prog.totalCount || 0;
+      const curGraded = typeof prog.gradedCount === 'number' ? prog.gradedCount : 0;
+      const curCorrect = typeof prog.correctCount === 'number' ? prog.correctCount : 0;
+      const curWrong = typeof prog.wrongCount === 'number' ? prog.wrongCount : Math.max(0, curGraded - curCorrect);
+
+      if (total > 0 && curGraded >= total) {
+        return { graded: curGraded, correct: curCorrect, wrong: curWrong };
+      }
+
+      const history = Array.isArray(prog.history) ? prog.history : [];
+      const latestCompleted = [...history].reverse().find(h =>
+        h && typeof h.total === 'number' && h.total > 0 && (h.unanswered || 0) === 0
+      );
+      if (latestCompleted) {
+        const hGraded = (latestCompleted.correct || 0) + (latestCompleted.wrong || 0);
+        if (hGraded > 0 && (curGraded === 0 || (curWrong === 0 && (latestCompleted.wrong || 0) > 0 && curCorrect <= (latestCompleted.correct || 0)))) {
+          return {
+            graded: hGraded,
+            correct: latestCompleted.correct || 0,
+            wrong: latestCompleted.wrong || 0
+          };
+        }
+      }
+
+      if (total > 0 && curGraded > 0 && curGraded < total && curWrong === 0 && hasEarnedCup(item, prog)) {
+        const recordedPct = typeof prog.cupEarnedPct === 'number' ? prog.cupEarnedPct : getBestAttemptPct(prog);
+        if (typeof recordedPct === 'number' && recordedPct < 100) {
+          const inferredWrong = Math.max(0, total - curCorrect);
+          if (Math.round((curCorrect / (curCorrect + inferredWrong)) * 100) === recordedPct) {
+            return { graded: curCorrect + inferredWrong, correct: curCorrect, wrong: inferredWrong };
+          }
+        }
+      }
+
+      return { graded: curGraded, correct: curCorrect, wrong: curWrong };
+    }
+
     function computeProfileStats() {
       const allItems = getAllCatalogItems();
       const cupSummary = getTeaCupSummary(allItems);
@@ -6768,14 +6804,19 @@
         const ansCount = getProgAnsweredCount(prog);
         totalSolved += ansCount;
         s.solved += ansCount;
-        if (!isExamActive(item.id) && typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number') {
-          const wrongCount = typeof prog.wrongCount === 'number' ? prog.wrongCount : Math.max(0, prog.gradedCount - prog.correctCount);
-          totalGraded += prog.gradedCount;
-          totalCorrect += prog.correctCount;
-          totalWrong += wrongCount;
-          s.graded += prog.gradedCount;
-          s.correct += prog.correctCount;
-          s.wrong += wrongCount;
+        if (!isExamActive(item.id)) {
+          const acc = getQuizAccuracyCounters(item, prog);
+          const activeWrong = typeof prog.wrongCount === 'number'
+            ? prog.wrongCount
+            : (typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number'
+              ? Math.max(0, prog.gradedCount - prog.correctCount)
+              : 0);
+          totalGraded += acc.graded;
+          totalCorrect += acc.correct;
+          totalWrong += activeWrong;
+          s.graded += acc.graded;
+          s.correct += acc.correct;
+          s.wrong += activeWrong;
         }
       });
 
@@ -7750,7 +7791,11 @@
 
       const existingIdx = prog.history.findIndex(h => h.id === prog.currentAttemptId);
       if (existingIdx !== -1) {
-        entry.timestamp = prog.history[existingIdx].timestamp || entry.timestamp;
+        const prev = prog.history[existingIdx];
+        if ((prev.unanswered || 0) === 0 && unanswered > 0) {
+          return;
+        }
+        entry.timestamp = prev.timestamp || entry.timestamp;
         prog.history[existingIdx] = entry;
       } else {
         prog.history.push(entry);
@@ -8048,6 +8093,7 @@
       const virtualMod = activeQuiz && activeQuiz.sourceModule ? activeQuiz.sourceModule : null;
       activeQuiz = null;
       virtualSession = null;
+      retestPendingKeys.clear();
       if (wasVirtual) {
         if (openModuleName) {
           openModuleView(openModuleName, activeModuleBank);
@@ -8351,10 +8397,9 @@
         const prog = progressMap[item.id];
         if (!prog) return;
         totalSolved += getProgAnsweredCount(prog);
-        if (!isExamActive(item.id) && typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number') {
-          totalGraded += prog.gradedCount;
-          totalCorrect += prog.correctCount;
-        }
+        const acc = getQuizAccuracyCounters(item, prog);
+        totalGraded += acc.graded;
+        totalCorrect += acc.correct;
       });
       animateStatValue(document.getElementById('stat-total-solved'), totalSolved);
       const accEl = document.getElementById('stat-accuracy');
@@ -9091,6 +9136,7 @@
         };
         answerRunStreak = 0;
         wrongRunStreak = 0;
+        retestPendingKeys.clear();
         virtualSession = { kind, answers: {}, lastIndex: 0 };
         activeTopic = 'ALL';
         filterIndices = null;
@@ -9177,6 +9223,7 @@
         };
         answerRunStreak = 0;
         wrongRunStreak = 0;
+        retestPendingKeys.clear();
         virtualSession = { kind: 'saved', answers: {}, lastIndex: 0 };
         activeTopic = 'ALL';
         filterIndices = null;
@@ -9205,6 +9252,7 @@
         activeQuiz = quizData;
         answerRunStreak = 0;
         wrongRunStreak = 0;
+        retestPendingKeys.clear();
         if (activeQuiz.module) lastVisitedModule = activeQuiz.module;
         virtualSession = null;
         activeTopic = 'ALL';
@@ -9420,6 +9468,7 @@
         }
         return getProgress(q._sourceQuizId).answers[q.key];
       }
+      if (retestPendingKeys.has(q.key)) return undefined;
       return getProgress(activeQuiz.id).answers[q.key];
     }
 
@@ -9441,6 +9490,7 @@
         return !!toasted;
       }
 
+      if (val !== undefined) retestPendingKeys.delete(q.key);
       const prog = getProgress(activeQuiz.id);
       if (val === undefined) delete prog.answers[q.key];
       else prog.answers[q.key] = val;
@@ -9930,6 +9980,7 @@
 
     function showResults(opts = {}) {
       if (!activeQuiz) return;
+      retestPendingKeys.clear();
       const isVirtual = !!activeQuiz.isVirtual;
       applyQuizBankTheme(!isVirtual ? activeQuiz.bank : 'lectures');
       const prog = isVirtual ? null : getProgress(activeQuiz.id);
@@ -10152,6 +10203,7 @@
 
     function startReview(mode) {
       if (!activeQuiz) return;
+      retestPendingKeys.clear();
       const indices = [];
       activeQuiz.questions.forEach((q, i) => {
         const ans = getQuestionAnswer(q, i);
@@ -10187,6 +10239,7 @@
 
     function retestWrong() {
       if (!activeQuiz) return;
+      retestPendingKeys.clear();
       const wrongIndices = [];
       activeQuiz.questions.forEach((q, i) => {
         const ans = getQuestionAnswer(q, i);
@@ -10206,15 +10259,13 @@
         const prog = getProgress(activeQuiz.id);
         wrongIndices.forEach(i => {
           const q = activeQuiz.questions[i];
-          delete prog.answers[q.key];
-          delete prog.essayNotes[q.key];
+          retestPendingKeys.add(q.key);
           delete essayRevealed[getEssayRevealKey(q)];
         });
         prog.mode = 'study';
         prog.submitted = true;
         prog.lastIndex = 0;
         prog.lastAccessedAt = Date.now();
-        syncQuizStats(activeQuiz);
         saveProgress();
         pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       }
@@ -10275,6 +10326,7 @@
       activeTopic = 'ALL';
       answerRunStreak = 0;
       wrongRunStreak = 0;
+      retestPendingKeys.clear();
       saveProgress();
       pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       showScreen('quiz');
@@ -10484,6 +10536,7 @@
       studyStreak = { count: 0, best: 0, lastDate: null };
       answerRunStreak = 0;
       wrongRunStreak = 0;
+      retestPendingKeys.clear();
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
       localStorage.removeItem(STREAK_KEY);

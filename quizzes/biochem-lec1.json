@@ -268,8 +268,8 @@
         "1 kcal/mol",
         "7.3 kcal/mol"
       ],
-      "correctIndex": 1,
-      "explanation": "Any bond whose breakdown releases a large decrease in free energy, about 5 kcal/mol or more, is called a high-energy bond."
+      "correctIndex": 3,
+      "explanation": "A high-energy bond is one whose breakdown releases at least 7.3 kcal/mol of free energy."
     },
     {
       "id": "q20",
