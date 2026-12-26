@@ -64,5 +64,16 @@
     "questionCount": 34,
     "file": "physio-sec1.json",
     "rev": "5cd606ef"
+  },
+  {
+    "id": "biochem-sec1",
+    "title": "Section 1: Glucose Detection by Colorimetry",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "sections",
+    "date": "2026-12-26",
+    "questionCount": 28,
+    "file": "biochem-sec1.json",
+    "rev": "fbbb7596"
   }
 ]
