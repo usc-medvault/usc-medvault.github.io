@@ -53,5 +53,16 @@
     "questionCount": 20,
     "file": "histo-lec1.json",
     "rev": "0ecc6b13"
+  },
+  {
+    "id": "physio-sec1",
+    "title": "Section 1: Body Temperature",
+    "module": "Metabolism",
+    "subject": "Physiology",
+    "bank": "sections",
+    "date": "2026-12-26",
+    "questionCount": 34,
+    "file": "physio-sec1.json",
+    "rev": "5cd606ef"
   }
 ]
