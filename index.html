@@ -4373,6 +4373,91 @@
       background: linear-gradient(90deg, var(--primary-light), var(--gold));
     }
 
+    /* ================= SHARE STATS IMAGE CARD MODAL ================= */
+    .share-modal-sheet {
+      max-width: 440px;
+    }
+    .share-card-stage {
+      width: 100%;
+      max-width: 318px;
+      aspect-ratio: 4 / 5;
+      margin: 4px auto 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #240c15, #12090d);
+      border: 1.5px solid rgba(217, 178, 106, 0.38);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .share-card-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .share-card-loading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .share-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .share-card-actions .btn-gold {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+    }
+    .share-card-sub-actions {
+      display: flex;
+      gap: 9px;
+    }
+    .share-card-sub-actions > button {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      min-width: 0;
+    }
+    .share-card-hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .share-card-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     @media (min-width: 960px) {
       #profile-view {
         padding: 26px 28px 40px;
@@ -5125,6 +5210,48 @@
         </div>
         <div id="decor-hero-preview" class="decor-hero-card"></div>
         <div id="decor-grid" class="decor-grid"></div>
+      </div>
+    </div>
+
+    <!-- SHARE STATS IMAGE CARD MODAL -->
+    <div id="share-card-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="share-card-title" onclick="if(event.target===this) closeShareCardModal()">
+      <div class="modal-sheet share-modal-sheet">
+        <div class="section-head" style="margin-bottom:10px; gap:8px;">
+          <div>
+            <h3 class="section-title" id="share-card-title" style="white-space:nowrap;">Share Profile Card</h3>
+            <div style="font-size:0.74rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Ready for WhatsApp, Telegram &amp; Stories</div>
+          </div>
+          <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closeShareCardModal()">Close</button>
+        </div>
+
+        <div class="share-card-stage">
+          <div id="share-card-loading" class="share-card-loading">
+            <span>Rendering your card...</span>
+          </div>
+          <img id="share-card-preview-img" class="hidden" alt="USC MedVault profile stats card preview" />
+        </div>
+
+        <div class="share-card-actions">
+          <button type="button" id="share-card-native-btn" class="btn-gold" onclick="shareProfileCardImage()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Share Image</span>
+          </button>
+          <div class="share-card-sub-actions">
+            <button type="button" class="btn-soft" onclick="downloadProfileCardImage()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Save PNG</span>
+            </button>
+            <button type="button" id="share-card-copy-btn" class="btn-outline" onclick="copyProfileCardImage()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Image</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="share-card-hint">
+          <span>Want a different avatar frame?</span>
+          <button type="button" class="share-card-link" onclick="closeShareCardModal(); openDecorationsModal();">Customize Frame</button>
+        </div>
       </div>
     </div>
 
@@ -6614,6 +6741,7 @@
     function closeProfileView() {
       toggleProfileEdit(false);
       closeDecorationsModal();
+      closeShareCardModal();
       switchTab(profileReturnTab || 'home');
     }
 
@@ -6785,37 +6913,563 @@
       }
     }
 
-    function shareProfileStats() {
+    const shareCardState = {
+      blob: null,
+      dataUrl: '',
+      filename: 'usc-medvault-stats.png',
+      userName: 'Doctor',
+      renderSeq: 0
+    };
+
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function loadCanvasImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function svgToCanvasImage(svgMarkup, width, height) {
+      if (!svgMarkup) return Promise.resolve(null);
+      let prepared = svgMarkup.trim();
+      if (!/xmlns=/.test(prepared)) {
+        prepared = prepared.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      prepared = prepared.replace(
+        /<svg\b([^>]*)>/i,
+        (match, attrs) => {
+          const cleaned = attrs.replace(/\s(width|height)="[^"]*"/gi, '');
+          return `<svg${cleaned} width="${width}" height="${height}">`;
+        }
+      );
+      const dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(prepared);
+      return loadCanvasImage(dataUri).catch(() => null);
+    }
+
+    function drawFittedCanvasText(ctx, text, x, y, maxWidth, baseSize, weight, color, align = 'center') {
+      const str = String(text || '');
+      const fontStack = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      let size = baseSize;
+      ctx.save();
+      const startsRtl = /^[\s\d\u0660-\u0669]*[\u0600-\u06FF]/.test(str);
+      ctx.direction = startsRtl ? 'rtl' : 'ltr';
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = color;
+      ctx.font = `${weight} ${size}px ${fontStack}`;
+      while (size > 16 && ctx.measureText(str).width > maxWidth) {
+        size -= 2;
+        ctx.font = `${weight} ${size}px ${fontStack}`;
+      }
+      let out = str;
+      if (ctx.measureText(out).width > maxWidth) {
+        while (out.length > 3 && ctx.measureText(out + '…').width > maxWidth) {
+          out = out.slice(0, -1);
+        }
+        out += '…';
+      }
+      ctx.fillText(out, x, y);
+      ctx.restore();
+    }
+
+    async function renderProfileShareCanvas() {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch {}
+      }
+
+      const W = 1080;
+      const H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const fontStack = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
       const stats = computeProfileStats();
       const userName = (localStorage.getItem(NAME_KEY) || '').trim() || 'Doctor';
-      const accPart = stats.overallAcc !== null ? `${stats.overallAcc}% accuracy` : 'just getting started';
-      const lines = [
-        `USC MedVault — ${userName}`,
-        `Tea Cups: ${stats.cupSummary.earned}/${stats.cupSummary.total}`,
-        `Study Streak: ${stats.streak.count}d (Best: ${stats.streak.best}d)`,
-        `Solved: ${stats.totalSolved} questions (${accPart})`
-      ];
-      const graded = stats.subjects.filter(s => s.accPct !== null);
-      if (graded.length > 0) {
-        lines.push(`Top Subject: ${graded[0].subject} (${graded[0].accPct}%)`);
-      }
-      const text = lines.join('\n');
+      const initial = userName.charAt(0).toUpperCase();
+      const bio = getSavedBio() || 'USC Medical Student';
+      const photoUrl = getSavedAvatar();
+      const lifetimeSolved = getLifetimeSolvedCount();
+      const equippedId = getEquippedDecorationId(lifetimeSolved);
+      const equippedDecor = getAvatarDecorationById(equippedId);
+      const highestDecor = getHighestUnlockedDecoration(lifetimeSolved);
 
-      if (navigator.share) {
-        navigator.share({ title: `${userName} — USC MedVault Stats`, text })
-          .catch(() => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(() => showToast('Profile stats copied!'), () => {});
-            }
-          });
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast('Profile stats copied!'),
-          () => prompt('Copy your profile stats:', text)
-        );
-      } else {
-        prompt('Copy your profile stats:', text);
+      const brandCrestSvg = `<svg viewBox="0 0 32 32" fill="none"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/><path d="M12.1 21.8H19.9" stroke="#F5F0EA" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+      const teaIconGoldSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#E5C689" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="#E5C689" fill-opacity="0.34" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/></svg>`;
+      const streakColor = stats.streak.count > 0 ? '#F3C86A' : '#C9B5BC';
+      const streakIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="${streakColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="${streakColor}" fill-opacity="${stats.streak.count > 0 ? '0.38' : '0.18'}" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/></svg>`;
+      const accIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" fill="#4ADE80" fill-opacity="0.16"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg>`;
+      const decorSvg = buildDecorationSvg(equippedId, 'scard');
+
+      const [crestImg, teaGoldImg, streakImg, accImg, decorImg, photoImg] = await Promise.all([
+        svgToCanvasImage(brandCrestSvg, 64, 64),
+        svgToCanvasImage(teaIconGoldSvg, 44, 44),
+        svgToCanvasImage(streakIconSvg, 44, 44),
+        svgToCanvasImage(accIconSvg, 44, 44),
+        svgToCanvasImage(decorSvg, 294, 294),
+        photoUrl ? loadCanvasImage(photoUrl).catch(() => null) : Promise.resolve(null)
+      ]);
+
+      // 1. Rich obsidian-burgundy background + radial spotlight
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#260C16');
+      bgGrad.addColorStop(0.36, '#170910');
+      bgGrad.addColorStop(1, '#10080C');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const heroGlow = ctx.createRadialGradient(W / 2, 230, 30, W / 2, 260, 560);
+      heroGlow.addColorStop(0, 'rgba(158, 36, 68, 0.58)');
+      heroGlow.addColorStop(0.55, 'rgba(99, 18, 41, 0.24)');
+      heroGlow.addColorStop(1, 'rgba(18, 8, 13, 0)');
+      ctx.fillStyle = heroGlow;
+      ctx.fillRect(0, 0, W, 820);
+
+      const goldOrb = ctx.createRadialGradient(W / 2, 292, 16, W / 2, 292, 250);
+      goldOrb.addColorStop(0, 'rgba(229, 198, 137, 0.24)');
+      goldOrb.addColorStop(1, 'rgba(229, 198, 137, 0)');
+      ctx.fillStyle = goldOrb;
+      ctx.fillRect(200, 40, 680, 520);
+
+      const cornerGlow = ctx.createRadialGradient(930, 120, 10, 930, 120, 280);
+      cornerGlow.addColorStop(0, 'rgba(217, 178, 106, 0.14)');
+      cornerGlow.addColorStop(1, 'rgba(217, 178, 106, 0)');
+      ctx.fillStyle = cornerGlow;
+      ctx.fillRect(620, 0, 460, 420);
+
+      // 2. Framed luxury double border
+      const borderGrad = ctx.createLinearGradient(32, 32, W - 32, H - 32);
+      borderGrad.addColorStop(0, 'rgba(229, 198, 137, 0.56)');
+      borderGrad.addColorStop(0.5, 'rgba(217, 178, 106, 0.2)');
+      borderGrad.addColorStop(1, 'rgba(229, 198, 137, 0.52)');
+      drawRoundRectPath(ctx, 32, 32, W - 64, H - 64, 44);
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      drawRoundRectPath(ctx, 44, 44, W - 88, H - 88, 36);
+      ctx.strokeStyle = 'rgba(229, 198, 137, 0.12)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // 3. Top brand header row
+      const padX = 76;
+      if (crestImg) {
+        ctx.drawImage(crestImg, padX, 76, 56, 56);
       }
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#F3DCA9';
+      ctx.font = `800 26px ${fontStack}`;
+      ctx.fillText('USC MEDVAULT', padX + 70, 94);
+      ctx.fillStyle = 'rgba(245, 240, 234, 0.62)';
+      ctx.font = `600 15px ${fontStack}`;
+      ctx.fillText('MEDICAL STUDY PLATFORM', padX + 70, 121);
+
+      // Top-right Level badge
+      const topPillText = `LV. ${highestDecor.level} • ${lifetimeSolved} SOLVED`;
+      ctx.font = `800 16px ${fontStack}`;
+      const topPillW = Math.max(180, ctx.measureText(topPillText).width + 40);
+      const topPillX = W - padX - topPillW;
+      drawRoundRectPath(ctx, topPillX, 82, topPillW, 44, 22);
+      ctx.fillStyle = 'rgba(217, 178, 106, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(229, 198, 137, 0.44)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#F7E0AC';
+      ctx.textAlign = 'center';
+      ctx.fillText(topPillText, topPillX + topPillW / 2, 105);
+
+      // 4. Hero Avatar + Equipped Decoration Overlay
+      const avCx = W / 2;
+      const avCy = 282;
+      const avR = 106;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
+      ctx.shadowBlur = 34;
+      ctx.shadowOffsetY = 12;
+      ctx.beginPath();
+      ctx.arc(avCx, avCy, avR, 0, Math.PI * 2);
+      ctx.fillStyle = '#5E1126';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(avCx, avCy, avR, 0, Math.PI * 2);
+      ctx.clip();
+      if (photoImg) {
+        const iw = photoImg.naturalWidth || photoImg.width;
+        const ih = photoImg.naturalHeight || photoImg.height;
+        const side = Math.min(iw, ih);
+        const sx = (iw - side) / 2;
+        const sy = (ih - side) / 2;
+        ctx.drawImage(photoImg, sx, sy, side, side, avCx - avR, avCy - avR, avR * 2, avR * 2);
+      } else {
+        const discGrad = ctx.createLinearGradient(avCx - avR, avCy - avR, avCx + avR, avCy + avR);
+        discGrad.addColorStop(0, '#A5284B');
+        discGrad.addColorStop(1, '#581024');
+        ctx.fillStyle = discGrad;
+        ctx.fillRect(avCx - avR, avCy - avR, avR * 2, avR * 2);
+        ctx.fillStyle = '#FFFDF9';
+        ctx.font = `800 90px ${fontStack}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(initial, avCx, avCy + 4);
+      }
+      ctx.restore();
+
+      if (decorImg) {
+        const overlaySize = Math.round(avR * 2 * 1.36);
+        ctx.drawImage(decorImg, avCx - overlaySize / 2, avCy - overlaySize / 2, overlaySize, overlaySize);
+      } else {
+        ctx.beginPath();
+        ctx.arc(avCx, avCy, avR + 2, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(229, 198, 137, 0.82)';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+      }
+
+      // Display Name, Bio Subtitle, and Equipped Frame Pill
+      drawFittedCanvasText(ctx, userName, avCx, 468, W - 180, 50, 800, '#FFFDF9', 'center');
+      drawFittedCanvasText(ctx, bio, avCx, 512, W - 200, 24, 600, 'rgba(245, 240, 234, 0.78)', 'center');
+
+      // Frame pill with clean left-to-right layout ("✦ Lv. 7 • حزب الشاي Crown")
+      const prefixTxt = `✦  Lv. ${highestDecor.level} • `;
+      const frameTxt = equippedDecor.name;
+      ctx.save();
+      ctx.font = `700 21px ${fontStack}`;
+      const prefixW = ctx.measureText(prefixTxt).width;
+      const frameW = ctx.measureText(frameTxt).width;
+      const framePillW = Math.min(W - 180, Math.max(240, prefixW + frameW + 48));
+      const framePillX = avCx - framePillW / 2;
+      const framePillY = 542;
+      drawRoundRectPath(ctx, framePillX, framePillY, framePillW, 44, 22);
+      ctx.fillStyle = 'rgba(217, 178, 106, 0.16)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(229, 198, 137, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const totalInlineW = prefixW + frameW;
+      const startInlineX = avCx - totalInlineW / 2;
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#F7E1B2';
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.fillText(prefixTxt, startInlineX, framePillY + 23);
+      ctx.fillText(frameTxt, startInlineX + prefixW, framePillY + 23);
+      ctx.restore();
+
+      // 5. Three Key Stats KPI Cards
+      const kpiY = 612;
+      const kpiH = 180;
+      const kpiGap = 22;
+      const kpiW = (W - padX * 2 - kpiGap * 2) / 3;
+      const cupPct = stats.cupSummary.total > 0 ? Math.round((stats.cupSummary.earned / stats.cupSummary.total) * 100) : 0;
+
+      const kpis = [
+        {
+          icon: teaGoldImg,
+          iconBg: 'rgba(217, 178, 106, 0.18)',
+          val: `${stats.cupSummary.earned} / ${stats.cupSummary.total}`,
+          label: 'Tea Cups',
+          sub: stats.cupSummary.earned > 0 ? `${cupPct}% collected` : `${TEA_CUP_MIN_PCT}%+ to earn`
+        },
+        {
+          icon: streakImg,
+          iconBg: stats.streak.count > 0 ? 'rgba(243, 200, 106, 0.2)' : 'rgba(255, 255, 255, 0.08)',
+          val: `${stats.streak.count}d`,
+          label: 'Study Streak',
+          sub: `Best: ${stats.streak.best}d`
+        },
+        {
+          icon: accImg,
+          iconBg: 'rgba(74, 222, 128, 0.14)',
+          val: stats.overallAcc !== null ? `${stats.overallAcc}%` : '--',
+          label: 'Accuracy',
+          sub: `${stats.totalSolved} solved`
+        }
+      ];
+
+      kpis.forEach((k, idx) => {
+        const kx = padX + idx * (kpiW + kpiGap);
+        drawRoundRectPath(ctx, kx, kpiY, kpiW, kpiH, 26);
+        const cardBg = ctx.createLinearGradient(kx, kpiY, kx, kpiY + kpiH);
+        cardBg.addColorStop(0, 'rgba(255, 255, 255, 0.075)');
+        cardBg.addColorStop(1, 'rgba(255, 255, 255, 0.03)');
+        ctx.fillStyle = cardBg;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(229, 198, 137, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const cx = kx + kpiW / 2;
+        drawRoundRectPath(ctx, cx - 25, kpiY + 20, 50, 50, 15);
+        ctx.fillStyle = k.iconBg;
+        ctx.fill();
+        if (k.icon) {
+          ctx.drawImage(k.icon, cx - 16, kpiY + 29, 32, 32);
+        }
+
+        drawFittedCanvasText(ctx, k.val, cx, kpiY + 102, kpiW - 28, 40, 800, '#FFFDF9', 'center');
+        drawFittedCanvasText(ctx, k.label, cx, kpiY + 136, kpiW - 24, 19, 700, 'rgba(245, 240, 234, 0.84)', 'center');
+        drawFittedCanvasText(ctx, k.sub, cx, kpiY + 160, kpiW - 24, 15, 600, 'rgba(229, 198, 137, 0.78)', 'center');
+      });
+
+      // 6. Subject Mastery Breakdown Panel
+      const panelY = 820;
+      const panelH = 368;
+      const panelW = W - padX * 2;
+      drawRoundRectPath(ctx, padX, panelY, panelW, panelH, 30);
+      const panelBg = ctx.createLinearGradient(padX, panelY, padX, panelY + panelH);
+      panelBg.addColorStop(0, 'rgba(255, 255, 255, 0.065)');
+      panelBg.addColorStop(1, 'rgba(255, 255, 255, 0.025)');
+      ctx.fillStyle = panelBg;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(229, 198, 137, 0.2)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#E5C689';
+      ctx.font = `800 20px ${fontStack}`;
+      ctx.fillText('SUBJECT MASTERY', padX + 30, panelY + 42);
+
+      const gradedSubjects = stats.subjects.filter(s => s.accPct !== null);
+      if (gradedSubjects.length > 0) {
+        const top = gradedSubjects[0];
+        const badgeText = `★ Top: ${top.subject} ${top.accPct}%`;
+        ctx.font = `700 17px ${fontStack}`;
+        const bw = Math.min(360, ctx.measureText(badgeText).width + 30);
+        const bx = padX + panelW - 28 - bw;
+        drawRoundRectPath(ctx, bx, panelY + 25, bw, 34, 17);
+        ctx.fillStyle = 'rgba(74, 222, 128, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.36)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        drawFittedCanvasText(ctx, badgeText, bx + bw / 2, panelY + 42, bw - 20, 17, 700, '#86EFAC', 'center');
+      } else {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(245, 240, 234, 0.52)';
+        ctx.font = `600 17px ${fontStack}`;
+        ctx.fillText(`${stats.subjects.length} ${stats.subjects.length === 1 ? 'subject' : 'subjects'}`, padX + panelW - 30, panelY + 42);
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(padX + 28, panelY + 72);
+      ctx.lineTo(padX + panelW - 28, panelY + 72);
+      ctx.strokeStyle = 'rgba(229, 198, 137, 0.14)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      const topSubjects = stats.subjects.slice(0, 4);
+      if (topSubjects.length === 0) {
+        drawFittedCanvasText(ctx, 'Start solving quizzes to build your subject mastery', W / 2, panelY + 215, panelW - 80, 24, 600, 'rgba(245, 240, 234, 0.68)', 'center');
+      } else {
+        const innerX = padX + 30;
+        const innerW = panelW - 60;
+        const rowStep = topSubjects.length <= 3 ? 86 : 68;
+        const startY = panelY + (topSubjects.length <= 3 ? 114 : 104);
+
+        topSubjects.forEach((s, idx) => {
+          const ry = startY + idx * rowStep;
+          const pctColor = s.accPct === null
+            ? 'rgba(245, 240, 234, 0.5)'
+            : (s.accPct >= TEA_CUP_MIN_PCT ? '#4ADE80' : (s.accPct >= 50 ? '#F3C86A' : '#FB7185'));
+          const barWidthPct = s.accPct !== null ? s.accPct : s.progressPct;
+          const metaStr = `${s.solved}/${s.totalQs} solved${s.cups > 0 ? ` • ${s.cups} ${s.cups === 1 ? 'cup' : 'cups'}` : ''}`;
+
+          drawFittedCanvasText(ctx, s.subject, innerX, ry, innerW * 0.56, 23, 800, '#FFFDF9', 'left');
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.font = `800 23px ${fontStack}`;
+          ctx.fillStyle = pctColor;
+          const scoreTxt = s.accPct !== null ? `${s.accPct}%` : 'Not started';
+          ctx.fillText(scoreTxt, innerX + innerW, ry);
+
+          const scoreW = ctx.measureText(scoreTxt).width;
+          drawFittedCanvasText(ctx, metaStr, innerX + innerW - scoreW - 16, ry + 1, innerW * 0.42, 16, 600, 'rgba(245, 240, 234, 0.58)', 'right');
+
+          const barY = ry + 22;
+          const barH = 10;
+          drawRoundRectPath(ctx, innerX, barY, innerW, barH, 5);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+          ctx.fill();
+
+          if (barWidthPct > 0) {
+            const fillW = Math.max(12, Math.round((innerW * Math.min(100, barWidthPct)) / 100));
+            drawRoundRectPath(ctx, innerX, barY, fillW, barH, 5);
+            const barGrad = ctx.createLinearGradient(innerX, barY, innerX + fillW, barY);
+            if (s.accPct !== null && s.accPct >= TEA_CUP_MIN_PCT) {
+              barGrad.addColorStop(0, '#16A34A');
+              barGrad.addColorStop(1, '#4ADE80');
+            } else if (s.accPct !== null && s.accPct >= 50) {
+              barGrad.addColorStop(0, '#C79238');
+              barGrad.addColorStop(1, '#F3C86A');
+            } else if (s.accPct !== null) {
+              barGrad.addColorStop(0, '#BE123C');
+              barGrad.addColorStop(1, '#FB7185');
+            } else {
+              barGrad.addColorStop(0, '#8A1C3A');
+              barGrad.addColorStop(1, '#D9B26A');
+            }
+            ctx.fillStyle = barGrad;
+            ctx.fill();
+          }
+        });
+      }
+
+      // 7. Footer Signature Bar
+      const footLineY = 1218;
+      const footGrad = ctx.createLinearGradient(padX, footLineY, W - padX, footLineY);
+      footGrad.addColorStop(0, 'rgba(229, 198, 137, 0.05)');
+      footGrad.addColorStop(0.5, 'rgba(229, 198, 137, 0.36)');
+      footGrad.addColorStop(1, 'rgba(229, 198, 137, 0.05)');
+      ctx.beginPath();
+      ctx.moveTo(padX, footLineY);
+      ctx.lineTo(W - padX, footLineY);
+      ctx.strokeStyle = footGrad;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(245, 240, 234, 0.64)';
+      ctx.font = `700 21px ${fontStack}`;
+      ctx.fillText('usc-medvault.github.io', padX, 1262);
+
+      // Right-aligned Arabic signature + mini Tea Glass icon
+      if (teaGoldImg) {
+        ctx.drawImage(teaGoldImg, W - padX - 28, 1246, 28, 28);
+      }
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(229, 198, 137, 0.88)';
+      ctx.font = `700 22px ${fontStack}`;
+      ctx.fillText('مع تحيات حزب الشاي', W - padX - 38, 1262);
+      ctx.restore();
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const dataUrl = canvas.toDataURL('image/png');
+      const slug = userName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'doctor';
+      return {
+        blob,
+        dataUrl,
+        filename: `usc-medvault-${slug}-stats.png`,
+        userName
+      };
+    }
+
+    async function shareProfileStats() {
+      const modal = document.getElementById('share-card-modal');
+      const previewImg = document.getElementById('share-card-preview-img');
+      const loadingEl = document.getElementById('share-card-loading');
+      const copyBtn = document.getElementById('share-card-copy-btn');
+      if (!modal) return;
+
+      const seq = ++shareCardState.renderSeq;
+      if (previewImg) previewImg.classList.add('hidden');
+      if (loadingEl) {
+        loadingEl.textContent = 'Rendering your card...';
+        loadingEl.classList.remove('hidden');
+      }
+      if (copyBtn) {
+        const canCopyImg = !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
+        copyBtn.classList.toggle('hidden', !canCopyImg);
+      }
+      modal.classList.remove('hidden');
+      const sheet = modal.querySelector('.modal-sheet');
+      if (sheet) sheet.scrollTop = 0;
+
+      try {
+        const result = await renderProfileShareCanvas();
+        if (seq !== shareCardState.renderSeq) return;
+        shareCardState.blob = result.blob;
+        shareCardState.dataUrl = result.dataUrl;
+        shareCardState.filename = result.filename;
+        shareCardState.userName = result.userName;
+
+        if (previewImg) {
+          previewImg.src = result.dataUrl;
+          previewImg.classList.remove('hidden');
+        }
+        if (loadingEl) loadingEl.classList.add('hidden');
+      } catch (err) {
+        if (seq !== shareCardState.renderSeq) return;
+        if (loadingEl) loadingEl.textContent = 'Could not generate image. Please try again.';
+        showToast('Could not generate profile card image.');
+      }
+    }
+
+    function closeShareCardModal() {
+      const modal = document.getElementById('share-card-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function downloadProfileCardImage(toastMsg = 'Profile card image saved!') {
+      if (!shareCardState.dataUrl) return;
+      const a = document.createElement('a');
+      a.href = shareCardState.dataUrl;
+      a.download = shareCardState.filename || 'usc-medvault-stats.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(toastMsg);
+    }
+
+    async function shareProfileCardImage() {
+      if (!shareCardState.blob && !shareCardState.dataUrl) return;
+      try {
+        if (shareCardState.blob && navigator.share) {
+          const file = new File([shareCardState.blob], shareCardState.filename, { type: 'image/png' });
+          if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `${shareCardState.userName} — USC MedVault`
+            });
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      downloadProfileCardImage('Image saved — ready to share!');
+    }
+
+    async function copyProfileCardImage() {
+      if (!shareCardState.blob) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareCardState.blob })]);
+          showToast('Profile card image copied!');
+          return;
+        }
+      } catch {}
+      downloadProfileCardImage('Saved PNG instead (clipboard copy unavailable)');
     }
 
     function saveProgress() {
@@ -9876,6 +10530,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           closeDecorationsModal();
+        }
+        return;
+      }
+
+      const shareCardModal = document.getElementById('share-card-modal');
+      if (shareCardModal && !shareCardModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeShareCardModal();
         }
         return;
       }
