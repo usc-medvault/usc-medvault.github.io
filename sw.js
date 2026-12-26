@@ -1,10 +1,10 @@
-const CACHE_NAME = 'usc-medvault-v29';
+const CACHE_NAME = 'usc-medvault-v30';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon.svg',
+  './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './quizzes/index.json'
