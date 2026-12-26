@@ -121,20 +121,6 @@
       "id": "q9",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
-      "question": "The chemiosmotic theory was proposed by:",
-      "options": [
-        "Hans Krebs",
-        "Otto Warburg",
-        "Peter Mitchell",
-        "Fritz Lipmann"
-      ],
-      "correctIndex": 2,
-      "explanation": "Peter Mitchell's chemiosmotic theory explains how electron transport is coupled to ATP synthesis."
-    },
-    {
-      "id": "q10",
-      "type": "mcq",
-      "topic": "Chemiosmosis & ATP Synthase",
       "question": "The proton-motive force is made up of:",
       "options": [
         "A chemical gradient (ΔpH) and an electrical gradient (Δψ)",
@@ -146,7 +132,7 @@
       "explanation": "Together the chemical gradient (ΔpH) and the electrical gradient (Δψ) form the proton-motive force."
     },
     {
-      "id": "q11",
+      "id": "q10",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "In the proton gradient across the inner mitochondrial membrane, the intermembrane space is:",
@@ -160,7 +146,7 @@
       "explanation": "Proton pumping makes the intermembrane space more acidic and relatively positive, while the matrix is negative."
     },
     {
-      "id": "q12",
+      "id": "q11",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "The inner mitochondrial membrane is normally:",
@@ -174,7 +160,7 @@
       "explanation": "The membrane is normally impermeable to H+, so the gradient stores potential energy like water behind a dam."
     },
     {
-      "id": "q13",
+      "id": "q12",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "Which part of ATP synthase forms the membrane proton channel?",
@@ -188,7 +174,7 @@
       "explanation": "F0 is the membrane-embedded proton channel/rotor; F1 is the matrix-facing catalytic head."
     },
     {
-      "id": "q14",
+      "id": "q13",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "The catalytic head of ATP synthase that converts ADP and Pi to ATP is:",
@@ -202,7 +188,7 @@
       "explanation": "F1 faces the matrix and contains the catalytic beta subunits where ADP and Pi are converted to ATP."
     },
     {
-      "id": "q15",
+      "id": "q14",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "ADP and inorganic phosphate used by ATP synthase:",
@@ -216,7 +202,7 @@
       "explanation": "ADP and Pi from the cytosol enter the matrix through specific transport proteins before ATP synthase uses them."
     },
     {
-      "id": "q16",
+      "id": "q15",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "The ATP yield from NADH entering at Complex I is approximately:",
@@ -230,7 +216,7 @@
       "explanation": "NADH via Complex I pumps 10 protons and yields about 2.5 ATP."
     },
     {
-      "id": "q17",
+      "id": "q16",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "The ATP yield from FADH2 entering through Complex II and coenzyme Q is approximately:",
@@ -244,7 +230,7 @@
       "explanation": "FADH2 electrons pump 6 protons and yield about 1.5 ATP."
     },
     {
-      "id": "q18",
+      "id": "q17",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "How many protons are pumped per pair of electrons from NADH via Complex I?",
@@ -254,11 +240,11 @@
         "10",
         "2"
       ],
-      "correctIndex": 2,
-      "explanation": "Complex I pumps 4, Complex III 4 and Complex IV 2, giving 10 protons per NADH."
+      "correctIndex": 1,
+      "explanation": "Complex I pumps 4 protons across the inner mitochondrial membrane per pair of electrons from NADH (Complex III pumps 4 and Complex IV pumps 2, totaling 10 across the whole chain)."
     },
     {
-      "id": "q19",
+      "id": "q18",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "How many protons are pumped per pair of electrons from FADH2?",
@@ -272,7 +258,7 @@
       "explanation": "Complex II pumps none, so the total is 4 from Complex III plus 2 from Complex IV, equal to 6."
     },
     {
-      "id": "q20",
+      "id": "q19",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "Cytosolic NADH produced during glycolysis:",
@@ -286,7 +272,7 @@
       "explanation": "Cytosolic NADH cannot cross the inner membrane directly; its reducing equivalents enter through shuttle systems."
     },
     {
-      "id": "q21",
+      "id": "q20",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "The malate-aspartate shuttle delivers electrons:",
@@ -300,7 +286,7 @@
       "explanation": "The malate-aspartate shuttle regenerates mitochondrial NADH, so electrons enter at Complex I."
     },
     {
-      "id": "q22",
+      "id": "q21",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "The glycerol-3-phosphate shuttle:",
@@ -314,7 +300,7 @@
       "explanation": "It feeds electrons to FAD and then Q, so Complex I is bypassed and the yield is about 1.5 ATP."
     },
     {
-      "id": "q23",
+      "id": "q22",
       "type": "mcq",
       "topic": "ATP Yield & Cytosolic Shuttles",
       "question": "The ATP yield of complete glucose oxidation is usually given as approximately:",
@@ -328,7 +314,7 @@
       "explanation": "Because different tissues use different shuttles, the yield is expressed as approximately 30-32 ATP rather than one exact number."
     },
     {
-      "id": "q24",
+      "id": "q23",
       "type": "mcq",
       "topic": "Inhibitors & Uncouplers",
       "question": "When an inhibitor blocks electron transfer at a particular site:",
@@ -342,7 +328,7 @@
       "explanation": "Before the block carriers stay reduced, after it they are oxidized, and electron transport and ATP synthesis decrease."
     },
     {
-      "id": "q25",
+      "id": "q24",
       "type": "mcq",
       "topic": "Inhibitors & Uncouplers",
       "question": "An uncoupler acts by:",
@@ -356,7 +342,7 @@
       "explanation": "Uncouplers dissipate the proton gradient without blocking electron transfer."
     },
     {
-      "id": "q26",
+      "id": "q25",
       "type": "mcq",
       "topic": "Inhibitors & Uncouplers",
       "question": "With an uncoupler, which pattern is expected?",
@@ -370,7 +356,7 @@
       "explanation": "Because the gradient is dissipated, oxygen consumption continues or increases while ATP synthesis falls and much of the energy is released as heat."
     },
     {
-      "id": "q27",
+      "id": "q26",
       "type": "mcq",
       "topic": "Inhibitors & Uncouplers",
       "question": "Oligomycin differs from an uncoupler because it:",
@@ -384,21 +370,7 @@
       "explanation": "Oligomycin inhibits ATP synthase; oxygen consumption slows secondarily and the proton gradient builds up initially."
     },
     {
-      "id": "q28",
-      "type": "mcq",
-      "topic": "Inhibitors & Uncouplers",
-      "question": "Which of the following does NOT directly block electron transfer?",
-      "options": [
-        "Cyanide acting at Complex IV",
-        "An inhibitor at Complex III",
-        "A respiratory-chain inhibitor",
-        "An uncoupler"
-      ],
-      "correctIndex": 3,
-      "explanation": "Uncouplers do not directly block electron transfer; they dissipate the proton gradient."
-    },
-    {
-      "id": "q29",
+      "id": "q27",
       "type": "mcq",
       "topic": "Inhibitors & Uncouplers",
       "question": "Which effect is characteristic of an uncoupler but not of an ETC inhibitor?",
@@ -412,7 +384,7 @@
       "explanation": "Heat production rises with uncouplers, whereas an ETC inhibitor mainly lowers electron transport and oxygen consumption."
     },
     {
-      "id": "q30",
+      "id": "q28",
       "type": "mcq",
       "topic": "ETC Architecture & Complexes",
       "question": "Oxygen in the respiratory chain acts as:",
@@ -426,7 +398,7 @@
       "explanation": "Electrons pass from NADH/FADH2 through the complexes to molecular oxygen as the final acceptor."
     },
     {
-      "id": "q31",
+      "id": "q29",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "ATP synthase does NOT:",
@@ -440,21 +412,7 @@
       "explanation": "ATP synthase uses the gradient made by the ETC; it does not transfer electrons to oxygen."
     },
     {
-      "id": "q32",
-      "type": "mcq",
-      "topic": "Chemiosmosis & ATP Synthase",
-      "question": "The mitochondrial compartment bounded by the inner membrane is the:",
-      "options": [
-        "Nucleus",
-        "Matrix",
-        "Intermembrane space",
-        "Cytosol"
-      ],
-      "correctIndex": 1,
-      "explanation": "The matrix lies inside the inner mitochondrial membrane, which is essential for oxidative phosphorylation."
-    },
-    {
-      "id": "q33",
+      "id": "q30",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "Why is the inner mitochondrial membrane essential for oxidative phosphorylation?",
@@ -468,7 +426,7 @@
       "explanation": "Because it is normally impermeable to H+, the pumped protons create a stored gradient that ATP synthase then uses."
     },
     {
-      "id": "q34",
+      "id": "q31",
       "type": "mcq",
       "topic": "Chemiosmosis & ATP Synthase",
       "question": "Which statement about the proton gradient is correct?",
@@ -482,7 +440,7 @@
       "explanation": "Protons return down the gradient through ATP synthase, and that movement drives ATP formation."
     },
     {
-      "id": "q35",
+      "id": "q32",
       "type": "mcq",
       "topic": "Inhibitors & Uncouplers",
       "question": "A drug that makes the inner mitochondrial membrane leaky to protons would:",
@@ -496,7 +454,7 @@
       "explanation": "This is the definition of an uncoupling effect: gradient dissipated, electron transport continues, ATP falls, heat rises."
     },
     {
-      "id": "q36",
+      "id": "q33",
       "type": "mcq",
       "topic": "ETC Architecture & Complexes",
       "question": "Which of the following correctly pairs a component with its role?",
@@ -510,7 +468,7 @@
       "explanation": "Cytochrome c is one of the two mobile carriers; Complex II does not pump protons and F1 is the catalytic head."
     },
     {
-      "id": "q37",
+      "id": "q34",
       "type": "mcq",
       "topic": "ETC Architecture & Complexes",
       "question": "The number of protons pumped by Complex IV per pair of electrons is:",
