@@ -196,7 +196,7 @@
       border-radius: 50%;
       background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
       color: var(--on-primary);
-      border: 1.5px solid rgba(217, 178, 106, 0.35);
+      border: 1.5px solid rgba(217, 178, 106, 0.42);
       font-weight: 800;
       font-size: 1.05rem;
       display: flex;
@@ -204,6 +204,17 @@
       justify-content: center;
       box-shadow: var(--shadow-purple);
       cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .avatar-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
     }
 
     /* Burgundy Gradient Stats Card */
@@ -3553,6 +3564,470 @@
       animation: fbSpin 0.7s linear infinite;
     }
 
+    /* ================= USER PROFILE VIEW ================= */
+    .sidebar-profile.active {
+      background: var(--gold-soft);
+      box-shadow: inset 0 0 0 1px rgba(217, 178, 106, 0.35);
+    }
+    .profile-hero {
+      background: linear-gradient(155deg, var(--primary-light) 0%, var(--primary) 54%, var(--primary-dark) 100%);
+      color: var(--on-primary);
+      padding: calc(18px + env(safe-area-inset-top)) 18px 26px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-purple);
+    }
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(217, 178, 106, 0.14);
+      top: -68px;
+      right: -46px;
+      pointer-events: none;
+    }
+    .profile-hero-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .profile-avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 12px;
+    }
+    .profile-avatar-lg {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2.5px solid rgba(229, 198, 137, 0.78);
+      color: #ffffff;
+      font-size: 2.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      padding: 0;
+    }
+    .profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-cam-btn {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--on-gold);
+      border: 2.5px solid var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.14s ease;
+    }
+    .profile-cam-btn:hover { transform: scale(1.08); }
+    .profile-cam-btn:active { transform: scale(0.94); }
+    .profile-name {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .profile-sub {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: rgba(245, 240, 234, 0.82);
+      font-weight: 600;
+    }
+    .profile-hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .profile-btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 99px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .profile-btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+    .profile-btn-ghost:active { transform: scale(0.97); }
+    .profile-btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--on-gold);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.81rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .profile-btn-gold:hover { transform: translateY(-1px); }
+    .profile-btn-gold:active { transform: scale(0.97); }
+
+    .profile-body {
+      padding: 18px 18px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .profile-edit-card {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.2s ease;
+    }
+    .profile-edit-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .profile-field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 10px 0 5px;
+    }
+    .profile-photo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .profile-edit-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .profile-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .profile-kpi-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 10px 13px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    button.profile-kpi-card {
+      cursor: pointer;
+    }
+    button.profile-kpi-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .profile-kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-kpi-icon.gold {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+    .profile-kpi-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .profile-kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+    .profile-kpi-sub {
+      font-size: 0.67rem;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    .profile-tea-card {
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 58%, var(--primary-dark) 100%);
+      border: 1px solid rgba(217, 178, 106, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 16px 17px;
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.15s ease;
+    }
+    .profile-tea-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(138, 28, 58, 0.34);
+    }
+    .profile-tea-card:active { transform: scale(0.99); }
+    .profile-tea-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .profile-tea-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .profile-tea-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(217, 178, 106, 0.22);
+      border: 1px solid rgba(229, 198, 137, 0.45);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .profile-tea-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .profile-tea-sub {
+      font-size: 0.76rem;
+      color: rgba(245, 240, 234, 0.82);
+      margin-top: 2px;
+    }
+    .profile-tea-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(229, 198, 137, 0.35);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .profile-tea-track {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .profile-tea-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-mastery-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .profile-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .profile-section-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .profile-section-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .profile-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .profile-hi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .profile-hi-chip.strong {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+    .profile-hi-chip.focus {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+    .mastery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mastery-row {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .mastery-row:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .mastery-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mastery-subj {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .mastery-submeta {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .mastery-score-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .mastery-pct {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .mastery-pct.good { color: var(--correct); }
+    .mastery-pct.mid { color: var(--gold-text); }
+    .mastery-pct.low { color: var(--wrong); }
+    .mastery-counts {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .mastery-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .mastery-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mastery-fill.good { background: var(--correct); }
+    .mastery-fill.mid { background: var(--gold); }
+    .mastery-fill.low { background: var(--wrong); }
+    .profile-mistakes-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .profile-mistakes-text {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    @media (min-width: 960px) {
+      #profile-view {
+        padding: 26px 28px 40px;
+      }
+      .profile-hero {
+        border-radius: 26px;
+        padding: 22px 26px 28px;
+      }
+      .profile-body {
+        padding: 20px 0 12px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal-item {
         opacity: 1 !important;
@@ -3634,11 +4109,11 @@
     </button>
 
     <div class="sidebar-footer">
-      <div class="sidebar-profile" onclick="switchTab('settings')">
+      <div class="sidebar-profile" id="sidebar-profile-btn" role="button" tabindex="0" title="View Profile" onclick="openProfileView()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfileView();}">
         <div class="avatar-badge avatar-sm" id="sidebar-avatar-initial">D</div>
         <div style="min-width:0; flex:1;">
           <div class="sidebar-profile-name" id="sidebar-profile-name">Doctor</div>
-          <div class="sidebar-profile-role">USC Medical Student</div>
+          <div class="sidebar-profile-role" id="sidebar-profile-role">USC Medical Student</div>
         </div>
       </div>
       <button class="icon-circle-btn" id="sidebar-theme-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
@@ -3667,7 +4142,7 @@
               <span id="home-streak-count">0</span>
             </button>
             <button class="icon-circle-btn" id="theme-icon-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
-            <div class="avatar-badge" id="avatar-initial" title="Edit Profile" onclick="switchTab('settings')">D</div>
+            <button type="button" class="avatar-badge" id="avatar-initial" title="View Profile" aria-label="View Profile" onclick="openProfileView()">D</button>
           </div>
         </div>
 
@@ -3697,21 +4172,6 @@
               <div class="stat-lbl">Overall Accuracy</div>
             </div>
           </div>
-          <button type="button" class="stats-tea-bar" id="home-tea-shelf" onclick="openTeaTrophyModal()" title="View Tea Cup Trophies">
-            <div class="stats-tea-left">
-              <span class="stats-tea-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.34" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>
-              </span>
-              <div style="min-width:0;">
-                <div class="stats-tea-title">Tea Cup Trophies</div>
-                <div class="stats-tea-sub" id="home-tea-sub">Finish quizzes with 75%+ to earn cups</div>
-              </div>
-            </div>
-            <div class="stats-tea-right">
-              <span class="stats-tea-count" id="stat-tea-cups">0 / 0</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </div>
-          </button>
         </div>
 
         <div id="recent-quiz-card" class="recent-card hidden reveal-item">
@@ -3954,6 +4414,138 @@
         </div>
       </section>
     </div>
+
+    <!-- ==================== USER PROFILE VIEW ==================== -->
+    <section id="profile-view" class="hidden">
+      <div class="profile-hero" data-parallax-hero="header">
+        <div class="hero-ambient-orb" aria-hidden="true"></div>
+        <div class="purple-header-row">
+          <button type="button" class="back-btn-light" title="Back" aria-label="Back" onclick="closeProfileView()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="purple-header-title">Profile</h2>
+          <button type="button" class="back-btn-light" title="Settings & Tools" aria-label="Settings & Tools" onclick="switchTab('settings')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+
+        <div class="profile-hero-center">
+          <div class="profile-avatar-wrap">
+            <button type="button" class="profile-avatar-lg" id="profile-avatar-lg" title="Change profile photo" aria-label="Change profile photo" onclick="document.getElementById('profile-photo-input').click()">D</button>
+            <button type="button" class="profile-cam-btn" title="Upload photo from device" aria-label="Upload photo from device" onclick="document.getElementById('profile-photo-input').click()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </button>
+            <input type="file" id="profile-photo-input" accept="image/*" class="hidden" onchange="handleProfilePhotoSelect(this.files && this.files[0])" />
+          </div>
+          <h1 class="profile-name" id="profile-display-name">Doctor</h1>
+          <div class="profile-sub" id="profile-subtitle">USC Medical Student</div>
+
+          <div class="profile-hero-actions">
+            <button type="button" class="profile-btn-ghost" onclick="toggleProfileEdit()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              <span>Edit Profile</span>
+            </button>
+            <button type="button" class="profile-btn-gold" onclick="shareProfileStats()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Share Stats</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <!-- INLINE EDIT PROFILE CARD -->
+        <div id="profile-edit-card" class="profile-edit-card hidden">
+          <div class="profile-edit-title">
+            <span>Edit Profile</span>
+            <button type="button" class="fb-close-btn" style="width:30px;height:30px;" onclick="toggleProfileEdit(false)" aria-label="Close edit panel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <label class="profile-field-label" for="profile-name-input" style="margin-top:0;">Display Name</label>
+          <input type="text" id="profile-name-input" class="text-input" maxlength="24" placeholder="e.g., Your Name" />
+
+          <label class="profile-field-label" for="profile-bio-input">Year / Subtitle (optional)</label>
+          <input type="text" id="profile-bio-input" class="text-input" maxlength="40" placeholder="e.g., Year 1 • USC Medicine" />
+
+          <div class="profile-photo-actions">
+            <button type="button" class="btn-soft" style="flex:0 0 auto; min-width:auto; padding:8px 13px; font-size:0.79rem;" onclick="document.getElementById('profile-photo-input').click()">Choose Photo</button>
+            <button type="button" id="profile-remove-photo-btn" class="btn-outline hidden" style="padding:8px 13px; font-size:0.79rem; color:var(--wrong); border-color:var(--wrong);" onclick="removeProfilePhoto()">Remove Photo</button>
+          </div>
+
+          <div class="profile-edit-footer">
+            <button type="button" class="btn-outline" style="padding:8px 14px;" onclick="toggleProfileEdit(false)">Cancel</button>
+            <button type="button" class="btn-primary" style="flex:0 0 auto; min-width:96px; padding:8px 16px;" onclick="saveProfileEdits()">Save</button>
+          </div>
+        </div>
+
+        <!-- KEY STATS SUMMARY -->
+        <div class="profile-kpi-grid">
+          <button type="button" class="profile-kpi-card" onclick="openTeaTrophyModal()" title="View Tea Cup Collection">
+            <div class="profile-kpi-icon gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.32" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/></svg>
+            </div>
+            <div class="profile-kpi-val" id="profile-kpi-cups">0 / 0</div>
+            <div class="profile-kpi-lbl">Tea Cups</div>
+            <div class="profile-kpi-sub">75%+ to earn</div>
+          </button>
+
+          <button type="button" class="profile-kpi-card" onclick="showStreakInfo()" title="Study Streak">
+            <div class="profile-kpi-icon" id="profile-kpi-streak-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.28" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/></svg>
+            </div>
+            <div class="profile-kpi-val" id="profile-kpi-streak">0d</div>
+            <div class="profile-kpi-lbl">Study Streak</div>
+            <div class="profile-kpi-sub" id="profile-kpi-best">Best: 0d</div>
+          </button>
+
+          <div class="profile-kpi-card">
+            <div class="profile-kpi-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="profile-kpi-val" id="profile-kpi-acc">--</div>
+            <div class="profile-kpi-lbl">Accuracy</div>
+            <div class="profile-kpi-sub" id="profile-kpi-solved">0 solved</div>
+          </div>
+        </div>
+
+        <!-- TEA CUP TROPHIES SHELF (MOVED FROM HOME) -->
+        <button type="button" class="profile-tea-card" id="profile-tea-shelf" onclick="openTeaTrophyModal()">
+          <div class="profile-tea-top">
+            <div class="profile-tea-left">
+              <span class="profile-tea-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.34" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>
+              </span>
+              <div style="min-width:0;">
+                <div class="profile-tea-title">Tea Cup Trophies</div>
+                <div class="profile-tea-sub" id="profile-tea-sub">Finish quizzes with 75%+ to earn cups</div>
+              </div>
+            </div>
+            <span class="profile-tea-pill">
+              <span id="profile-tea-count">0 / 0</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </div>
+          <div class="profile-tea-track">
+            <div class="profile-tea-fill" id="profile-tea-fill" style="width:0%"></div>
+          </div>
+        </button>
+
+        <!-- SUBJECT MASTERY BREAKDOWN -->
+        <div class="profile-mastery-card">
+          <div class="profile-section-head">
+            <h3 class="profile-section-title">Subject Mastery</h3>
+            <span class="profile-section-meta" id="profile-mastery-meta">0 subjects</span>
+          </div>
+          <div id="profile-mastery-highlights" class="profile-highlights hidden"></div>
+          <div id="profile-mastery-list" class="mastery-list"></div>
+          <div id="profile-mistakes-bar" class="profile-mistakes-bar hidden">
+            <span class="profile-mistakes-text" id="profile-mistakes-text">0 mistakes to review</span>
+            <button type="button" class="btn-soft" style="flex:0 0 auto; min-width:auto; padding:7px 13px; font-size:0.78rem;" onclick="openGlobalMistakes('retest')">Practice Mistakes</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== MODULE WORKSPACE VIEW ==================== -->
     <section id="module-view" class="hidden">
@@ -4400,6 +4992,8 @@
     const PROGRESS_KEY = 'student_quiz_progress_v1';
     const IMPORTED_KEY = 'student_imported_quizzes_v1';
     const NAME_KEY = 'student_quiz_name_v1';
+    const AVATAR_KEY = 'student_quiz_avatar_v1';
+    const BIO_KEY = 'student_quiz_bio_v1';
     const RECENT_KEY = 'student_quiz_recent_v1';
     const CATALOG_CACHE_KEY = 'student_quiz_catalog_cache_v1';
     const STREAK_KEY = 'student_study_streak_v1';
@@ -4484,6 +5078,7 @@
     }
 
     function getStickyBarContext() {
+      if (currentScreenName === 'profile') return { title: 'Profile', canBack: true };
       if (currentScreenName === 'module') return { title: openModuleName || 'Module', canBack: true };
       if (currentScreenName === 'subject') return { title: openSubjectName || 'Subject', canBack: true };
       if (currentScreenName === 'result') return { title: 'Quiz Summary', canBack: true };
@@ -4497,7 +5092,8 @@
     }
 
     function handleStickyBack() {
-      if (currentScreenName === 'module') closeModuleView();
+      if (currentScreenName === 'profile') closeProfileView();
+      else if (currentScreenName === 'module') closeModuleView();
       else if (currentScreenName === 'subject') closeSubjectView();
       else if (currentScreenName === 'result') exitQuizView();
     }
@@ -5002,24 +5598,364 @@
       syncThemeUI();
     }
 
+    function getSavedAvatar() {
+      try {
+        const raw = localStorage.getItem(AVATAR_KEY) || '';
+        return raw.startsWith('data:image/') ? raw : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function getSavedBio() {
+      return (localStorage.getItem(BIO_KEY) || '').trim();
+    }
+
+    function renderAvatarEl(el, initial, photoUrl) {
+      if (!el) return;
+      el.textContent = '';
+      if (photoUrl) {
+        const img = document.createElement('img');
+        img.src = photoUrl;
+        img.alt = 'Profile photo';
+        el.appendChild(img);
+      } else {
+        el.textContent = initial;
+      }
+    }
+
     function loadDisplayName() {
       const saved = (localStorage.getItem(NAME_KEY) || '').trim();
       const display = saved || 'Doctor';
       const initial = display.charAt(0).toUpperCase();
-      document.getElementById('greeting-name').textContent = display;
-      document.getElementById('avatar-initial').textContent = initial;
+      const bio = getSavedBio() || 'USC Medical Student';
+      const photoUrl = getSavedAvatar();
+
+      const greetEl = document.getElementById('greeting-name');
+      if (greetEl) greetEl.textContent = display;
+      renderAvatarEl(document.getElementById('avatar-initial'), initial, photoUrl);
+      renderAvatarEl(document.getElementById('sidebar-avatar-initial'), initial, photoUrl);
+      renderAvatarEl(document.getElementById('profile-avatar-lg'), initial, photoUrl);
+
       const sideName = document.getElementById('sidebar-profile-name');
-      const sideInit = document.getElementById('sidebar-avatar-initial');
+      const sideRole = document.getElementById('sidebar-profile-role');
       if (sideName) sideName.textContent = display;
-      if (sideInit) sideInit.textContent = initial;
-      document.getElementById('name-input').value = saved;
+      if (sideRole) sideRole.textContent = bio;
+
+      const profName = document.getElementById('profile-display-name');
+      const profSub = document.getElementById('profile-subtitle');
+      if (profName) profName.textContent = display;
+      if (profSub) profSub.textContent = bio;
+
+      const settingsNameInput = document.getElementById('name-input');
+      if (settingsNameInput) settingsNameInput.value = saved;
+      const profNameInput = document.getElementById('profile-name-input');
+      if (profNameInput) profNameInput.value = saved;
+      const profBioInput = document.getElementById('profile-bio-input');
+      if (profBioInput) profBioInput.value = getSavedBio();
+
+      const removeBtn = document.getElementById('profile-remove-photo-btn');
+      if (removeBtn) removeBtn.classList.toggle('hidden', !photoUrl);
     }
 
     function saveDisplayName() {
       const val = document.getElementById('name-input').value.trim();
       localStorage.setItem(NAME_KEY, val);
       loadDisplayName();
+      showToast('Display name saved!');
       switchTab('home');
+    }
+
+    function toggleProfileEdit(force) {
+      const card = document.getElementById('profile-edit-card');
+      if (!card) return;
+      const show = typeof force === 'boolean' ? force : card.classList.contains('hidden');
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        loadDisplayName();
+        const inp = document.getElementById('profile-name-input');
+        if (inp) inp.focus();
+      }
+    }
+
+    function saveProfileEdits() {
+      const nameVal = (document.getElementById('profile-name-input')?.value || '').trim();
+      const bioVal = (document.getElementById('profile-bio-input')?.value || '').trim();
+      localStorage.setItem(NAME_KEY, nameVal);
+      if (bioVal) localStorage.setItem(BIO_KEY, bioVal);
+      else localStorage.removeItem(BIO_KEY);
+      loadDisplayName();
+      toggleProfileEdit(false);
+      showToast('Profile updated!');
+    }
+
+    async function handleProfilePhotoSelect(file) {
+      const input = document.getElementById('profile-photo-input');
+      if (!file) return;
+      try {
+        if (!String(file.type || '').startsWith('image/')) {
+          showToast('Please select an image file (JPG, PNG, or WebP).');
+          return;
+        }
+        if (file.size > 20 * 1024 * 1024) {
+          showToast('Image is too large (max 20 MB).');
+          return;
+        }
+        const imgUrl = URL.createObjectURL(file);
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = reject;
+            el.src = imgUrl;
+          });
+          const w = img.naturalWidth || img.width;
+          const h = img.naturalHeight || img.height;
+          const side = Math.min(w, h);
+          const sx = Math.floor((w - side) / 2);
+          const sy = Math.floor((h - side) / 2);
+          const outSize = 240;
+          const canvas = document.createElement('canvas');
+          canvas.width = outSize;
+          canvas.height = outSize;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, outSize, outSize);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          localStorage.setItem(AVATAR_KEY, dataUrl);
+          loadDisplayName();
+          showToast('Profile photo updated!');
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      } catch {
+        showToast('Could not save photo — try a smaller image.');
+      } finally {
+        if (input) input.value = '';
+      }
+    }
+
+    function removeProfilePhoto() {
+      localStorage.removeItem(AVATAR_KEY);
+      loadDisplayName();
+      showToast('Profile photo removed');
+    }
+
+    let profileReturnTab = 'home';
+
+    function openProfileView(opts = {}) {
+      if (currentScreenName === 'tabs') {
+        profileReturnTab = activeTab || 'home';
+      }
+      toggleProfileEdit(false);
+      showScreen('profile');
+      renderProfileView();
+      if (!opts.skipHash) pushRouteHash('#profile');
+    }
+
+    function closeProfileView() {
+      toggleProfileEdit(false);
+      switchTab(profileReturnTab || 'home');
+    }
+
+    function computeProfileStats() {
+      const allItems = getAllCatalogItems();
+      const cupSummary = getTeaCupSummary(allItems);
+      const streak = getEffectiveStreak();
+      let totalSolved = 0, totalGraded = 0, totalCorrect = 0, totalWrong = 0;
+      const bySubject = {};
+
+      allItems.forEach(item => {
+        const subj = item.subject || 'General';
+        if (!bySubject[subj]) {
+          bySubject[subj] = { subject: subj, quizzes: 0, totalQs: 0, solved: 0, graded: 0, correct: 0, wrong: 0, cups: 0 };
+        }
+        const s = bySubject[subj];
+        s.quizzes++;
+        const qCount = item.questionCount || (progressMap[item.id] && progressMap[item.id].totalCount) || 0;
+        s.totalQs += qCount;
+        if (hasEarnedCup(item)) s.cups++;
+
+        const prog = progressMap[item.id];
+        if (!prog) return;
+        const ansCount = getProgAnsweredCount(prog);
+        totalSolved += ansCount;
+        s.solved += ansCount;
+        if (!isExamActive(item.id) && typeof prog.gradedCount === 'number' && typeof prog.correctCount === 'number') {
+          const wrongCount = typeof prog.wrongCount === 'number' ? prog.wrongCount : Math.max(0, prog.gradedCount - prog.correctCount);
+          totalGraded += prog.gradedCount;
+          totalCorrect += prog.correctCount;
+          totalWrong += wrongCount;
+          s.graded += prog.gradedCount;
+          s.correct += prog.correctCount;
+          s.wrong += wrongCount;
+        }
+      });
+
+      const subjects = Object.values(bySubject).map(s => ({
+        ...s,
+        accPct: s.graded > 0 ? Math.round((s.correct / s.graded) * 100) : null,
+        progressPct: s.totalQs > 0 ? Math.min(100, Math.round((s.solved / s.totalQs) * 100)) : 0
+      }));
+      subjects.sort((a, b) => {
+        if (a.graded > 0 && b.graded === 0) return -1;
+        if (b.graded > 0 && a.graded === 0) return 1;
+        if (a.accPct !== null && b.accPct !== null && b.accPct !== a.accPct) return b.accPct - a.accPct;
+        return a.subject.localeCompare(b.subject);
+      });
+
+      const overallAcc = totalGraded > 0 ? Math.round((totalCorrect / totalGraded) * 100) : null;
+      return { allItems, cupSummary, streak, totalSolved, totalGraded, totalCorrect, totalWrong, overallAcc, subjects };
+    }
+
+    function renderProfileView() {
+      loadDisplayName();
+      const stats = computeProfileStats();
+
+      const cupsEl = document.getElementById('profile-kpi-cups');
+      if (cupsEl) cupsEl.textContent = `${stats.cupSummary.earned} / ${stats.cupSummary.total}`;
+
+      const streakEl = document.getElementById('profile-kpi-streak');
+      const bestEl = document.getElementById('profile-kpi-best');
+      const streakIcon = document.getElementById('profile-kpi-streak-icon');
+      if (streakEl) streakEl.textContent = `${stats.streak.count}d`;
+      if (bestEl) bestEl.textContent = `Best: ${stats.streak.best}d`;
+      if (streakIcon) streakIcon.classList.toggle('gold', stats.streak.count > 0);
+
+      const accEl = document.getElementById('profile-kpi-acc');
+      const solvedEl = document.getElementById('profile-kpi-solved');
+      if (accEl) accEl.textContent = stats.overallAcc !== null ? `${stats.overallAcc}%` : '--';
+      if (solvedEl) solvedEl.textContent = `${stats.totalSolved} solved`;
+
+      // Tea Cup Trophy Shelf inside Profile
+      const teaCount = document.getElementById('profile-tea-count');
+      const teaSub = document.getElementById('profile-tea-sub');
+      const teaFill = document.getElementById('profile-tea-fill');
+      const cupPct = stats.cupSummary.total > 0 ? Math.round((stats.cupSummary.earned / stats.cupSummary.total) * 100) : 0;
+      if (teaCount) teaCount.textContent = `${stats.cupSummary.earned} / ${stats.cupSummary.total}`;
+      if (teaFill) teaFill.style.width = `${cupPct}%`;
+      if (teaSub) {
+        if (stats.cupSummary.total === 0) {
+          teaSub.textContent = `Finish quizzes with ${TEA_CUP_MIN_PCT}%+ to earn cups`;
+        } else if (stats.cupSummary.earned === 0) {
+          teaSub.textContent = `Finish any quiz with ${TEA_CUP_MIN_PCT}%+ to earn your first cup`;
+        } else if (stats.cupSummary.earned >= stats.cupSummary.total) {
+          teaSub.textContent = 'All Tea Cups collected — tap to view!';
+        } else {
+          teaSub.textContent = `${cupPct}% collected • Tap to view all quizzes`;
+        }
+      }
+
+      // Subject Mastery Breakdown
+      const metaEl = document.getElementById('profile-mastery-meta');
+      const hiEl = document.getElementById('profile-mastery-highlights');
+      const listEl = document.getElementById('profile-mastery-list');
+      const mistakesBar = document.getElementById('profile-mistakes-bar');
+      const mistakesText = document.getElementById('profile-mistakes-text');
+
+      if (metaEl) {
+        metaEl.textContent = `${stats.subjects.length} ${stats.subjects.length === 1 ? 'subject' : 'subjects'}`;
+      }
+
+      const gradedSubjects = stats.subjects.filter(s => s.accPct !== null);
+      if (hiEl) {
+        if (gradedSubjects.length > 0) {
+          const strongest = gradedSubjects[0];
+          const weakest = gradedSubjects[gradedSubjects.length - 1];
+          const chips = [
+            `<span class="profile-hi-chip strong">Strongest: ${escapeHtml(strongest.subject)} (${strongest.accPct}%)</span>`
+          ];
+          if (gradedSubjects.length >= 2 && weakest.subject !== strongest.subject) {
+            chips.push(`<span class="profile-hi-chip focus">Focus next: ${escapeHtml(weakest.subject)} (${weakest.accPct}%)</span>`);
+          } else if (strongest.accPct < TEA_CUP_MIN_PCT) {
+            chips.push(`<span class="profile-hi-chip focus">Aim for ${TEA_CUP_MIN_PCT}%+ to earn cups</span>`);
+          }
+          hiEl.innerHTML = chips.join('');
+          hiEl.classList.remove('hidden');
+        } else {
+          hiEl.innerHTML = '';
+          hiEl.classList.add('hidden');
+        }
+      }
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        if (stats.subjects.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}Start solving quizzes to track your subject mastery.</div>`;
+        } else {
+          stats.subjects.forEach(s => {
+            const tier = s.accPct === null ? '' : (s.accPct >= TEA_CUP_MIN_PCT ? 'good' : (s.accPct >= 50 ? 'mid' : 'low'));
+            const barWidth = s.accPct !== null ? s.accPct : s.progressPct;
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'mastery-row';
+            row.innerHTML = `
+              <div class="mastery-row-top">
+                <div style="min-width:0;">
+                  <div class="mastery-subj">${escapeHtml(s.subject)}</div>
+                  <div class="mastery-submeta">${s.quizzes} ${s.quizzes === 1 ? 'quiz' : 'quizzes'}${s.cups > 0 ? ` • ${s.cups} ${s.cups === 1 ? 'cup' : 'cups'}` : ''}</div>
+                </div>
+                <div class="mastery-score-col">
+                  <div class="mastery-pct ${tier}">${s.accPct !== null ? s.accPct + '%' : 'Not started'}</div>
+                  <div class="mastery-counts">${s.solved} / ${s.totalQs} solved</div>
+                </div>
+              </div>
+              <div class="mastery-track">
+                <div class="mastery-fill ${tier}" style="width:${barWidth}%"></div>
+              </div>
+            `;
+            row.onclick = () => {
+              discoverModule = 'ALL';
+              discoverBank = 'ALL';
+              discoverSubject = s.subject;
+              discoverStatus = 'ALL';
+              switchTab('discover');
+            };
+            listEl.appendChild(row);
+          });
+        }
+      }
+
+      if (mistakesBar && mistakesText) {
+        if (stats.totalWrong > 0) {
+          mistakesText.textContent = `${stats.totalWrong} ${stats.totalWrong === 1 ? 'mistake' : 'mistakes'} ready to retest`;
+          mistakesBar.classList.remove('hidden');
+        } else {
+          mistakesBar.classList.add('hidden');
+        }
+      }
+    }
+
+    function shareProfileStats() {
+      const stats = computeProfileStats();
+      const userName = (localStorage.getItem(NAME_KEY) || '').trim() || 'Doctor';
+      const accPart = stats.overallAcc !== null ? `${stats.overallAcc}% accuracy` : 'just getting started';
+      const lines = [
+        `USC MedVault — ${userName}`,
+        `Tea Cups: ${stats.cupSummary.earned}/${stats.cupSummary.total}`,
+        `Study Streak: ${stats.streak.count}d (Best: ${stats.streak.best}d)`,
+        `Solved: ${stats.totalSolved} questions (${accPart})`
+      ];
+      const graded = stats.subjects.filter(s => s.accPct !== null);
+      if (graded.length > 0) {
+        lines.push(`Top Subject: ${graded[0].subject} (${graded[0].accPct}%)`);
+      }
+      const text = lines.join('\n');
+
+      if (navigator.share) {
+        navigator.share({ title: `${userName} — USC MedVault Stats`, text })
+          .catch(() => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(() => showToast('Profile stats copied!'), () => {});
+            }
+          });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('Profile stats copied!'),
+          () => prompt('Copy your profile stats:', text)
+        );
+      } else {
+        prompt('Copy your profile stats:', text);
+      }
     }
 
     function saveProgress() {
@@ -5341,6 +6277,7 @@
       if (clean === 'saved') return { type: 'tab', tab: 'saved', subtab: 'bookmarks' };
       if (clean === 'saved/mistakes') return { type: 'tab', tab: 'saved', subtab: 'mistakes' };
       if (clean === 'settings') return { type: 'tab', tab: 'settings' };
+      if (clean === 'profile') return { type: 'profile' };
       if (clean === 'mistakes') return { type: 'virtual', kind: 'mistakes_retest', module: null };
       if (clean === 'saved-practice') return { type: 'virtual', kind: 'saved', module: null };
 
@@ -5399,6 +6336,10 @@
           virtualSession = null;
           if (route.tab === 'saved' && route.subtab) savedSubtab = route.subtab;
           switchTab(route.tab, { skipHash: true });
+        } else if (route.type === 'profile') {
+          activeQuiz = null;
+          virtualSession = null;
+          openProfileView({ skipHash: true });
         } else if (route.type === 'module') {
           activeQuiz = null;
           virtualSession = null;
@@ -5472,9 +6413,15 @@
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === 'home');
         });
+      } else if (screen === 'profile') {
+        document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
       }
+      const sideProf = document.getElementById('sidebar-profile-btn');
+      if (sideProf) sideProf.classList.toggle('active', screen === 'profile');
       document.getElementById('tabs-shell').classList.toggle('hidden', screen !== 'tabs');
       document.getElementById('bottom-nav').classList.toggle('hidden', screen !== 'tabs');
+      const profileView = document.getElementById('profile-view');
+      if (profileView) profileView.classList.toggle('hidden', screen !== 'profile');
       document.getElementById('module-view').classList.toggle('hidden', screen !== 'module');
       document.getElementById('subject-view').classList.toggle('hidden', screen !== 'subject');
       document.getElementById('quiz-view').classList.toggle('hidden', screen !== 'quiz');
@@ -6014,22 +6961,6 @@
       } else {
         accEl.dataset.animVal = '0';
         accEl.textContent = '--';
-      }
-
-      const cupSummary = getTeaCupSummary(allItems);
-      const teaCountEl = document.getElementById('stat-tea-cups');
-      const teaSubEl = document.getElementById('home-tea-sub');
-      if (teaCountEl) teaCountEl.textContent = `${cupSummary.earned} / ${cupSummary.total}`;
-      if (teaSubEl) {
-        if (cupSummary.total === 0) {
-          teaSubEl.textContent = `Finish quizzes with ${TEA_CUP_MIN_PCT}%+ to earn cups`;
-        } else if (cupSummary.earned === 0) {
-          teaSubEl.textContent = `Finish any quiz with ${TEA_CUP_MIN_PCT}%+ to earn a cup`;
-        } else if (cupSummary.earned >= cupSummary.total) {
-          teaSubEl.textContent = 'All Tea Cups collected — tap to share!';
-        } else {
-          teaSubEl.textContent = 'Tap to view & share your collection';
-        }
       }
 
       // Global Continue Studying Card (most recent quiz across all modules)
@@ -7929,6 +8860,8 @@
         backupVersion: 1,
         exportedAt: new Date().toISOString(),
         displayName: (localStorage.getItem(NAME_KEY) || '').trim(),
+        profileBio: getSavedBio(),
+        avatarDataUrl: getSavedAvatar(),
         theme: document.body.classList.contains('dark') ? 'dark' : 'light',
         recentQuizId: localStorage.getItem(RECENT_KEY) || '',
         studyStreak,
@@ -8003,6 +8936,14 @@
           if (typeof parsed.displayName === 'string') {
             localStorage.setItem(NAME_KEY, parsed.displayName.trim());
           }
+          if (typeof parsed.profileBio === 'string') {
+            const cleanBio = parsed.profileBio.trim();
+            if (cleanBio) localStorage.setItem(BIO_KEY, cleanBio);
+            else localStorage.removeItem(BIO_KEY);
+          }
+          if (typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')) {
+            try { localStorage.setItem(AVATAR_KEY, parsed.avatarDataUrl); } catch {}
+          }
           if (parsed.theme === 'dark' || parsed.theme === 'light') {
             document.body.classList.toggle('dark', parsed.theme === 'dark');
             localStorage.setItem('theme', parsed.theme);
@@ -8019,6 +8960,7 @@
           loadDisplayName();
           renderStreakUI();
           renderHome();
+          if (currentScreenName === 'profile') renderProfileView();
           if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
           else if (openModuleName) renderModuleView();
           if (activeTab === 'discover') renderDiscover();
@@ -8234,6 +9176,10 @@
       if (currentScreenName === 'result' && activeQuiz) {
         const parts = ['Results', activeQuiz.module, activeQuiz.subject, activeQuiz.title].filter(Boolean);
         return { label: parts.join(' • '), questionRef: '', isQuizContext: true };
+      }
+
+      if (currentScreenName === 'profile') {
+        return { label: 'Profile', questionRef: '', isQuizContext: false };
       }
 
       if (currentScreenName === 'subject' && openSubjectName) {
