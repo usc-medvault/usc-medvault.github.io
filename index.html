@@ -204,17 +204,86 @@
       justify-content: center;
       box-shadow: var(--shadow-purple);
       cursor: pointer;
-      overflow: hidden;
+      overflow: visible;
       position: relative;
       padding: 0;
       flex-shrink: 0;
     }
-    .avatar-badge img {
+    .avatar-badge.has-decor {
+      border-color: transparent;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .avatar-badge img,
+    .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       border-radius: 50%;
+    }
+    .avatar-decor-layer {
+      position: absolute;
+      inset: -18%;
+      width: 136%;
+      height: 136%;
+      pointer-events: none;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-decor-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    @keyframes decorSteamFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(-2.4px); opacity: 1; }
+    }
+    @keyframes decorStarTwinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    @keyframes decorPulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+    .decor-steam {
+      animation: decorSteamFloat 2.8s ease-in-out infinite;
+    }
+    .decor-steam.d2 {
+      animation-delay: 0.65s;
+    }
+    .decor-steam.d3 {
+      animation-delay: 1.25s;
+    }
+    .decor-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: decorStarTwinkle 2.6s ease-in-out infinite;
+    }
+    .decor-twinkle.d2 {
+      animation-delay: 0.9s;
+    }
+    .decor-twinkle.d3 {
+      animation-delay: 1.7s;
+    }
+    .decor-pulse-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: decorPulseGlow 2.1s ease-in-out infinite;
     }
 
     /* Burgundy Gradient Stats Card */
@@ -3616,7 +3685,7 @@
       position: relative;
       width: 92px;
       height: 92px;
-      margin-bottom: 12px;
+      margin: 12px 0 14px;
     }
     .profile-avatar-lg {
       width: 92px;
@@ -3630,10 +3699,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow: visible;
+      position: relative;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       cursor: pointer;
       padding: 0;
+    }
+    .profile-avatar-lg.has-decor {
+      border-color: transparent;
     }
     .profile-avatar-lg img {
       width: 100%;
@@ -3643,8 +3716,8 @@
     }
     .profile-cam-btn {
       position: absolute;
-      right: -2px;
-      bottom: -2px;
+      right: -4px;
+      bottom: -4px;
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -3656,6 +3729,7 @@
       justify-content: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
       transition: transform 0.14s ease;
+      z-index: 4;
     }
     .profile-cam-btn:hover { transform: scale(1.08); }
     .profile-cam-btn:active { transform: scale(0.94); }
@@ -3672,25 +3746,47 @@
       color: rgba(245, 240, 234, 0.82);
       font-weight: 600;
     }
+    .profile-level-pill {
+      margin-top: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(217, 178, 106, 0.16);
+      border: 1px solid rgba(229, 198, 137, 0.42);
+      color: #f8e3b4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+    }
+    .profile-level-pill:hover {
+      background: rgba(217, 178, 106, 0.26);
+      border-color: rgba(229, 198, 137, 0.68);
+    }
+    .profile-level-pill:active { transform: scale(0.96); }
     .profile-hero-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
     .profile-btn-ghost {
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       color: #ffffff;
-      padding: 9px 15px;
+      padding: 8px 13px;
       border-radius: 99px;
-      font-size: 0.81rem;
+      font-size: 0.78rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       backdrop-filter: blur(6px);
       transition: background 0.15s ease, transform 0.12s ease;
     }
@@ -3699,13 +3795,13 @@
     .profile-btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
       color: var(--on-gold);
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 99px;
-      font-size: 0.81rem;
+      font-size: 0.78rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
@@ -4028,6 +4124,255 @@
       color: var(--text-secondary);
       font-weight: 600;
     }
+    /* ================= AVATAR DECORATIONS PICKER MODAL ================= */
+    .decor-modal-sheet {
+      max-width: 560px;
+    }
+    .decor-hero-card {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 55%, var(--primary-dark) 100%);
+      border: 1px solid rgba(217, 178, 106, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .decor-hero-card::after {
+      content: '';
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(217, 178, 106, 0.14);
+      right: -36px;
+      top: -42px;
+      pointer-events: none;
+    }
+    .decor-hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(229, 198, 137, 0.72);
+      color: #ffffff;
+      font-size: 1.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible;
+      flex-shrink: 0;
+      margin: 6px;
+      z-index: 1;
+    }
+    .decor-hero-avatar.has-decor {
+      border-color: transparent;
+    }
+    .decor-hero-meta {
+      min-width: 0;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .decor-hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+    }
+    .decor-hero-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .decor-hero-sub {
+      font-size: 0.77rem;
+      color: rgba(245, 240, 234, 0.85);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .decor-hero-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .decor-hero-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-light), #ffe6ad);
+      transition: width 0.35s ease;
+    }
+    .decor-hero-next {
+      font-size: 0.72rem;
+      color: rgba(248, 227, 180, 0.92);
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .decor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    @media (min-width: 560px) {
+      .decor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .decor-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .decor-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .decor-card:active { transform: scale(0.97); }
+    .decor-card.equipped {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(217, 178, 106, 0.12), var(--surface) 62%);
+      box-shadow: 0 6px 20px rgba(217, 178, 106, 0.18);
+    }
+    .decor-card.locked {
+      opacity: 0.78;
+      background: var(--surface-alt);
+    }
+    .decor-card.locked:hover {
+      border-color: var(--border-strong);
+      transform: none;
+    }
+    .decor-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+    .decor-lv-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .decor-card.equipped .decor-lv-pill {
+      background: rgba(217, 178, 106, 0.24);
+      color: var(--gold-dark);
+    }
+    body.dark .decor-card.equipped .decor-lv-pill {
+      color: var(--gold-light);
+    }
+    .decor-lock-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--border);
+      color: var(--text-secondary);
+    }
+    .decor-check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--on-gold);
+    }
+    .decor-preview-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+      border: 1.5px solid rgba(217, 178, 106, 0.45);
+      color: var(--on-primary);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible;
+      margin: 12px auto 11px;
+    }
+    .decor-preview-avatar.has-decor {
+      border-color: transparent;
+    }
+    .decor-card.locked .decor-preview-avatar {
+      filter: saturate(0.75);
+    }
+    .decor-card-name {
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .decor-card-desc {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-bottom: 9px;
+      flex: 1;
+    }
+    .decor-card-status {
+      width: 100%;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .decor-card.equipped .decor-card-status {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--on-gold);
+    }
+    .decor-card.locked .decor-card-status {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0;
+      font-weight: 700;
+    }
+    .decor-mini-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .decor-mini-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary-light), var(--gold));
+    }
+
     @media (min-width: 960px) {
       #profile-view {
         padding: 26px 28px 40px;
@@ -4056,6 +4401,9 @@
       .option-btn.just-wrong,
       .option-btn.just-answered .check-draw-svg .check-path,
       .streak-tea-svg .tea-steam,
+      .decor-steam,
+      .decor-twinkle,
+      .decor-pulse-dot,
       .feedback-fab {
         animation: none !important;
         transition: none !important;
@@ -4327,7 +4675,7 @@
                 <span class="settings-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
                 <div>
                   <div style="font-weight:700;">Fun Study Messages</div>
-                  <div style="font-size:0.8rem; color:var(--text-secondary);">Playful Arabic notes on Fridays, 10-answer streaks &amp; 100% scores</div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary);">Playful Arabic notes on Fridays, streaks, rough patches &amp; 100% scores</div>
                 </div>
               </div>
               <label class="switch">
@@ -4436,11 +4784,20 @@
           </div>
           <h1 class="profile-name" id="profile-display-name">Doctor</h1>
           <div class="profile-sub" id="profile-subtitle">USC Medical Student</div>
+          <button type="button" class="profile-level-pill" id="profile-level-pill" onclick="openDecorationsModal()" title="Customize Avatar Decoration">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3L12 2z"/></svg>
+            <span id="profile-level-pill-text">Lv. 1 • Classic</span>
+            <span aria-hidden="true" style="opacity:0.75;">›</span>
+          </button>
 
           <div class="profile-hero-actions">
             <button type="button" class="profile-btn-ghost" onclick="toggleProfileEdit()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               <span>Edit Profile</span>
+            </button>
+            <button type="button" class="profile-btn-ghost" onclick="openDecorationsModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/><path d="M19 3v3"/><path d="M20.5 4.5h-3"/></svg>
+              <span>Decorations</span>
             </button>
             <button type="button" class="profile-btn-gold" onclick="shareProfileStats()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -4756,6 +5113,21 @@
       </div>
     </div>
 
+    <!-- AVATAR DECORATIONS PICKER MODAL -->
+    <div id="decorations-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="decor-modal-title" onclick="if(event.target===this) closeDecorationsModal()">
+      <div class="modal-sheet decor-modal-sheet">
+        <div class="section-head" style="margin-bottom:12px; gap:8px;">
+          <div>
+            <h3 class="section-title" id="decor-modal-title" style="white-space:nowrap;">Avatar Decorations</h3>
+            <div id="decor-modal-sub" style="font-size:0.75rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Unlock frames by solving questions</div>
+          </div>
+          <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closeDecorationsModal()">Close</button>
+        </div>
+        <div id="decor-hero-preview" class="decor-hero-card"></div>
+        <div id="decor-grid" class="decor-grid"></div>
+      </div>
+    </div>
+
     <!-- FLOATING FEEDBACK BUTTON -->
     <button id="feedback-fab" class="feedback-fab" type="button" onclick="openFeedbackModal()" title="Report an issue or send feedback" aria-label="Report an issue or send feedback">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4990,6 +5362,8 @@
     const IMPORTED_KEY = 'student_imported_quizzes_v1';
     const NAME_KEY = 'student_quiz_name_v1';
     const AVATAR_KEY = 'student_quiz_avatar_v1';
+    const DECOR_KEY = 'student_avatar_decor_v1';
+    const LIFETIME_SOLVED_KEY = 'student_lifetime_solved_v1';
     const BIO_KEY = 'student_quiz_bio_v1';
     const RECENT_KEY = 'student_quiz_recent_v1';
     const CATALOG_CACHE_KEY = 'student_quiz_catalog_cache_v1';
@@ -4999,14 +5373,75 @@
     const BANTER_MSG = {
       friday: 'بتحل أسئلة يوم الجمعة؟ سيب الدفعة تتنفس يا دكتور 😂',
       streak10: '١٠ صح ورا بعض! إنت اللي حاطط الامتحان ولا إيه؟ 🔥',
+      roughPatch: '٣ غلط ورا بعض! اعمل كوباية شاي وارجع ركّز يا دكتور ☕',
       perfect100: '١٠٠٪ ولا غلطة! حزب الشاي بيرفعلك القبعة يا دكتور 👑'
     };
+
+    const AVATAR_DECORATIONS = [
+      {
+        id: 'none',
+        level: 1,
+        name: 'Classic',
+        desc: 'Clean MedVault burgundy & gold rim',
+        minSolved: 0,
+        accent: '#D9B26A'
+      },
+      {
+        id: 'bronze',
+        level: 2,
+        name: 'Warm Bronze',
+        desc: 'Double-rimmed antique bronze halo',
+        minSolved: 25,
+        accent: '#CD9361'
+      },
+      {
+        id: 'tea_steam',
+        level: 3,
+        name: 'Steaming Tea Aura',
+        desc: 'Warm gold rim with rising tea steam',
+        minSolved: 75,
+        accent: '#E5B85C'
+      },
+      {
+        id: 'clinical_pulse',
+        level: 4,
+        name: 'Clinical Pulse',
+        desc: 'Deep teal halo with live ECG wave',
+        minSolved: 150,
+        accent: '#2DD4BF'
+      },
+      {
+        id: 'laurel',
+        level: 5,
+        name: "Scholar's Laurel",
+        desc: 'Burgundy & gold academic wreath',
+        minSolved: 250,
+        accent: '#E5C689'
+      },
+      {
+        id: 'royal_halo',
+        level: 6,
+        name: 'Royal Gold Halo',
+        desc: 'Braided champagne-gold & starlight',
+        minSolved: 400,
+        accent: '#F5D88E'
+      },
+      {
+        id: 'hizb_crown',
+        level: 7,
+        name: 'حزب الشاي Crown',
+        desc: 'Sovereign burgundy & gold tea crest',
+        minSolved: 600,
+        accent: '#F3C86A'
+      }
+    ];
 
     let remoteCatalog = [];
     let importedQuizzes = [];
     let progressMap = {};
     let studyStreak = { count: 0, best: 0, lastDate: null };
     let answerRunStreak = 0;
+    let wrongRunStreak = 0;
     let quizDataCache = {};
     let essayRevealed = {};
     let activeQuiz = null;
@@ -5247,6 +5682,7 @@
       }
       renderStreakUI();
       syncBanterUI();
+      loadDisplayName();
 
       // Ensure imported quizzes have stable question keys and migrate any legacy index-based progress
       let migratedLocal = false;
@@ -5262,6 +5698,7 @@
       if (migratedLocal) saveProgress();
 
       await loadCatalog(false);
+      loadDisplayName();
       await applyRouteFromHash(true);
       refreshMotionReveals();
     };
@@ -5290,7 +5727,9 @@
     function showToast(msg, opts = {}) {
       const el = document.getElementById('toast-banner');
       if (!el) return;
-      const isRtl = Boolean(opts.rtl) || /[\u0600-\u06FF]/.test(String(msg || ''));
+      const isRtl = typeof opts.rtl === 'boolean'
+        ? opts.rtl
+        : /^[\s\d\u0660-\u0669\u066A%]*[\u0600-\u06FF]/.test(String(msg || ''));
       el.dir = isRtl ? 'rtl' : 'ltr';
       el.lang = isRtl ? 'ar' : 'en';
       el.textContent = msg;
@@ -5325,6 +5764,10 @@
       if (completionToasted || !isBanterEnabled()) return false;
       if (justGraded && answerRunStreak === 10) {
         showToast(BANTER_MSG.streak10, { rtl: true, duration: 4400 });
+        return true;
+      }
+      if (justGraded && wrongRunStreak === 3) {
+        showToast(BANTER_MSG.roughPatch, { rtl: true, duration: 4500 });
         return true;
       }
       const now = nowDate instanceof Date ? nowDate : new Date();
@@ -5654,16 +6097,266 @@
       return (localStorage.getItem(BIO_KEY) || '').trim();
     }
 
-    function renderAvatarEl(el, initial, photoUrl) {
+    function getActiveTotalSolved() {
+      const seen = new Set();
+      let sum = 0;
+      getAllCatalogItems().forEach(item => {
+        seen.add(item.id);
+        if (progressMap[item.id]) sum += getProgAnsweredCount(progressMap[item.id]);
+      });
+      Object.keys(progressMap || {}).forEach(id => {
+        if (!seen.has(id)) sum += getProgAnsweredCount(progressMap[id]);
+      });
+      return sum;
+    }
+
+    function getLifetimeSolvedCount() {
+      let saved = 0;
+      try { saved = Math.max(0, parseInt(localStorage.getItem(LIFETIME_SOLVED_KEY) || '0', 10) || 0); } catch {}
+      const active = getActiveTotalSolved();
+      const total = Math.max(saved, active);
+      if (total > saved) {
+        try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(total)); } catch {}
+      }
+      return total;
+    }
+
+    function recordLifetimeSolvedDelta(delta = 1) {
+      const add = Math.max(0, Number(delta) || 0);
+      if (!add) return null;
+      const before = getLifetimeSolvedCount();
+      const after = Math.max(before + add, getActiveTotalSolved());
+      try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(after)); } catch {}
+      let newlyUnlocked = null;
+      AVATAR_DECORATIONS.forEach(d => {
+        if (d.minSolved > 0 && before < d.minSolved && after >= d.minSolved) {
+          newlyUnlocked = d;
+        }
+      });
+      return newlyUnlocked;
+    }
+
+    function getAvatarDecorationById(id) {
+      return AVATAR_DECORATIONS.find(d => d.id === id) || AVATAR_DECORATIONS[0];
+    }
+
+    function isDecorationUnlocked(id, solvedCount = getLifetimeSolvedCount()) {
+      const d = getAvatarDecorationById(id);
+      return solvedCount >= d.minSolved;
+    }
+
+    function getUnlockedDecorations(solvedCount = getLifetimeSolvedCount()) {
+      return AVATAR_DECORATIONS.filter(d => solvedCount >= d.minSolved);
+    }
+
+    function getHighestUnlockedDecoration(solvedCount = getLifetimeSolvedCount()) {
+      const unlocked = getUnlockedDecorations(solvedCount);
+      return unlocked[unlocked.length - 1] || AVATAR_DECORATIONS[0];
+    }
+
+    function getNextLockedDecoration(solvedCount = getLifetimeSolvedCount()) {
+      return AVATAR_DECORATIONS.find(d => solvedCount < d.minSolved) || null;
+    }
+
+    function getEquippedDecorationId(solvedCount = getLifetimeSolvedCount()) {
+      let saved = 'none';
+      try { saved = localStorage.getItem(DECOR_KEY) || 'none'; } catch {}
+      const found = AVATAR_DECORATIONS.find(d => d.id === saved);
+      if (!found || solvedCount < found.minSolved) return 'none';
+      return found.id;
+    }
+
+    function buildDecorationSvg(decorId, uid = 'av') {
+      const g = `${uid}_${decorId}`;
+      if (decorId === 'bronze') {
+        return `<svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${g}_ring" x1="16" y1="16" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F6D5B0"/>
+              <stop offset="38%" stop-color="#CE8E5B"/>
+              <stop offset="72%" stop-color="#874C2A"/>
+              <stop offset="100%" stop-color="#E7B584"/>
+            </linearGradient>
+          </defs>
+          <circle cx="68" cy="68" r="51.3" stroke="url(#${g}_ring)" stroke-width="3.7"/>
+          <circle cx="68" cy="68" r="55.8" stroke="url(#${g}_ring)" stroke-width="1.25" stroke-opacity="0.75"/>
+          <path d="M31 35 A51.3 51.3 0 0 1 68 16.7" stroke="#FFF1DE" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.72"/>
+          <polygon points="68,9.2 71.2,12.4 68,15.6 64.8,12.4" fill="#F6D5B0" stroke="#703C1E" stroke-width="0.9"/>
+          <polygon points="126.8,68 123.6,71.2 120.4,68 123.6,64.8" fill="#E7B584" stroke="#703C1E" stroke-width="0.9"/>
+          <polygon points="68,126.8 71.2,123.6 68,120.4 64.8,123.6" fill="#E7B584" stroke="#703C1E" stroke-width="0.9"/>
+          <polygon points="9.2,68 12.4,71.2 15.6,68 12.4,64.8" fill="#F6D5B0" stroke="#703C1E" stroke-width="0.9"/>
+        </svg>`;
+      }
+      if (decorId === 'tea_steam') {
+        return `<svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${g}_gold" x1="18" y1="14" x2="118" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE6AA"/>
+              <stop offset="45%" stop-color="#D9A44A"/>
+              <stop offset="80%" stop-color="#9A5E22"/>
+              <stop offset="100%" stop-color="#F6D68B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="68" cy="68" r="56.2" stroke="#D9A84E" stroke-width="1.35" stroke-dasharray="13 6" stroke-opacity="0.72"/>
+          <circle cx="68" cy="68" r="51.4" stroke="url(#${g}_gold)" stroke-width="3.8"/>
+          <path class="decor-steam" d="M58 17.5 C54.5 13, 61.5 10, 58 5.2" stroke="#D99B38" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="decor-steam d2" d="M68 15.5 C64 10.2, 72 7.2, 68 2.2" stroke="#E5AC46" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="decor-steam d3" d="M78 17.5 C74.5 13, 81.5 10, 78 5.2" stroke="#D99B38" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="68" cy="119.5" r="9.2" fill="#5A1125" stroke="url(#${g}_gold)" stroke-width="1.8"/>
+          <path d="M63.8 115.6 H72.2 L71.2 123.1 C71.1 123.7 70.6 124.1 70 124.1 H66 C65.4 124.1 64.9 123.7 64.8 123.1 L63.8 115.6 Z" fill="#8A1C3A" stroke="#F8E7C0" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M64.4 118.2 H71.6" stroke="#E5C689" stroke-width="1.05"/>
+        </svg>`;
+      }
+      if (decorId === 'clinical_pulse') {
+        return `<svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${g}_teal" x1="16" y1="16" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#99F6E4"/>
+              <stop offset="40%" stop-color="#14B8A6"/>
+              <stop offset="78%" stop-color="#0F766E"/>
+              <stop offset="100%" stop-color="#5EEAD4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="68" cy="68" r="56.5" stroke="#2DD4BF" stroke-width="1.35" stroke-dasharray="22 7 4 7" stroke-opacity="0.68"/>
+          <circle cx="68" cy="68" r="51.4" stroke="url(#${g}_teal)" stroke-width="3.8"/>
+          <circle class="decor-pulse-dot" cx="105.5" cy="30.5" r="4.4" fill="#5EEAD4" fill-opacity="0.32"/>
+          <circle cx="105.5" cy="30.5" r="2.5" fill="#99F6E4" stroke="#0F4C4A" stroke-width="1"/>
+          <rect x="42" y="111.5" width="52" height="15.5" rx="7.75" fill="#0B2426" stroke="#2DD4BF" stroke-width="1.5"/>
+          <polyline points="47.5,119.3 55.5,119.3 58.5,116.8 61.5,121.8 65.2,114.2 69.2,124.2 72.8,117.6 75.5,119.3 88.5,119.3" stroke="#7CF7E4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (decorId === 'laurel') {
+        return `<svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${g}_ring" x1="18" y1="18" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F6DDA0"/>
+              <stop offset="48%" stop-color="#8A1C3A"/>
+              <stop offset="100%" stop-color="#D9B26A"/>
+            </linearGradient>
+            <linearGradient id="${g}_leaf" x1="20" y1="20" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0C4"/>
+              <stop offset="55%" stop-color="#E0B665"/>
+              <stop offset="100%" stop-color="#9B6E2A"/>
+            </linearGradient>
+          </defs>
+          <circle cx="68" cy="68" r="51" stroke="url(#${g}_ring)" stroke-width="3.6"/>
+          <path d="M56 120 A54.5 54.5 0 0 1 25 34" stroke="url(#${g}_leaf)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.88"/>
+          <path d="M80 120 A54.5 54.5 0 0 0 111 34" stroke="url(#${g}_leaf)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.88"/>
+          <g fill="url(#${g}_leaf)" stroke="#5A1125" stroke-width="0.65">
+            <ellipse cx="44" cy="116" rx="5.6" ry="2.6" transform="rotate(-150 44 116)"/>
+            <ellipse cx="30" cy="105" rx="5.8" ry="2.6" transform="rotate(-128 30 105)"/>
+            <ellipse cx="19.5" cy="90" rx="5.8" ry="2.6" transform="rotate(-108 19.5 90)"/>
+            <ellipse cx="14.2" cy="72" rx="5.8" ry="2.6" transform="rotate(-90 14.2 72)"/>
+            <ellipse cx="15.8" cy="54" rx="5.6" ry="2.5" transform="rotate(-70 15.8 54)"/>
+            <ellipse cx="23.5" cy="37" rx="5.4" ry="2.4" transform="rotate(-48 23.5 37)"/>
+            <ellipse cx="36" cy="24" rx="4.9" ry="2.2" transform="rotate(-26 36 24)"/>
+            <ellipse cx="92" cy="116" rx="5.6" ry="2.6" transform="rotate(150 92 116)"/>
+            <ellipse cx="106" cy="105" rx="5.8" ry="2.6" transform="rotate(128 106 105)"/>
+            <ellipse cx="116.5" cy="90" rx="5.8" ry="2.6" transform="rotate(108 116.5 90)"/>
+            <ellipse cx="121.8" cy="72" rx="5.8" ry="2.6" transform="rotate(90 121.8 72)"/>
+            <ellipse cx="120.2" cy="54" rx="5.6" ry="2.5" transform="rotate(70 120.2 54)"/>
+            <ellipse cx="112.5" cy="37" rx="5.4" ry="2.4" transform="rotate(48 112.5 37)"/>
+            <ellipse cx="100" cy="24" rx="4.9" ry="2.2" transform="rotate(26 100 24)"/>
+          </g>
+          <path d="M68 6.5 L70.2 12.2 L76 14.4 L70.2 16.6 L68 22.3 L65.8 16.6 L60 14.4 L65.8 12.2 Z" fill="#FFE9B0" stroke="#631229" stroke-width="0.9"/>
+          <path d="M58 119.5 Q68 125.5 78 119.5 L74.5 125.5 Q68 123 61.5 125.5 Z" fill="#8A1C3A" stroke="#E5C689" stroke-width="1.15" stroke-linejoin="round"/>
+          <circle cx="68" cy="120.2" r="3" fill="#F5D993" stroke="#631229" stroke-width="0.9"/>
+        </svg>`;
+      }
+      if (decorId === 'royal_halo') {
+        return `<svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${g}_gold" x1="14" y1="14" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF4CE"/>
+              <stop offset="32%" stop-color="#EAC26E"/>
+              <stop offset="68%" stop-color="#B9822D"/>
+              <stop offset="100%" stop-color="#FBE2A4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="68" cy="68" r="56.8" stroke="url(#${g}_gold)" stroke-width="1.5" stroke-dasharray="10 4" stroke-opacity="0.82"/>
+          <circle cx="68" cy="68" r="51.4" stroke="url(#${g}_gold)" stroke-width="4.2"/>
+          <circle cx="68" cy="68" r="49.2" stroke="#FFF6DB" stroke-width="0.9" stroke-opacity="0.65"/>
+          <g class="decor-twinkle">
+            <path d="M21 19 L22.8 24.2 L28 26 L22.8 27.8 L21 33 L19.2 27.8 L14 26 L19.2 24.2 Z" fill="#FFF3C4" stroke="#9B6B22" stroke-width="0.7"/>
+          </g>
+          <g class="decor-twinkle d2">
+            <path d="M116 21 L117.4 25.2 L121.6 26.6 L117.4 28 L116 32.2 L114.6 28 L110.4 26.6 L114.6 25.2 Z" fill="#FFE7A6" stroke="#9B6B22" stroke-width="0.65"/>
+          </g>
+          <g class="decor-twinkle d3">
+            <path d="M22 103 L23.3 106.8 L27.1 108.1 L23.3 109.4 L22 113.2 L20.7 109.4 L16.9 108.1 L20.7 106.8 Z" fill="#FFE7A6" stroke="#9B6B22" stroke-width="0.65"/>
+          </g>
+          <polygon points="68,113.5 74.2,119.7 68,125.9 61.8,119.7" fill="#8A1C3A" stroke="#F8DF9F" stroke-width="1.7" stroke-linejoin="round"/>
+          <polygon points="68,116.6 71.1,119.7 68,122.8 64.9,119.7" fill="#D94B72" fill-opacity="0.65"/>
+        </svg>`;
+      }
+      if (decorId === 'hizb_crown') {
+        return `<svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${g}_crown" x1="46" y1="4" x2="90" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF3C6"/>
+              <stop offset="45%" stop-color="#F0C362"/>
+              <stop offset="100%" stop-color="#B97D25"/>
+            </linearGradient>
+            <linearGradient id="${g}_halo" x1="14" y1="14" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE9AD"/>
+              <stop offset="35%" stop-color="#D9A84E"/>
+              <stop offset="70%" stop-color="#8A1C3A"/>
+              <stop offset="100%" stop-color="#F8D889"/>
+            </linearGradient>
+          </defs>
+          <circle cx="68" cy="68" r="57.8" stroke="#F0C86E" stroke-width="1.35" stroke-dasharray="2.5 5.5" stroke-linecap="round" stroke-opacity="0.82"/>
+          <circle cx="68" cy="68" r="53.4" stroke="url(#${g}_halo)" stroke-width="3.6"/>
+          <circle cx="68" cy="68" r="50.2" stroke="#6E142D" stroke-width="2.1"/>
+          <path d="M49.5 21.5 L52 8.2 L60.5 14.8 L68 5.2 L75.5 14.8 L84 8.2 L86.5 21.5 Z" fill="url(#${g}_crown)" stroke="#5A1125" stroke-width="1.3" stroke-linejoin="round"/>
+          <rect x="49.5" y="19.5" width="37" height="3.6" rx="1.8" fill="#7D1833" stroke="#F8DE9D" stroke-width="1"/>
+          <circle cx="52" cy="7.2" r="2.1" fill="#FFF3C6" stroke="#6E142D" stroke-width="0.8"/>
+          <circle cx="68" cy="4.2" r="2.5" fill="#FFF6D6" stroke="#6E142D" stroke-width="0.8"/>
+          <circle cx="84" cy="7.2" r="2.1" fill="#FFF3C6" stroke="#6E142D" stroke-width="0.8"/>
+          <polygon points="68,11.6 70.6,14.8 68,18 65.4,14.8" fill="#A62247" stroke="#FFF2C2" stroke-width="0.75"/>
+          <g class="decor-twinkle">
+            <path d="M20 27 L21.5 31.2 L25.7 32.7 L21.5 34.2 L20 38.4 L18.5 34.2 L14.3 32.7 L18.5 31.2 Z" fill="#FFF3C6"/>
+          </g>
+          <g class="decor-twinkle d2">
+            <path d="M116 27 L117.5 31.2 L121.7 32.7 L117.5 34.2 L116 38.4 L114.5 34.2 L110.3 32.7 L114.5 31.2 Z" fill="#FFF3C6"/>
+          </g>
+          <g fill="#F0C86E" stroke="#5A1125" stroke-width="0.65">
+            <ellipse cx="44.5" cy="116.5" rx="5.2" ry="2.4" transform="rotate(-152 44.5 116.5)"/>
+            <ellipse cx="32.5" cy="107.5" rx="4.9" ry="2.3" transform="rotate(-132 32.5 107.5)"/>
+            <ellipse cx="91.5" cy="116.5" rx="5.2" ry="2.4" transform="rotate(152 91.5 116.5)"/>
+            <ellipse cx="103.5" cy="107.5" rx="4.9" ry="2.3" transform="rotate(132 103.5 107.5)"/>
+          </g>
+          <circle cx="68" cy="120" r="9.6" fill="#5A1125" stroke="url(#${g}_crown)" stroke-width="1.9"/>
+          <path d="M66.3 115.6 C65.8 114.8, 66.8 114.2, 66.3 113.4 M69.7 115.6 C69.2 114.8, 70.2 114.2, 69.7 113.4" stroke="#FFE9AE" stroke-width="1.05" stroke-linecap="round"/>
+          <path d="M63.8 116.8 H72.2 L71.2 123.8 C71.1 124.4 70.6 124.8 70 124.8 H66 C65.4 124.8 64.9 124.4 64.8 123.8 L63.8 116.8 Z" fill="#8A1C3A" stroke="#FFF0C8" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M64.4 119.3 H71.6" stroke="#F0C362" stroke-width="1.05"/>
+        </svg>`;
+      }
+      return '';
+    }
+
+    function renderAvatarEl(el, initial, photoUrl, decorId = 'none', uid = 'av') {
       if (!el) return;
-      el.textContent = '';
+      el.innerHTML = '';
+      const inner = document.createElement('span');
+      inner.className = 'avatar-inner';
       if (photoUrl) {
         const img = document.createElement('img');
         img.src = photoUrl;
         img.alt = 'Profile photo';
-        el.appendChild(img);
+        inner.appendChild(img);
       } else {
-        el.textContent = initial;
+        inner.textContent = initial;
+      }
+      el.appendChild(inner);
+
+      const svgMarkup = buildDecorationSvg(decorId, uid);
+      el.classList.toggle('has-decor', !!svgMarkup);
+      if (svgMarkup) {
+        const layer = document.createElement('span');
+        layer.className = 'avatar-decor-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.innerHTML = svgMarkup;
+        el.appendChild(layer);
       }
     }
 
@@ -5673,12 +6366,16 @@
       const initial = display.charAt(0).toUpperCase();
       const bio = getSavedBio() || 'USC Medical Student';
       const photoUrl = getSavedAvatar();
+      const solvedCount = getLifetimeSolvedCount();
+      const equippedId = getEquippedDecorationId(solvedCount);
+      const equippedDecor = getAvatarDecorationById(equippedId);
+      const highestDecor = getHighestUnlockedDecoration(solvedCount);
 
       const greetEl = document.getElementById('greeting-name');
       if (greetEl) greetEl.textContent = display;
-      renderAvatarEl(document.getElementById('avatar-initial'), initial, photoUrl);
-      renderAvatarEl(document.getElementById('sidebar-avatar-initial'), initial, photoUrl);
-      renderAvatarEl(document.getElementById('profile-avatar-lg'), initial, photoUrl);
+      renderAvatarEl(document.getElementById('avatar-initial'), initial, photoUrl, equippedId, 'home');
+      renderAvatarEl(document.getElementById('sidebar-avatar-initial'), initial, photoUrl, equippedId, 'side');
+      renderAvatarEl(document.getElementById('profile-avatar-lg'), initial, photoUrl, equippedId, 'prof');
 
       const sideName = document.getElementById('sidebar-profile-name');
       const sideRole = document.getElementById('sidebar-profile-role');
@@ -5690,6 +6387,11 @@
       if (profName) profName.textContent = display;
       if (profSub) profSub.textContent = bio;
 
+      const lvlPillText = document.getElementById('profile-level-pill-text');
+      if (lvlPillText) {
+        lvlPillText.innerHTML = `Lv. ${highestDecor.level} • <bdi>${escapeHtml(equippedDecor.name)}</bdi>`;
+      }
+
       const settingsNameInput = document.getElementById('name-input');
       if (settingsNameInput) settingsNameInput.value = saved;
       const profNameInput = document.getElementById('profile-name-input');
@@ -5699,6 +6401,120 @@
 
       const removeBtn = document.getElementById('profile-remove-photo-btn');
       if (removeBtn) removeBtn.classList.toggle('hidden', !photoUrl);
+
+      const decorModal = document.getElementById('decorations-modal');
+      if (decorModal && !decorModal.classList.contains('hidden')) {
+        renderDecorationsModal();
+      }
+    }
+
+    function openDecorationsModal() {
+      const modal = document.getElementById('decorations-modal');
+      if (!modal) return;
+      renderDecorationsModal();
+      modal.classList.remove('hidden');
+      const sheet = modal.querySelector('.modal-sheet');
+      if (sheet) sheet.scrollTop = 0;
+    }
+
+    function closeDecorationsModal() {
+      const modal = document.getElementById('decorations-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function equipAvatarDecoration(decorId) {
+      const solvedCount = getLifetimeSolvedCount();
+      const target = getAvatarDecorationById(decorId);
+      if (solvedCount < target.minSolved) {
+        const remaining = target.minSolved - solvedCount;
+        showToast(`Solve ${remaining} more ${remaining === 1 ? 'question' : 'questions'} to unlock ${target.name}!`);
+        return;
+      }
+      try { localStorage.setItem(DECOR_KEY, target.id); } catch {}
+      loadDisplayName();
+      renderDecorationsModal();
+      showToast(target.id === 'none' ? 'Equipped: Classic frame' : `Equipped: ${target.name}`);
+    }
+
+    function renderDecorationsModal() {
+      const heroEl = document.getElementById('decor-hero-preview');
+      const gridEl = document.getElementById('decor-grid');
+      const subEl = document.getElementById('decor-modal-sub');
+      if (!heroEl || !gridEl) return;
+
+      const savedName = (localStorage.getItem(NAME_KEY) || '').trim() || 'Doctor';
+      const initial = savedName.charAt(0).toUpperCase();
+      const photoUrl = getSavedAvatar();
+      const solvedCount = getLifetimeSolvedCount();
+      const unlocked = getUnlockedDecorations(solvedCount);
+      const highest = getHighestUnlockedDecoration(solvedCount);
+      const nextLocked = getNextLockedDecoration(solvedCount);
+      const equippedId = getEquippedDecorationId(solvedCount);
+      const equipped = getAvatarDecorationById(equippedId);
+
+      if (subEl) {
+        subEl.textContent = `${unlocked.length} / ${AVATAR_DECORATIONS.length} unlocked • ${solvedCount} ${solvedCount === 1 ? 'question' : 'questions'} solved`;
+      }
+
+      const prevGoal = highest.minSolved;
+      let progressPct = 100;
+      let nextText = 'All 7 decorations unlocked! 👑';
+      if (nextLocked) {
+        const span = Math.max(1, nextLocked.minSolved - prevGoal);
+        progressPct = Math.min(100, Math.max(4, Math.round(((solvedCount - prevGoal) / span) * 100)));
+        const left = nextLocked.minSolved - solvedCount;
+        nextText = `Solve ${left} more ${left === 1 ? 'question' : 'questions'} to unlock ${nextLocked.name}`;
+      }
+
+      heroEl.innerHTML = `
+        <div class="decor-hero-avatar" id="decor-hero-avatar-slot"></div>
+        <div class="decor-hero-meta">
+          <div class="decor-hero-eyebrow">Level ${highest.level} • Equipped Frame</div>
+          <div class="decor-hero-title">${escapeHtml(equipped.name)}</div>
+          <div class="decor-hero-sub">${solvedCount} ${solvedCount === 1 ? 'question' : 'questions'} solved lifetime</div>
+          <div class="decor-hero-track"><div class="decor-hero-fill" style="width:${progressPct}%"></div></div>
+          <div class="decor-hero-next">${escapeHtml(nextText)}</div>
+        </div>
+      `;
+      renderAvatarEl(document.getElementById('decor-hero-avatar-slot'), initial, photoUrl, equippedId, 'dhero');
+
+      gridEl.innerHTML = '';
+      AVATAR_DECORATIONS.forEach((d, idx) => {
+        const isUnlocked = solvedCount >= d.minSolved;
+        const isEquipped = equippedId === d.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `decor-card${isEquipped ? ' equipped' : ''}${!isUnlocked ? ' locked' : ''}`;
+        card.setAttribute('data-decor-id', d.id);
+        card.onclick = () => equipAvatarDecoration(d.id);
+
+        const pct = d.minSolved > 0 ? Math.min(100, Math.round((solvedCount / d.minSolved) * 100)) : 100;
+        const remaining = Math.max(0, d.minSolved - solvedCount);
+        const topIcon = isEquipped
+          ? `<span class="decor-check-badge" aria-label="Equipped"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
+          : (!isUnlocked
+            ? `<span class="decor-lock-badge" aria-label="Locked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>`
+            : '');
+
+        const statusHtml = isEquipped
+          ? `<div class="decor-card-status">Equipped ✓</div>`
+          : (isUnlocked
+            ? `<div class="decor-card-status">Tap to equip</div>`
+            : `<div class="decor-card-status"><div class="decor-mini-track"><div class="decor-mini-fill" style="width:${pct}%"></div></div><div>Solve ${remaining} more</div></div>`);
+
+        card.innerHTML = `
+          <div class="decor-card-top">
+            <span class="decor-lv-pill">Lv. ${d.level}</span>
+            ${topIcon}
+          </div>
+          <div class="decor-preview-avatar" id="decor-preview-slot-${idx}"></div>
+          <div class="decor-card-name">${escapeHtml(d.name)}</div>
+          <div class="decor-card-desc">${escapeHtml(d.desc)}</div>
+          ${statusHtml}
+        `;
+        gridEl.appendChild(card);
+        renderAvatarEl(card.querySelector(`#decor-preview-slot-${idx}`), initial, photoUrl, d.id, `dc${idx}`);
+      });
     }
 
     function saveDisplayName() {
@@ -5797,6 +6613,7 @@
 
     function closeProfileView() {
       toggleProfileEdit(false);
+      closeDecorationsModal();
       switchTab(profileReturnTab || 'home');
     }
 
@@ -7619,6 +8436,7 @@
           questions: combined
         };
         answerRunStreak = 0;
+        wrongRunStreak = 0;
         virtualSession = { kind, answers: {}, lastIndex: 0 };
         activeTopic = 'ALL';
         filterIndices = null;
@@ -7704,6 +8522,7 @@
           questions: combined
         };
         answerRunStreak = 0;
+        wrongRunStreak = 0;
         virtualSession = { kind: 'saved', answers: {}, lastIndex: 0 };
         activeTopic = 'ALL';
         filterIndices = null;
@@ -7731,6 +8550,7 @@
 
         activeQuiz = quizData;
         answerRunStreak = 0;
+        wrongRunStreak = 0;
         if (activeQuiz.module) lastVisitedModule = activeQuiz.module;
         virtualSession = null;
         activeTopic = 'ALL';
@@ -8332,11 +9152,21 @@
       const streakToasted = recordStudyActivity();
       const completionToasted = setQuestionAnswer(q, realIdx, optVal);
       const justGraded = !wasGraded && isAnswerGraded(q, optVal);
+      let newlyUnlockedDecor = null;
       if (justGraded) {
-        if (isAnswerCorrect(q, optVal)) answerRunStreak++;
-        else answerRunStreak = 0;
+        if (isAnswerCorrect(q, optVal)) {
+          answerRunStreak++;
+          wrongRunStreak = 0;
+        } else {
+          wrongRunStreak++;
+          answerRunStreak = 0;
+        }
+        newlyUnlockedDecor = recordLifetimeSolvedDelta(1);
       }
-      maybeTriggerStudyBanter(completionToasted || streakToasted, undefined, justGraded);
+      const banterToasted = maybeTriggerStudyBanter(completionToasted || streakToasted, undefined, justGraded);
+      if (newlyUnlockedDecor && !completionToasted && !streakToasted && !banterToasted) {
+        showToast(`Unlocked Avatar Frame: Lv. ${newlyUnlockedDecor.level} ${newlyUnlockedDecor.name}!`, { duration: 3800 });
+      }
       saveProgress();
       renderQuestion();
     }
@@ -8739,6 +9569,7 @@
       filterLabel = `Retesting Mistakes (${wrongIndices.length})`;
       activeTopic = 'ALL';
       answerRunStreak = 0;
+      wrongRunStreak = 0;
       showScreen('quiz');
       renderTopicPills();
       renderQuestion();
@@ -8789,6 +9620,7 @@
       filterLabel = '';
       activeTopic = 'ALL';
       answerRunStreak = 0;
+      wrongRunStreak = 0;
       saveProgress();
       pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       showScreen('quiz');
@@ -8805,6 +9637,8 @@
         displayName: (localStorage.getItem(NAME_KEY) || '').trim(),
         profileBio: getSavedBio(),
         avatarDataUrl: getSavedAvatar(),
+        avatarDecoration: getEquippedDecorationId(),
+        lifetimeSolved: getLifetimeSolvedCount(),
         theme: document.body.classList.contains('dark') ? 'dark' : 'light',
         recentQuizId: localStorage.getItem(RECENT_KEY) || '',
         studyStreak,
@@ -8881,6 +9715,19 @@
           }
           if (typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')) {
             try { localStorage.setItem(AVATAR_KEY, parsed.avatarDataUrl); } catch {}
+          }
+          if (typeof parsed.lifetimeSolved === 'number' && parsed.lifetimeSolved >= 0) {
+            const restoredLifetime = Math.max(Math.floor(parsed.lifetimeSolved), getActiveTotalSolved());
+            try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(restoredLifetime)); } catch {}
+          }
+          if (typeof parsed.avatarDecoration === 'string') {
+            const validDecor = AVATAR_DECORATIONS.find(d => d.id === parsed.avatarDecoration);
+            const solvedNow = getLifetimeSolvedCount();
+            if (validDecor && solvedNow >= validDecor.minSolved) {
+              try { localStorage.setItem(DECOR_KEY, validDecor.id); } catch {}
+            } else {
+              localStorage.removeItem(DECOR_KEY);
+            }
           }
           if (parsed.theme === 'dark' || parsed.theme === 'light') {
             document.body.classList.toggle('dark', parsed.theme === 'dark');
@@ -8982,10 +9829,14 @@
       savedModule = null;
       studyStreak = { count: 0, best: 0, lastDate: null };
       answerRunStreak = 0;
+      wrongRunStreak = 0;
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
       localStorage.removeItem(STREAK_KEY);
       localStorage.removeItem(FRIDAY_BANTER_KEY);
+      localStorage.removeItem(DECOR_KEY);
+      localStorage.removeItem(LIFETIME_SOLVED_KEY);
+      loadDisplayName();
       renderStreakUI();
       renderHome();
       showToast('All progress cleared.');
@@ -9016,6 +9867,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           toggleTeaTrophyModal(false);
+        }
+        return;
+      }
+
+      const decorModal = document.getElementById('decorations-modal');
+      if (decorModal && !decorModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDecorationsModal();
         }
         return;
       }
