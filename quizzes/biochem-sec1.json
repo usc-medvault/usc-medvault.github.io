@@ -37,20 +37,6 @@
       "id": "q3",
       "type": "mcq",
       "topic": "The Two Reactions (GOD–POD)",
-      "question": "The lactone formed in the first reaction is converted to gluconic acid by:",
-      "options": [
-        "addition of water",
-        "the buffer",
-        "peroxidase",
-        "the chromogen"
-      ],
-      "correctIndex": 0,
-      "explanation": "Water hydrolyses the lactone to gluconic acid; that step needs no enzyme."
-    },
-    {
-      "id": "q4",
-      "type": "mcq",
-      "topic": "The Two Reactions (GOD–POD)",
       "question": "In the second reaction, peroxidase uses the hydrogen peroxide to:",
       "options": [
         "hydrolyse the lactone",
@@ -62,21 +48,7 @@
       "explanation": "Peroxidase uses the peroxide to oxidise the chromogen, and colour follows."
     },
     {
-      "id": "q5",
-      "type": "mcq",
-      "topic": "The Two Reactions (GOD–POD)",
-      "question": "The chromogens named in the lecture are:",
-      "options": [
-        "phenol and 4-aminoantipyrine",
-        "phenol and hydrogen peroxide",
-        "glucose oxidase and peroxidase",
-        "quinoneimine and water"
-      ],
-      "correctIndex": 0,
-      "explanation": "The chromogens in the kit are phenol and 4-aminoantipyrine."
-    },
-    {
-      "id": "q6",
+      "id": "q4",
       "type": "mcq",
       "topic": "Coloured Product & Instrument",
       "question": "The coloured compound whose absorbance is measured is:",
@@ -90,7 +62,7 @@
       "explanation": "The peroxidase step yields quinoneimine, the pink compound whose absorbance is read."
     },
     {
-      "id": "q7",
+      "id": "q5",
       "type": "mcq",
       "topic": "Coloured Product & Instrument",
       "question": "In this method the depth of colour is:",
@@ -104,7 +76,7 @@
       "explanation": "Deeper colour means more glucose, so colour intensity is proportional to concentration."
     },
     {
-      "id": "q8",
+      "id": "q6",
       "type": "mcq",
       "topic": "Coloured Product & Instrument",
       "question": "Glucose has to be converted to a coloured compound because the instrument:",
@@ -118,7 +90,7 @@
       "explanation": "The instrument measures absorbance of light, so the analyte has to be coloured first."
     },
     {
-      "id": "q9",
+      "id": "q7",
       "type": "mcq",
       "topic": "Coloured Product & Instrument",
       "question": "The wavelength used for this assay, as given in the lecture, is:",
@@ -132,21 +104,7 @@
       "explanation": "The lecture gives 500–550 nm, and the wavelength must be the one the kit states."
     },
     {
-      "id": "q10",
-      "type": "mcq",
-      "topic": "Coloured Product & Instrument",
-      "question": "The buffer in the working reagent is included to:",
-      "options": [
-        "keep the pH suitable for the reaction",
-        "supply the chromogen",
-        "dissolve the glucose standard",
-        "stop the reaction after incubation"
-      ],
-      "correctIndex": 0,
-      "explanation": "The buffer holds the pH at the value the reaction needs."
-    },
-    {
-      "id": "q11",
+      "id": "q8",
       "type": "mcq",
       "topic": "Specimen, Reagent & The Three Tubes",
       "question": "The specimen for this assay is:",
@@ -160,7 +118,7 @@
       "explanation": "The kit names the specimen, serum or plasma, and either is separated promptly."
     },
     {
-      "id": "q12",
+      "id": "q9",
       "type": "mcq",
       "topic": "Specimen, Reagent & The Three Tubes",
       "question": "If serum or plasma is not separated from the cells soon after collection, the measured glucose will be:",
@@ -174,7 +132,7 @@
       "explanation": "Cells go on consuming glucose after collection, so delayed separation lowers the result."
     },
     {
-      "id": "q13",
+      "id": "q10",
       "type": "mcq",
       "topic": "Specimen, Reagent & The Three Tubes",
       "question": "The working reagent contains:",
@@ -188,21 +146,7 @@
       "explanation": "The working reagent carries both enzymes, the chromogen and the buffer."
     },
     {
-      "id": "q14",
-      "type": "mcq",
-      "topic": "Specimen, Reagent & The Three Tubes",
-      "question": "The blank tube contains:",
-      "options": [
-        "working reagent only",
-        "working reagent and patient sample",
-        "working reagent and glucose standard",
-        "distilled water only"
-      ],
-      "correctIndex": 0,
-      "explanation": "The blank holds reagent alone, with no sample and no standard."
-    },
-    {
-      "id": "q15",
+      "id": "q11",
       "type": "mcq",
       "topic": "Specimen, Reagent & The Three Tubes",
       "question": "The blank is used to:",
@@ -216,7 +160,7 @@
       "explanation": "Its absorbance is the reagent's own, so it is used to zero the instrument."
     },
     {
-      "id": "q16",
+      "id": "q12",
       "type": "mcq",
       "topic": "Procedure & Calculation",
       "question": "The volumes of reagent, standard and sample, and the incubation time, are taken from:",
@@ -230,7 +174,7 @@
       "explanation": "Volumes and incubation come from the kit insert; the lecture gave no fixed numbers."
     },
     {
-      "id": "q17",
+      "id": "q13",
       "type": "mcq",
       "topic": "Procedure & Calculation",
       "question": "With the instrument zeroed on the blank, glucose is calculated as:",
@@ -244,7 +188,7 @@
       "explanation": "Test over standard, times the standard's concentration, once the instrument is zeroed."
     },
     {
-      "id": "q18",
+      "id": "q14",
       "type": "mcq",
       "topic": "Procedure & Calculation",
       "question": "The standard reads 0.400, the test reads 0.300, and the standard is 100 mg/dL. The glucose is:",
@@ -258,7 +202,7 @@
       "explanation": "0.300 ÷ 0.400 × 100 = 75 mg/dL."
     },
     {
-      "id": "q19",
+      "id": "q15",
       "type": "mcq",
       "topic": "Procedure & Calculation",
       "question": "A glucose of 75 mg/dL is, in mmol/L:",
@@ -272,7 +216,7 @@
       "explanation": "75 ÷ 18 = 4.2 mmol/L."
     },
     {
-      "id": "q20",
+      "id": "q16",
       "type": "mcq",
       "topic": "Clinical Interpretation",
       "question": "A fasting plasma glucose of 118 mg/dL in a non-pregnant adult falls in the:",
@@ -286,7 +230,7 @@
       "explanation": "100–125 mg/dL is the prediabetes range; under 100 mg/dL is normal."
     },
     {
-      "id": "q21",
+      "id": "q17",
       "type": "mcq",
       "topic": "Clinical Interpretation",
       "question": "In a 75-g oral glucose tolerance test, a 2-hour plasma glucose of 160 mg/dL indicates:",
@@ -300,7 +244,7 @@
       "explanation": "140–199 mg/dL at two hours is impaired glucose tolerance, short of the diabetes range."
     },
     {
-      "id": "q22",
+      "id": "q18",
       "type": "mcq",
       "topic": "Clinical Interpretation",
       "question": "An HbA1c of 7.0% indicates:",
@@ -314,7 +258,7 @@
       "explanation": "6.5% and above is the diabetes range, and HbA1c reflects about three months."
     },
     {
-      "id": "q23",
+      "id": "q19",
       "type": "mcq",
       "topic": "Clinical Interpretation",
       "question": "A random plasma glucose of 230 mg/dL in a patient with no symptoms of hyperglycaemia:",
@@ -328,7 +272,7 @@
       "explanation": "Without symptoms, a random value of 200 mg/dL or more is not diagnostic on its own."
     },
     {
-      "id": "q24",
+      "id": "q20",
       "type": "mcq",
       "topic": "Clinical Interpretation",
       "question": "A plasma glucose of 48 mg/dL in a patient in hospital:",
@@ -342,21 +286,7 @@
       "explanation": "Below 54 mg/dL is level 2 hypoglycaemia and has to be reported and acted on at once."
     },
     {
-      "id": "q25",
-      "type": "mcq",
-      "topic": "Sources of Error",
-      "question": "Fingerprints on the optical faces of the cuvette:",
-      "options": [
-        "have no effect on the reading",
-        "alter light transmission and give a wrong absorbance",
-        "change the glucose concentration in the tube",
-        "affect the blank only"
-      ],
-      "correctIndex": 1,
-      "explanation": "Fingerprints on the optical faces change light transmission and the absorbance."
-    },
-    {
-      "id": "q26",
+      "id": "q21",
       "type": "mcq",
       "topic": "Sources of Error",
       "question": "Haemolysis, lipaemia or icterus in the sample:",
@@ -368,34 +298,6 @@
       ],
       "correctIndex": 3,
       "explanation": "Haemolysis, lipaemia and icterus interfere with the reading and can give a wrong result."
-    },
-    {
-      "id": "q27",
-      "type": "mcq",
-      "topic": "Sources of Error",
-      "question": "A pipette that has not been calibrated:",
-      "options": [
-        "delivers the wrong volume, so the result is wrong",
-        "is corrected by a longer incubation",
-        "affects the standard only",
-        "can be ignored if the result looks reasonable"
-      ],
-      "correctIndex": 0,
-      "explanation": "An uncalibrated pipette delivers the wrong volume, so every value downstream is wrong."
-    },
-    {
-      "id": "q28",
-      "type": "mcq",
-      "topic": "Sources of Error",
-      "question": "Reading the tubes before the stated incubation time has elapsed:",
-      "options": [
-        "makes no difference to the colour",
-        "raises the blank only",
-        "leaves the colour underdeveloped and gives a wrong result",
-        "shortens the wavelength needed"
-      ],
-      "correctIndex": 2,
-      "explanation": "Stopping before incubation ends leaves the colour underdeveloped and the result wrong."
     }
   ]
 }

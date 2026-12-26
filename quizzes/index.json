@@ -61,9 +61,9 @@
     "subject": "Physiology",
     "bank": "sections",
     "date": "2026-12-26",
-    "questionCount": 34,
+    "questionCount": 26,
     "file": "physio-sec1.json",
-    "rev": "5cd606ef"
+    "rev": "8f1d812b"
   },
   {
     "id": "biochem-sec1",
@@ -72,8 +72,8 @@
     "subject": "Biochemistry",
     "bank": "sections",
     "date": "2026-12-26",
-    "questionCount": 28,
+    "questionCount": 21,
     "file": "biochem-sec1.json",
-    "rev": "fbbb7596"
+    "rev": "91b76cae"
   }
 ]

@@ -37,20 +37,6 @@
       "id": "q3",
       "type": "mcq",
       "topic": "Normal Body Temperature & Sites",
-      "question": "At 42 °C, death occurs due to:",
-      "options": [
-        "Fall of skin temperature",
-        "Excessive sweating",
-        "Convulsions and protein denaturation",
-        "Reduced heat production"
-      ],
-      "correctIndex": 2,
-      "explanation": "Death at 42 °C is due to convulsions and protein denaturation."
-    },
-    {
-      "id": "q4",
-      "type": "mcq",
-      "topic": "Normal Body Temperature & Sites",
       "question": "The temperature considered to be the body temperature is the:",
       "options": [
         "Axillary temperature",
@@ -62,7 +48,7 @@
       "explanation": "The oral temperature is considered the body temperature."
     },
     {
-      "id": "q5",
+      "id": "q4",
       "type": "mcq",
       "topic": "Normal Body Temperature & Sites",
       "question": "The core temperature, which represents the temperature of the internal body tissues, is the:",
@@ -76,7 +62,7 @@
       "explanation": "The rectal temperature is the core temperature of the internal body tissues."
     },
     {
-      "id": "q6",
+      "id": "q5",
       "type": "mcq",
       "topic": "Normal Body Temperature & Sites",
       "question": "The rectal temperature is higher than the oral temperature by:",
@@ -90,7 +76,7 @@
       "explanation": "Rectal temperature is 0.5 °C higher than the oral temperature."
     },
     {
-      "id": "q7",
+      "id": "q6",
       "type": "mcq",
       "topic": "Normal Body Temperature & Sites",
       "question": "The axillary temperature is lower than the oral temperature by:",
@@ -104,7 +90,7 @@
       "explanation": "Axillary temperature is 0.5 °C less than the oral temperature."
     },
     {
-      "id": "q8",
+      "id": "q7",
       "type": "mcq",
       "topic": "Normal Body Temperature & Sites",
       "question": "The temperature of the skin:",
@@ -118,35 +104,7 @@
       "explanation": "Skin temperature changes with the external environment."
     },
     {
-      "id": "q9",
-      "type": "mcq",
-      "topic": "Normal Body Temperature & Sites",
-      "question": "The temperature of the extremities is generally:",
-      "options": [
-        "Equal to the scrotal temperature",
-        "Cooler than the rest of the body",
-        "Equal to the core temperature",
-        "Warmer than the rest of the body"
-      ],
-      "correctIndex": 1,
-      "explanation": "The extremities are generally cooler than the rest of the body."
-    },
-    {
-      "id": "q10",
-      "type": "mcq",
-      "topic": "Normal Body Temperature & Sites",
-      "question": "The scrotal temperature is regulated at:",
-      "options": [
-        "36.7-37.4 °C",
-        "33-35 °C",
-        "30-32 °C",
-        "35-37 °C"
-      ],
-      "correctIndex": 1,
-      "explanation": "The scrotal temperature is regulated at 33-35 °C."
-    },
-    {
-      "id": "q11",
+      "id": "q8",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "The most precisely used type of medical thermometer is the one with:",
@@ -160,7 +118,7 @@
       "explanation": "The thermometer with the mercury column is the most precisely used type."
     },
     {
-      "id": "q12",
+      "id": "q9",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "Before oral measurement, the subject should avoid cold or hot drinks for:",
@@ -174,7 +132,7 @@
       "explanation": "Cold or hot drinks are avoided in the last 2 hours."
     },
     {
-      "id": "q13",
+      "id": "q10",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "The bulb of the thermometer is cleaned with:",
@@ -188,21 +146,7 @@
       "explanation": "The bulb is cleaned with 70% alcohol."
     },
     {
-      "id": "q14",
-      "type": "mcq",
-      "topic": "Measurement Procedure",
-      "question": "The medical thermometer is held:",
-      "options": [
-        "By the middle of the column",
-        "With the bulb directed upward",
-        "By the mercury bulb",
-        "By its end away from the mercury bulb"
-      ],
-      "correctIndex": 3,
-      "explanation": "It is held by its end, away from the mercury bulb."
-    },
-    {
-      "id": "q15",
+      "id": "q11",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "Before use, the thermometer is shaken:",
@@ -216,7 +160,7 @@
       "explanation": "Shaking continues until the mercury returns to the bulb."
     },
     {
-      "id": "q16",
+      "id": "q12",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "In the oral method, the mercury bulb is placed:",
@@ -230,7 +174,7 @@
       "explanation": "The handout places the bulb under the tongue."
     },
     {
-      "id": "q17",
+      "id": "q13",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "During oral measurement, the subject should:",
@@ -244,21 +188,7 @@
       "explanation": "The lips are closed and respiration is only from the nose."
     },
     {
-      "id": "q18",
-      "type": "mcq",
-      "topic": "Measurement Procedure",
-      "question": "The subject is asked not to catch the thermometer with his teeth to avoid:",
-      "options": [
-        "Cooling of the bulb",
-        "Loss of the mercury column",
-        "A falsely low reading",
-        "Fracture of the thermometer and swallowing of the mercury"
-      ],
-      "correctIndex": 3,
-      "explanation": "Biting may fracture the thermometer and the mercury may be swallowed."
-    },
-    {
-      "id": "q19",
+      "id": "q14",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "In the oral method, the thermometer is left in place for:",
@@ -272,21 +202,7 @@
       "explanation": "The waiting time in the oral method is 3 minutes."
     },
     {
-      "id": "q20",
-      "type": "mcq",
-      "topic": "Measurement Procedure",
-      "question": "After it is taken out of the mouth, the thermometer is rotated slowly:",
-      "options": [
-        "To mix the mercury with the alcohol",
-        "Until the mercury column comes into view through the convex glass",
-        "To cool the mercury",
-        "To bring the bulb upward"
-      ],
-      "correctIndex": 1,
-      "explanation": "Slow rotation brings the mercury column into view through the convex glass."
-    },
-    {
-      "id": "q21",
+      "id": "q15",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "The axillary method is suitable in:",
@@ -300,21 +216,7 @@
       "explanation": "It suits small children, blocked nasal passages and unconsciousness."
     },
     {
-      "id": "q22",
-      "type": "mcq",
-      "topic": "Measurement Procedure",
-      "question": "To fix the thermometer in the axilla, the subject is asked to:",
-      "options": [
-        "Raise both arms above the head",
-        "Lie on his right side",
-        "Adduct his arm and put it close to the side of the chest",
-        "Abduct the arm away from the chest"
-      ],
-      "correctIndex": 2,
-      "explanation": "Adducting the arm against the chest fixes the thermometer in the axilla."
-    },
-    {
-      "id": "q23",
+      "id": "q16",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "In the axillary method, the body temperature is obtained by:",
@@ -328,7 +230,7 @@
       "explanation": "0.5 °C is added to the axillary reading to get the body temperature."
     },
     {
-      "id": "q24",
+      "id": "q17",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "The rectal method is used in:",
@@ -342,7 +244,7 @@
       "explanation": "The rectal method is used in infants and comatose patients."
     },
     {
-      "id": "q25",
+      "id": "q18",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "For rectal measurement, the subject is placed:",
@@ -356,21 +258,7 @@
       "explanation": "He lies on his right side and the buttocks are abducted."
     },
     {
-      "id": "q26",
-      "type": "mcq",
-      "topic": "Measurement Procedure",
-      "question": "After the thermometer is put in the anal canal, it is fixed by:",
-      "options": [
-        "Taping it to the thigh",
-        "Approximating the buttocks together",
-        "Asking the subject to contract the abdominal muscles",
-        "Holding it by hand throughout the measurement"
-      ],
-      "correctIndex": 1,
-      "explanation": "The buttocks are approximated to fix the thermometer in place."
-    },
-    {
-      "id": "q27",
+      "id": "q19",
       "type": "mcq",
       "topic": "Measurement Procedure",
       "question": "In the rectal method, the body temperature is obtained by:",
@@ -384,7 +272,7 @@
       "explanation": "0.5 °C is subtracted from the rectal reading to get the body temperature."
     },
     {
-      "id": "q28",
+      "id": "q20",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "Which structure is the principal integrating centre for the regulation of body temperature?",
@@ -398,7 +286,7 @@
       "explanation": "Outside the handout (Guyton & Hall / Ganong): The hypothalamus compares thermal input with its set point and organises every effector response; the brainstem and spinal cord only carry local reflexes."
     },
     {
-      "id": "q29",
+      "id": "q21",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "The heat-loss centre is located in the:",
@@ -412,7 +300,7 @@
       "explanation": "Outside the handout (Guyton & Hall / Ganong): Warming the preoptic-anterior region evokes sweating and vasodilation, and destroying it impairs heat loss."
     },
     {
-      "id": "q30",
+      "id": "q22",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "Which region acts as the heat-gain centre, driving shivering and the conservation of heat?",
@@ -426,7 +314,7 @@
       "explanation": "Outside the handout (Guyton & Hall / Ganong): The posterior hypothalamus drives shivering, vasoconstriction and non-shivering thermogenesis, so it is the heat-gain centre."
     },
     {
-      "id": "q31",
+      "id": "q23",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "Local warming of the preoptic-anterior hypothalamic region produces:",
@@ -440,7 +328,7 @@
       "explanation": "Outside the handout (Guyton & Hall / Ganong): Warm-sensitive neurons there fire faster as local temperature rises, and the response they trigger is heat loss."
     },
     {
-      "id": "q32",
+      "id": "q24",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "Local cooling of the preoptic-anterior hypothalamic region produces:",
@@ -454,7 +342,7 @@
       "explanation": "Outside the handout (Guyton & Hall / Ganong): A fall in central temperature activates heat production and heat conservation, not heat loss."
     },
     {
-      "id": "q33",
+      "id": "q25",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "The set point of the hypothalamic thermostat is normally about:",
@@ -468,7 +356,7 @@
       "explanation": "Outside the handout (Guyton & Hall / Ganong): Guyton gives the set point as about 37.1 °C, close to the normal core temperature of about 37 °C."
     },
     {
-      "id": "q34",
+      "id": "q26",
       "type": "mcq",
       "topic": "Hypothalamic Control (Outside Handout)",
       "question": "In the chill phase at the start of a fever:",
