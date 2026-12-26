@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MedVault" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=30" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=30" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -5290,10 +5290,7 @@
       <div class="modal-sheet">
         <div class="section-head" style="margin-bottom:12px; gap:8px;">
           <h3 class="section-title" style="white-space:nowrap;">Tea Cup Trophies</h3>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button class="btn-soft" style="flex:0; min-width:auto; padding:6px 12px; white-space:nowrap;" onclick="copyTeaTrophySummary()">Copy Score</button>
-            <button class="btn-outline" style="padding:6px 11px; white-space:nowrap;" onclick="toggleTeaTrophyModal(false)">Close</button>
-          </div>
+          <button class="btn-outline" style="padding:6px 11px; white-space:nowrap;" onclick="toggleTeaTrophyModal(false)">Close</button>
         </div>
         <div id="tea-trophy-hero" class="trophy-hero-card"></div>
         <div id="tea-trophy-list" class="trophy-list"></div>
@@ -8082,29 +8079,6 @@
         });
       }
       toggleTeaTrophyModal(true);
-    }
-
-    function copyTeaTrophySummary() {
-      const allItems = getAllCatalogItems();
-      const summary = getTeaCupSummary(allItems);
-      const userName = localStorage.getItem(NAME_KEY) || 'Doctor';
-      let totalSolved = 0, totalGraded = 0, totalCorrect = 0;
-      allItems.forEach(item => {
-        const p = progressMap[item.id];
-        if (!p) return;
-        totalSolved += getProgAnsweredCount(p);
-        if (typeof p.gradedCount === 'number' && typeof p.correctCount === 'number') {
-          totalGraded += p.gradedCount;
-          totalCorrect += p.correctCount;
-        }
-      });
-      const accPart = totalGraded > 0 ? ` • ${Math.round((totalCorrect / totalGraded) * 100)}% accuracy` : '';
-      const text = `USC MedVault • ${userName}: ${summary.earned}/${summary.total} Tea Cups collected (${totalSolved} questions solved${accPart})`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Tea Cup score copied!'), () => prompt('Copy your Tea Cup score:', text));
-      } else {
-        prompt('Copy your Tea Cup score:', text);
-      }
     }
 
     function syncQuizStats(quiz, opts = {}) {
