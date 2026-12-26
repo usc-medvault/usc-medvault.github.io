@@ -107,6 +107,10 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 
+    html, body {
+      overflow-x: clip;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
@@ -1415,6 +1419,12 @@
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .result-hero > *:not(.hero-ambient-orb) {
+      position: relative;
+      z-index: 1;
     }
     #result-view.doctors-theme .result-hero {
       background: linear-gradient(150deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
@@ -4458,6 +4468,102 @@
       text-underline-offset: 2px;
     }
 
+    /* ================= PROFILE PHOTO CROP & ZOOM MODAL ================= */
+    .crop-modal-sheet {
+      max-width: 400px;
+    }
+    .crop-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+    .crop-stage {
+      width: 260px;
+      height: 260px;
+      max-width: calc(100vw - 72px);
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #140d11;
+      border: 1.5px solid rgba(217, 178, 106, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+      position: relative;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .crop-stage.dragging {
+      cursor: grabbing;
+    }
+    .crop-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .crop-hint {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: center;
+    }
+    .crop-zoom-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .crop-zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+    .crop-zoom-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .crop-zoom-btn:active { transform: scale(0.92); }
+    .crop-zoom-slider {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .crop-zoom-val {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      min-width: 38px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .crop-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .crop-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     @media (min-width: 960px) {
       #profile-view {
         padding: 26px 28px 40px;
@@ -5247,6 +5353,41 @@
         <div class="share-card-hint">
           <span>Want a different avatar frame?</span>
           <button type="button" class="share-card-link" onclick="closeShareCardModal(); openDecorationsModal();">Customize Frame</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PHOTO CROP & ZOOM MODAL -->
+    <div id="photo-crop-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="photo-crop-title" onclick="if(event.target===this) closePhotoCropModal()">
+      <div class="modal-sheet crop-modal-sheet">
+        <div class="section-head" style="margin-bottom:10px; gap:8px;">
+          <div>
+            <h3 class="section-title" id="photo-crop-title" style="white-space:nowrap;">Adjust Profile Photo</h3>
+            <div style="font-size:0.74rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Drag to position &amp; zoom to fit the circle</div>
+          </div>
+          <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closePhotoCropModal()">Cancel</button>
+        </div>
+
+        <div class="crop-stage-wrap">
+          <div id="photo-crop-stage" class="crop-stage">
+            <canvas id="photo-crop-canvas" width="520" height="520"></canvas>
+          </div>
+          <div class="crop-hint">Drag or pinch inside the frame to adjust</div>
+        </div>
+
+        <div class="crop-zoom-row">
+          <button type="button" class="crop-zoom-btn" onclick="stepPhotoCropZoom(-0.15)" aria-label="Zoom out" title="Zoom out">−</button>
+          <input type="range" id="photo-crop-zoom" class="crop-zoom-slider" min="1" max="3" step="0.01" value="1" aria-label="Zoom level" oninput="setPhotoCropZoom(this.value)" />
+          <button type="button" class="crop-zoom-btn" onclick="stepPhotoCropZoom(0.15)" aria-label="Zoom in" title="Zoom in">+</button>
+          <span id="photo-crop-zoom-val" class="crop-zoom-val">1.0×</span>
+        </div>
+
+        <div class="crop-footer-actions">
+          <button type="button" class="btn-outline" style="padding:9px 13px; font-size:0.8rem;" onclick="resetPhotoCrop()">Reset</button>
+          <div class="crop-footer-right">
+            <button type="button" class="btn-soft" style="flex:0 0 auto; min-width:auto; padding:9px 13px; font-size:0.8rem;" onclick="document.getElementById('profile-photo-input').click()">Change</button>
+            <button type="button" class="btn-gold" style="padding:9px 18px; font-size:0.84rem;" onclick="saveCroppedProfilePhoto()">Save Photo</button>
+          </div>
         </div>
       </div>
     </div>
@@ -6672,6 +6813,280 @@
       showToast('Profile updated!');
     }
 
+    const photoCropState = {
+      img: null,
+      imgUrl: null,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      pointerId: null,
+      lastX: 0,
+      lastY: 0,
+      pinchStartDist: 0,
+      pinchStartZoom: 1,
+      bound: false,
+      canvasSize: 520,
+      cropRadius: 224
+    };
+
+    function getPhotoCropMetrics() {
+      const { img, zoom, canvasSize, cropRadius } = photoCropState;
+      const iw = img ? (img.naturalWidth || img.width || 1) : 1;
+      const ih = img ? (img.naturalHeight || img.height || 1) : 1;
+      const diameter = cropRadius * 2;
+      const baseScale = diameter / Math.min(iw, ih);
+      const scale = baseScale * zoom;
+      const drawW = iw * scale;
+      const drawH = ih * scale;
+      const maxOffsetX = Math.max(0, (drawW - diameter) / 2);
+      const maxOffsetY = Math.max(0, (drawH - diameter) / 2);
+      return { iw, ih, canvasSize, cropRadius, diameter, scale, drawW, drawH, maxOffsetX, maxOffsetY };
+    }
+
+    function clampPhotoCrop() {
+      const m = getPhotoCropMetrics();
+      photoCropState.offsetX = Math.max(-m.maxOffsetX, Math.min(m.maxOffsetX, photoCropState.offsetX));
+      photoCropState.offsetY = Math.max(-m.maxOffsetY, Math.min(m.maxOffsetY, photoCropState.offsetY));
+    }
+
+    function syncPhotoCropSlider() {
+      const slider = document.getElementById('photo-crop-zoom');
+      const label = document.getElementById('photo-crop-zoom-val');
+      if (slider) slider.value = photoCropState.zoom.toFixed(2);
+      if (label) label.textContent = `${photoCropState.zoom.toFixed(1)}×`;
+    }
+
+    function drawPhotoCropCanvas() {
+      const canvas = document.getElementById('photo-crop-canvas');
+      if (!canvas || !photoCropState.img) return;
+      const ctx = canvas.getContext('2d');
+      clampPhotoCrop();
+      const m = getPhotoCropMetrics();
+      const half = m.canvasSize / 2;
+
+      ctx.clearRect(0, 0, m.canvasSize, m.canvasSize);
+      ctx.fillStyle = '#140d11';
+      ctx.fillRect(0, 0, m.canvasSize, m.canvasSize);
+
+      const imgX = half - m.drawW / 2 + photoCropState.offsetX;
+      const imgY = half - m.drawH / 2 + photoCropState.offsetY;
+      ctx.drawImage(photoCropState.img, imgX, imgY, m.drawW, m.drawH);
+
+      // Dark translucent mask outside circular crop region
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, m.canvasSize, m.canvasSize);
+      ctx.arc(half, half, m.cropRadius, 0, Math.PI * 2, true);
+      ctx.fillStyle = 'rgba(14, 9, 12, 0.62)';
+      ctx.fill('evenodd');
+      ctx.restore();
+
+      // Subtle rule-of-thirds guides while dragging
+      if (photoCropState.dragging) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(half, half, m.cropRadius, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(245, 240, 234, 0.24)';
+        ctx.lineWidth = 1.4;
+        const left = half - m.cropRadius;
+        const top = half - m.cropRadius;
+        const step = m.diameter / 3;
+        for (let k = 1; k <= 2; k++) {
+          ctx.beginPath();
+          ctx.moveTo(left + step * k, top);
+          ctx.lineTo(left + step * k, top + m.diameter);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(left, top + step * k);
+          ctx.lineTo(left + m.diameter, top + step * k);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Crisp champagne-gold circular guide border
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(half, half, m.cropRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = '#E5C689';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function bindPhotoCropEvents() {
+      if (photoCropState.bound) return;
+      const stage = document.getElementById('photo-crop-stage');
+      if (!stage) return;
+      photoCropState.bound = true;
+
+      const activePointers = new Map();
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (!photoCropState.img) return;
+        e.preventDefault();
+        try { stage.setPointerCapture(e.pointerId); } catch {}
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          photoCropState.dragging = true;
+          photoCropState.pointerId = e.pointerId;
+          photoCropState.lastX = e.clientX;
+          photoCropState.lastY = e.clientY;
+          stage.classList.add('dragging');
+          drawPhotoCropCanvas();
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          photoCropState.pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          photoCropState.pinchStartZoom = photoCropState.zoom;
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId) || !photoCropState.img) return;
+        e.preventDefault();
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2 && photoCropState.pinchStartDist > 0) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const nextZoom = Math.max(1, Math.min(3, photoCropState.pinchStartZoom * (dist / photoCropState.pinchStartDist)));
+          setPhotoCropZoom(nextZoom);
+          return;
+        }
+
+        if (photoCropState.dragging && photoCropState.pointerId === e.pointerId) {
+          const rect = stage.getBoundingClientRect();
+          const ratio = rect.width > 0 ? (photoCropState.canvasSize / rect.width) : 2;
+          const dx = (e.clientX - photoCropState.lastX) * ratio;
+          const dy = (e.clientY - photoCropState.lastY) * ratio;
+          photoCropState.lastX = e.clientX;
+          photoCropState.lastY = e.clientY;
+          photoCropState.offsetX += dx;
+          photoCropState.offsetY += dy;
+          drawPhotoCropCanvas();
+        }
+      });
+
+      const endPointer = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) {
+          photoCropState.pinchStartDist = 0;
+        }
+        if (activePointers.size === 1) {
+          const [remId, pt] = activePointers.entries().next().value;
+          photoCropState.pointerId = remId;
+          photoCropState.lastX = pt.x;
+          photoCropState.lastY = pt.y;
+          photoCropState.dragging = true;
+        } else if (activePointers.size === 0) {
+          photoCropState.dragging = false;
+          photoCropState.pointerId = null;
+          stage.classList.remove('dragging');
+          drawPhotoCropCanvas();
+        }
+      };
+
+      stage.addEventListener('pointerup', endPointer);
+      stage.addEventListener('pointercancel', endPointer);
+      stage.addEventListener('wheel', (e) => {
+        if (!photoCropState.img) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.12 : -0.12;
+        stepPhotoCropZoom(delta);
+      }, { passive: false });
+    }
+
+    function setPhotoCropZoom(val) {
+      const next = Math.max(1, Math.min(3, Number(val) || 1));
+      const prev = photoCropState.zoom || 1;
+      if (prev > 0) {
+        const ratio = next / prev;
+        photoCropState.offsetX *= ratio;
+        photoCropState.offsetY *= ratio;
+      }
+      photoCropState.zoom = next;
+      syncPhotoCropSlider();
+      drawPhotoCropCanvas();
+    }
+
+    function stepPhotoCropZoom(delta) {
+      setPhotoCropZoom(photoCropState.zoom + delta);
+    }
+
+    function resetPhotoCrop() {
+      photoCropState.zoom = 1;
+      photoCropState.offsetX = 0;
+      photoCropState.offsetY = 0;
+      syncPhotoCropSlider();
+      drawPhotoCropCanvas();
+    }
+
+    function openPhotoCropModal(img, imgUrl) {
+      if (photoCropState.imgUrl && photoCropState.imgUrl !== imgUrl) {
+        try { URL.revokeObjectURL(photoCropState.imgUrl); } catch {}
+      }
+      photoCropState.img = img;
+      photoCropState.imgUrl = imgUrl;
+      photoCropState.zoom = 1;
+      photoCropState.offsetX = 0;
+      photoCropState.offsetY = 0;
+      photoCropState.dragging = false;
+      bindPhotoCropEvents();
+      syncPhotoCropSlider();
+      const modal = document.getElementById('photo-crop-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        const sheet = modal.querySelector('.modal-sheet');
+        if (sheet) sheet.scrollTop = 0;
+      }
+      drawPhotoCropCanvas();
+    }
+
+    function closePhotoCropModal() {
+      const modal = document.getElementById('photo-crop-modal');
+      if (modal) modal.classList.add('hidden');
+      if (photoCropState.imgUrl) {
+        try { URL.revokeObjectURL(photoCropState.imgUrl); } catch {}
+      }
+      photoCropState.img = null;
+      photoCropState.imgUrl = null;
+      photoCropState.dragging = false;
+      const stage = document.getElementById('photo-crop-stage');
+      if (stage) stage.classList.remove('dragging');
+    }
+
+    function saveCroppedProfilePhoto() {
+      if (!photoCropState.img) return;
+      try {
+        clampPhotoCrop();
+        const m = getPhotoCropMetrics();
+        const sx = (m.drawW / 2 - m.cropRadius - photoCropState.offsetX) / m.scale;
+        const sy = (m.drawH / 2 - m.cropRadius - photoCropState.offsetY) / m.scale;
+        const sw = m.diameter / m.scale;
+        const sh = m.diameter / m.scale;
+
+        const outSize = 320;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = outSize;
+        outCanvas.height = outSize;
+        const outCtx = outCanvas.getContext('2d');
+        outCtx.fillStyle = '#1f1a1d';
+        outCtx.fillRect(0, 0, outSize, outSize);
+        outCtx.drawImage(photoCropState.img, sx, sy, sw, sh, 0, 0, outSize, outSize);
+
+        const dataUrl = outCanvas.toDataURL('image/jpeg', 0.86);
+        localStorage.setItem(AVATAR_KEY, dataUrl);
+        closePhotoCropModal();
+        loadDisplayName();
+        showToast('Profile photo updated!');
+      } catch {
+        showToast('Could not save photo — try a smaller image.');
+      }
+    }
+
     async function handleProfilePhotoSelect(file) {
       const input = document.getElementById('profile-photo-input');
       if (!file) return;
@@ -6692,26 +7107,13 @@
             el.onerror = reject;
             el.src = imgUrl;
           });
-          const w = img.naturalWidth || img.width;
-          const h = img.naturalHeight || img.height;
-          const side = Math.min(w, h);
-          const sx = Math.floor((w - side) / 2);
-          const sy = Math.floor((h - side) / 2);
-          const outSize = 240;
-          const canvas = document.createElement('canvas');
-          canvas.width = outSize;
-          canvas.height = outSize;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, sx, sy, side, side, 0, 0, outSize, outSize);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          localStorage.setItem(AVATAR_KEY, dataUrl);
-          loadDisplayName();
-          showToast('Profile photo updated!');
-        } finally {
-          URL.revokeObjectURL(imgUrl);
+          openPhotoCropModal(img, imgUrl);
+        } catch (err) {
+          try { URL.revokeObjectURL(imgUrl); } catch {}
+          throw err;
         }
       } catch {
-        showToast('Could not save photo — try a smaller image.');
+        showToast('Could not load photo — try another image.');
       } finally {
         if (input) input.value = '';
       }
@@ -6739,6 +7141,7 @@
       toggleProfileEdit(false);
       closeDecorationsModal();
       closeShareCardModal();
+      closePhotoCropModal();
       switchTab(profileReturnTab || 'home');
     }
 
@@ -10592,6 +10995,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           closeShareCardModal();
+        }
+        return;
+      }
+
+      const photoCropModal = document.getElementById('photo-crop-modal');
+      if (photoCropModal && !photoCropModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePhotoCropModal();
         }
         return;
       }
