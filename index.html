@@ -1728,9 +1728,11 @@
     /* Toast Notification */
     .toast-banner {
       position: fixed;
-      left: 50%;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
       bottom: calc(86px + env(safe-area-inset-bottom));
-      transform: translateX(-50%);
+      width: fit-content;
       background: #1f1a1d;
       color: #f5f0ea;
       padding: 10px 16px;
@@ -1743,9 +1745,20 @@
       text-align: center;
       animation: fadeSlide 0.2s ease;
     }
+    .toast-banner[dir="rtl"] {
+      border-radius: 18px;
+      padding: 10px 15px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      text-wrap: balance;
+      border: 1px solid rgba(217, 178, 106, 0.42);
+    }
     body.dark .toast-banner {
       background: #f5f0ea;
       color: #121012;
+    }
+    body.dark .toast-banner[dir="rtl"] {
+      border-color: rgba(138, 28, 58, 0.35);
     }
 
     /* ================= MODULE CARDS & MODULE WORKSPACE ================= */
@@ -4203,38 +4216,6 @@
         <div id="home-status" style="font-size:0.84rem; color:var(--text-secondary); text-align:center; padding:8px;"></div>
         <div id="home-modules-list" class="cards-grid"></div>
 
-        <!-- QUESTION OF THE DAY -->
-        <div id="daily-q-section" class="qotd-section hidden">
-          <div class="qotd-card reveal-item" id="daily-q-card">
-            <div class="qotd-top">
-              <div>
-                <div class="qotd-eyebrow">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                  <span>Daily Challenge</span>
-                </div>
-                <h3 class="qotd-heading">Question of the Day</h3>
-              </div>
-              <div class="qotd-badges">
-                <span class="lecture-subject-tag" id="daily-q-subject"></span>
-                <span class="status-chip status-done hidden" id="daily-q-done-chip">Completed ✓</span>
-              </div>
-            </div>
-
-            <div class="qotd-question" id="daily-q-text"></div>
-            <div id="daily-q-image" class="hidden"></div>
-            <div class="qotd-options" id="daily-q-options"></div>
-            <div id="daily-q-explanation" class="explanation-box hidden"></div>
-
-            <div class="qotd-footer-bar">
-              <span class="qotd-source" id="daily-q-source"></span>
-              <button class="qotd-open-btn" id="daily-q-open-btn" onclick="openDailyQuestionQuiz()">
-                <span>Open Lecture</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
         <!-- CREDIBLE PLATFORM FOOTER (HOME) -->
         <div id="home-platform-footer" class="platform-footer-wrap">
           <footer class="platform-footer reveal-item">
@@ -4335,6 +4316,22 @@
               </div>
               <label class="switch">
                 <input type="checkbox" id="dark-mode-switch" onchange="toggleTheme()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card reveal-item">
+            <div class="settings-row">
+              <div class="settings-card-head">
+                <span class="settings-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+                <div>
+                  <div style="font-weight:700;">Fun Study Messages</div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary);">Playful Arabic notes on Fridays, 10-answer streaks &amp; 100% scores</div>
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="study-banter-switch" checked onchange="toggleStudyBanter()" />
                 <span class="slider"></span>
               </label>
             </div>
@@ -4997,15 +4994,19 @@
     const RECENT_KEY = 'student_quiz_recent_v1';
     const CATALOG_CACHE_KEY = 'student_quiz_catalog_cache_v1';
     const STREAK_KEY = 'student_study_streak_v1';
-    const QOTD_KEY = 'student_qotd_v1';
+    const BANTER_KEY = 'student_study_banter_v1';
+    const FRIDAY_BANTER_KEY = 'student_friday_banter_date_v1';
+    const BANTER_MSG = {
+      friday: 'بتحل أسئلة يوم الجمعة؟ سيب الدفعة تتنفس يا دكتور 😂',
+      streak10: '١٠ صح ورا بعض! إنت اللي حاطط الامتحان ولا إيه؟ 🔥',
+      perfect100: '١٠٠٪ ولا غلطة! حزب الشاي بيرفعلك القبعة يا دكتور 👑'
+    };
 
     let remoteCatalog = [];
     let importedQuizzes = [];
     let progressMap = {};
     let studyStreak = { count: 0, best: 0, lastDate: null };
-    let dailyQState = null;
-    let dailyQActive = null;
-    let dailyQLoadSeq = 0;
+    let answerRunStreak = 0;
     let quizDataCache = {};
     let essayRevealed = {};
     let activeQuiz = null;
@@ -5240,15 +5241,12 @@
             lastDate: typeof savedStreak.lastDate === 'string' ? savedStreak.lastDate : null
           };
         }
-        const savedQotd = JSON.parse(localStorage.getItem(QOTD_KEY) || 'null');
-        if (savedQotd && typeof savedQotd === 'object' && typeof savedQotd.date === 'string') {
-          dailyQState = savedQotd;
-        }
       } catch {
         progressMap = {};
         importedQuizzes = [];
       }
       renderStreakUI();
+      syncBanterUI();
 
       // Ensure imported quizzes have stable question keys and migrate any legacy index-based progress
       let migratedLocal = false;
@@ -5289,13 +5287,58 @@
       showToast('USC MedVault installed!');
     });
 
-    function showToast(msg) {
+    function showToast(msg, opts = {}) {
       const el = document.getElementById('toast-banner');
       if (!el) return;
+      const isRtl = Boolean(opts.rtl) || /[\u0600-\u06FF]/.test(String(msg || ''));
+      el.dir = isRtl ? 'rtl' : 'ltr';
+      el.lang = isRtl ? 'ar' : 'en';
       el.textContent = msg;
       el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      const duration = typeof opts.duration === 'number' ? opts.duration : (isRtl ? 4200 : 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), duration);
+    }
+
+    function isBanterEnabled() {
+      try {
+        return localStorage.getItem(BANTER_KEY) !== '0';
+      } catch {
+        return true;
+      }
+    }
+
+    function syncBanterUI() {
+      const sw = document.getElementById('study-banter-switch');
+      if (sw) sw.checked = isBanterEnabled();
+    }
+
+    function toggleStudyBanter() {
+      const sw = document.getElementById('study-banter-switch');
+      const enabled = sw ? sw.checked : !isBanterEnabled();
+      try { localStorage.setItem(BANTER_KEY, enabled ? '1' : '0'); } catch {}
+      syncBanterUI();
+      showToast(enabled ? 'Fun study messages enabled' : 'Fun study messages muted');
+    }
+
+    function maybeTriggerStudyBanter(completionToasted, nowDate, justGraded = true) {
+      if (completionToasted || !isBanterEnabled()) return false;
+      if (justGraded && answerRunStreak === 10) {
+        showToast(BANTER_MSG.streak10, { rtl: true, duration: 4400 });
+        return true;
+      }
+      const now = nowDate instanceof Date ? nowDate : new Date();
+      if (now.getDay() === 5) {
+        const todayKey = getLocalDayKey(now);
+        let seenToday = false;
+        try { seenToday = localStorage.getItem(FRIDAY_BANTER_KEY) === todayKey; } catch {}
+        if (!seenToday) {
+          try { localStorage.setItem(FRIDAY_BANTER_KEY, todayKey); } catch {}
+          showToast(BANTER_MSG.friday, { rtl: true, duration: 4500 });
+          return true;
+        }
+      }
+      return false;
     }
 
     function syncOfflineUI() {
@@ -6182,17 +6225,26 @@
           prog.cupEarned = true;
           if (!prog.cupEarnedAt) prog.cupEarnedAt = Date.now();
           prog.cupEarnedPct = Math.max(prog.cupEarnedPct || 0, pct);
-          if (newlyEarned && opts.celebrate) {
-            const sum = getTeaCupSummary();
-            showToast(`Tea Cup earned! (${sum.earned}/${sum.total} collected)`);
+          if (opts.celebrate) {
+            if (pct === 100 && isBanterEnabled()) {
+              showToast(BANTER_MSG.perfect100, { rtl: true, duration: 4500 });
+              return true;
+            }
+            if (newlyEarned) {
+              const sum = getTeaCupSummary();
+              showToast(`Tea Cup earned! (${sum.earned}/${sum.total} collected)`);
+              return true;
+            }
           }
         } else if (!hadCupBefore) {
           prog.cupEarned = false;
           if (opts.celebrate) {
             showToast(`Quiz complete (${pct}%) — reach ${TEA_CUP_MIN_PCT}%+ to earn the Tea Cup!`);
+            return true;
           }
         }
       }
+      return false;
     }
 
     function recordQuizAttempt(quiz, prog) {
@@ -6757,7 +6809,7 @@
           saveStreak();
           renderStreakUI();
         }
-        return;
+        return false;
       }
       const nextCount = studyStreak.lastDate === yesterday
         ? (Number(studyStreak.count) || 0) + 1
@@ -6770,6 +6822,7 @@
       saveStreak();
       renderStreakUI();
       showToast(nextCount === 1 ? '1-day study streak started!' : `${nextCount}-day study streak! Keep going!`);
+      return true;
     }
 
     function renderStreakUI() {
@@ -6816,128 +6869,6 @@
       return h >>> 0;
     }
 
-    async function renderDailyQuestion() {
-      const section = document.getElementById('daily-q-section');
-      if (!section) return;
-      const pool = remoteCatalog.length > 0 ? remoteCatalog : getAllCatalogItems();
-      if (pool.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      const seq = ++dailyQLoadSeq;
-      const today = getLocalDayKey();
-      const startIdx = hashToUint('qotd-quiz|' + today) % pool.length;
-
-      let chosenItem = null;
-      let chosenQ = null;
-
-      for (let offset = 0; offset < pool.length; offset++) {
-        const item = pool[(startIdx + offset) % pool.length];
-        try {
-          const data = await fetchQuizData(item.id, item.isLocal);
-          if (seq !== dailyQLoadSeq) return;
-          if (!data || !Array.isArray(data.questions)) continue;
-          const mcqs = data.questions.filter(q =>
-            q && q.type !== 'essay' && Array.isArray(q.options) && q.options.length >= 2 &&
-            typeof q.correctIndex === 'number' && q.correctIndex >= 0 && q.correctIndex < q.options.length
-          );
-          if (mcqs.length > 0) {
-            chosenItem = item;
-            chosenQ = mcqs[hashToUint('qotd-q|' + today + '|' + item.id) % mcqs.length];
-            break;
-          }
-        } catch {
-          continue;
-        }
-      }
-
-      if (seq !== dailyQLoadSeq) return;
-      if (!chosenItem || !chosenQ) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      dailyQActive = { date: today, item: chosenItem, question: chosenQ };
-      drawDailyQuestionCard(false);
-      section.classList.remove('hidden');
-      refreshMotionReveals(section);
-    }
-
-    function drawDailyQuestionCard(justAnswered) {
-      if (!dailyQActive) return;
-      const { date, item, question: q } = dailyQActive;
-      const answeredToday = dailyQState && dailyQState.date === date && dailyQState.qKey === q.key
-        ? dailyQState.selectedIndex
-        : undefined;
-
-      document.getElementById('daily-q-subject').textContent = item.subject || item.module || 'Medicine';
-      document.getElementById('daily-q-done-chip').classList.toggle('hidden', answeredToday === undefined);
-      document.getElementById('daily-q-text').innerHTML = formatMedicalHtml(q.question);
-
-      const imgWrap = document.getElementById('daily-q-image');
-      imgWrap.innerHTML = '';
-      if (q.image) {
-        imgWrap.appendChild(createImageFigure(q.image, q.imageAlt));
-        imgWrap.classList.remove('hidden');
-      } else {
-        imgWrap.classList.add('hidden');
-      }
-
-      const optBox = document.getElementById('daily-q-options');
-      optBox.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-      q.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        let checkContent = letters[i] || (i + 1);
-        if (answeredToday !== undefined) {
-          btn.disabled = true;
-          if (i === q.correctIndex) {
-            btn.classList.add('correct');
-            if (justAnswered) btn.classList.add('just-answered');
-            checkContent = CHECK_DRAW_SVG;
-          } else if (i === answeredToday) {
-            btn.classList.add('wrong');
-            if (justAnswered) btn.classList.add('just-wrong');
-            checkContent = WRONG_X_SVG;
-          }
-        } else {
-          btn.onclick = () => answerDailyQuestion(i);
-        }
-        btn.innerHTML = `<span class="option-check">${checkContent}</span><span>${formatMedicalHtml(opt)}</span>`;
-        optBox.appendChild(btn);
-      });
-
-      const expBox = document.getElementById('daily-q-explanation');
-      if (answeredToday !== undefined && q.explanation) {
-        expBox.innerHTML = `<span class="explanation-label">Explanation</span>${formatMedicalHtml(q.explanation)}`;
-        expBox.classList.remove('hidden');
-      } else {
-        expBox.classList.add('hidden');
-      }
-
-      document.getElementById('daily-q-source').innerHTML = `${escapeHtml(item.module)} • ${formatMedicalHtml(item.title)}`;
-    }
-
-    function answerDailyQuestion(optIdx) {
-      if (!dailyQActive) return;
-      const { date, item, question: q } = dailyQActive;
-      dailyQState = { date, quizId: item.id, qKey: q.key, selectedIndex: optIdx };
-      try { localStorage.setItem(QOTD_KEY, JSON.stringify(dailyQState)); } catch {}
-      recordStudyActivity();
-      drawDailyQuestionCard(true);
-    }
-
-    function openDailyQuestionQuiz() {
-      if (!dailyQActive || !dailyQActive.item) return;
-      const item = dailyQActive.item;
-      openModuleName = item.module;
-      openSubjectName = item.subject;
-      openSubjectBank = item.bank;
-      openCatalogItem(item.id, item.isLocal, 'study');
-    }
-
     /* ================= HOME RENDERING (MODULES) ================= */
     function renderHome() {
       renderStreakUI();
@@ -6978,7 +6909,6 @@
         if (!statusTxt) {
           listEl.innerHTML = `<div class="empty-state">${EMPTY_TEA_ICON}<strong>No study modules yet</strong><br>New modules and quizzes will appear here once published, or import a JSON file from Settings.</div>`;
         }
-        document.getElementById('daily-q-section').classList.add('hidden');
         refreshMotionReveals(document.getElementById('tab-home'));
         return;
       }
@@ -7036,7 +6966,6 @@
         card.onclick = () => openModuleView(modName, defaultModBank);
         listEl.appendChild(card);
       });
-      renderDailyQuestion();
       refreshMotionReveals(document.getElementById('tab-home'));
     }
 
@@ -7689,6 +7618,7 @@
           bank: 'lectures',
           questions: combined
         };
+        answerRunStreak = 0;
         virtualSession = { kind, answers: {}, lastIndex: 0 };
         activeTopic = 'ALL';
         filterIndices = null;
@@ -7773,6 +7703,7 @@
           bank: 'lectures',
           questions: combined
         };
+        answerRunStreak = 0;
         virtualSession = { kind: 'saved', answers: {}, lastIndex: 0 };
         activeTopic = 'ALL';
         filterIndices = null;
@@ -7799,6 +7730,7 @@
         }
 
         activeQuiz = quizData;
+        answerRunStreak = 0;
         if (activeQuiz.module) lastVisitedModule = activeQuiz.module;
         virtualSession = null;
         activeTopic = 'ALL';
@@ -8018,7 +7950,7 @@
     }
 
     function setQuestionAnswer(q, realIdx, val) {
-      if (!activeQuiz || !q) return;
+      if (!activeQuiz || !q) return false;
       if (activeQuiz.isVirtual && virtualSession) {
         if (virtualSession.kind === 'mistakes_retest') {
           if (val === undefined) delete virtualSession.answers[realIdx];
@@ -8028,23 +7960,24 @@
         if (val === undefined) delete sp.answers[q.key];
         else sp.answers[q.key] = val;
         sp.lastAccessedAt = Date.now();
-        syncQuizStats(q._sourceQuiz, { celebrate: true });
+        const toasted = syncQuizStats(q._sourceQuiz, { celebrate: true });
         if (sp.attemptRecorded) {
           recordQuizAttempt(q._sourceQuiz, sp);
         }
-        return;
+        return !!toasted;
       }
 
       const prog = getProgress(activeQuiz.id);
       if (val === undefined) delete prog.answers[q.key];
       else prog.answers[q.key] = val;
       prog.lastAccessedAt = Date.now();
-      syncQuizStats(activeQuiz, { celebrate: true });
+      const toasted = syncQuizStats(activeQuiz, { celebrate: true });
 
       const allGraded = prog.gradedCount >= activeQuiz.questions.length && !hasUngradedEssays(prog);
       if (allGraded || prog.attemptRecorded) {
         recordQuizAttempt(activeQuiz, prog);
       }
+      return !!toasted;
     }
 
     function getQuestionBookmark(q) {
@@ -8393,9 +8326,17 @@
       if (!activeQuiz) return;
       const q = activeQuiz.questions[realIdx];
       if (!q) return;
+      const prevAns = getQuestionAnswer(q, realIdx);
+      const wasGraded = isAnswerGraded(q, prevAns);
       lastAnsweredRealIdx = realIdx;
-      recordStudyActivity();
-      setQuestionAnswer(q, realIdx, optVal);
+      const streakToasted = recordStudyActivity();
+      const completionToasted = setQuestionAnswer(q, realIdx, optVal);
+      const justGraded = !wasGraded && isAnswerGraded(q, optVal);
+      if (justGraded) {
+        if (isAnswerCorrect(q, optVal)) answerRunStreak++;
+        else answerRunStreak = 0;
+      }
+      maybeTriggerStudyBanter(completionToasted || streakToasted, undefined, justGraded);
       saveProgress();
       renderQuestion();
     }
@@ -8797,6 +8738,7 @@
       filterIndices = wrongIndices;
       filterLabel = `Retesting Mistakes (${wrongIndices.length})`;
       activeTopic = 'ALL';
+      answerRunStreak = 0;
       showScreen('quiz');
       renderTopicPills();
       renderQuestion();
@@ -8846,6 +8788,7 @@
       filterIndices = null;
       filterLabel = '';
       activeTopic = 'ALL';
+      answerRunStreak = 0;
       saveProgress();
       pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       showScreen('quiz');
@@ -8865,7 +8808,6 @@
         theme: document.body.classList.contains('dark') ? 'dark' : 'light',
         recentQuizId: localStorage.getItem(RECENT_KEY) || '',
         studyStreak,
-        dailyQState,
         progressMap,
         importedQuizzes
       };
@@ -8927,10 +8869,6 @@
               lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
             };
             saveStreak();
-          }
-          if (parsed.dailyQState && typeof parsed.dailyQState === 'object' && typeof parsed.dailyQState.date === 'string') {
-            dailyQState = parsed.dailyQState;
-            try { localStorage.setItem(QOTD_KEY, JSON.stringify(dailyQState)); } catch {}
           }
 
           if (typeof parsed.displayName === 'string') {
@@ -9043,11 +8981,11 @@
       essayRevealed = {};
       savedModule = null;
       studyStreak = { count: 0, best: 0, lastDate: null };
-      dailyQState = null;
+      answerRunStreak = 0;
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(RECENT_KEY);
       localStorage.removeItem(STREAK_KEY);
-      localStorage.removeItem(QOTD_KEY);
+      localStorage.removeItem(FRIDAY_BANTER_KEY);
       renderStreakUI();
       renderHome();
       showToast('All progress cleared.');
