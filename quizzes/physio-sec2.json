@@ -11,7 +11,6 @@
       "topic": "The apparatus",
       "question": "The apparatus in the picture is:",
       "image": "images/benedict-roth.jpg",
-      "imageAlt": "Recording spirometer with a metal bell, a rotating drum and breathing tubes",
       "options": [
         "a respiration calorimeter",
         "a Benedict-Roth recording spirometer",
@@ -27,7 +26,6 @@
       "topic": "The apparatus",
       "question": "In the Benedict-Roth apparatus, the subject breathes through the apparatus for:",
       "image": "images/benedict-roth.jpg",
-      "imageAlt": "Recording spirometer with a metal bell, a rotating drum and breathing tubes",
       "options": [
         "6 minutes",
         "10 minutes",
