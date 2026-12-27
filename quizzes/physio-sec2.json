@@ -1,0 +1,293 @@
+{
+  "title": "Section 2: Metabolic Rate Measurement",
+  "module": "Metabolism",
+  "subject": "Physiology",
+  "bank": "sections",
+  "date": "2026-12-28",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "The apparatus",
+      "question": "The apparatus in the picture is:",
+      "image": "images/benedict-roth.jpg",
+      "imageAlt": "Recording spirometer with a metal bell, a rotating drum and breathing tubes",
+      "options": [
+        "a respiration calorimeter",
+        "a Benedict-Roth recording spirometer",
+        "a surface area nomogram",
+        "a soda lime column"
+      ],
+      "correctIndex": 1,
+      "explanation": "The metal bell, the rotating drum and the breathing tubes are the Benedict-Roth recording spirometer used for indirect calorimetry."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "The apparatus",
+      "question": "In the Benedict-Roth apparatus, the subject breathes through the apparatus for:",
+      "image": "images/benedict-roth.jpg",
+      "imageAlt": "Recording spirometer with a metal bell, a rotating drum and breathing tubes",
+      "options": [
+        "6 minutes",
+        "10 minutes",
+        "15 minutes",
+        "20 minutes"
+      ],
+      "correctIndex": 1,
+      "explanation": "The subject breathes only through the apparatus for 10 minutes, with the nose clamped."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Metabolic rate",
+      "question": "Metabolic rate is measured in:",
+      "options": [
+        "kcal per hour per m2 of surface area",
+        "kcal per kilogram per hour",
+        "litres of oxygen per minute",
+        "kcal per gram of tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "Metabolic rate is expressed in kcal per hour per square metre of body surface area."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Metabolic rate",
+      "question": "Metabolic rate is the rate of:",
+      "options": [
+        "oxygen consumption",
+        "heat production by the metabolic reactions inside the body",
+        "carbon dioxide production",
+        "heat loss from the skin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Metabolic rate is the rate of heat production by the metabolic reactions inside the body."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "Direct calorimetry is carried out with:",
+      "options": [
+        "a Benedict-Roth spirometer",
+        "a respiration calorimeter",
+        "a surface area nomogram",
+        "a soda lime container"
+      ],
+      "correctIndex": 1,
+      "explanation": "Direct calorimetry uses the respiration calorimeter, an airtight heat-insulated chamber."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "In the respiration calorimeter, the heat lost by the subject is calculated from:",
+      "options": [
+        "the oxygen left in the cylinder",
+        "the volume of water flow and its temperature change",
+        "the CO2 absorbed by soda lime",
+        "the speed of the rotating drum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Heat passes to the flowing water in the pipes, so the volume of flow and its temperature change give the heat lost."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "Direct calorimetry is not used clinically because it is:",
+      "options": [
+        "inaccurate",
+        "difficult and expensive",
+        "unsafe for the subject",
+        "unable to measure a resting subject"
+      ],
+      "correctIndex": 1,
+      "explanation": "It is difficult and expensive, so it is not used clinically."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "Direct calorimetry is used to:",
+      "options": [
+        "replace indirect calorimetry",
+        "assess the validity of indirect calorimetry",
+        "measure body surface area",
+        "measure the respiratory quotient"
+      ],
+      "correctIndex": 1,
+      "explanation": "Direct calorimetry is used to assess the validity of indirect calorimetry."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Indirect calorimetry",
+      "question": "In the Benedict-Roth apparatus, CO2 is removed by:",
+      "options": [
+        "soda lime",
+        "the oxygen cylinder",
+        "the mouthpiece",
+        "the rotating drum"
+      ],
+      "correctIndex": 0,
+      "explanation": "The exhaled air passes through soda lime, which absorbs the CO2."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Indirect calorimetry",
+      "question": "During the test the subject's nose is clamped so that:",
+      "options": [
+        "all breathing goes through the apparatus",
+        "CO2 is absorbed",
+        "oxygen is supplied",
+        "the drum turns"
+      ],
+      "correctIndex": 0,
+      "explanation": "The nose is clamped and the mouthpiece goes in the mouth, so the subject breathes only through the apparatus."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Indirect calorimetry",
+      "question": "The volume of oxygen consumed is read from the tracing in:",
+      "options": [
+        "litres per hour",
+        "millilitres per kilogram",
+        "litres per m2",
+        "kcal per hour"
+      ],
+      "correctIndex": 0,
+      "explanation": "The respiratory movements are recorded on the rotating drum, and the curve gives the volume of oxygen consumed in litres per hour."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Indirect calorimetry",
+      "question": "The heat value of one litre of oxygen is taken as:",
+      "options": [
+        "4.2 kcal",
+        "4.8 kcal",
+        "5.0 kcal",
+        "5.2 kcal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each litre of oxygen used is taken as equivalent to 4.8 kcal."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Body surface area",
+      "question": "Body surface area is obtained from the subject's:",
+      "options": [
+        "height and weight, using the surface area nomogram",
+        "age and sex",
+        "oxygen consumption",
+        "drum tracing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Height and weight are used to read the surface area from the nomogram."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "The formula",
+      "question": "Metabolic rate is calculated as:",
+      "options": [
+        "O2 consumption multiplied by the O2 caloric equivalent, divided by body surface area",
+        "O2 consumption divided by body weight",
+        "CO2 production multiplied by 4.8",
+        "body surface area divided by O2 consumption"
+      ],
+      "correctIndex": 0,
+      "explanation": "The formula is O2 consumption in litres per hour times the caloric equivalent, divided by body surface area in square metres."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Body surface area",
+      "question": "The surface area nomogram is read by joining:",
+      "options": [
+        "height and weight, the line crossing the middle scale at the surface area",
+        "age and weight",
+        "oxygen consumption and time",
+        "drum speed and volume"
+      ],
+      "correctIndex": 0,
+      "explanation": "A line from height to weight crosses the middle scale at the body surface area."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "In direct calorimetry, the heat lost by evaporation is measured by:",
+      "options": [
+        "a fan directing the air flow in the chamber",
+        "the soda lime container",
+        "the rotating drum",
+        "the oxygen cylinder"
+      ],
+      "correctIndex": 0,
+      "explanation": "Some heat is lost as water evaporates, and a fan directs the chamber air flow so that part can be measured."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "An advantage of direct calorimetry is that it measures metabolic rate:",
+      "options": [
+        "only at rest",
+        "during rest and exercise, aerobic and anaerobic",
+        "only during exercise",
+        "only in athletes"
+      ],
+      "correctIndex": 1,
+      "explanation": "It can measure metabolic rate under various conditions, at rest and in exercise, aerobic and anaerobic."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Direct calorimetry",
+      "question": "A limitation of direct calorimetry for the subject is that it:",
+      "options": [
+        "restricts mobility",
+        "cannot measure heat loss",
+        "needs no chamber",
+        "is done at home"
+      ],
+      "correctIndex": 0,
+      "explanation": "The subject sits in a closed chamber, so mobility is limited."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Indirect calorimetry",
+      "question": "In the Benedict-Roth apparatus, the respiratory movements are recorded on:",
+      "options": [
+        "a rotating drum",
+        "the soda lime container",
+        "the oxygen cylinder",
+        "the nomogram"
+      ],
+      "correctIndex": 0,
+      "explanation": "The movements are traced on a rotating drum, and a time recorder gives the volume consumed over the test."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Indirect calorimetry",
+      "question": "Energy production in the body depends mainly on:",
+      "options": [
+        "oxygen",
+        "carbon dioxide",
+        "nitrogen",
+        "water vapour"
+      ],
+      "correctIndex": 0,
+      "explanation": "Energy production depends on aerobic respiration, which is why oxygen consumption measures energy expenditure."
+    }
+  ]
+}
