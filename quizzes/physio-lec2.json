@@ -80,16 +80,16 @@
     {
       "id": "q6",
       "type": "mcq",
-      "topic": "Core & Skin Temperature",
-      "question": "Which condition lowers body temperature?",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Which of the following is a source of body heat?",
       "options": [
-        "Hypothyroidism",
-        "Early pregnancy",
-        "The luteal phase",
-        "Muscular exercise"
+        "convection",
+        "the specific dynamic action of food",
+        "evaporation of sweat",
+        "vasodilation of the skin vessels"
       ],
-      "correctIndex": 0,
-      "explanation": "Hypothyroidism lowers metabolic rate, so less heat is produced."
+      "correctIndex": 1,
+      "explanation": "The six sources are basal metabolism, muscle activity including shivering, the hormones, sympathetic stimulation, increased chemical activity in the cells, and the thermogenic effect of food."
     },
     {
       "id": "q7",
