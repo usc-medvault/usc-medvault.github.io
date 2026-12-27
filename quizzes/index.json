@@ -63,7 +63,7 @@
     "date": "2026-12-27",
     "questionCount": 45,
     "file": "physio-lec1.json",
-    "rev": "5a4968a9"
+    "rev": "01e3dadf"
   },
   {
     "id": "physio-lec2",
@@ -74,7 +74,7 @@
     "date": "2026-12-27",
     "questionCount": 30,
     "file": "physio-lec2.json",
-    "rev": "3643e002"
+    "rev": "92ed3e4e"
   },
   {
     "id": "physio-sec1",

@@ -4,8 +4,6 @@
   "subject": "Physiology",
   "bank": "lectures",
   "date": "2026-12-27",
-  "noticeTitle": "Based on Lecture Recording",
-  "notice": "These questions were prepared from the doctor's lecture recording only (no PDF yet). They may be updated or revised once the official PDF becomes available.",
   "questions": [
     {
       "id": "q1",
@@ -25,15 +23,15 @@
       "id": "q2",
       "type": "mcq",
       "topic": "Core & Skin Temperature",
-      "question": "In a healthy resting adult, core temperature is kept between:",
+      "question": "Normal oral temperature is kept between:",
       "options": [
         "35.0 and 36.0 °C",
-        "36.3 and 37.2 °C",
+        "36.3 and 37.1 °C",
         "37.5 and 38.5 °C",
         "38.0 and 39.0 °C"
       ],
       "correctIndex": 1,
-      "explanation": "Her core range: 36.3 to 37.2 °C. The handout's 36.7 to 37.4 °C is the oral (body) range."
+      "explanation": "The book gives normal oral temperature as 36.3 to 37.1 °C, with the core held within 0.6 °C of the 37.1 °C set point."
     },
     {
       "id": "q3",
@@ -67,15 +65,15 @@
       "id": "q5",
       "type": "mcq",
       "topic": "Core & Skin Temperature",
-      "question": "Core temperature is at its highest during:",
+      "question": "Axillary temperature is normally how much below oral temperature?",
       "options": [
-        "the first three months of pregnancy",
-        "the last month of pregnancy",
-        "the first week after delivery",
-        "lactation"
+        "0.2 °C",
+        "0.5 °C",
+        "1.0 °C",
+        "1.5 °C"
       ],
-      "correctIndex": 0,
-      "explanation": "The first three months of pregnancy are the highest of all."
+      "correctIndex": 1,
+      "explanation": "Axillary temperature is 0.5 °C below oral, while rectal is 0.5 °C above it."
     },
     {
       "id": "q6",
@@ -159,7 +157,7 @@
         "0.058 kcal"
       ],
       "correctIndex": 2,
-      "explanation": "She gave it as 58 calories out of every 100, which is 0.58 kcal per gram."
+      "explanation": "Evaporation of one gram of water removes 0.58 kcal."
     },
     {
       "id": "q12",
@@ -234,30 +232,30 @@
     {
       "id": "q17",
       "type": "mcq",
-      "topic": "Control of Body Temperature",
-      "question": "Cold receptors outnumber warmth receptors by about:",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Which of the following is a source of body heat?",
       "options": [
-        "twice",
-        "3 to 10 times",
-        "20 times",
-        "they are equal in number"
+        "shivering of skeletal muscle",
+        "evaporation of sweat",
+        "radiation from the skin",
+        "conduction to a chair"
       ],
-      "correctIndex": 1,
-      "explanation": "Cold receptors are 3 to 10 times more numerous, which is why cold is felt so sharply."
+      "correctIndex": 0,
+      "explanation": "Heat comes from basal metabolism, muscle activity including shivering, the hormones, sympathetic stimulation, increased chemical activity in the cells, and the thermogenic effect of food. The other three are routes of heat loss."
     },
     {
       "id": "q18",
       "type": "mcq",
       "topic": "Control of Body Temperature",
-      "question": "Central thermoreceptors are found in the hypothalamus, the spinal cord and:",
+      "question": "Central thermoreceptors are located in the:",
       "options": [
-        "the sweat glands",
-        "the anterior pituitary",
-        "the great vessels",
-        "the skin"
+        "the preoptic area of the anterior hypothalamus",
+        "the spinal cord",
+        "the abdominal viscera",
+        "the great veins"
       ],
-      "correctIndex": 2,
-      "explanation": "Central receptors are the hypothalamus, the spinal cord, the great vessels and the abdominal organs."
+      "correctIndex": 0,
+      "explanation": "The book puts the central receptors in the preoptic area of the anterior hypothalamus; the spinal cord, abdominal viscera and great veins are deep tissue receptors."
     },
     {
       "id": "q19",
@@ -285,7 +283,7 @@
         "a fall in cardiac output"
       ],
       "correctIndex": 1,
-      "explanation": "Sympathetic fibres to the cutaneous vessels produce the vasodilation of heat exposure."
+      "explanation": "Vasodilation comes from inhibition of the posterior hypothalamic sympathetic centres that cause vasoconstriction, not from active dilator fibres."
     },
     {
       "id": "q21",
@@ -422,10 +420,10 @@
         "increasing sweat secretion",
         "increasing heat production",
         "constricting skin vessels",
-        "blocking the pyrogen effect"
+        "blocking prostaglandin formation"
       ],
       "correctIndex": 3,
-      "explanation": "They block the effect of the pyrogens on the set point, so the set point comes back down."
+      "explanation": "Antipyretics block prostaglandin formation, so PGE2 does not act on the hypothalamus and the set point falls."
     }
   ]
 }
