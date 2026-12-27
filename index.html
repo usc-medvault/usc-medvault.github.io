@@ -1084,6 +1084,75 @@
       font-weight: 700;
     }
 
+    .quiz-notice-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      animation: fadeSlide 0.24s ease;
+    }
+    .quiz-notice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quiz-notice-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .quiz-notice-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--gold) 22%, transparent);
+      color: var(--gold-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-notice-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-text);
+      line-height: 1.2;
+    }
+    .quiz-notice-text {
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .quiz-notice-dismiss {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .quiz-notice-dismiss:hover {
+      border-color: var(--gold);
+    }
+    .quiz-notice-dismiss:active {
+      transform: scale(0.96);
+    }
+
     .question-meta-row {
       display: flex;
       justify-content: space-between;
@@ -5230,6 +5299,19 @@
 
       <div class="quiz-card-wrap">
         <div class="quiz-floating-card">
+          <div id="quiz-notice-banner" class="quiz-notice-banner hidden" role="note" aria-live="polite">
+            <div class="quiz-notice-head">
+              <div class="quiz-notice-head-left">
+                <div class="quiz-notice-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </div>
+                <div class="quiz-notice-title" id="quiz-notice-title">Based on Lecture Recording</div>
+              </div>
+              <button type="button" class="quiz-notice-dismiss" onclick="dismissQuizNotice()">Got it</button>
+            </div>
+            <div class="quiz-notice-text" id="quiz-notice-text"></div>
+          </div>
+
           <div id="quiz-review-banner" class="review-banner hidden">
             <span id="quiz-review-text"></span>
             <button onclick="exitFilterMode()">Clear</button>
@@ -5633,7 +5715,7 @@
     const BANTER_KEY = 'student_study_banter_v1';
     const FRIDAY_BANTER_KEY = 'student_friday_banter_date_v1';
     // Master feature flag: set to true when ready to re-enable randomized Arabic study banter
-    const STUDY_BANTER_FEATURE_ENABLED = false;
+    const STUDY_BANTER_FEATURE_ENABLED = true;
     const BANTER_MSG = {
       friday: [
         'بتحل أسئلة يوم الجمعة؟ سيب الدفعة تتنفس 😂',
@@ -5733,6 +5815,7 @@
     let quizDataCache = {};
     let essayRevealed = {};
     let activeQuiz = null;
+    let quizNoticeDismissed = false;
     let virtualSession = null; // { kind, answers, lastIndex }
     let retestPendingKeys = new Set();
     let activeTab = 'home';
@@ -9460,6 +9543,8 @@
         subject: raw.subject || meta.subject || 'General',
         bank: normalizeBank(meta.bank || raw.bank),
         rev: meta.rev || null,
+        noticeTitle: typeof raw.noticeTitle === 'string' ? raw.noticeTitle.trim() : (typeof meta.noticeTitle === 'string' ? meta.noticeTitle.trim() : ''),
+        notice: typeof raw.notice === 'string' ? raw.notice.trim() : (typeof meta.notice === 'string' ? meta.notice.trim() : ''),
         questions: sanitized.questions
       };
       quizDataCache[id] = quizObj;
@@ -9657,6 +9742,7 @@
         }
 
         activeQuiz = quizData;
+        quizNoticeDismissed = false;
         answerRunStreak = 0;
         wrongRunStreak = 0;
         retestPendingKeys.clear();
@@ -10021,6 +10107,12 @@
       });
     }
 
+    function dismissQuizNotice() {
+      quizNoticeDismissed = true;
+      const noticeEl = document.getElementById('quiz-notice-banner');
+      if (noticeEl) noticeEl.classList.add('hidden');
+    }
+
     function exitFilterMode() {
       filterIndices = null;
       filterLabel = '';
@@ -10087,6 +10179,18 @@
       document.getElementById('quiz-progress-fill').style.width = `${((curIdx + 1) / list.length) * 100}%`;
 
       updateQuizScoreInline();
+
+      const noticeEl = document.getElementById('quiz-notice-banner');
+      if (noticeEl) {
+        const hasNotice = !activeQuiz.isVirtual && Boolean(activeQuiz.notice) && !quizNoticeDismissed;
+        if (hasNotice) {
+          document.getElementById('quiz-notice-title').textContent = activeQuiz.noticeTitle || 'Heads Up';
+          document.getElementById('quiz-notice-text').textContent = activeQuiz.notice;
+          noticeEl.classList.remove('hidden');
+        } else {
+          noticeEl.classList.add('hidden');
+        }
+      }
 
       const banner = document.getElementById('quiz-review-banner');
       if (filterIndices) {
