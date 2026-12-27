@@ -97,5 +97,16 @@
     "questionCount": 21,
     "file": "biochem-sec1.json",
     "rev": "91b76cae"
+  },
+  {
+    "id": "physio-sec2",
+    "title": "Section 2: Metabolic Rate Measurement",
+    "module": "Metabolism",
+    "subject": "Physiology",
+    "bank": "sections",
+    "date": "2026-12-28",
+    "questionCount": 20,
+    "file": "physio-sec2.json",
+    "rev": "2100ea74"
   }
 ]
