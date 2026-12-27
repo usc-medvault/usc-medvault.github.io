@@ -55,6 +55,28 @@
     "rev": "0ecc6b13"
   },
   {
+    "id": "physio-lec1",
+    "title": "Lecture 1: Metabolism Rate",
+    "module": "Metabolism",
+    "subject": "Physiology",
+    "bank": "lectures",
+    "date": "2026-12-27",
+    "questionCount": 45,
+    "file": "physio-lec1.json",
+    "rev": "5a4968a9"
+  },
+  {
+    "id": "physio-lec2",
+    "title": "Lecture 2: Body Temperature",
+    "module": "Metabolism",
+    "subject": "Physiology",
+    "bank": "lectures",
+    "date": "2026-12-27",
+    "questionCount": 30,
+    "file": "physio-lec2.json",
+    "rev": "f9d081ed"
+  },
+  {
     "id": "physio-sec1",
     "title": "Section 1: Body Temperature",
     "module": "Metabolism",

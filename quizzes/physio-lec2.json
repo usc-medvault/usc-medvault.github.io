@@ -1,0 +1,431 @@
+{
+  "title": "Lecture 2: Body Temperature",
+  "module": "Metabolism",
+  "subject": "Physiology",
+  "bank": "lectures",
+  "date": "2026-12-27",
+  "noticeTitle": "Based on Lecture Recording",
+  "notice": "These questions were prepared from the doctor's lecture recording only (no PDF yet). They may be updated or revised once the official PDF becomes available.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Core & Skin Temperature",
+      "question": "The core temperature is the temperature of the:",
+      "options": [
+        "skin",
+        "deep tissues",
+        "mouth",
+        "axilla"
+      ],
+      "correctIndex": 1,
+      "explanation": "The core is the deep internal temperature, the regulated value; mouth and axilla are surface sites."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Core & Skin Temperature",
+      "question": "In a healthy resting adult, core temperature is kept between:",
+      "options": [
+        "35.0 and 36.0 °C",
+        "36.3 and 37.2 °C",
+        "37.5 and 38.5 °C",
+        "38.0 and 39.0 °C"
+      ],
+      "correctIndex": 1,
+      "explanation": "Her core range: 36.3 to 37.2 °C. The handout's 36.7 to 37.4 °C is the oral (body) range."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Core & Skin Temperature",
+      "question": "Compared with core temperature, skin temperature:",
+      "options": [
+        "stays constant in hot and cold weather",
+        "is always higher than core temperature",
+        "is not affected by skin blood flow",
+        "changes with the surrounding temperature"
+      ],
+      "correctIndex": 3,
+      "explanation": "Skin temperature is the one that rises in hot weather and falls in cold; the core stays constant."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Core & Skin Temperature",
+      "question": "The rise in core temperature at ovulation lasts for about:",
+      "options": [
+        "14 days",
+        "3 days",
+        "7 days",
+        "28 days"
+      ],
+      "correctIndex": 0,
+      "explanation": "About 14 days, the luteal phase; she named estrogen as the hormone that raises it."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Core & Skin Temperature",
+      "question": "Core temperature is at its highest during:",
+      "options": [
+        "the first three months of pregnancy",
+        "the last month of pregnancy",
+        "the first week after delivery",
+        "lactation"
+      ],
+      "correctIndex": 0,
+      "explanation": "The first three months of pregnancy are the highest of all."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Which of the following is a source of body heat?",
+      "options": [
+        "convection",
+        "the specific dynamic action of food",
+        "evaporation of sweat",
+        "vasodilation of the skin vessels"
+      ],
+      "correctIndex": 1,
+      "explanation": "Basal metabolism, muscle activity, food's specific dynamic action, the hormones, brown fat."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "At rest, radiation accounts for about what share of the body's heat loss?",
+      "options": [
+        "15%",
+        "30%",
+        "60%",
+        "85%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Radiation is the largest route, about 60%."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Conduction accounts for about:",
+      "options": [
+        "5% of heat loss",
+        "15% of heat loss",
+        "40% of heat loss",
+        "60% of heat loss"
+      ],
+      "correctIndex": 1,
+      "explanation": "Conduction is about 15%, well behind radiation."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "A cold chair feels cold at first and then warms up to body temperature. The heat transfer is:",
+      "options": [
+        "conduction",
+        "radiation",
+        "evaporation",
+        "convection"
+      ],
+      "correctIndex": 0,
+      "explanation": "Direct contact between two objects at different temperatures is conduction."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Convection removes heat from the body mainly by:",
+      "options": [
+        "direct contact with a solid object",
+        "infrared rays",
+        "vaporisation of sweat",
+        "air currents"
+      ],
+      "correctIndex": 3,
+      "explanation": "Warm air next to the skin rises and cooler air replaces it, so heat keeps being carried away."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Evaporation of one gram of water from the body removes about:",
+      "options": [
+        "58 kcal",
+        "5.8 kcal",
+        "0.58 kcal",
+        "0.058 kcal"
+      ],
+      "correctIndex": 2,
+      "explanation": "She gave it as 58 calories out of every 100, which is 0.58 kcal per gram."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "On a humid day, sweating cools the body less because:",
+      "options": [
+        "the sweat glands stop secreting",
+        "the skin blood flow falls",
+        "the air is already saturated",
+        "radiation from the sun increases"
+      ],
+      "correctIndex": 2,
+      "explanation": "Evaporation is the cooling step, and air already saturated with water vapour blocks it."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Heat Sources & Heat Loss",
+      "question": "Insensible heat loss is heat lost:",
+      "options": [
+        "without the person noticing it",
+        "only during exercise",
+        "only through the sweat glands",
+        "only when the air is dry"
+      ],
+      "correctIndex": 0,
+      "explanation": "It goes on unseen from the skin and respiratory passages; sweating is the sensible loss."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Control of Body Temperature",
+      "question": "In this lecture the hypothalamic thermostat is set at about:",
+      "options": [
+        "36.1 °C",
+        "36.8 °C",
+        "37.1 °C",
+        "37.5 °C"
+      ],
+      "correctIndex": 2,
+      "explanation": "The set point is 37.1 °C; above it heat loss works, below it heat gain works."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Control of Body Temperature",
+      "question": "The heat loss centre is located in the:",
+      "options": [
+        "anterior hypothalamus",
+        "posterior hypothalamus",
+        "medulla oblongata",
+        "cerebral cortex"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heat loss centre anterior, heat gain centre posterior."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Control of Body Temperature",
+      "question": "The heat gain centre is located in the:",
+      "options": [
+        "anterior hypothalamus",
+        "thalamus",
+        "posterior hypothalamus",
+        "spinal cord"
+      ],
+      "correctIndex": 2,
+      "explanation": "The posterior hypothalamus holds the heat gain centre."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Control of Body Temperature",
+      "question": "Cold receptors outnumber warmth receptors by about:",
+      "options": [
+        "twice",
+        "3 to 10 times",
+        "20 times",
+        "they are equal in number"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cold receptors are 3 to 10 times more numerous, which is why cold is felt so sharply."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Control of Body Temperature",
+      "question": "Central thermoreceptors are found in the hypothalamus, the spinal cord and:",
+      "options": [
+        "the sweat glands",
+        "the anterior pituitary",
+        "the great vessels",
+        "the skin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Central receptors: hypothalamus, spinal cord, great vessels and abdominal organs."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Control of Body Temperature",
+      "question": "When core temperature rises above the set point, the hypothalamus:",
+      "options": [
+        "increases heat loss and reduces heat production",
+        "reduces heat loss and increases heat production",
+        "increases both",
+        "leaves both unchanged"
+      ],
+      "correctIndex": 0,
+      "explanation": "Above the set point the heat loss centre works: more loss, less production."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Response to Heat",
+      "question": "In hot weather the skin vessels dilate. This is produced by:",
+      "options": [
+        "parasympathetic fibres to the skin",
+        "sympathetic fibres to cutaneous vessels",
+        "adrenaline acting on the liver",
+        "a fall in cardiac output"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sympathetic fibres to the cutaneous vessels produce the vasodilation of heat exposure."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Response to Heat",
+      "question": "Sweating lowers body temperature only when the sweat:",
+      "options": [
+        "drips off the skin",
+        "evaporates",
+        "is rich in salt",
+        "is produced in large volume"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sweat that drips off takes no heat with it; the cooling comes from evaporation."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Response to Heat",
+      "question": "Fainting in hot weather happens because massive cutaneous vasodilation:",
+      "options": [
+        "stops sweating",
+        "raises the set point",
+        "increases heat production",
+        "lowers blood pressure"
+      ],
+      "correctIndex": 3,
+      "explanation": "Heat exhaustion: massive vasodilation drops the blood pressure and the person may faint."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Response to Heat",
+      "question": "In hot weather heat production is reduced by all of the following except:",
+      "options": [
+        "a fall in muscle tone",
+        "a fall in thyroxine and catecholamines",
+        "eating lighter meals",
+        "increased shivering"
+      ],
+      "correctIndex": 3,
+      "explanation": "Shivering raises heat production; it belongs to the response to cold."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Response to Cold",
+      "question": "On exposure to cold the skin becomes pale because:",
+      "options": [
+        "cutaneous vessels dilate",
+        "cutaneous vessels constrict",
+        "sweat glands secrete more",
+        "melanin is lost from the skin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vasoconstriction keeps warm blood away from the surface, so less heat is lost."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Response to Cold",
+      "question": "Shivering raises heat production by:",
+      "options": [
+        "increasing muscle tone",
+        "increasing voluntary movement",
+        "increasing sweating",
+        "dilating skin vessels"
+      ],
+      "correctIndex": 0,
+      "explanation": "Shivering is a rise in muscle tone: the muscle produces heat but does no work."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Response to Cold",
+      "question": "Non-shivering thermogenesis depends mainly on:",
+      "options": [
+        "insulin and glucagon",
+        "aldosterone and antidiuretic hormone",
+        "parathyroid hormone and calcitonin",
+        "thyroxine and brown fat"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chemical heat from the metabolic hormones (thyroxine, catecholamines) and brown fat."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Response to Cold",
+      "question": "People living in cold climates tend to have:",
+      "options": [
+        "a lower basal metabolic rate",
+        "a lower body temperature",
+        "no change in basal metabolic rate",
+        "a higher basal metabolic rate"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cold adaptation raises the basal metabolic rate."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Fever",
+      "question": "Fever begins when:",
+      "options": [
+        "the hypothalamic set point is raised by pyrogens",
+        "the set point falls below 37 °C",
+        "sweating increases",
+        "skin vessels dilate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pyrogens from the infection raise the set point above 37.1 °C."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Fever",
+      "question": "During the chill stage of fever the patient shivers because body temperature is:",
+      "options": [
+        "equal to the new set point",
+        "above the new set point",
+        "below the new set point",
+        "falling below 36 °C"
+      ],
+      "correctIndex": 2,
+      "explanation": "The set point has risen but the body has not caught up, so it shivers and constricts vessels."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Fever",
+      "question": "Aspirin, ibuprofen and paracetamol lower fever by:",
+      "options": [
+        "increasing sweat secretion",
+        "increasing heat production",
+        "constricting skin vessels",
+        "blocking the pyrogen effect"
+      ],
+      "correctIndex": 3,
+      "explanation": "They block the effect of the pyrogens on the set point, so the set point comes back down."
+    }
+  ]
+}

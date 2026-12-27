@@ -1,0 +1,641 @@
+{
+  "title": "Lecture 1: Metabolism Rate",
+  "module": "Metabolism",
+  "subject": "Physiology",
+  "bank": "lectures",
+  "date": "2026-12-27",
+  "noticeTitle": "Based on Lecture Recording",
+  "notice": "These questions were prepared from the doctor's lecture recording only (no PDF yet). They may be updated or revised once the official PDF becomes available.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "Metabolic rate is conventionally expressed per:",
+      "options": [
+        "kg of body weight",
+        "m² of body surface area",
+        "litre of total body water",
+        "g of muscle protein"
+      ],
+      "correctIndex": 1,
+      "explanation": "MR is kcal per hour per square metre of body surface area."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "Indirect calorimetry estimates energy output from the:",
+      "options": [
+        "heat lost from the skin surface",
+        "oxygen consumed by the body",
+        "CO₂ in the inspired air",
+        "rate of breathing"
+      ],
+      "correctIndex": 1,
+      "explanation": "It assumes heat production follows oxygen use, so O₂ uptake is the measure."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "In direct calorimetry, heat loss is measured by the:",
+      "options": [
+        "warming of water in closed tubes",
+        "oxygen deficit in expired air",
+        "volume of air breathed each minute",
+        "CO₂ uptake by soda lime"
+      ],
+      "correctIndex": 0,
+      "explanation": "The subject sits in an insulated chamber and heat passes to water in tubes."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "Direct calorimetry can measure metabolic rate during:",
+      "options": [
+        "rest only",
+        "rest or exercise",
+        "aerobic work only",
+        "steady-state work only"
+      ],
+      "correctIndex": 1,
+      "explanation": "It measures heat directly, so it works at rest and in exercise, aerobic or not."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "The main reason direct calorimetry is rarely used is that it:",
+      "options": [
+        "is costly and hard to run",
+        "measures oxygen, not heat",
+        "needs a fasting subject",
+        "ignores anaerobic work"
+      ],
+      "correctIndex": 0,
+      "explanation": "It is expensive, technically difficult, and limits the subject's mobility."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "Compared with ambient air, expired air contains:",
+      "options": [
+        "O₂ 15-17% and CO₂ 3-5%",
+        "O₂ 3-5% and CO₂ 15-17%",
+        "O₂ 20% and CO₂ 0.04%",
+        "O₂ 10-12% and CO₂ 8-10%"
+      ],
+      "correctIndex": 0,
+      "explanation": "The body takes up O₂ and adds CO₂, so expired O₂ falls and CO₂ rises."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "Soda lime in the Benedict-Roth apparatus:",
+      "options": [
+        "adds oxygen to the circuit",
+        "absorbs the CO₂ produced",
+        "cools the expired air",
+        "records the drum speed"
+      ],
+      "correctIndex": 1,
+      "explanation": "It removes CO₂ so that only the fall in oxygen volume is recorded."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "On a Benedict-Roth tracing, the ascending limb represents:",
+      "options": [
+        "inspiration",
+        "expiration",
+        "CO₂ absorption",
+        "drum rotation"
+      ],
+      "correctIndex": 0,
+      "explanation": "The rising limb is inspiration and the falling limb is expiration."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "A subject using 500 mL of O₂ per minute consumes per hour:",
+      "options": [
+        "3 litres",
+        "30 litres",
+        "300 litres",
+        "0.5 litre"
+      ],
+      "correctIndex": 1,
+      "explanation": "500 × 60 = 30 000 mL, which is 30 litres per hour."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "Before entering the metabolic rate equation, oxygen consumption must be in:",
+      "options": [
+        "mL per minute",
+        "litres per hour",
+        "mL per kg per hour",
+        "litres per m²"
+      ],
+      "correctIndex": 1,
+      "explanation": "The equation needs litres per hour, so mL/min is multiplied by 60 and divided by 1000."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "The surface area nomogram is read by joining:",
+      "options": [
+        "height and weight",
+        "age and sex",
+        "weight and skinfold",
+        "height and lung volume"
+      ],
+      "correctIndex": 0,
+      "explanation": "A line from height to weight crosses the middle scale at body surface area."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Measuring Energy Output",
+      "question": "One litre of oxygen used on a mixed diet liberates:",
+      "options": [
+        "4.46 kcal",
+        "4.80 kcal",
+        "5.05 kcal",
+        "6.67 kcal"
+      ],
+      "correctIndex": 1,
+      "explanation": "The mixed diet oxygen caloric equivalent is 4.8 kcal per litre of O₂."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "In brown adipose tissue, most of the energy from oxidation is released as:",
+      "options": [
+        "ATP",
+        "heat",
+        "lactate",
+        "glycogen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oxidation is uncoupled from phosphorylation, so the energy leaves as heat."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "At the same age, men have a higher metabolic rate than women because they have:",
+      "options": [
+        "more muscle, less fat",
+        "a larger liver mass",
+        "higher thyroxine output",
+        "a smaller body surface area"
+      ],
+      "correctIndex": 0,
+      "explanation": "Muscle protein is metabolically active and white fat is not."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "Metabolic rate per kilogram is lower in an obese person because:",
+      "options": [
+        "fat tissue is inactive",
+        "fat tissue stores much glycogen",
+        "obese people sleep for longer",
+        "obese people have more muscle"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fat adds weight with almost no heat production, so the rate per kilogram falls."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "People living in cold climates show a higher metabolic rate because of:",
+      "options": [
+        "greater thyroid secretion",
+        "more brown fat in adults than usual",
+        "a smaller body surface",
+        "a higher protein intake"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cold drives thyroid hormone up to make up for the heat lost to the surroundings."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "In pregnancy, metabolic rate rises most during the:",
+      "options": [
+        "first trimester",
+        "second trimester",
+        "third trimester",
+        "all three equally"
+      ],
+      "correctIndex": 2,
+      "explanation": "The last three months add the fetus's own metabolism to the mother's."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "For each 1°C rise in body temperature, metabolic rate increases by about:",
+      "options": [
+        "5%",
+        "13%",
+        "30%",
+        "50%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fever raises metabolic rate by about 13% per degree, hence weight loss in chronic fever."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "Metabolic rate per square metre of body surface area is highest in:",
+      "options": [
+        "a newborn infant",
+        "a ten-year-old child",
+        "a young adult",
+        "an adult over sixty"
+      ],
+      "correctIndex": 0,
+      "explanation": "The newborn has the highest rate and it falls with age as brown fat and tissue activity decline."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "The largest component of total daily energy expenditure is:",
+      "options": [
+        "the thermic effect of food",
+        "the resting metabolic rate",
+        "non-exercise activity",
+        "post-exercise oxygen consumption"
+      ],
+      "correctIndex": 1,
+      "explanation": "RMR is the biggest share; TEF and activity thermogenesis come after it."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "Basal metabolic rate is the energy needed for:",
+      "options": [
+        "vital functions at rest",
+        "digesting a mixed meal",
+        "walking at a slow pace",
+        "shivering in a cold room"
+      ],
+      "correctIndex": 0,
+      "explanation": "It covers breathing, circulation and cell production in complete rest."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "The 12-hour fast before measuring BMR is needed to:",
+      "options": [
+        "abolish the SDA",
+        "empty the stomach",
+        "lower body temperature",
+        "slow the heart rate"
+      ],
+      "correctIndex": 0,
+      "explanation": "SDA lasts 12-14 hours, so fasting removes the after-meal rise."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "The room temperature for measuring BMR is:",
+      "options": [
+        "15-18°C",
+        "20-25°C",
+        "26-30°C",
+        "31-35°C"
+      ],
+      "correctIndex": 1,
+      "explanation": "A comfortable 20-25°C for a dressed subject avoids shivering and sweating."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "BMR is raised in:",
+      "options": [
+        "Addison's disease",
+        "Cushing's syndrome",
+        "untreated myxoedema",
+        "severe starvation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Excess cortisol from the adrenal cortex raises BMR, as does excess medullary hormone."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "BMR is lowered in:",
+      "options": [
+        "Cushing's syndrome",
+        "Addison's disease",
+        "pheochromocytoma",
+        "fever"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adrenal cortical failure lowers BMR, along with hypothyroidism and starvation."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "In hypothermia below 35°C the metabolic rate falls because:",
+      "options": [
+        "cellular enzymes slow down",
+        "thyroid secretion rises",
+        "shivering increases markedly",
+        "brown fat is activated"
+      ],
+      "correctIndex": 0,
+      "explanation": "Below 35°C the cell enzymes begin to stop working."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "The specific dynamic action reaches its maximum:",
+      "options": [
+        "within 1 hour",
+        "at 4-5 hours",
+        "at 12-14 hours",
+        "at 24 hours"
+      ],
+      "correctIndex": 1,
+      "explanation": "It starts within an hour, peaks at 4-5 hours and is gone by 12-14 hours."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "The food with the greatest specific dynamic action is:",
+      "options": [
+        "carbohydrate",
+        "protein",
+        "fat",
+        "a mixed diet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Protein costs about 30%, fat 15% and carbohydrate 5% of its own energy."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "The specific dynamic action of protein disappears after removal of the:",
+      "options": [
+        "liver",
+        "pancreas",
+        "thyroid",
+        "adrenal cortex"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hepatic deamination and urea formation are what make protein's SDA so large."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "Compared with oral feeding, intravenous feeding produces:",
+      "options": [
+        "a larger SDA",
+        "a smaller SDA",
+        "no SDA at all",
+        "the same SDA"
+      ],
+      "correctIndex": 1,
+      "explanation": "IV food still produces SDA, but less than food taken by mouth."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "A measured RMR of 60 against an expected 40 for that age is reported as:",
+      "options": [
+        "RMR + 20%",
+        "RMR + 50%",
+        "RMR − 33%",
+        "RMR + 150%"
+      ],
+      "correctIndex": 1,
+      "explanation": "The excess of 20 is half of 40, so it is written RMR + 50%."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "The immediate source of energy for muscle contraction is the:",
+      "options": [
+        "ATP-CP system",
+        "anaerobic glycolysis",
+        "aerobic oxidation",
+        "fat oxidation"
+      ],
+      "correctIndex": 0,
+      "explanation": "ATP and creatine phosphate are already stored in the cell and split at once."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "The high energy phosphate system lasts for:",
+      "options": [
+        "7 to 12 seconds",
+        "12 seconds to 3 minutes",
+        "3 to 10 minutes",
+        "more than 30 minutes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Its stores are small, so it covers only the first few seconds."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "Which event relies mainly on the high energy phosphate system?",
+      "options": [
+        "a marathon run",
+        "a 100-metre sprint",
+        "a 10-kilometre walk",
+        "a 30-minute swim"
+      ],
+      "correctIndex": 1,
+      "explanation": "The examples are weightlifting, the jumps, the 100 m run and the 25 m swim."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "Interval training increases creatine phosphate stores by about:",
+      "options": [
+        "20%, with no change in ATP",
+        "40%, with a doubling of ATP",
+        "100%, with no change in ATP",
+        "10%, with a fall in ATP"
+      ],
+      "correctIndex": 0,
+      "explanation": "Interval training gives 20% more CP with unchanged ATP, plus more ATPase and CPK."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "Sprint training increases resting ATP stores by up to:",
+      "options": [
+        "20%",
+        "40%",
+        "100%",
+        "60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sprint training gives up to 40% more CP and 100% more resting ATP."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "The anaerobic glycolytic system supplies energy for:",
+      "options": [
+        "7 to 12 seconds",
+        "12 seconds to 3 minutes",
+        "from 3 up to 20 minutes",
+        "more than 30 minutes"
+      ],
+      "correctIndex": 1,
+      "explanation": "It takes over after the phosphate stores and runs until lactate builds up."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "Fatigue in anaerobic glycolysis is caused by:",
+      "options": [
+        "lactic acid lowering the pH",
+        "depletion of creatine phosphate",
+        "loss of ATP from the muscle",
+        "a rise in muscle pH"
+      ],
+      "correctIndex": 0,
+      "explanation": "Falling pH inhibits the reactions of contraction, which is the fatigue."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "Endurance training raises the oxidative capacity of muscle by producing:",
+      "options": [
+        "more mitochondria",
+        "more creatine phosphate",
+        "higher ATPase activity",
+        "reduced muscle blood flow"
+      ],
+      "correctIndex": 0,
+      "explanation": "It adds mitochondria, vessels and Krebs enzymes, and shifts fuel use to fat."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "Energy Systems During Exercise",
+      "question": "After exercise, the aerobic system can rebuild:",
+      "options": [
+        "ATP only",
+        "ATP and creatine phosphate only",
+        "all three energy systems",
+        "glycogen only"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aerobic energy restores the phosphate, the lactic acid and its own system."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "Mechanical Efficiency & Respiratory Quotient",
+      "question": "Mechanical efficiency in a sedentary person is about:",
+      "options": [
+        "20%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "correctIndex": 0,
+      "explanation": "About a fifth of the energy spent becomes work and the rest becomes heat."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "Mechanical Efficiency & Respiratory Quotient",
+      "question": "During an isometric contraction, mechanical efficiency is:",
+      "options": [
+        "20%",
+        "25-40%",
+        "about 50%",
+        "zero"
+      ],
+      "correctIndex": 3,
+      "explanation": "No movement means no external work, so efficiency is zero."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "Mechanical Efficiency & Respiratory Quotient",
+      "question": "Mechanical efficiency is higher on a diet rich in:",
+      "options": [
+        "fat",
+        "protein",
+        "carbohydrate",
+        "dietary fibre"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fat costs more energy to oxidize, so carbohydrate gives higher efficiency."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "topic": "Mechanical Efficiency & Respiratory Quotient",
+      "question": "An RQ of 1.00 indicates that the body is oxidizing:",
+      "options": [
+        "fat",
+        "protein",
+        "carbohydrate",
+        "a mixed diet of all three"
+      ],
+      "correctIndex": 2,
+      "explanation": "RQ is CO₂ out over O₂ in, and equal volumes mean pure carbohydrate."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "Mechanical Efficiency & Respiratory Quotient",
+      "question": "An excess RQ below unity indicates an exercise that:",
+      "options": [
+        "is short and uses carbohydrate",
+        "is long and uses fat",
+        "is short and uses protein",
+        "uses neither fuel"
+      ],
+      "correctIndex": 1,
+      "explanation": "A value under 1 means fat was the main fuel, which points to a long effort."
+    }
+  ]
+}
