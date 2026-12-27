@@ -4,8 +4,6 @@
   "subject": "Physiology",
   "bank": "lectures",
   "date": "2026-12-27",
-  "noticeTitle": "Based on Lecture Recording",
-  "notice": "These questions were prepared from the doctor's lecture recording only (no PDF yet). They may be updated or revised once the official PDF becomes available.",
   "questions": [
     {
       "id": "q1",
@@ -108,16 +106,16 @@
     {
       "id": "q8",
       "type": "mcq",
-      "topic": "Measuring Energy Output",
-      "question": "On a Benedict-Roth tracing, the ascending limb represents:",
+      "topic": "BMR, TDEE & Specific Dynamic Action",
+      "question": "Before BMR is measured, the subject should have slept in a darkened room for:",
       "options": [
-        "inspiration",
-        "expiration",
-        "CO₂ absorption",
-        "drum rotation"
+        "4 hours",
+        "6 hours",
+        "8 hours",
+        "12 hours"
       ],
-      "correctIndex": 0,
-      "explanation": "The rising limb is inspiration and the falling limb is expiration."
+      "correctIndex": 2,
+      "explanation": "A darkened room on waking after 8 hours of sleep, with the subject reclining."
     },
     {
       "id": "q9",
@@ -150,16 +148,16 @@
     {
       "id": "q11",
       "type": "mcq",
-      "topic": "Measuring Energy Output",
-      "question": "The surface area nomogram is read by joining:",
+      "topic": "Mechanical Efficiency & Respiratory Quotient",
+      "question": "In a person eating a mixed diet, the respiratory quotient is about:",
       "options": [
-        "height and weight",
-        "age and sex",
-        "weight and skinfold",
-        "height and lung volume"
+        "0.70",
+        "0.80",
+        "0.82",
+        "1.00"
       ],
-      "correctIndex": 0,
-      "explanation": "A line from height to weight crosses the middle scale at body surface area."
+      "correctIndex": 2,
+      "explanation": "Over 24 hours the body burns a mixture of nutrients, so RQ is taken as 0.82, giving 4.825 kcal per litre of oxygen."
     },
     {
       "id": "q12",
@@ -201,7 +199,7 @@
         "a smaller body surface area"
       ],
       "correctIndex": 0,
-      "explanation": "Muscle protein is metabolically active and white fat is not."
+      "explanation": "Muscle protein is metabolically active, while fat has much lower metabolic activity."
     },
     {
       "id": "q15",
@@ -215,7 +213,7 @@
         "obese people have more muscle"
       ],
       "correctIndex": 0,
-      "explanation": "Fat adds weight with almost no heat production, so the rate per kilogram falls."
+      "explanation": "Fat adds weight with much lower metabolic activity, so the rate per kilogram falls."
     },
     {
       "id": "q16",
@@ -361,7 +359,7 @@
       "id": "q26",
       "type": "mcq",
       "topic": "BMR, TDEE & Specific Dynamic Action",
-      "question": "In hypothermia below 35°C the metabolic rate falls because:",
+      "question": "In hypothermia below 30°C the metabolic rate falls because:",
       "options": [
         "cellular enzymes slow down",
         "thyroid secretion rises",
@@ -369,7 +367,7 @@
         "brown fat is activated"
       ],
       "correctIndex": 0,
-      "explanation": "Below 35°C the cell enzymes begin to stop working."
+      "explanation": "Below 30°C the cell enzymes begin to stop working."
     },
     {
       "id": "q27",
@@ -397,35 +395,35 @@
         "a mixed diet"
       ],
       "correctIndex": 1,
-      "explanation": "Protein costs about 30%, fat 15% and carbohydrate 5% of its own energy."
+      "explanation": "Protein costs about 30%, carbohydrate about 6%, fat about 6% and a mixed diet about 30% of its own energy."
     },
     {
       "id": "q29",
       "type": "mcq",
-      "topic": "BMR, TDEE & Specific Dynamic Action",
-      "question": "The specific dynamic action of protein disappears after removal of the:",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "Norepinephrine raises heat production in brown fat by acting on:",
       "options": [
-        "liver",
-        "pancreas",
-        "thyroid",
-        "adrenal cortex"
+        "alpha-adrenergic receptors",
+        "beta-adrenergic receptors",
+        "cholinergic receptors",
+        "insulin receptors"
       ],
-      "correctIndex": 0,
-      "explanation": "Hepatic deamination and urea formation are what make protein's SDA so large."
+      "correctIndex": 1,
+      "explanation": "Norepinephrine acts on beta-adrenergic receptors in brown fat, where oxidation is uncoupled so the energy leaves as heat."
     },
     {
       "id": "q30",
       "type": "mcq",
-      "topic": "BMR, TDEE & Specific Dynamic Action",
-      "question": "Compared with oral feeding, intravenous feeding produces:",
+      "topic": "Factors Affecting Metabolic Rate",
+      "question": "Sleep lowers the metabolic rate by about:",
       "options": [
-        "a larger SDA",
-        "a smaller SDA",
-        "no SDA at all",
-        "the same SDA"
+        "5%",
+        "10%",
+        "20%",
+        "30%"
       ],
       "correctIndex": 1,
-      "explanation": "IV food still produces SDA, but less than food taken by mouth."
+      "explanation": "Sleep lowers the burn rate about 10%, from the fall in muscle tone and sympathetic activity."
     },
     {
       "id": "q31",
