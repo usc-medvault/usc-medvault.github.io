@@ -39,15 +39,15 @@
       "id": "q3",
       "type": "mcq",
       "topic": "Core & Skin Temperature",
-      "question": "Compared with core temperature, skin temperature:",
+      "question": "Body temperature falls when:",
       "options": [
-        "stays constant in hot and cold weather",
-        "is always higher than core temperature",
-        "is not affected by skin blood flow",
-        "changes with the surrounding temperature"
+        "Heat gain exceeds heat loss",
+        "Heat gain equals heat loss",
+        "Heat loss stops completely",
+        "Heat loss exceeds heat gain"
       ],
       "correctIndex": 3,
-      "explanation": "Skin temperature is the one that rises in hot weather and falls in cold; the core stays constant."
+      "explanation": "A constant temperature needs gain and loss balanced, so it falls when loss wins."
     },
     {
       "id": "q4",
@@ -80,16 +80,16 @@
     {
       "id": "q6",
       "type": "mcq",
-      "topic": "Heat Sources & Heat Loss",
-      "question": "Which of the following is a source of body heat?",
+      "topic": "Core & Skin Temperature",
+      "question": "Which condition lowers body temperature?",
       "options": [
-        "convection",
-        "the specific dynamic action of food",
-        "evaporation of sweat",
-        "vasodilation of the skin vessels"
+        "Hypothyroidism",
+        "Early pregnancy",
+        "The luteal phase",
+        "Muscular exercise"
       ],
-      "correctIndex": 1,
-      "explanation": "Basal metabolism, muscle activity, food's specific dynamic action, the hormones, brown fat."
+      "correctIndex": 0,
+      "explanation": "Hypothyroidism lowers metabolic rate, so less heat is produced."
     },
     {
       "id": "q7",
@@ -123,15 +123,15 @@
       "id": "q9",
       "type": "mcq",
       "topic": "Heat Sources & Heat Loss",
-      "question": "A cold chair feels cold at first and then warms up to body temperature. The heat transfer is:",
+      "question": "The insensible water loss occurs from the:",
       "options": [
-        "conduction",
-        "radiation",
-        "evaporation",
-        "convection"
+        "Sweat glands during exercise",
+        "Stomach and large intestine",
+        "Kidneys and urinary bladder",
+        "Skin and respiratory passages"
       ],
-      "correctIndex": 0,
-      "explanation": "Direct contact between two objects at different temperatures is conduction."
+      "correctIndex": 3,
+      "explanation": "It evaporates from the skin and the airways continuously, without being noticed."
     },
     {
       "id": "q10",
@@ -178,16 +178,16 @@
     {
       "id": "q13",
       "type": "mcq",
-      "topic": "Heat Sources & Heat Loss",
-      "question": "Insensible heat loss is heat lost:",
+      "topic": "Response to Heat",
+      "question": "Sweat secretion is produced by:",
       "options": [
-        "without the person noticing it",
-        "only during exercise",
-        "only through the sweat glands",
-        "only when the air is dry"
+        "Parasympathetic fibres",
+        "Sympathetic fibres",
+        "The vagus nerve",
+        "Somatic motor fibres"
       ],
-      "correctIndex": 0,
-      "explanation": "It goes on unseen from the skin and respiratory passages; sweating is the sensible loss."
+      "correctIndex": 1,
+      "explanation": "The sweat glands are the exception to adrenergic sympathetic supply, and she gives them as sympathetic."
     },
     {
       "id": "q14",
@@ -318,16 +318,16 @@
     {
       "id": "q23",
       "type": "mcq",
-      "topic": "Response to Heat",
-      "question": "In hot weather heat production is reduced by all of the following except:",
+      "topic": "Fever",
+      "question": "Endogenous pyrogens are released by:",
       "options": [
-        "a fall in muscle tone",
-        "a fall in thyroxine and catecholamines",
-        "eating lighter meals",
-        "increased shivering"
+        "Red blood cells",
+        "Sweat glands",
+        "Platelets",
+        "Phagocytes"
       ],
       "correctIndex": 3,
-      "explanation": "Shivering raises heat production; it belongs to the response to cold."
+      "explanation": "Phagocytes release the cytokines after engulfing the organism, and those raise the set point."
     },
     {
       "id": "q24",
