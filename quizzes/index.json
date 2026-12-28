@@ -44,6 +44,17 @@
     "rev": "c20d2a0b"
   },
   {
+    "id": "biochem-lec5",
+    "title": "Lecture 5: Glycolysis and Gluconeogenesis",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "lectures",
+    "date": "2026-12-28",
+    "questionCount": 45,
+    "file": "biochem-lec5.json",
+    "rev": "b1ded056"
+  },
+  {
     "id": "histo-lec1",
     "title": "Lecture 1: Salivary Glands",
     "module": "Metabolism",
