@@ -5337,7 +5337,7 @@
           <div class="question-meta-row">
             <div class="meta-chips-left">
               <span class="topic-chip" id="quiz-q-topic">General</span>
-              <span class="q-tag-chip hidden" id="quiz-q-tag-chip">Tanta</span>
+              <span class="q-tag-chip hidden" id="quiz-q-tag-chip"></span>
               <span class="essay-type-chip hidden" id="quiz-essay-chip">Written / Essay</span>
             </div>
             <button class="bookmark-toggle" id="quiz-bookmark-btn" onclick="toggleBookmark()">
@@ -10229,7 +10229,11 @@
 
       document.getElementById('quiz-q-topic').innerHTML = formatMedicalHtml(q.topic || 'General');
       const tagChip = document.getElementById('quiz-q-tag-chip');
-      if (tagChip) tagChip.classList.toggle('hidden', q.tag !== 'tanta');
+      if (tagChip) {
+        const tagLabel = String(q.tag || '').trim();
+        tagChip.textContent = tagLabel ? tagLabel.charAt(0).toUpperCase() + tagLabel.slice(1) : '';
+        tagChip.classList.toggle('hidden', !tagLabel);
+      }
       document.getElementById('quiz-essay-chip').classList.toggle('hidden', q.type !== 'essay');
 
       const bmBtn = document.getElementById('quiz-bookmark-btn');
