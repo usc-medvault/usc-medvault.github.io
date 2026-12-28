@@ -1182,6 +1182,19 @@
       background: var(--gold-soft);
       color: var(--gold-text);
     }
+    .q-tag-chip {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border: 1px solid var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .bookmark-toggle {
       background: var(--bg);
       color: var(--text-secondary);
@@ -5324,6 +5337,7 @@
           <div class="question-meta-row">
             <div class="meta-chips-left">
               <span class="topic-chip" id="quiz-q-topic">General</span>
+              <span class="q-tag-chip hidden" id="quiz-q-tag-chip"></span>
               <span class="essay-type-chip hidden" id="quiz-essay-chip">Written / Essay</span>
             </div>
             <button class="bookmark-toggle" id="quiz-bookmark-btn" onclick="toggleBookmark()">
@@ -9873,6 +9887,7 @@
             question: q.question.trim(),
             modelAnswer: modelAns
           };
+          if (typeof q.tag === 'string' && q.tag.trim()) essayObj.tag = q.tag.trim();
           if (safeImage) essayObj.image = safeImage;
           if (imageAlt) essayObj.imageAlt = imageAlt;
           if (safeExpImage) essayObj.explanationImage = safeExpImage;
@@ -9923,6 +9938,7 @@
           correctIndex: adjustedCorrectIdx,
           explanation: String(q.explanation || 'No explanation provided.').trim()
         };
+        if (typeof q.tag === 'string' && q.tag.trim()) mcqObj.tag = q.tag.trim();
         if (safeImage) mcqObj.image = safeImage;
         if (imageAlt) mcqObj.imageAlt = imageAlt;
         if (safeExpImage) mcqObj.explanationImage = safeExpImage;
@@ -10212,6 +10228,12 @@
       }
 
       document.getElementById('quiz-q-topic').innerHTML = formatMedicalHtml(q.topic || 'General');
+      const tagChip = document.getElementById('quiz-q-tag-chip');
+      if (tagChip) {
+        const tagLabel = String(q.tag || '').trim();
+        tagChip.textContent = tagLabel ? tagLabel.charAt(0).toUpperCase() + tagLabel.slice(1) : '';
+        tagChip.classList.toggle('hidden', !tagLabel);
+      }
       document.getElementById('quiz-essay-chip').classList.toggle('hidden', q.type !== 'essay');
 
       const bmBtn = document.getElementById('quiz-bookmark-btn');

@@ -1,0 +1,640 @@
+{
+  "title": "Lecture 5: Glycolysis and Gluconeogenesis",
+  "module": "Metabolism",
+  "subject": "Biochemistry",
+  "bank": "lectures",
+  "date": "2026-12-28",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Glycolysis takes place in the:",
+      "options": [
+        "Cytosol",
+        "Mitochondrial matrix",
+        "Endoplasmic reticulum",
+        "Nucleus"
+      ],
+      "correctIndex": 0,
+      "explanation": "The deck gives the cytosol as the site.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "The rate-limiting enzyme of glycolysis is:",
+      "options": [
+        "Glyceraldehyde-3-phosphate dehydrogenase",
+        "Phosphofructokinase-1",
+        "Hexokinase",
+        "Pyruvate kinase"
+      ],
+      "correctIndex": 1,
+      "explanation": "PFK-1 is labelled the main rate-limiting and control step.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Glucose is phosphorylated to glucose-6-phosphate by:",
+      "options": [
+        "Glucose-6-phosphatase",
+        "Aldolase",
+        "Hexokinase",
+        "Phosphoglucomutase"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hexokinase adds the phosphate; glucokinase does the same job in liver and beta cells.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "The step of glycolysis that uses NAD+ also produces:",
+      "options": [
+        "3-phosphoglycerate",
+        "phosphoenolpyruvate",
+        "fructose-1,6-bisphosphate",
+        "1,3-bisphosphoglycerate"
+      ],
+      "correctIndex": 3,
+      "explanation": "The oxidation of glyceraldehyde-3-phosphate gives 1,3-bisphosphoglycerate plus NADH.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Aldolase cleaves fructose 1,6-bisphosphate into:",
+      "options": [
+        "DHAP and glyceraldehyde-3-phosphate",
+        "Glucose-6-phosphate and fructose-6-phosphate",
+        "2-phosphoglycerate and PEP",
+        "Pyruvate and lactate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The cleavage gives the two three-carbon halves."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Enolase catalyses which type of reaction?",
+      "options": [
+        "Carboxylation",
+        "Dehydration",
+        "Isomerization",
+        "Cleavage"
+      ],
+      "correctIndex": 1,
+      "explanation": "It removes water to make phosphoenolpyruvate."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Phosphoglycerate kinase makes ATP by:",
+      "options": [
+        "Hydrolysis",
+        "Phosphorylation by adenylate kinase",
+        "Substrate-level phosphorylation",
+        "Oxidative phosphorylation"
+      ],
+      "correctIndex": 2,
+      "explanation": "The phosphate is passed straight from the substrate to ADP."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Pyruvate kinase converts:",
+      "options": [
+        "Pyruvate to phosphoenolpyruvate",
+        "3-phosphoglycerate to 2-phosphoglycerate",
+        "Glucose to glucose-6-phosphate",
+        "Phosphoenolpyruvate to pyruvate"
+      ],
+      "correctIndex": 3,
+      "explanation": "It is the last step of glycolysis, and it is irreversible."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "In bypass 1, pyruvate is converted to oxaloacetate by:",
+      "options": [
+        "Pyruvate carboxylase",
+        "PEP carboxykinase",
+        "Fructose 1,6-bisphosphatase",
+        "Glucose-6-phosphatase"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pyruvate carboxylase is the first enzyme of the bypass.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Pyruvate carboxylase is located in the:",
+      "options": [
+        "Outer mitochondrial membrane",
+        "Mitochondrial matrix",
+        "Cytosol",
+        "Endoplasmic reticulum"
+      ],
+      "correctIndex": 1,
+      "explanation": "The deck places it in the mitochondrial matrix.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "PEP carboxykinase is found:",
+      "options": [
+        "Only in the endoplasmic reticulum",
+        "Only in the nucleus",
+        "In both compartments",
+        "Only in the mitochondrion"
+      ],
+      "correctIndex": 2,
+      "explanation": "The deck gives cytosolic and mitochondrial isoforms.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "The enzyme that bypasses the PFK-1 step in gluconeogenesis is:",
+      "options": [
+        "Pyruvate carboxylase",
+        "Glucose-6-phosphatase",
+        "Phosphoenolpyruvate carboxykinase",
+        "Fructose 1,6-bisphosphatase"
+      ],
+      "correctIndex": 3,
+      "explanation": "FBPase-1 reverses the PFK-1 step.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "The enzyme that bypasses the hexokinase step is:",
+      "options": [
+        "Glucose-6-phosphatase",
+        "Fructose 1,6-bisphosphatase",
+        "Pyruvate carboxylase",
+        "PEP carboxykinase"
+      ],
+      "correctIndex": 0,
+      "explanation": "G6Pase releases free glucose from glucose-6-phosphate.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Bypass 1 is a two-step reaction catalysed by:",
+      "options": [
+        "Pyruvate kinase, then aldolase",
+        "Pyruvate carboxylase, then PEPCK",
+        "PEP carboxykinase, then pyruvate carboxylase",
+        "Fructose 1,6-bisphosphatase, then G6Pase"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pyruvate to oxaloacetate, then oxaloacetate to phosphoenolpyruvate.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "Glucose-6-phosphatase is absent from:",
+      "options": [
+        "The kidney",
+        "The intestinal mucosa",
+        "Skeletal muscle",
+        "The liver"
+      ],
+      "correctIndex": 2,
+      "explanation": "That is why muscle glycogen cannot raise blood glucose."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Enzymes of the pathway",
+      "question": "In bypass 2 the phosphate of fructose 1,6-bisphosphate is removed by:",
+      "options": [
+        "Substrate-level phosphorylation",
+        "Oxidative phosphorylation",
+        "Transfer of the phosphate to ADP",
+        "Hydrolysis"
+      ],
+      "correctIndex": 3,
+      "explanation": "FBPase-1 removes it hydrolytically, so no ATP is regenerated."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "Anaerobic glycolysis gives how many ATP per glucose?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "correctIndex": 0,
+      "explanation": "The deck's figure for anaerobic glycolysis is 2 ATP.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "Aerobic glycolysis gives how many ATP per glucose?",
+      "options": [
+        "12",
+        "8",
+        "2",
+        "6"
+      ],
+      "correctIndex": 1,
+      "explanation": "The deck's figure for aerobic glycolysis is 8 ATP.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "Substrate-level phosphorylation in glycolysis occurs at which two steps?",
+      "options": [
+        "DHAP and glyceraldehyde-3-phosphate",
+        "3-phosphoglycerate and 2-phosphoglycerate",
+        "1,3-bisphosphoglycerate and PEP",
+        "Glucose-6-phosphate and fructose-6-phosphate"
+      ],
+      "correctIndex": 2,
+      "explanation": "Those are the two reactions where ADP is phosphorylated directly."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "The two cytosolic NADH yield how much ATP by respiratory chain phosphorylation?",
+      "options": [
+        "1 or 2 ATP",
+        "2 or 3 ATP",
+        "8 or 10 ATP",
+        "4 or 6 ATP"
+      ],
+      "correctIndex": 3,
+      "explanation": "The deck gives 4 or 6 ATP for the two."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "ATP yield of glycolysis in mature RBCs is:",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "correctIndex": 0,
+      "explanation": "No mitochondria, so only the anaerobic yield.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "PEP carboxykinase couples decarboxylation to phosphorylation using:",
+      "options": [
+        "CTP",
+        "GTP",
+        "ATP",
+        "UTP"
+      ],
+      "correctIndex": 1,
+      "explanation": "The phosphate donor is GTP."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Substrate-level energy",
+      "question": "From two molecules of pyruvate, bypass 1 costs:",
+      "options": [
+        "2 GTP and no ATP",
+        "4 ATP and no GTP",
+        "2 ATP and 2 GTP",
+        "6 ATP and 2 GTP"
+      ],
+      "correctIndex": 2,
+      "explanation": "That is four high-energy phosphate equivalents.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Insulin affects the key enzymes of glycolysis by:",
+      "options": [
+        "Inhibiting their activity",
+        "Having no effect on them",
+        "Blocking PFK-2 only",
+        "Stimulating synthesis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Insulin, after a meal, stimulates synthesis of all the key enzymes."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Glucagon affects the key enzymes of glycolysis by:",
+      "options": [
+        "Inhibiting their activity",
+        "Stimulating their synthesis",
+        "Having no effect on them",
+        "Activating pyruvate kinase"
+      ],
+      "correctIndex": 0,
+      "explanation": "Glucagon is secreted when blood glucose is low and inhibits them."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "High ATP inhibits which two enzymes?",
+      "options": [
+        "Enolase and phosphoglycerate mutase",
+        "PFK-1 and pyruvate kinase",
+        "Hexokinase and aldolase",
+        "PFK-2 and fructose 1,6-bisphosphatase"
+      ],
+      "correctIndex": 1,
+      "explanation": "High ATP inhibits both, which slows the pathway when energy is plentiful."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "High ADP and AMP:",
+      "options": [
+        "Inhibit pyruvate kinase",
+        "Have no effect on PFK-1",
+        "Stimulate PFK-1",
+        "Inhibit PFK-1"
+      ],
+      "correctIndex": 2,
+      "explanation": "Low energy charge is a signal to speed glycolysis up."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Glucose-6-phosphate inhibits hexokinase but not:",
+      "options": [
+        "PFK-1",
+        "Pyruvate kinase",
+        "Aldolase",
+        "Glucokinase"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glucokinase is not inhibited by glucose-6-phosphate.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Citrate inhibits:",
+      "options": [
+        "PFK-1",
+        "Pyruvate kinase",
+        "Hexokinase",
+        "PFK-2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Citrate is listed among the inhibitors of PFK-1."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Fructose 2,6-bisphosphate is formed from fructose 6-phosphate by:",
+      "options": [
+        "Aldolase",
+        "PFK-2",
+        "PFK-1",
+        "Fructose 1,6-bisphosphatase"
+      ],
+      "correctIndex": 1,
+      "explanation": "PFK-2 makes it, and it is not part of the glycolytic sequence itself."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Fructose 2,6-bisphosphate acts on PFK-1 and FBPase-1 by:",
+      "options": [
+        "Activating both of them",
+        "Inhibiting PFK-1 and activating FBPase-1",
+        "Activating PFK-1 and inhibiting FBPase-1",
+        "Inhibiting both of them"
+      ],
+      "correctIndex": 2,
+      "explanation": "It pushes glycolysis on and gluconeogenesis off."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Affectors",
+      "question": "Acetyl-CoA activates:",
+      "options": [
+        "Pyruvate kinase",
+        "PFK-1",
+        "Fructose 1,6-bisphosphatase",
+        "Pyruvate carboxylase"
+      ],
+      "correctIndex": 3,
+      "explanation": "Acetyl-CoA is the allosteric activator of pyruvate carboxylase."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "The three key irreversible enzymes of glycolysis are:",
+      "options": [
+        "Hexokinase, PFK-1 and pyruvate kinase",
+        "Aldolase, enolase and triose phosphate isomerase",
+        "Phosphoglycerate kinase, mutase and enolase",
+        "Hexokinase, aldolase and pyruvate kinase"
+      ],
+      "correctIndex": 0,
+      "explanation": "Only these three catalyse the irreversible committed reactions."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "The main control point of glycolysis is:",
+      "options": [
+        "The phosphoglucose isomerase reaction",
+        "The PFK-1 reaction",
+        "The aldolase reaction",
+        "The enolase reaction"
+      ],
+      "correctIndex": 1,
+      "explanation": "PFK-1 is the main rate-limiting step of the pathway."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "The primary substrate cycle of the pathway is formed by:",
+      "options": [
+        "Pyruvate kinase and pyruvate carboxylase",
+        "Aldolase and triose phosphate isomerase",
+        "PFK-1 and FBPase-1",
+        "Hexokinase and G6Pase"
+      ],
+      "correctIndex": 2,
+      "explanation": "The deck names PFK-1 and FBPase-1 as the primary substrate cycle."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "In gluconeogenesis, the reactions catalysed by hexokinase, PFK-1 and pyruvate kinase are:",
+      "options": [
+        "Skipped by one enzyme",
+        "Reversed by the same enzymes with ATP",
+        "Repeated unchanged",
+        "Skipped by four different enzymes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Two enzymes for bypass 1, then FBPase-1 and G6Pase: four in all."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "AMP signals a low energy charge and:",
+      "options": [
+        "Inhibits FBPase-1",
+        "Activates FBPase-1",
+        "Activates pyruvate carboxylase",
+        "Inhibits PFK-1"
+      ],
+      "correctIndex": 0,
+      "explanation": "It shuts gluconeogenesis off when energy is short."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "Glucose-6-phosphatase hydrolyses glucose-6-phosphate into:",
+      "options": [
+        "Glycogen and phosphate",
+        "Glucose and phosphate",
+        "Glucose-6-phosphate and ATP",
+        "Fructose-6-phosphate"
+      ],
+      "correctIndex": 1,
+      "explanation": "That is the last step of gluconeogenesis, and it happens in the endoplasmic reticulum."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "Regulation",
+      "question": "Oxaloacetate leaves the mitochondrion mainly as:",
+      "options": [
+        "Citrate",
+        "Glucose",
+        "Malate",
+        "PEP"
+      ],
+      "correctIndex": 2,
+      "explanation": "It is reduced to malate, exported, then reoxidized in the cytosol."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "Shuttles",
+      "question": "The malate-aspartate shuttle transfers electrons to:",
+      "options": [
+        "FAD, entering at coenzyme Q",
+        "NADP+ in the matrix, entering at Complex II",
+        "FAD, entering at Complex III",
+        "NAD+ in the matrix, entering at Complex I"
+      ],
+      "correctIndex": 3,
+      "explanation": "It regenerates matrix NADH, which enters the chain at Complex I."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "Shuttles",
+      "question": "The glycerol-3-phosphate shuttle hands electrons to:",
+      "options": [
+        "FAD, entering at coenzyme Q",
+        "NAD+, entering at Complex I",
+        "NADP+, entering at Complex II",
+        "FAD, entering at Complex IV"
+      ],
+      "correctIndex": 0,
+      "explanation": "It bypasses Complex I and enters at coenzyme Q."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "Shuttles",
+      "question": "The malate-aspartate shuttle yields about how much per cytosolic NADH?",
+      "options": [
+        "1.5 ATP",
+        "2.5 ATP",
+        "2 ATP",
+        "3 ATP"
+      ],
+      "correctIndex": 1,
+      "explanation": "It preserves the full NADH equivalent."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "Shuttles",
+      "question": "The glycerol-3-phosphate shuttle is:",
+      "options": [
+        "Irreversible only in the liver",
+        "Reversible only in muscle",
+        "Effectively irreversible",
+        "Reversible in all tissues"
+      ],
+      "correctIndex": 2,
+      "explanation": "The deck gives the glycerol-3-phosphate shuttle as effectively irreversible."
+    },
+    {
+      "id": "q44",
+      "type": "essay",
+      "topic": "Shuttles",
+      "question": "Describe the malate-aspartate shuttle.",
+      "modelAnswer": "Cytosolic oxaloacetate is reduced to malate by cytosolic malate dehydrogenase, which oxidizes cytosolic NADH to NAD+. Malate crosses the inner mitochondrial membrane on the malate-ketoglutarate antiporter. Inside, mitochondrial malate dehydrogenase oxidizes malate back to oxaloacetate and generates matrix NADH, which enters the chain at Complex I. Because oxaloacetate cannot leave directly, it is transaminated to aspartate, exported on the glutamate-aspartate antiporter, and converted back to oxaloacetate in the cytosol. It dominates in heart, liver and kidney, and preserves the NADH equivalent at about 2.5 ATP per cytosolic NADH."
+    },
+    {
+      "id": "q45",
+      "type": "essay",
+      "topic": "Shuttles",
+      "question": "Describe the glycerol-3-phosphate shuttle.",
+      "modelAnswer": "Cytosolic glycerol-3-phosphate dehydrogenase reduces dihydroxyacetone phosphate to glycerol-3-phosphate, oxidizing cytosolic NADH to NAD+. Mitochondrial glycerol-3-phosphate dehydrogenase, on the outer face of the inner membrane, oxidizes glycerol-3-phosphate back to DHAP and transfers the electrons to FAD. The FADH2 enters the chain at coenzyme Q, bypassing Complex I. It dominates in skeletal muscle and brain, it is effectively irreversible, and it yields only about 1.5 ATP per cytosolic NADH."
+    }
+  ]
+}
