@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v44';
+const CACHE_NAME = 'usc-medvault-v45';
 
 const APP_SHELL_URLS = [
   './',
@@ -121,4 +121,64 @@ self.addEventListener('fetch', (event) => {
       })
     );
   }
+});
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+
+  const title = typeof payload.title === 'string' && payload.title.trim()
+    ? payload.title.trim()
+    : 'USC MedVault';
+  const body = typeof payload.body === 'string' ? payload.body.trim() : '';
+  const rawUrl = typeof payload.url === 'string' && payload.url.trim() ? payload.url.trim() : './';
+  let targetUrl = './';
+  try {
+    const parsed = new URL(rawUrl, self.location.origin);
+    if (parsed.origin === self.location.origin) {
+      targetUrl = parsed.href;
+    }
+  } catch {}
+
+  const tag = typeof payload.tag === 'string' && payload.tag.trim()
+    ? payload.tag.trim()
+    : `medvault-${Date.now()}`;
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: './icons/icon-192.png?v=30',
+      badge: './icons/icon-192.png?v=30',
+      tag,
+      renotify: false,
+      data: { url: targetUrl }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './';
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          client.focus();
+          if (targetUrl && 'navigate' in client && targetUrl !== client.url) {
+            return client.navigate(targetUrl).catch(() => client);
+          }
+          return client;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
+  );
 });
