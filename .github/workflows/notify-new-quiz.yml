@@ -18,19 +18,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Send push notification for new quizzes
         env:
           PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
           PUSH_API_URL: https://usc-medvault.cloud.run/api/push/send
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           if [ -z "$PUSH_ADMIN_TOKEN" ]; then
             echo "::warning::PUSH_ADMIN_TOKEN secret is not set; skipping push notification."
             exit 0
           fi
 
-          mapfile -t NEW_FILES < <(git diff --diff-filter=A --name-only HEAD~1 HEAD -- 'quizzes/*.json' ':!quizzes/index.json')
+          BASE_REF="$BEFORE_SHA"
+          if [ -z "$BASE_REF" ] || [ "$BASE_REF" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE_REF^{commit}" 2>/dev/null; then
+            BASE_REF="HEAD~1"
+          fi
+
+          mapfile -t NEW_FILES < <(git -c core.quotepath=false diff --diff-filter=A --name-only "$BASE_REF" HEAD -- 'quizzes/*.json' ':!quizzes/index.json')
           if [ "${#NEW_FILES[@]}" -eq 0 ]; then
             echo "No newly added quiz files detected."
             exit 0

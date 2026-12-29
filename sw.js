@@ -151,6 +151,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
+      dir: 'auto',
       icon: './icons/icon-192.png?v=30',
       badge: './icons/icon-192.png?v=30',
       tag,
