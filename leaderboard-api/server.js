@@ -42,7 +42,7 @@ const TEA_CUP_SUGAR_BONUS = 10;
 export const NAMEPLATE_PRICES = Object.freeze({
   moon_bloom_noir: 95,
   ghost_moth: 105,
-  star_struck_noir: 135,
+  amethyst_moon: 135,
   spirit_wolf_noir: 145,
   dream_hop: 155,
   dark_roses_white: 165,
