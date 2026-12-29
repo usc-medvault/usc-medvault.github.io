@@ -371,9 +371,10 @@ async function handleSync(req, res) {
 
   let decoded;
   try {
-    decoded = await auth.verifyIdToken(idToken, true);
-  } catch {
-    return sendJson(res, 401, { ok: false, error: 'Invalid, expired, or revoked ID token' });
+    decoded = await auth.verifyIdToken(idToken, false);
+  } catch (err) {
+    console.warn('ID token verification failed:', err && err.code ? err.code : 'unknown', err && err.message ? err.message : '');
+    return sendJson(res, 401, { ok: false, error: 'Invalid or expired ID token' });
   }
 
   if (!decoded || !decoded.uid || decoded.firebase?.sign_in_provider !== 'google.com') {
