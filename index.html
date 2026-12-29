@@ -5810,6 +5810,77 @@
       box-shadow: 0 0 8px 3px rgba(226, 238, 255, 0.95);
     }
 
+    /* Real painted Ghost Moth rig — actual artwork wings flapping smoothly! */
+    .np-moth-rig {
+      position: absolute;
+      right: 54px;
+      top: 50%;
+      width: 100px;
+      height: 76px;
+      transform: translateY(-50%);
+      z-index: 2;
+      pointer-events: none;
+      animation: npMothFloat 3.6s ease-in-out infinite;
+    }
+    .np-moth-rig img {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: auto;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+    .np-moth-wl {
+      right: 50%;
+      transform-origin: right center;
+      animation: npRealWingL 2.2s ease-in-out infinite alternate;
+    }
+    .np-moth-wr {
+      left: 50%;
+      transform-origin: left center;
+      animation: npRealWingR 2.2s ease-in-out infinite alternate;
+    }
+    .np-moth-bd {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes npRealWingL {
+      from { transform: scaleX(1) rotate(0deg); }
+      to { transform: scaleX(0.56) rotate(-5deg); }
+    }
+    @keyframes npRealWingR {
+      from { transform: scaleX(1) rotate(0deg); }
+      to { transform: scaleX(0.56) rotate(5deg); }
+    }
+    @keyframes npMothFloat {
+      0%, 100% { transform: translateY(-50%) translate3d(0, 2px, 0); }
+      50% { transform: translateY(-50%) translate3d(0, -3px, 0); }
+    }
+
+    /* Keep focal subjects clearly visible to the LEFT of the score pill */
+    .np-spirit_wolf_noir .np-art-img,
+    #lb-list .lb-row.np-spirit_wolf_noir .np-art-img {
+      right: 48px;
+      width: min(74%, 268px);
+      object-position: right 44%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 26%, #000 50%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 26%, #000 50%, #000 84%, transparent 100%);
+    }
+    .np-dream_hop .np-art-img,
+    #lb-list .lb-row.np-dream_hop .np-art-img {
+      right: 26px;
+      width: min(82%, 305px);
+      object-position: right 45%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 44%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 44%, #000 84%, transparent 100%);
+    }
+    .np-ghost_moth .np-art-img,
+    #lb-list .lb-row.np-ghost_moth .np-art-img {
+      right: 0;
+      width: 100%;
+    }
+
     /* GPU-only OBJECT keyframes — background images stay sharp & steady! */
     @keyframes npFlapL {
       from { transform: scaleX(1) rotate(0deg); }
@@ -5870,24 +5941,10 @@
       75% { transform: translate3d(-18px, -22px, 0) rotate(12deg); opacity: 0.96; }
       100% { transform: translate3d(10px, 18px, 0) rotate(-8deg); opacity: 0.92; }
     }
-    @keyframes npMothHover {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: 0.88; }
-      35% { transform: translate3d(-14px, -12px, 0) rotate(8deg); opacity: 1; }
-      70% { transform: translate3d(8px, -6px, 0) rotate(-4deg); opacity: 0.92; }
-    }
     @keyframes npCrowFly {
       0% { opacity: 0; transform: translate3d(38px, 16px, 0) scale(0.75); }
       18%, 82% { opacity: 0.92; }
       100% { opacity: 0; transform: translate3d(-165px, -14px, 0) scale(0.55); }
-    }
-    @keyframes npBunnyArc {
-      0% { transform: translate3d(28px, 8px, 0) scale(0.95, 0.95); opacity: 0; }
-      12% { opacity: 1; transform: translate3d(8px, -16px, 0) scale(1.04, 0.96); }
-      28% { transform: translate3d(-26px, 10px, 0) scale(1.06, 0.88); }
-      44% { transform: translate3d(-62px, -20px, 0) scale(0.96, 1.05); }
-      62% { transform: translate3d(-98px, 10px, 0) scale(1.05, 0.9); }
-      78% { transform: translate3d(-132px, -14px, 0) scale(0.98, 1.04); opacity: 1; }
-      94%, 100% { transform: translate3d(-164px, 8px, 0) scale(0.9, 0.9); opacity: 0; }
     }
     @keyframes npSnowFallFast {
       0% { opacity: 0; transform: translate3d(12px, -14px, 0); }
@@ -5904,24 +5961,20 @@
       58% { opacity: 0.28; }
       86%, 100% { opacity: 0; transform: translate3d(-290px, 0, 0) skewX(-22deg); }
     }
-    @keyframes npPulseGlow {
-      0%, 100% { opacity: 0.18; transform: scale(0.86); }
-      50% { opacity: 0.78; transform: scale(1.16); }
-    }
     @keyframes npEyeBlink {
       0%, 42%, 52%, 100% { opacity: 0.35; transform: scale(1, 1); }
       46% { opacity: 0; transform: scale(1.05, 0.08); }
       48% { opacity: 1; transform: scale(1.25, 1.15); }
     }
 
-    /* Per-nameplate object animations (background art stays static & sharp!) */
+    /* Per-nameplate object animations */
     .np-star_struck_noir .np-star,
     .np-star_struck_noir .np-dot { animation: npTwinkle 2.4s ease-in-out infinite; }
     .np-star_struck_noir .np-shoot { animation: npShootStar 5.2s ease-out infinite; }
 
     .np-spirit_wolf_noir .np-glow-orb {
-      width: 34px; height: 22px; right: 64px; top: 32%;
-      background: radial-gradient(circle, rgba(240, 248, 255, 0.72), transparent 72%);
+      width: 30px; height: 22px; right: 92px; top: 38%;
+      background: radial-gradient(circle, rgba(240, 248, 255, 0.78), transparent 72%);
       animation: npEyeBlink 4.2s ease-in-out infinite;
     }
     .np-spirit_wolf_noir .np-wind { animation: npWindStreak 2.8s ease-out infinite; }
@@ -5948,9 +6001,12 @@
     .np-dark_moon_raven .np-dot { animation: npRiseMote 5.0s ease-out infinite; }
     .np-dark_moon_raven .np-eye-dot { animation: npEyeBlink 5.2s ease-in-out infinite; }
 
-    .np-dream_hop .np-bunny-actor { animation: npBunnyArc 4.6s ease-in-out infinite; }
-    .np-dream_hop .np-star { background: #ffe4f6; filter: drop-shadow(0 0 4px rgba(255, 200, 240, 0.95)); animation: npTwinkle 2.0s ease-in-out infinite; }
-    .np-dream_hop .np-dot { animation: npRiseMote 3.2s ease-out infinite; }
+    .np-dream_hop .np-sheen {
+      background: linear-gradient(90deg, transparent, rgba(255, 224, 246, 0.34), transparent);
+      animation: npSheenSweep 6.6s ease-in-out infinite;
+    }
+    .np-dream_hop .np-star { background: #ffe4f6; filter: drop-shadow(0 0 4px rgba(255, 200, 240, 0.95)); animation: npTwinkle 2.2s ease-in-out infinite; }
+    .np-dream_hop .np-dot { animation: npRiseMote 3.4s ease-out infinite; }
 
     .np-dark_roses_white .np-butterfly { animation: npButterflyPath 5.8s ease-in-out infinite; }
     .np-dark_roses_white .np-feather { animation: npFeatherFloat 5.2s ease-in-out infinite; }
@@ -5959,7 +6015,6 @@
     .np-frosty_skater .np-flake { animation: npSnowFallFast 3.1s linear infinite; }
     .np-frosty_skater .np-ice-glint { animation: npTwinkle 2.2s ease-in-out infinite; }
 
-    .np-ghost_moth .np-mini-moth { animation: npMothHover 4.4s ease-in-out infinite; }
     .np-ghost_moth .np-star { background: #dffff6; filter: drop-shadow(0 0 5px rgba(182, 247, 228, 0.95)); animation: npTwinkle 2.6s ease-in-out infinite; }
     .np-ghost_moth .np-dot { animation: npRiseMote 3.9s ease-out infinite; }
 
@@ -5970,6 +6025,8 @@
     .lb-row.has-nameplate:not(.np-in-view) .np-pt,
     .lb-row.has-nameplate:not(.np-in-view) .np-obj,
     .lb-row.has-nameplate:not(.np-in-view) .np-obj *,
+    .lb-row.has-nameplate:not(.np-in-view) .np-moth-rig,
+    .lb-row.has-nameplate:not(.np-in-view) .np-moth-rig *,
     .lb-row.has-nameplate:not(.np-in-view) .np-sheen,
     .lb-row.has-nameplate:not(.np-in-view) .np-glow-orb {
       animation-play-state: paused !important;
@@ -5978,6 +6035,8 @@
       .lb-row.has-nameplate .np-pt,
       .lb-row.has-nameplate .np-obj,
       .lb-row.has-nameplate .np-obj *,
+      .lb-row.has-nameplate .np-moth-rig,
+      .lb-row.has-nameplate .np-moth-rig *,
       .lb-row.has-nameplate .np-sheen,
       .lb-row.has-nameplate .np-glow-orb {
         animation: none !important;
@@ -9214,17 +9273,16 @@
       {
         id: 'ghost_moth',
         name: 'Ghost Moth',
-        desc: 'Flapping spectral mini-moths & luminous spores',
+        desc: 'Smooth flapping lunar moth & glowing spores',
         price: 55,
         base: '#121215',
         border: 'rgba(182, 235, 222, 0.42)',
-        art: 'images/nameplates/ghost_moth.webp',
+        art: 'images/nameplates/ghost_moth_bg.webp',
         thumb: 'images/nameplates/thumbs/ghost_moth.webp',
+        mothRig: true,
         fx: [
-          { cls: 'np-obj np-mini-moth', style: 'right:26%; top:16%; animation-delay:0s;', svg: 'moth' },
-          { cls: 'np-obj np-mini-moth', style: 'right:10%; bottom:18%; width:16px; height:14px; animation-delay:2.1s;', svg: 'moth' },
-          { cls: 'np-pt np-star', style: 'right:28%; top:16%; animation-delay:0.2s;' },
-          { cls: 'np-pt np-star', style: 'right:7%; top:28%; animation-delay:1.0s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:26%; top:14%; animation-delay:0.2s;' },
+          { cls: 'np-pt np-star', style: 'right:12%; top:24%; animation-delay:1.0s; width:7px; height:7px;' },
           { cls: 'np-pt np-dot', style: 'right:34%; bottom:18%; animation-delay:0.6s; background:#c9f7ec;' },
           { cls: 'np-pt np-dot', style: 'right:18%; bottom:14%; animation-delay:2.1s; background:#b6f7e4;' }
         ]
@@ -9268,19 +9326,19 @@
       {
         id: 'dream_hop',
         name: 'Dream Hop',
-        desc: 'Pastel bunny hopping across starry clouds',
+        desc: 'Winged pastel bunny on twinkling starlight clouds',
         price: 110,
         base: '#1c162b',
         border: 'rgba(220, 186, 248, 0.5)',
         art: 'images/nameplates/dream_hop.webp',
         thumb: 'images/nameplates/thumbs/dream_hop.webp',
         fx: [
-          { cls: 'np-obj np-bunny-actor', style: 'right:18%; bottom:14%; animation-delay:0s;', svg: 'bunny' },
-          { cls: 'np-pt np-star', style: 'right:36%; top:18%; animation-delay:0.1s;' },
-          { cls: 'np-pt np-star', style: 'right:12%; top:16%; animation-delay:0.9s; width:7px; height:7px;' },
-          { cls: 'np-pt np-star', style: 'right:26%; bottom:24%; animation-delay:1.5s; width:6px; height:6px;' },
-          { cls: 'np-pt np-dot', style: 'right:42%; bottom:22%; animation-delay:0.4s; background:#fde68a;' },
-          { cls: 'np-pt np-dot', style: 'right:28%; bottom:28%; animation-delay:1.4s; background:#fbcfe8;' }
+          { cls: 'np-sheen' },
+          { cls: 'np-pt np-star', style: 'right:38%; top:18%; animation-delay:0.1s;' },
+          { cls: 'np-pt np-star', style: 'right:18%; top:16%; animation-delay:0.9s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:30%; bottom:24%; animation-delay:1.5s; width:6px; height:6px;' },
+          { cls: 'np-pt np-dot', style: 'right:44%; bottom:22%; animation-delay:0.4s; background:#fde68a;' },
+          { cls: 'np-pt np-dot', style: 'right:32%; bottom:28%; animation-delay:1.4s; background:#fbcfe8;' }
         ]
       },
       {
@@ -9420,6 +9478,16 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       wrap.appendChild(img);
+
+      if (np.mothRig) {
+        const rig = document.createElement('div');
+        rig.className = 'np-moth-rig';
+        rig.innerHTML =
+          '<img class="np-moth-wl" src="images/nameplates/ghost_moth_wing_l.webp" alt="" decoding="async" />' +
+          '<img class="np-moth-wr" src="images/nameplates/ghost_moth_wing_r.webp" alt="" decoding="async" />' +
+          '<img class="np-moth-bd" src="images/nameplates/ghost_moth_body.webp" alt="" decoding="async" />';
+        wrap.appendChild(rig);
+      }
 
       const scrim = document.createElement('div');
       scrim.className = 'np-scrim';
