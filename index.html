@@ -5867,6 +5867,22 @@
       -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 26%, #000 50%, #000 84%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 26%, #000 50%, #000 84%, transparent 100%);
     }
+    .np-dark_moon_raven .np-art-img,
+    #lb-list .lb-row.np-dark_moon_raven .np-art-img {
+      right: 48px;
+      width: min(76%, 278px);
+      object-position: right 42%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 24%, #000 46%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 24%, #000 46%, #000 84%, transparent 100%);
+    }
+    .np-amethyst_moon .np-art-img,
+    #lb-list .lb-row.np-amethyst_moon .np-art-img {
+      right: 0;
+      width: min(84%, 320px);
+      object-position: right 50%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 44%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 44%, #000 100%);
+    }
     .np-dream_hop .np-art-img,
     #lb-list .lb-row.np-dream_hop .np-art-img {
       right: 26px;
@@ -6000,6 +6016,28 @@
     .np-dark_moon_raven .np-crow { animation: npCrowFly 6.8s linear infinite; }
     .np-dark_moon_raven .np-dot { animation: npRiseMote 5.0s ease-out infinite; }
     .np-dark_moon_raven .np-eye-dot { animation: npEyeBlink 5.2s ease-in-out infinite; }
+
+    .np-amethyst_moon .np-mist-band {
+      background: radial-gradient(ellipse, rgba(212, 168, 255, 0.34), transparent 72%);
+      animation: npMistGlide 10s linear infinite;
+    }
+    .np-amethyst_moon .np-sheen {
+      background: linear-gradient(90deg, transparent, rgba(232, 204, 255, 0.32), transparent);
+      animation: npSheenSweep 7.0s ease-in-out infinite;
+    }
+    .np-amethyst_moon .np-shoot {
+      background: linear-gradient(90deg, rgba(240, 224, 255, 0), rgba(248, 238, 255, 0.95));
+      animation: npShootStar 6.0s ease-out infinite;
+    }
+    .np-amethyst_moon .np-star {
+      background: #f3e8ff;
+      filter: drop-shadow(0 0 5px rgba(216, 180, 254, 0.95));
+      animation: npTwinkle 2.4s ease-in-out infinite;
+    }
+    .np-amethyst_moon .np-dot {
+      background: #e9d5ff;
+      animation: npRiseMote 4.2s ease-out infinite;
+    }
 
     .np-dream_hop .np-sheen {
       background: linear-gradient(90deg, transparent, rgba(255, 224, 246, 0.34), transparent);
@@ -9255,7 +9293,7 @@
         id: 'moon_bloom_noir',
         name: 'Moon Bloom Noir',
         desc: 'Glossy chrome crescent & drifting stars',
-        price: 45,
+        price: 245,
         base: '#0f0c10',
         border: 'rgba(218, 224, 235, 0.42)',
         art: 'images/nameplates/moon_bloom_noir.webp',
@@ -9274,7 +9312,7 @@
         id: 'ghost_moth',
         name: 'Ghost Moth',
         desc: 'Smooth flapping lunar moth & glowing spores',
-        price: 55,
+        price: 255,
         base: '#121215',
         border: 'rgba(182, 235, 222, 0.42)',
         art: 'images/nameplates/ghost_moth_bg.webp',
@@ -9291,7 +9329,7 @@
         id: 'star_struck_noir',
         name: 'Star Struck Noir',
         desc: 'Twinkling stars, shooting star & crisp moon',
-        price: 85,
+        price: 285,
         base: '#111013',
         border: 'rgba(220, 222, 228, 0.46)',
         art: 'images/nameplates/star_struck_noir.webp',
@@ -9309,7 +9347,7 @@
         id: 'spirit_wolf_noir',
         name: 'Spirit Wolf Noir',
         desc: 'Sweeping silver wind streaks & blinking wolf eye',
-        price: 95,
+        price: 295,
         base: '#121013',
         border: 'rgba(198, 206, 218, 0.44)',
         art: 'images/nameplates/spirit_wolf_noir.webp',
@@ -9327,7 +9365,7 @@
         id: 'dream_hop',
         name: 'Dream Hop',
         desc: 'Winged pastel bunny on twinkling starlight clouds',
-        price: 110,
+        price: 310,
         base: '#1c162b',
         border: 'rgba(220, 186, 248, 0.5)',
         art: 'images/nameplates/dream_hop.webp',
@@ -9345,7 +9383,7 @@
         id: 'dark_roses_white',
         name: 'Dark Roses (White)',
         desc: 'Flapping white butterfly & drifting feather',
-        price: 120,
+        price: 320,
         base: '#141215',
         border: 'rgba(232, 228, 236, 0.44)',
         art: 'images/nameplates/dark_roses_white.webp',
@@ -9359,10 +9397,30 @@
         ]
       },
       {
+        id: 'amethyst_moon',
+        name: 'Amethyst Moon',
+        desc: 'Purple full moon, drifting clouds & lilac stars',
+        price: 340,
+        base: '#181024',
+        border: 'rgba(202, 152, 250, 0.56)',
+        art: 'images/nameplates/amethyst_moon.webp',
+        thumb: 'images/nameplates/thumbs/amethyst_moon.webp',
+        fx: [
+          { cls: 'np-sheen' },
+          { cls: 'np-obj np-mist-band', style: 'right:14%; bottom:8%; animation-delay:0s;' },
+          { cls: 'np-obj np-shoot', style: 'right:14%; top:20%; animation-delay:1.2s;' },
+          { cls: 'np-pt np-star', style: 'right:38%; top:22%; animation-delay:0.2s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:18%; top:18%; animation-delay:1.1s; width:6px; height:6px;' },
+          { cls: 'np-pt np-star', style: 'right:46%; top:46%; animation-delay:1.8s; width:5px; height:5px;' },
+          { cls: 'np-pt np-dot', style: 'right:30%; bottom:18%; animation-delay:0.6s;' },
+          { cls: 'np-pt np-dot', style: 'right:22%; bottom:26%; animation-delay:2.2s; width:3px; height:3px;' }
+        ]
+      },
+      {
         id: 'phantom_gaze',
         name: 'Phantom Gaze',
         desc: 'Blinking golden eyes & rising violet embers',
-        price: 160,
+        price: 360,
         base: '#150f1e',
         border: 'rgba(182, 118, 240, 0.52)',
         art: 'images/nameplates/phantom_gaze.webp',
@@ -9379,25 +9437,25 @@
         id: 'dark_moon_raven',
         name: 'Dark Moon & Raven',
         desc: 'Gothic ink raven, full moon & flying crows',
-        price: 180,
+        price: 380,
         base: '#0f1116',
         border: 'rgba(196, 208, 224, 0.52)',
         art: 'images/nameplates/dark_moon_raven.webp',
         thumb: 'images/nameplates/thumbs/dark_moon_raven.webp',
         fx: [
-          { cls: 'np-obj np-mist-band', style: 'right:6%; bottom:4%; animation-delay:0s;' },
-          { cls: 'np-obj np-crow', style: 'right:8%; top:18%; animation-delay:0.4s;', svg: 'crow' },
-          { cls: 'np-obj np-crow', style: 'right:16%; top:34%; width:18px; height:10px; animation-delay:3.8s;', svg: 'crow' },
-          { cls: 'np-obj np-eye-dot', style: 'right:21%; top:40%; animation-delay:0.6s;' },
-          { cls: 'np-pt np-dot', style: 'right:26%; bottom:12%; animation-delay:0s; background:#dbe4f0;' },
-          { cls: 'np-pt np-dot', style: 'right:38%; bottom:10%; animation-delay:2.6s; background:#e2e8f0;' }
+          { cls: 'np-obj np-mist-band', style: 'right:14%; bottom:4%; animation-delay:0s;' },
+          { cls: 'np-obj np-crow', style: 'right:18%; top:18%; animation-delay:0.4s;', svg: 'crow' },
+          { cls: 'np-obj np-crow', style: 'right:26%; top:34%; width:18px; height:10px; animation-delay:3.8s;', svg: 'crow' },
+          { cls: 'np-obj np-eye-dot', style: 'right:35%; top:39%; animation-delay:0.6s;' },
+          { cls: 'np-pt np-dot', style: 'right:32%; bottom:12%; animation-delay:0s; background:#dbe4f0;' },
+          { cls: 'np-pt np-dot', style: 'right:44%; bottom:10%; animation-delay:2.6s; background:#e2e8f0;' }
         ]
       },
       {
         id: 'frosty_skater',
         name: 'Frosty Skater',
         desc: 'Falling snow flurries & sparkling ice glints',
-        price: 190,
+        price: 390,
         base: '#1c2a3a',
         border: 'rgba(186, 224, 248, 0.58)',
         art: 'images/nameplates/frosty_skater.webp',
@@ -9417,7 +9475,7 @@
         id: 'moonflowers_spirit',
         name: 'Moonflowers Spirit',
         desc: 'Drifting petals & glowing golden fireflies',
-        price: 210,
+        price: 410,
         base: '#101a16',
         border: 'rgba(218, 224, 152, 0.52)',
         art: 'images/nameplates/moonflowers_spirit.webp',
