@@ -26,6 +26,11 @@ on:
         required: false
         default: './'
         type: string
+      send_at:
+        description: 'Optional timer (e.g. 45m, 3h 15m) or Egypt date/time (e.g. 20:00 or 2026-12-30 20:00). Leave empty to send now.'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -33,50 +38,40 @@ permissions:
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 345
     steps:
-      - name: Send push notification
+      - name: Checkout scheduler helper
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Send now or schedule notification
+        id: schedule
         env:
           PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
-          PUSH_API_URL: https://usc-medvault.cloud.run/api/push/send
+          PUSH_API_BASE: https://usc-medvault.cloud.run
           INPUT_TITLE: ${{ inputs.title }}
           INPUT_BODY: ${{ inputs.body }}
           INPUT_CATEGORY: ${{ inputs.category }}
           INPUT_URL: ${{ inputs.url }}
-        run: |
-          if [ -z "$PUSH_ADMIN_TOKEN" ]; then
-            echo "::error::PUSH_ADMIN_TOKEN secret is not set in repository Settings → Secrets → Actions."
-            exit 1
-          fi
+          INPUT_SEND_AT: ${{ inputs.send_at }}
+          INPUT_RENOTIFY: 'false'
+          INPUT_TAG_PREFIX: manual-${{ inputs.category }}
+        run: node .github/scripts/push-schedule-runner.mjs send-or-schedule
 
-          node -e '
-            const allowedCategories = ["announcements", "motivation", "sessions", "newContent"];
-            const rawCategory = String(process.env.INPUT_CATEGORY || "announcements").trim();
-            const category = allowedCategories.includes(rawCategory) ? rawCategory : "announcements";
-            const rawBody = String(process.env.INPUT_BODY || "").replace(/\\n/g, "\n");
-            const payload = {
-              category,
-              title: Array.from(String(process.env.INPUT_TITLE || "").trim()).slice(0, 100).join(""),
-              body: Array.from(rawBody.trim()).slice(0, 400).join(""),
-              url: String(process.env.INPUT_URL || "./").trim() || "./",
-              tag: `manual-${category}-${Date.now()}`
-            };
-            if (!payload.title || !payload.body) {
-              console.error("title and body are required");
-              process.exit(1);
-            }
-            fetch(process.env.PUSH_API_URL, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${process.env.PUSH_ADMIN_TOKEN}`
-              },
-              body: JSON.stringify(payload)
-            }).then(async (res) => {
-              const txt = await res.text();
-              console.log("Push response:", res.status, txt);
-              if (!res.ok) process.exit(1);
-            }).catch((err) => {
-              console.error("Push request failed:", err);
-              process.exit(1);
-            });
-          '
+      - name: Wait until exact fire time and dispatch
+        if: steps.schedule.outputs.direct_wait == 'true'
+        env:
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          PUSH_API_BASE: https://usc-medvault.cloud.run
+          SCHEDULED_ID: ${{ steps.schedule.outputs.scheduled_id }}
+          SEND_AT_MS: ${{ steps.schedule.outputs.send_at_ms }}
+        run: node .github/scripts/push-schedule-runner.mjs wait-and-dispatch
+
+      - name: Cancel scheduled notification if run is canceled
+        if: cancelled() && steps.schedule.outputs.direct_wait == 'true' && steps.schedule.outputs.scheduled_id != ''
+        env:
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          PUSH_API_BASE: https://usc-medvault.cloud.run
+          SCHEDULED_ID: ${{ steps.schedule.outputs.scheduled_id }}
+        run: node .github/scripts/push-schedule-runner.mjs cancel-one

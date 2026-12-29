@@ -16,6 +16,12 @@ const VAPID_SUBJECT = (process.env.VAPID_SUBJECT || 'mailto:95.zaak@gmail.com').
 const PUSH_ADMIN_TOKEN = (process.env.PUSH_ADMIN_TOKEN || '').trim();
 const PUSH_COLLECTION = 'pushSubscriptions';
 const PUSH_SEND_CONCURRENCY = 20;
+const SCHEDULED_PUSH_COLLECTION = 'scheduledNotifications';
+const SCHEDULE_TIME_ZONE = 'Africa/Cairo';
+const MAX_SCHEDULE_AHEAD_MS = 365 * 24 * 60 * 60 * 1000;
+const MAX_DIRECT_CLAIM_SEC = 19800; // 5h 30m (safe under GitHub Actions 6h cap)
+const SCHEDULE_CLAIM_GRACE_MS = 180 * 1000;
+const SCHEDULED_ID_RE = /^sch_[a-z0-9_]+$/;
 
 let vapidConfigured = false;
 function ensureWebPush() {
@@ -1011,32 +1017,206 @@ async function handlePushUnsubscribe(req, res) {
   return sendJson(res, 200, { ok: true });
 }
 
-async function handlePushSend(req, res) {
-  if (!PUSH_ADMIN_TOKEN || !ensureWebPush()) {
-    return sendJson(res, 503, { ok: false, error: 'Push admin sending is not configured' });
+const CAIRO_PARTS_FMT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: SCHEDULE_TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23'
+});
+
+function getCairoParts(utcMs) {
+  const parts = CAIRO_PARTS_FMT.formatToParts(new Date(utcMs));
+  const out = {};
+  for (const p of parts) {
+    if (p.type !== 'literal') out[p.type] = Number(p.value);
   }
-  if (!verifyAdminToken(req)) {
-    return sendJson(res, 401, { ok: false, error: 'Unauthorized' });
+  return out;
+}
+
+export function formatCairoDateTime(utcMs) {
+  const p = getCairoParts(utcMs);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${p.year}-${pad(p.month)}-${pad(p.day)} ${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)} (${SCHEDULE_TIME_ZONE})`;
+}
+
+export function cairoLocalToUtcMs(year, month, day, hour, minute, second = 0) {
+  if (month < 1 || month > 12 || day < 1 || day > 31 || hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
+    throw Object.assign(new Error('Invalid Egypt date or time values'), { statusCode: 400 });
+  }
+  // Validate real calendar date (reject 2027-02-31, etc.)
+  const check = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    throw Object.assign(new Error(`Invalid calendar date: ${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`), { statusCode: 400 });
+  }
+  const desiredAsUtc = check.getTime();
+  // Two-pass offset convergence handles both UTC+2 winter and UTC+3 DST summer cleanly
+  let guess = desiredAsUtc;
+  for (let i = 0; i < 3; i++) {
+    const p = getCairoParts(guess);
+    const actualAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    const diff = desiredAsUtc - actualAsUtc;
+    if (diff === 0) break;
+    guess += diff;
+  }
+  // Verify the resolved UTC instant maps back to the requested local wall time
+  const verified = getCairoParts(guess);
+  if (verified.year !== year || verified.month !== month || verified.day !== day || verified.hour !== hour || verified.minute !== minute || verified.second !== second) {
+    throw Object.assign(new Error('Requested time does not exist in Egypt (DST transition)'), { statusCode: 400 });
+  }
+  return guess;
+}
+
+function to24Hour(hour, ampm) {
+  if (!ampm) {
+    if (hour < 0 || hour > 23) throw Object.assign(new Error('Hour must be 0–23'), { statusCode: 400 });
+    return hour;
+  }
+  if (hour < 1 || hour > 12) throw Object.assign(new Error('12-hour clock hour must be 1–12'), { statusCode: 400 });
+  const isPm = ampm.toLowerCase() === 'pm';
+  if (hour === 12) return isPm ? 12 : 0;
+  return isPm ? hour + 12 : hour;
+}
+
+export function parseScheduleInput(raw, nowMs = Date.now()) {
+  if (typeof raw !== 'string' || !raw.trim()) {
+    throw Object.assign(new Error('Missing send_at schedule value'), { statusCode: 400 });
+  }
+  const trimmed = raw.trim();
+  let sendAtMs = null;
+  let mode = 'date';
+
+  // 1) Relative countdown timer (e.g. "3h 15m", "45m", "1d 2h 30m", "in 2 hours 15 mins", "+30s")
+  const relClean = trimmed.replace(/^(?:in\s+|\+)/i, '').replace(/,/g, ' ').replace(/\band\b/gi, ' ').trim();
+  const relTokenRe = /^(?:(\d+(?:\.\d+)?)\s*(?:d|days?|h|hrs?|hours?|m|mins?|minutes?|s|secs?|seconds?)\s*)+$/i;
+  if (relTokenRe.test(relClean)) {
+    const unitRe = /(\d+(?:\.\d+)?)\s*(d|days?|h|hrs?|hours?|m|mins?|minutes?|s|secs?|seconds?)/gi;
+    let totalMs = 0;
+    let match;
+    while ((match = unitRe.exec(relClean)) !== null) {
+      const amount = Number(match[1]);
+      const unit = match[2].toLowerCase();
+      if (!Number.isFinite(amount) || amount < 0) {
+        throw Object.assign(new Error(`Invalid timer value: "${trimmed}"`), { statusCode: 400 });
+      }
+      if (unit.startsWith('d')) totalMs += amount * 86400000;
+      else if (unit.startsWith('h')) totalMs += amount * 3600000;
+      else if (unit.startsWith('m')) totalMs += amount * 60000;
+      else totalMs += amount * 1000;
+    }
+    if (totalMs < 1000) {
+      throw Object.assign(new Error('Timer must be at least 1 second'), { statusCode: 400 });
+    }
+    sendAtMs = nowMs + Math.round(totalMs);
+    mode = 'timer';
   }
 
-  const body = await readJsonBody(req);
+  // 2) Time-only Egypt time (e.g. "20:00", "23:15:30", "8:30 PM", "8 PM")
+  if (sendAtMs === null) {
+    const timeOnlyMatch = /^(\d{1,2})(?::(\d{2})(?::(\d{2}))?)?\s*(am|pm)?$/i.exec(trimmed);
+    if (timeOnlyMatch && (timeOnlyMatch[2] !== undefined || timeOnlyMatch[4] !== undefined)) {
+      const hour = to24Hour(Number(timeOnlyMatch[1]), timeOnlyMatch[4] || '');
+      const minute = timeOnlyMatch[2] !== undefined ? Number(timeOnlyMatch[2]) : 0;
+      const second = timeOnlyMatch[3] !== undefined ? Number(timeOnlyMatch[3]) : 0;
+      const todayCairo = getCairoParts(nowMs);
+      let candidate = cairoLocalToUtcMs(todayCairo.year, todayCairo.month, todayCairo.day, hour, minute, second);
+      if (candidate <= nowMs - 30000) {
+        const nextDayUtc = new Date(Date.UTC(todayCairo.year, todayCairo.month - 1, todayCairo.day + 1));
+        candidate = cairoLocalToUtcMs(nextDayUtc.getUTCFullYear(), nextDayUtc.getUTCMonth() + 1, nextDayUtc.getUTCDate(), hour, minute, second);
+      }
+      sendAtMs = candidate;
+      mode = 'time';
+    }
+  }
+
+  // 3) Egypt local date + time without timezone suffix (e.g. "2026-12-30 20:00", "2026-12-30 8:30 PM", "2026-12-30T20:00:00")
+  if (sendAtMs === null) {
+    const dateTimeMatch = /^(\d{4})-(\d{2})-(\d{2})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?$/i.exec(trimmed);
+    if (dateTimeMatch) {
+      const year = Number(dateTimeMatch[1]);
+      const month = Number(dateTimeMatch[2]);
+      const day = Number(dateTimeMatch[3]);
+      const hour = to24Hour(Number(dateTimeMatch[4]), dateTimeMatch[7] || '');
+      const minute = Number(dateTimeMatch[5]);
+      const second = dateTimeMatch[6] !== undefined ? Number(dateTimeMatch[6]) : 0;
+      sendAtMs = cairoLocalToUtcMs(year, month, day, hour, minute, second);
+      mode = 'date';
+    }
+  }
+
+  // 4) Explicit ISO-8601 timestamp with Z or ±HH:MM offset
+  if (sendAtMs === null && /^\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed)) {
+    const parsed = Date.parse(trimmed.replace(' ', 'T'));
+    if (Number.isFinite(parsed)) {
+      sendAtMs = parsed;
+      mode = 'iso';
+    }
+  }
+
+  if (sendAtMs === null || !Number.isFinite(sendAtMs)) {
+    throw Object.assign(
+      new Error(`Could not understand send_at "${trimmed}". Use a timer like "45m" or "3h 15m", Egypt time like "20:00", or Egypt date/time like "2026-12-30 20:00".`),
+      { statusCode: 400 }
+    );
+  }
+
+  if (sendAtMs < nowMs - 60000) {
+    throw Object.assign(
+      new Error(`Scheduled time is in the past (current Egypt time: ${formatCairoDateTime(nowMs)}).`),
+      { statusCode: 400 }
+    );
+  }
+  if (sendAtMs < nowMs) sendAtMs = nowMs;
+  if (sendAtMs - nowMs > MAX_SCHEDULE_AHEAD_MS) {
+    throw Object.assign(new Error('Cannot schedule more than 365 days in advance'), { statusCode: 400 });
+  }
+
+  return {
+    sendAtMs,
+    sendAtIso: new Date(sendAtMs).toISOString(),
+    sendAtCairo: formatCairoDateTime(sendAtMs),
+    delaySec: Math.max(0, Math.round((sendAtMs - nowMs) / 1000)),
+    mode
+  };
+}
+
+export function makeScheduledId() {
+  return `sch_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`;
+}
+
+function requirePushAdmin(req, res) {
+  if (!PUSH_ADMIN_TOKEN || !ensureWebPush()) {
+    sendJson(res, 503, { ok: false, error: 'Push admin sending is not configured' });
+    return false;
+  }
+  if (!verifyAdminToken(req)) {
+    sendJson(res, 401, { ok: false, error: 'Unauthorized' });
+    return false;
+  }
+  return true;
+}
+
+function validatePushMessageInput(body) {
   const rawCategory = body && body.category !== undefined ? String(body.category).trim() : '';
   const category = rawCategory === '' ? 'announcements' : rawCategory;
   if (!PUSH_CATEGORIES.includes(category)) {
-    return sendJson(res, 400, { ok: false, error: 'Invalid notification category' });
+    throw Object.assign(new Error('Invalid notification category'), { statusCode: 400 });
   }
-
   const title = sanitizePushTitle(body && body.title, 100);
   const message = sanitizePushBody(body && body.body, 400);
+  if (!title || !message) {
+    throw Object.assign(new Error('title and body are required'), { statusCode: 400 });
+  }
   const url = sanitizeNotificationUrl(body && body.url, category);
   const tag = sanitizePushTitle((body && body.tag) || `${category}-${Date.now()}`, 64) || `${category}-${Date.now()}`;
-  const renotify = body && body.renotify === true;
+  const renotify = !!(body && body.renotify === true);
+  return { category, title, body: message, url, tag, renotify };
+}
 
-  if (!title || !message) {
-    return sendJson(res, 400, { ok: false, error: 'title and body are required' });
-  }
-
-  const { db } = ensureFirebase();
+async function dispatchPushNow(db, { category, title, body, url, tag, renotify }) {
   const snap = await db.collection(PUSH_COLLECTION).get();
   const targets = [];
   snap.forEach((doc) => {
@@ -1047,7 +1227,7 @@ async function handlePushSend(req, res) {
     }
   });
 
-  const payload = JSON.stringify({ title, body: message, url, tag, category, renotify });
+  const payload = JSON.stringify({ title, body, url, tag, category, renotify });
   const pushOptions = {
     TTL: category === 'sessions' ? 7200 : 86400,
     urgency: category === 'sessions' ? 'high' : 'normal'
@@ -1075,15 +1255,332 @@ async function handlePushSend(req, res) {
     }));
   }
 
-  return sendJson(res, 200, {
-    ok: true,
+  return {
     category,
     totalSubscribers: snap.size,
     targeted: targets.length,
     sent,
     failed,
     pruned
+  };
+}
+
+async function handlePushSend(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const body = await readJsonBody(req);
+  const msg = validatePushMessageInput(body);
+  const { db } = ensureFirebase();
+  const result = await dispatchPushNow(db, msg);
+  return sendJson(res, 200, { ok: true, ...result });
+}
+
+async function handlePushSchedule(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const body = await readJsonBody(req);
+  const msg = validatePushMessageInput(body);
+  const nowMs = Date.now();
+
+  let sched;
+  if (typeof body.sendAt === 'string' && body.sendAt.trim()) {
+    sched = parseScheduleInput(body.sendAt, nowMs);
+  } else if (typeof body.sendAtMs === 'number' && Number.isFinite(body.sendAtMs)) {
+    let targetMs = Math.round(body.sendAtMs);
+    if (targetMs < nowMs - 60000) {
+      throw Object.assign(new Error(`Scheduled time is in the past (current Egypt time: ${formatCairoDateTime(nowMs)}).`), { statusCode: 400 });
+    }
+    if (targetMs < nowMs) targetMs = nowMs;
+    if (targetMs - nowMs > MAX_SCHEDULE_AHEAD_MS) {
+      throw Object.assign(new Error('Cannot schedule more than 365 days in advance'), { statusCode: 400 });
+    }
+    sched = {
+      sendAtMs: targetMs,
+      sendAtIso: new Date(targetMs).toISOString(),
+      sendAtCairo: formatCairoDateTime(targetMs),
+      delaySec: Math.max(0, Math.round((targetMs - nowMs) / 1000)),
+      mode: 'ms'
+    };
+  } else {
+    throw Object.assign(new Error('sendAt or sendAtMs is required'), { statusCode: 400 });
+  }
+
+  const claimBy = sanitizePushTitle(body && typeof body.claimBy === 'string' ? body.claimBy : '', 80);
+  const maxDirectClaimSec = clampInt(Number(body && body.maxDirectClaimSec) || 0, 0, MAX_DIRECT_CLAIM_SEC);
+  const directWait = Boolean(claimBy && sched.delaySec <= maxDirectClaimSec);
+  const id = makeScheduledId();
+
+  const { db } = ensureFirebase();
+  await db.collection(SCHEDULED_PUSH_COLLECTION).doc(id).set({
+    id,
+    status: 'pending',
+    category: msg.category,
+    title: msg.title,
+    body: msg.body,
+    url: msg.url,
+    tag: msg.tag,
+    renotify: msg.renotify,
+    sendAtMs: sched.sendAtMs,
+    sendAtIso: sched.sendAtIso,
+    sendAtCairo: sched.sendAtCairo,
+    claimedBy: directWait ? claimBy : '',
+    claimedUntilMs: directWait ? (sched.sendAtMs + SCHEDULE_CLAIM_GRACE_MS) : 0,
+    sentAtMs: 0,
+    createdAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp()
   });
+
+  return sendJson(res, 200, {
+    ok: true,
+    id,
+    status: 'pending',
+    directWait,
+    mode: sched.mode,
+    category: msg.category,
+    title: msg.title,
+    url: msg.url,
+    sendAtMs: sched.sendAtMs,
+    sendAtIso: sched.sendAtIso,
+    sendAtCairo: sched.sendAtCairo,
+    delaySec: sched.delaySec
+  });
+}
+
+async function handlePushScheduledList(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const parsedUrl = new URL(req.url || '/', 'http://localhost');
+  const statusParam = (parsedUrl.searchParams.get('status') || 'pending').trim().toLowerCase();
+  const showAll = statusParam === 'all';
+  const nowMs = Date.now();
+  const { db } = ensureFirebase();
+
+  let snap;
+  if (showAll) {
+    snap = await db.collection(SCHEDULED_PUSH_COLLECTION).limit(100).get();
+  } else {
+    snap = await db.collection(SCHEDULED_PUSH_COLLECTION).where('status', '==', 'pending').limit(200).get();
+  }
+
+  const items = [];
+  snap.forEach((doc) => {
+    const d = doc.data() || {};
+    items.push({
+      id: d.id || doc.id,
+      status: d.status || 'pending',
+      category: d.category || 'announcements',
+      title: d.title || '',
+      body: d.body || '',
+      url: d.url || './',
+      renotify: !!d.renotify,
+      sendAtMs: Number(d.sendAtMs) || 0,
+      sendAtIso: d.sendAtIso || '',
+      sendAtCairo: d.sendAtCairo || (d.sendAtMs ? formatCairoDateTime(Number(d.sendAtMs)) : ''),
+      sentAtMs: Number(d.sentAtMs) || 0,
+      claimedBy: d.claimedBy || '',
+      claimedUntilMs: Number(d.claimedUntilMs) || 0,
+      sendResult: d.sendResult || null
+    });
+  });
+
+  items.sort((a, b) => (showAll ? b.sendAtMs - a.sendAtMs : a.sendAtMs - b.sendAtMs));
+  return sendJson(res, 200, {
+    ok: true,
+    nowMs,
+    nowCairo: formatCairoDateTime(nowMs),
+    count: items.length,
+    items
+  });
+}
+
+async function handlePushScheduleCancel(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const body = await readJsonBody(req);
+  const { db } = ensureFirebase();
+
+  if (body && body.cancelAll === true) {
+    const snap = await db.collection(SCHEDULED_PUSH_COLLECTION).where('status', '==', 'pending').limit(200).get();
+    const batch = db.batch();
+    const canceledIds = [];
+    snap.forEach((doc) => {
+      canceledIds.push(doc.id);
+      batch.update(doc.ref, {
+        status: 'canceled',
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    });
+    if (canceledIds.length > 0) await batch.commit();
+    return sendJson(res, 200, {
+      ok: true,
+      canceledCount: canceledIds.length,
+      canceledIds
+    });
+  }
+
+  const id = typeof body.id === 'string' ? body.id.trim() : '';
+  if (!id || id.length > 64 || !SCHEDULED_ID_RE.test(id)) {
+    return sendJson(res, 400, { ok: false, error: 'Valid scheduled notification id is required' });
+  }
+
+  const ref = db.collection(SCHEDULED_PUSH_COLLECTION).doc(id);
+  const result = await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) {
+      throw Object.assign(new Error('Scheduled notification not found'), { statusCode: 404 });
+    }
+    const data = snap.data() || {};
+    if (data.status !== 'pending') {
+      throw Object.assign(new Error(`Cannot cancel notification in status "${data.status}"`), { statusCode: 409 });
+    }
+    tx.update(ref, {
+      status: 'canceled',
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    return { id, status: 'canceled', title: data.title || '', sendAtCairo: data.sendAtCairo || '' };
+  });
+
+  return sendJson(res, 200, { ok: true, ...result });
+}
+
+async function handlePushScheduleClaim(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const body = await readJsonBody(req);
+  const horizonSec = clampInt(Number(body && body.horizonSec) || 2700, 60, 3600);
+  const workerId = sanitizePushTitle((body && body.workerId) || `cron-${Date.now()}`, 80) || `cron-${Date.now()}`;
+  const nowMs = Date.now();
+  const horizonMs = nowMs + horizonSec * 1000;
+
+  const { db } = ensureFirebase();
+  const snap = await db.collection(SCHEDULED_PUSH_COLLECTION).where('status', '==', 'pending').limit(200).get();
+
+  const expiredRefs = [];
+  const candidates = [];
+  snap.forEach((doc) => {
+    const d = doc.data() || {};
+    const sendAtMs = Number(d.sendAtMs) || 0;
+    const category = d.category || 'announcements';
+    const maxLateMs = category === 'sessions' ? 2 * 3600 * 1000 : 6 * 3600 * 1000;
+    if (sendAtMs > 0 && sendAtMs < nowMs - maxLateMs) {
+      expiredRefs.push(doc.ref);
+      return;
+    }
+    const claimedUntilMs = Number(d.claimedUntilMs) || 0;
+    if (sendAtMs <= horizonMs && (!claimedUntilMs || claimedUntilMs <= nowMs)) {
+      candidates.push({ ref: doc.ref, id: d.id || doc.id, sendAtMs, title: d.title || '', category, sendAtCairo: d.sendAtCairo || formatCairoDateTime(sendAtMs) });
+    }
+  });
+
+  if (expiredRefs.length > 0) {
+    const batch = db.batch();
+    expiredRefs.forEach((ref) => {
+      batch.update(ref, { status: 'expired', updatedAt: FieldValue.serverTimestamp() });
+    });
+    await batch.commit();
+  }
+
+  candidates.sort((a, b) => a.sendAtMs - b.sendAtMs);
+  const claimed = [];
+  for (const cand of candidates.slice(0, 10)) {
+    const okItem = await db.runTransaction(async (tx) => {
+      const s = await tx.get(cand.ref);
+      if (!s.exists) return null;
+      const d = s.data() || {};
+      if (d.status !== 'pending') return null;
+      const curClaimedUntil = Number(d.claimedUntilMs) || 0;
+      if (curClaimedUntil > Date.now()) return null;
+      const nextSendAtMs = Number(d.sendAtMs) || cand.sendAtMs;
+      tx.update(cand.ref, {
+        claimedBy: workerId,
+        claimedUntilMs: Math.max(nextSendAtMs, Date.now()) + SCHEDULE_CLAIM_GRACE_MS,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+      return {
+        id: d.id || cand.id,
+        title: d.title || '',
+        category: d.category || 'announcements',
+        sendAtMs: nextSendAtMs,
+        sendAtCairo: d.sendAtCairo || formatCairoDateTime(nextSendAtMs),
+        waitMs: Math.max(0, nextSendAtMs - Date.now())
+      };
+    });
+    if (okItem) claimed.push(okItem);
+  }
+
+  return sendJson(res, 200, {
+    ok: true,
+    nowMs,
+    nowCairo: formatCairoDateTime(nowMs),
+    expiredCount: expiredRefs.length,
+    items: claimed
+  });
+}
+
+async function handlePushScheduleDispatch(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const body = await readJsonBody(req);
+  const id = typeof body.id === 'string' ? body.id.trim() : '';
+  if (!id || id.length > 64 || !SCHEDULED_ID_RE.test(id)) {
+    return sendJson(res, 400, { ok: false, error: 'Valid scheduled notification id is required' });
+  }
+
+  const { db } = ensureFirebase();
+  const ref = db.collection(SCHEDULED_PUSH_COLLECTION).doc(id);
+
+  const lock = await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) {
+      throw Object.assign(new Error('Scheduled notification not found'), { statusCode: 404 });
+    }
+    const data = snap.data() || {};
+    if (data.status !== 'pending') {
+      return { skipped: true, reason: data.status || 'unknown', title: data.title || '' };
+    }
+    const sendAtMs = Number(data.sendAtMs) || 0;
+    if (sendAtMs - Date.now() > 15000) {
+      throw Object.assign(new Error('Too early to dispatch notification'), { statusCode: 409 });
+    }
+    tx.update(ref, {
+      status: 'sending',
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    return { skipped: false, doc: data };
+  });
+
+  if (lock.skipped) {
+    return sendJson(res, 200, { ok: true, id, skipped: true, reason: lock.reason, title: lock.title });
+  }
+
+  try {
+    const sendResult = await dispatchPushNow(db, {
+      category: lock.doc.category || 'announcements',
+      title: lock.doc.title || '',
+      body: lock.doc.body || '',
+      url: lock.doc.url || './',
+      tag: lock.doc.tag || `${lock.doc.category || 'announcements'}-${Date.now()}`,
+      renotify: lock.doc.renotify === true
+    });
+    const sentAtMs = Date.now();
+    await ref.update({
+      status: 'sent',
+      sentAtMs,
+      sendResult,
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    return sendJson(res, 200, {
+      ok: true,
+      id,
+      status: 'sent',
+      sentAtMs,
+      sentAtCairo: formatCairoDateTime(sentAtMs),
+      ...sendResult
+    });
+  } catch (err) {
+    try {
+      await ref.update({
+        status: 'failed',
+        lastError: String(err && err.message ? err.message : 'dispatch error').slice(0, 240),
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    } catch {}
+    throw err;
+  }
 }
 
 async function handleNameplateBuy(req, res) {
@@ -1279,6 +1776,26 @@ export function createServer() {
 
       if (req.method === 'POST' && urlPath === '/api/push/send') {
         return await handlePushSend(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/schedule') {
+        return await handlePushSchedule(req, res);
+      }
+
+      if (req.method === 'GET' && urlPath === '/api/push/scheduled') {
+        return await handlePushScheduledList(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/scheduled/cancel') {
+        return await handlePushScheduleCancel(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/scheduled/claim') {
+        return await handlePushScheduleClaim(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/scheduled/dispatch') {
+        return await handlePushScheduleDispatch(req, res);
       }
 
       return sendJson(res, 404, { ok: false, error: 'Not found' });

@@ -1,0 +1,25 @@
+name: Process Scheduled Notifications
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout scheduler helper
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Claim upcoming notifications and dispatch on time
+        env:
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          PUSH_API_BASE: https://usc-medvault.cloud.run
+        run: node .github/scripts/push-schedule-runner.mjs process-due

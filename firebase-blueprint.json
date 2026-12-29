@@ -324,6 +324,49 @@
         }
       },
       "required": ["subscription", "prefs", "createdAt", "updatedAt"]
+    },
+    "ScheduledNotification": {
+      "title": "Scheduled Push Notification",
+      "description": "Strictly server-only scheduled Web Push queue entry managed exclusively by medvault-leaderboard-api via Firebase Admin SDK. Blocked to all direct clients by the catch-all deny rule in firestore.rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "status": {
+          "type": "string",
+          "description": "One of 'pending', 'sending', 'sent', 'canceled', 'expired', 'failed'.",
+          "maxLength": 16
+        },
+        "category": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 100 },
+        "body": { "type": "string", "maxLength": 400 },
+        "url": { "type": "string", "maxLength": 512 },
+        "tag": { "type": "string", "maxLength": 64 },
+        "renotify": { "type": "boolean" },
+        "sendAtMs": { "type": "integer", "description": "Scheduled UTC epoch milliseconds." },
+        "sendAtIso": { "type": "string", "format": "date-time" },
+        "sendAtCairo": { "type": "string", "maxLength": 40 },
+        "claimedBy": { "type": "string", "maxLength": 80 },
+        "claimedUntilMs": { "type": "integer" },
+        "sentAtMs": { "type": "integer" },
+        "sendResult": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "status",
+        "category",
+        "title",
+        "body",
+        "url",
+        "tag",
+        "renotify",
+        "sendAtMs",
+        "sendAtIso",
+        "sendAtCairo",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -342,6 +385,10 @@
     "/pushSubscriptions/{subscriptionHash}": {
       "schema": "PushSubscription",
       "description": "Strictly server-only anonymous Web Push subscriptions keyed by SHA-256 hash prefix of endpoint (denied to all direct clients by catch-all deny rule)."
+    },
+    "/scheduledNotifications/{notificationId}": {
+      "schema": "ScheduledNotification",
+      "description": "Strictly server-only scheduled Web Push queue managed exclusively by medvault-leaderboard-api (denied to all direct clients by catch-all deny rule)."
     }
   }
 }

@@ -1,0 +1,39 @@
+name: Manage Scheduled Notifications
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Choose whether to list pending notifications or cancel one/all'
+        required: true
+        default: 'list'
+        type: choice
+        options:
+          - list
+          - cancel
+          - cancel_all
+      notification_id:
+        description: 'Required only when action is "cancel" (copy ID from list output)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout scheduler helper
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Run manage action
+        env:
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          PUSH_API_BASE: https://usc-medvault.cloud.run
+          INPUT_ACTION: ${{ inputs.action }}
+          INPUT_NOTIFICATION_ID: ${{ inputs.notification_id }}
+        run: node .github/scripts/push-schedule-runner.mjs manage
