@@ -8326,7 +8326,9 @@
         }
         navigator.serviceWorker.register('sw.js').then(() => {
           initPushNotificationsUI();
-        }).catch(() => {});
+        }).catch(() => {
+          initPushNotificationsUI();
+        });
       } else {
         initPushNotificationsUI();
       }
@@ -8542,6 +8544,27 @@
       }
     }
 
+    function requestNotificationPermissionSafely(timeoutMs = 15000) {
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => done('timeout'), timeoutMs);
+        try {
+          const maybePromise = Notification.requestPermission((cbResult) => done(cbResult || Notification.permission));
+          if (maybePromise && typeof maybePromise.then === 'function') {
+            maybePromise.then((res) => done(res || Notification.permission)).catch(() => done('error'));
+          }
+        } catch {
+          done('error');
+        }
+      });
+    }
+
     async function togglePushNotifications() {
       const masterEl = document.getElementById('push-notifications-switch');
       if (!masterEl || pushBusy) return;
@@ -8582,13 +8605,17 @@
         // Request permission directly inside the tap gesture (no network await first)
         let perm = Notification.permission;
         if (perm === 'default') {
-          perm = await Notification.requestPermission();
+          perm = await requestNotificationPermissionSafely(15000);
         }
         if (perm !== 'granted') {
-          if (perm === 'denied') {
+          if (perm === 'denied' || Notification.permission === 'denied') {
             setPushStatus('Blocked in browser settings', true, false, false);
             setPushCallout('Notifications are blocked in your browser settings. Allow notifications for usc-medvault.github.io and reload.');
             showToast('Notifications are blocked in browser settings');
+          } else if (perm === 'timeout') {
+            setPushCallout('Your browser did not respond to the notification prompt. Try reloading the app or enabling notifications in site settings.');
+            setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
+            showToast('Permission prompt timed out — please try again');
           } else {
             setPushCallout('');
             setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
