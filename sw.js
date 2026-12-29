@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v53';
+const CACHE_NAME = 'usc-medvault-v54';
 
 const APP_SHELL_URLS = [
   './',
@@ -104,7 +104,9 @@ self.addEventListener('fetch', (event) => {
 
   // Cache-first with background refresh for icons, images, manifest, and Google Fonts
   if (isSameOrigin || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    const cacheKey = isSameOrigin ? cleanSameOriginKey(url) : event.request;
+    const cacheKey = isSameOrigin
+      ? (url.pathname.includes('/images/nameplates/') ? (url.origin + url.pathname + url.search) : cleanSameOriginKey(url))
+      : event.request;
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(cacheKey);
