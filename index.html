@@ -5119,20 +5119,43 @@
     }
     .lb-fresh-notice {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 9px;
       background: var(--gold-soft);
       border: 1px solid rgba(217, 178, 106, 0.48);
       border-radius: var(--radius-md);
-      padding: 10px 13px;
+      padding: 10px 10px 10px 13px;
       font-size: 0.78rem;
       line-height: 1.42;
       color: var(--text);
     }
-    .lb-fresh-notice svg {
+    .lb-fresh-notice > svg {
       flex-shrink: 0;
-      margin-top: 1px;
       color: var(--gold-text);
+    }
+    .lb-fresh-notice-text {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+    .lb-fresh-notice-close {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--gold-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease;
+    }
+    .lb-fresh-notice-close:hover,
+    .lb-fresh-notice-close:active {
+      background: rgba(217, 178, 106, 0.18);
     }
     .lb-fresh-notice strong {
       color: var(--gold-text);
@@ -6555,9 +6578,12 @@
         </div>
 
         <div class="content-pad lb-body">
-          <div class="lb-fresh-notice" role="note">
+          <div class="lb-fresh-notice" id="lb-fresh-notice" role="note">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <span dir="rtl">اي سؤال اتحل قبل التحديث مش بيتحسب في ال <bdi>leaderboard</bdi></span>
+            <span class="lb-fresh-notice-text" dir="rtl">اي سؤال اتحل قبل التحديث مش بيتحسب في ال <bdi>leaderboard</bdi></span>
+            <button type="button" class="lb-fresh-notice-close" aria-label="Close notice" title="Close" onclick="dismissLbNotice()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
           </div>
           <div id="lb-auth-card" class="lb-auth-card">
             <div class="lb-auth-icon" aria-hidden="true">
@@ -7641,6 +7667,7 @@
     const BANTER_KEY = 'student_study_banter_v1';
     const FRIDAY_BANTER_KEY = 'student_friday_banter_date_v1';
     const IOS_TRANSFER_DISMISSED_KEY = 'student_ios_transfer_dismissed_v1';
+    const LB_NOTICE_DISMISSED_KEY = 'lb_fresh_notice_dismissed_v1';
     const SHOW_ON_LB_KEY = 'student_show_on_leaderboard_v1';
     const PENDING_LB_KEY = 'student_lb_pending_v1';
     const CLOUD_UID_KEY = 'student_cloud_uid_v1';
@@ -8118,7 +8145,22 @@
       if (card) card.classList.add('hidden');
     }
 
+    function syncLbNoticeVisibility() {
+      const el = document.getElementById('lb-fresh-notice');
+      if (!el) return;
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(LB_NOTICE_DISMISSED_KEY) === '1'; } catch {}
+      el.classList.toggle('hidden', dismissed);
+    }
+
+    function dismissLbNotice() {
+      try { localStorage.setItem(LB_NOTICE_DISMISSED_KEY, '1'); } catch {}
+      const el = document.getElementById('lb-fresh-notice');
+      if (el) el.classList.add('hidden');
+    }
+
     window.onload = async () => {
+      syncLbNoticeVisibility();
       if (isIosStandaloneApp()) {
         document.body.classList.add('ios-standalone');
       }
