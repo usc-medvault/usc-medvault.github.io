@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy — USC MedVault</title>
+  <meta name="description" content="Privacy Policy for USC MedVault medical question bank, optional cloud sync, and first-try MCQ leaderboard." />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=30" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=30" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --surface: #ffffff;
+      --surface-soft: #f6ecef;
+      --text: #1f1a1d;
+      --text-secondary: #6f6468;
+      --border: #e9dfd9;
+      --primary: #8a1c3a;
+      --primary-dark: #631229;
+      --accent-text: #8a1c3a;
+      --gold: #d9b26a;
+      --gold-soft: #fbf3e2;
+      --gold-text: #8a6526;
+      --on-primary: #f5f0ea;
+      --shadow-sm: 0 4px 14px rgba(31, 26, 29, 0.05);
+    }
+    body.dark {
+      --bg: #121012;
+      --surface: #1f1a1d;
+      --surface-soft: #282125;
+      --text: #f5f0ea;
+      --text-secondary: #aba09a;
+      --border: #332a2e;
+      --primary: #8a1c3a;
+      --primary-dark: #631229;
+      --accent-text: #d9b26a;
+      --gold: #d9b26a;
+      --gold-soft: #302619;
+      --gold-text: #d9b26a;
+      --on-primary: #f5f0ea;
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+      color: var(--on-primary);
+      padding: calc(18px + env(safe-area-inset-top)) 18px 24px;
+      border-bottom: 1px solid rgba(217, 178, 106, 0.35);
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f5e6c8;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.2); }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .brand-row svg { flex-shrink: 0; }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .updated {
+      font-size: 0.82rem;
+      color: rgba(245, 240, 234, 0.82);
+      margin-top: 4px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul {
+      margin: 6px 0 10px;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+    .card li { margin-bottom: 6px; }
+    .card li:last-child { margin-bottom: 0; }
+    .pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    a.inline {
+      color: var(--accent-text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    footer {
+      max-width: 720px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.body.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <a class="back-link" href="./">← Back to USC MedVault</a>
+      <div class="brand-row">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.6L27.2 6.8V15.6C27.2 22.4 22.4 27.6 16 29.6C9.6 27.6 4.8 22.4 4.8 15.6V6.8L16 2.6Z" fill="#631229" stroke="#D9B26A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.6 10.6C12.9 9.4 14.3 8.5 13.6 7.3M18.4 10.6C17.7 9.4 19.1 8.5 18.4 7.3" stroke="#E5C689" stroke-width="1.35" stroke-linecap="round"/><path d="M10.4 12.6H21.6L20.3 22.7C20.2 23.6 19.4 24.3 18.5 24.3H13.5C12.6 24.3 11.8 23.6 11.7 22.7L10.4 12.6Z" fill="#8A1C3A" stroke="#F5F0EA" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.1 15.3H20.9" stroke="#D9B26A" stroke-width="1.2"/></svg>
+        <h1>Privacy Policy — USC MedVault</h1>
+      </div>
+      <div class="updated">Effective date: December 29, 2026 • https://usc-medvault.github.io/</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="pill">Privacy First</span>
+      <h2>1. Studying Offline Without an Account</h2>
+      <p>USC MedVault works fully offline and without signing in. When you use the site without an account, all quiz answers, bookmarks, streaks, profile customizations, and uploaded photos remain stored solely in your browser's local storage on your device.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Optional Google Sign-In</h2>
+      <p>If you choose to sign in with Google (powered by Firebase Authentication), USC MedVault requests only basic identity information:</p>
+      <ul>
+        <li>Your Google account UID (to identify your private cloud record)</li>
+        <li>Your basic profile display name and optional profile photo</li>
+        <li>Your email address (used strictly inside your private Settings account card and never shown on the public leaderboard)</li>
+      </ul>
+      <p>USC MedVault <strong>never</strong> accesses your password, Gmail, Google Drive, Contacts, or Calendar.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Private Cloud Sync</h2>
+      <p>When signed in, your study progress (answers, bookmarks, quiz history, streak, display name, short bio, theme, avatar frame, and optional compressed avatar image) is stored privately in Google Cloud Firestore under your account. Strict security rules ensure only you can read, update, or delete your private sync document.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Optional First-Try MCQ Leaderboard</h2>
+      <p>If you opt into the leaderboard, other signed-in students can view only:</p>
+      <ul>
+        <li>Your display name and equipped avatar frame</li>
+        <li>Your optional Google profile photo</li>
+        <li>Your server-verified first-try MCQ score, accuracy percentage, Tea Cup count, and study streak</li>
+      </ul>
+      <p>No email addresses or private quiz answers are ever published. You can hide yourself anytime via <strong>Settings → Show me on Leaderboard</strong> — turning it off immediately removes your entry from the leaderboard while allowing you to keep viewing rankings and using private cloud sync.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Feedback Submissions &amp; Data Deletion</h2>
+      <p>If you voluntarily submit a problem report using the floating feedback button, only the text, optional image, and page location you choose to include are sent for review.</p>
+      <p>We do not sell, rent, or share student data with third-party advertisers. You may sign out anytime, clear local data via <strong>Settings → Reset All Progress</strong>, hide yourself from the leaderboard, or request complete deletion of your cloud account data by contacting <a class="inline" href="mailto:abdurhmanandyoussef@gmail.com">abdurhmanandyoussef@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 USC MedVault • Medical Study Platform
+  </footer>
+</body>
+</html>

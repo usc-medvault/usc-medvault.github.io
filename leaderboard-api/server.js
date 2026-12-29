@@ -601,11 +601,130 @@ async function handleSync(req, res) {
   });
 }
 
+const FIREBASE_AUTH_ORIGIN = 'https://responsible-seat-34flp.firebaseapp.com';
+const CUSTOM_AUTH_HOST = 'usc-medvault.cloud.run';
+const SAFE_PROXY_REQ_HEADERS = ['accept', 'accept-language', 'content-type', 'cookie', 'user-agent'];
+const SAFE_PROXY_RES_HEADERS = ['content-type', 'cache-control', 'x-frame-options', 'content-security-policy', 'vary'];
+
+function readRawBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    let tooLarge = false;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        tooLarge = true;
+        req.destroy();
+        reject(Object.assign(new Error('Payload too large'), { statusCode: 413 }));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (!tooLarge) resolve(Buffer.concat(chunks));
+    });
+    req.on('error', (err) => {
+      if (!tooLarge) reject(err);
+    });
+  });
+}
+
+function isSafeProxyPath(rawPath) {
+  if (rawPath.includes('..') || rawPath.includes('\\')) return false;
+  try {
+    const decoded = decodeURIComponent(rawPath);
+    if (decoded.includes('..') || decoded.includes('\\')) return false;
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+async function handleFirebaseAuthProxy(req, res, urlPath) {
+  const isAuthPath = urlPath.startsWith('/__/auth/');
+  const isFirebasePath = urlPath.startsWith('/__/firebase/');
+  if (!isAuthPath && !isFirebasePath) return false;
+
+  if (!isSafeProxyPath(urlPath)) {
+    sendJson(res, 400, { ok: false, error: 'Invalid path' });
+    return true;
+  }
+
+  const allowedMethods = isAuthPath ? ['GET', 'POST', 'HEAD'] : ['GET', 'HEAD'];
+  if (!allowedMethods.includes(req.method)) {
+    sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+    return true;
+  }
+
+  const forwardHeaders = {};
+  for (const h of SAFE_PROXY_REQ_HEADERS) {
+    if (req.headers[h] !== undefined) {
+      forwardHeaders[h] = String(req.headers[h]);
+    }
+  }
+
+  const fetchOpts = {
+    method: req.method,
+    headers: forwardHeaders,
+    redirect: 'manual'
+  };
+  if (req.method === 'POST') {
+    fetchOpts.body = await readRawBody(req);
+  }
+
+  const upstreamUrl = `${FIREBASE_AUTH_ORIGIN}${req.url}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  let upstream;
+  try {
+    upstream = await fetch(upstreamUrl, { ...fetchOpts, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+
+  res.statusCode = upstream.status;
+  for (const h of SAFE_PROXY_RES_HEADERS) {
+    const val = upstream.headers.get(h);
+    if (val !== null) res.setHeader(h, val);
+  }
+
+  const location = upstream.headers.get('location');
+  if (location !== null) {
+    const host = String(req.headers.host || '').split(':')[0];
+    const authPrefix = `${FIREBASE_AUTH_ORIGIN}/__/auth/`;
+    if (host === CUSTOM_AUTH_HOST && location.startsWith(authPrefix)) {
+      res.setHeader('location', `https://${CUSTOM_AUTH_HOST}/__/auth/${location.slice(authPrefix.length)}`);
+    } else {
+      res.setHeader('location', location);
+    }
+  }
+
+  if (typeof upstream.headers.getSetCookie === 'function') {
+    const cookies = upstream.headers.getSetCookie();
+    if (cookies.length > 0) res.setHeader('set-cookie', cookies);
+  }
+
+  if (req.method === 'HEAD') {
+    res.end();
+    return true;
+  }
+  const buf = Buffer.from(await upstream.arrayBuffer());
+  res.end(buf);
+  return true;
+}
+
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
-      applyCors(req, res);
       const urlPath = (req.url || '/').split('?')[0];
+
+      if (urlPath.startsWith('/__/auth/') || urlPath.startsWith('/__/firebase/')) {
+        await handleFirebaseAuthProxy(req, res, urlPath);
+        return;
+      }
+
+      applyCors(req, res);
 
       if (req.method === 'OPTIONS') {
         res.statusCode = 204;
