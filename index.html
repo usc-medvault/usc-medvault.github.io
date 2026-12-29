@@ -7412,8 +7412,37 @@
     const PUSH_PREFS_KEY = 'medvault_push_prefs_v1';
     const PUSH_PREFS_DIRTY_KEY = 'medvault_push_prefs_dirty_v1';
     const PUSH_SCHEMA_KEY = 'medvault_push_schema_v2';
+    const PUSH_VAPID_KEY_CACHE = 'medvault_push_vapid_pk_v1';
+    const PUSH_DEFAULT_VAPID_PK = 'BJLDkCRSXXLaXKYrffluaU0bdCXoZdQJ3rA88e9GesRWjmMPvf7U_JigZH9S5S_Gjf5csXxLHM4wGfsH4ubhwQc';
     const PUSH_API_BASE = 'https://usc-medvault.cloud.run';
     let pushBusy = false;
+    let cachedVapidPublicKey = '';
+
+    function getCachedVapidPublicKey() {
+      if (cachedVapidPublicKey) return cachedVapidPublicKey;
+      try {
+        const stored = localStorage.getItem(PUSH_VAPID_KEY_CACHE) || '';
+        if (stored && stored.length > 40) {
+          cachedVapidPublicKey = stored;
+          return stored;
+        }
+      } catch {}
+      return PUSH_DEFAULT_VAPID_PK;
+    }
+
+    async function refreshVapidPublicKey() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return getCachedVapidPublicKey();
+      try {
+        const keyRes = await fetch(`${PUSH_API_BASE}/api/push/public-key`, { cache: 'no-cache' });
+        const keyData = await keyRes.json().catch(() => ({}));
+        if (keyRes.ok && keyData.enabled && keyData.publicKey) {
+          cachedVapidPublicKey = keyData.publicKey;
+          try { localStorage.setItem(PUSH_VAPID_KEY_CACHE, keyData.publicKey); } catch {}
+          return keyData.publicKey;
+        }
+      } catch {}
+      return getCachedVapidPublicKey();
+    }
 
     function getPushPrefs() {
       try {
@@ -7583,6 +7612,7 @@
           syncPendingPushPrefs();
         } else {
           setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
+          refreshVapidPublicKey().catch(() => {});
         }
       } catch {
         setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
@@ -7594,39 +7624,43 @@
       if (!masterEl || pushBusy) return;
       const wantOn = masterEl.checked;
       pushBusy = true;
-      masterEl.disabled = true;
 
       try {
         if (!isPushSupported()) {
           throw new Error('Push notifications are not supported on this browser');
         }
-        const reg = await navigator.serviceWorker.ready;
 
         if (!wantOn) {
-          const existing = await reg.pushManager.getSubscription();
-          if (existing) {
-            const endpoint = existing.endpoint;
-            await existing.unsubscribe().catch(() => {});
-            fetch(`${PUSH_API_BASE}/api/push/unsubscribe`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ endpoint })
-            }).catch(() => {});
-          }
-          try { localStorage.removeItem(PUSH_PREFS_DIRTY_KEY); } catch {}
+          // Collapse UI immediately for snappy feedback
           setPushCallout('');
           setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
+          try { localStorage.removeItem(PUSH_PREFS_DIRTY_KEY); } catch {}
           showToast('Notifications turned off');
+
+          // Unsubscribe and notify server in the background
+          (async () => {
+            try {
+              const reg = await navigator.serviceWorker.ready;
+              const existing = await reg.pushManager.getSubscription();
+              if (existing) {
+                const endpoint = existing.endpoint;
+                await existing.unsubscribe().catch(() => {});
+                fetch(`${PUSH_API_BASE}/api/push/unsubscribe`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ endpoint })
+                }).catch(() => {});
+              }
+            } catch {}
+          })();
           return;
         }
 
-        const keyRes = await fetch(`${PUSH_API_BASE}/api/push/public-key`, { cache: 'no-cache' });
-        const keyData = await keyRes.json().catch(() => ({}));
-        if (!keyRes.ok || !keyData.enabled || !keyData.publicKey) {
-          throw new Error('Notifications server is still finishing setup — try again shortly');
+        // Request permission directly inside the tap gesture (no network await first)
+        let perm = Notification.permission;
+        if (perm === 'default') {
+          perm = await Notification.requestPermission();
         }
-
-        const perm = await Notification.requestPermission();
         if (perm !== 'granted') {
           if (perm === 'denied') {
             setPushStatus('Blocked in browser settings', true, false, false);
@@ -7640,24 +7674,52 @@
           return;
         }
 
-        let sub = await reg.pushManager.getSubscription();
-        if (!sub) {
-          sub = await reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(keyData.publicKey)
-          });
-        }
-
-        const prefs = savePushPrefs(getPushPrefs());
+        // Expand the 4 category choices immediately (0ms wait)
+        const initialPrefs = savePushPrefs(getPushPrefs());
         syncPushPrefCheckboxes();
-        await sendPushSubscriptionToServer(sub, prefs);
-        try {
-          localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
-          localStorage.setItem(PUSH_SCHEMA_KEY, '2');
-        } catch {}
         setPushCallout('');
-        setPushStatus(formatPushActiveStatus(prefs), false, true, true);
+        setPushStatus(formatPushActiveStatus(initialPrefs), false, true, true);
+        try { localStorage.setItem(PUSH_PREFS_DIRTY_KEY, '1'); } catch {}
         showToast('Notifications enabled');
+
+        // Subscribe and sync with server in the background using cached/embedded VAPID key
+        (async () => {
+          try {
+            const [reg, publicKey] = await Promise.all([
+              navigator.serviceWorker.ready,
+              Promise.resolve(getCachedVapidPublicKey())
+            ]);
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub) {
+              sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(publicKey)
+              });
+            }
+            // Read latest prefs in case the user already toggled one of the 4 options
+            const latestPrefs = getPushPrefs();
+            await sendPushSubscriptionToServer(sub, latestPrefs);
+            try {
+              localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
+              localStorage.setItem(PUSH_SCHEMA_KEY, '2');
+            } catch {}
+          } catch (err) {
+            // If user already turned it back off while subscribing, ignore
+            const sw = document.getElementById('push-notifications-switch');
+            if (!sw || !sw.checked) return;
+            const denied = typeof Notification !== 'undefined' && Notification.permission === 'denied';
+            setPushStatus(
+              denied ? 'Blocked in browser settings' : 'Alerts for lectures, online sessions, motivation & updates',
+              denied,
+              false,
+              false
+            );
+            if (denied) {
+              setPushCallout('Notifications are blocked in your browser settings. Allow notifications for usc-medvault.github.io and reload.');
+            }
+            showToast(err && err.message ? err.message : 'Could not finish enabling notifications — try again');
+          }
+        })();
       } catch (err) {
         const denied = typeof Notification !== 'undefined' && Notification.permission === 'denied';
         setPushStatus(
