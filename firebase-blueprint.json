@@ -125,6 +125,11 @@
           "description": "Equipped avatar decoration frame ID verified server-side against server-verified totalSolved: 'none', 'bronze', 'tea_steam', 'clinical_pulse', 'laurel', 'royal_halo', or 'hizb_crown'.",
           "maxLength": 32
         },
+        "nameplate": {
+          "type": "string",
+          "description": "Server-verified equipped leaderboard nameplate ID ('none' or an owned nameplate ID purchased with Sugar Cubes).",
+          "maxLength": 40
+        },
         "avatarDataUrl": {
           "type": "string",
           "description": "In-app chosen compressed profile photo (image/jpeg, image/png, or image/webp base64, <= 150000 UTF-8 bytes) or empty string.",
@@ -181,7 +186,7 @@
     },
     "LeaderboardLedger": {
       "title": "Leaderboard Ledger",
-      "description": "Strictly server-only record storing immutable SHA-256-keyed per-MCQ first-try grading results, per-quiz completion counters, and server-verified study streak. Zero client read or write access.",
+      "description": "Strictly server-only record storing immutable SHA-256-keyed per-MCQ first-try grading results, per-quiz completion counters, server-verified study streak, and Sugar Cubes nameplate ownership. Zero client read or write access.",
       "type": "object",
       "properties": {
         "uid": {
@@ -212,6 +217,20 @@
         "showOnLeaderboard": {
           "type": "boolean",
           "description": "Opt-in visibility flag mirrored strictly from authoritative /userProgress/{uid}."
+        },
+        "ownedNameplates": {
+          "type": "array",
+          "description": "Server-verified list of nameplate IDs purchased with Sugar Cubes.",
+          "items": { "type": "string", "maxLength": 40 }
+        },
+        "equippedNameplate": {
+          "type": "string",
+          "description": "Currently equipped nameplate ID ('none' or owned ID).",
+          "maxLength": 40
+        },
+        "spentSugarCubes": {
+          "type": "integer",
+          "description": "Total Sugar Cubes spent on purchased nameplates (never reduces leaderboard score or Tea Cups)."
         },
         "createdAt": {
           "type": "string",

@@ -5448,10 +5448,10 @@
       font-size: 0.72rem;
       color: var(--text-secondary);
       margin-top: 2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .lb-row-score {
       text-align: right;
@@ -5476,6 +5476,594 @@
       text-align: center;
       padding: 4px 8px 8px;
     }
+
+    /* ================= HORIZONTAL LEADERBOARD & NAMEPLATES ================= */
+    .lb-shop-strip {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 178, 106, 0.36);
+      background: rgba(18, 13, 16, 0.36);
+      color: #f7efe5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+    }
+    .lb-shop-strip:hover { border-color: #f3c86a; background: rgba(18, 13, 16, 0.5); }
+    .lb-shop-strip:active { transform: scale(0.99); }
+    .lb-shop-strip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .sugar-cube-svg {
+      color: #f5e6c8;
+      flex-shrink: 0;
+    }
+    .lb-shop-strip-cta {
+      color: #f3c86a;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lb-row {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 76px;
+      padding: 12px 13px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lb-row > :not(.np-bg-wrap) {
+      position: relative;
+      z-index: 2;
+    }
+    .lb-row.rank-1 {
+      border-color: rgba(243, 200, 106, 0.85);
+      box-shadow: 0 4px 18px rgba(217, 178, 106, 0.18);
+    }
+    .lb-row.rank-2 {
+      border-color: rgba(213, 220, 228, 0.72);
+    }
+    .lb-row.rank-3 {
+      border-color: rgba(220, 167, 126, 0.72);
+    }
+    .lb-row.is-me:not(.has-nameplate) {
+      background: var(--primary-soft);
+      border-color: var(--gold);
+    }
+    .lb-row.is-me.has-nameplate {
+      box-shadow: 0 0 0 1.5px rgba(243, 200, 106, 0.85), 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+    .lb-rank-slot {
+      width: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lb-rank-medal {
+      min-width: 28px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .lb-rank-medal.m1 { background: linear-gradient(135deg, #f9df94, #e5b24d); color: #2b1d08; }
+    .lb-rank-medal.m2 { background: linear-gradient(135deg, #edf2f7, #bac4d1); color: #1e2530; }
+    .lb-rank-medal.m3 { background: linear-gradient(135deg, #eec19c, #c78858); color: #361d0b; }
+
+    /* Nameplate surface overrides — always high-contrast in BOTH Dark & Light Mode */
+    .lb-row.has-nameplate {
+      background: var(--np-base, #1a1518);
+      border-color: var(--np-border, rgba(217, 178, 106, 0.38));
+      color: #f7f2ed;
+    }
+    .lb-row.has-nameplate .lb-rank-num {
+      color: #ebe3dc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+    }
+    .lb-row.has-nameplate .lb-row-name-text {
+      color: #ffffff;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.78);
+    }
+    .lb-row.has-nameplate .lb-row-meta {
+      color: rgba(244, 236, 230, 0.88);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78);
+    }
+    .lb-row.has-nameplate .lb-row-score {
+      background: rgba(14, 11, 15, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 5px 9px;
+      min-width: 54px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+    .lb-row.has-nameplate .lb-row-score-val {
+      color: #f3c86a;
+    }
+    .lb-row.has-nameplate .lb-row-score-lbl {
+      color: rgba(245, 238, 230, 0.78);
+    }
+    .lb-row.has-nameplate .lb-row-avatar .avatar-inner {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .np-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    .np-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(16, 12, 16, 0.78) 0%, rgba(16, 12, 16, 0.44) 38%, rgba(16, 12, 16, 0.08) 68%, rgba(16, 12, 16, 0.18) 100%);
+    }
+    .np-art-img {
+      position: absolute;
+      top: -6%;
+      right: -12px;
+      height: 112%;
+      width: min(76%, 282px);
+      object-fit: cover;
+      object-position: right 42%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.48) 28%, #000 58%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.48) 28%, #000 58%);
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+    @media (min-width: 900px) {
+      #lb-list .lb-row .np-art-img {
+        top: -6%;
+        height: 112%;
+        right: 48px;
+        width: min(46%, 320px);
+        object-position: center 42%;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 42%, #000 84%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 42%, #000 84%, transparent 100%);
+      }
+      #lb-list .lb-row .np-scrim {
+        background: linear-gradient(90deg, rgba(16, 12, 16, 0.72) 0%, rgba(16, 12, 16, 0.34) 44%, rgba(16, 12, 16, 0.04) 72%, rgba(16, 12, 16, 0.22) 100%);
+      }
+    }
+    .np-fx {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .np-sheen {
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      right: -40%;
+      width: 55%;
+      opacity: 0;
+      transform: translateX(0) skewX(-22deg);
+      will-change: transform, opacity;
+    }
+    .np-pt {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .np-star {
+      width: 9px;
+      height: 9px;
+      background: #ffffff;
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+    }
+    .np-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    .np-flake {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 5px rgba(220, 244, 255, 0.9);
+    }
+    .np-firefly {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff2a8;
+      box-shadow: 0 0 8px 2px rgba(246, 206, 102, 0.85);
+    }
+    .np-glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+    }
+
+    /* GPU-only keyframes */
+    @keyframes npDriftSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1.02); }
+      50% { transform: translate3d(-8px, -1px, 0) scale(1.05); }
+    }
+    @keyframes npFloatBob {
+      0%, 100% { transform: translate3d(0, 2px, 0) scale(1.02); }
+      50% { transform: translate3d(-3px, -4px, 0) scale(1.05); }
+    }
+    @keyframes npWingFlutter {
+      0%, 100% { transform: translate3d(0, 1px, 0) scale(1.02, 1.02); }
+      35% { transform: translate3d(-2px, -3px, 0) scale(0.97, 1.05); }
+      70% { transform: translate3d(1px, 0, 0) scale(1.04, 1.0); }
+    }
+    @keyframes npBunnyHop {
+      0%, 100% { transform: translate3d(0, 3px, 0) scale(1.02); }
+      28% { transform: translate3d(-5px, -4px, 0) scale(1.05); }
+      55% { transform: translate3d(-9px, 2px, 0) scale(1.03); }
+      80% { transform: translate3d(-3px, -2px, 0) scale(1.04); }
+    }
+    @keyframes npSkateGlide {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.02); }
+      25% { transform: translate3d(-6px, -2px, 0) rotate(-0.8deg) scale(1.04); }
+      50% { transform: translate3d(-10px, 1px, 0) rotate(0.4deg) scale(1.03); }
+      75% { transform: translate3d(-4px, -2px, 0) rotate(-0.5deg) scale(1.04); }
+    }
+    @keyframes npTwinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.55) rotate(0deg); }
+      50% { opacity: 0.98; transform: scale(1.12) rotate(22deg); }
+    }
+    @keyframes npRiseMote {
+      0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.5); }
+      30% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate3d(-16px, -38px, 0) scale(1.1); }
+    }
+    @keyframes npSnowFall {
+      0% { opacity: 0; transform: translate3d(10px, -14px, 0); }
+      20% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate3d(-26px, 82px, 0); }
+    }
+    @keyframes npFireflyPath {
+      0%, 100% { opacity: 0.18; transform: translate3d(0, 4px, 0) scale(0.75); }
+      35% { opacity: 1; transform: translate3d(-10px, -9px, 0) scale(1.15); }
+      70% { opacity: 0.65; transform: translate3d(6px, -15px, 0) scale(0.9); }
+    }
+    @keyframes npSheenSweep {
+      0%, 35% { opacity: 0; transform: translate3d(0, 0, 0) skewX(-22deg); }
+      55% { opacity: 0.34; }
+      85%, 100% { opacity: 0; transform: translate3d(-290px, 0, 0) skewX(-22deg); }
+    }
+    @keyframes npPulseGlow {
+      0%, 100% { opacity: 0.22; transform: scale(0.9); }
+      50% { opacity: 0.68; transform: scale(1.18); }
+    }
+
+    /* Per-nameplate animations */
+    .np-star_struck_noir .np-art-img { animation: npDriftSlow 11s ease-in-out infinite; }
+    .np-star_struck_noir .np-pt { animation: npTwinkle 2.8s ease-in-out infinite; }
+
+    .np-spirit_wolf_noir .np-art-img { animation: npDriftSlow 10s ease-in-out infinite; }
+    .np-spirit_wolf_noir .np-glow-orb {
+      width: 46px; height: 30px; right: 64px; top: 30%;
+      background: radial-gradient(circle, rgba(235, 245, 255, 0.52), transparent 70%);
+      animation: npPulseGlow 3.8s ease-in-out infinite;
+    }
+    .np-spirit_wolf_noir .np-pt { animation: npRiseMote 4.6s ease-in-out infinite; }
+
+    .np-phantom_gaze .np-art-img { animation: npDriftSlow 9s ease-in-out infinite; }
+    .np-phantom_gaze .np-glow-orb {
+      width: 110px; height: 52px; right: 24px; top: 24%;
+      background: radial-gradient(circle, rgba(247, 191, 79, 0.42), rgba(146, 75, 224, 0.22) 55%, transparent 75%);
+      animation: npPulseGlow 3.1s ease-in-out infinite;
+    }
+    .np-phantom_gaze .np-pt { background: #d4a6ff; box-shadow: 0 0 6px #a855f7; animation: npRiseMote 4.2s ease-out infinite; }
+
+    .np-moon_bloom_noir .np-art-img { animation: npFloatBob 7.5s ease-in-out infinite; }
+    .np-moon_bloom_noir .np-sheen {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: npSheenSweep 6.2s ease-in-out infinite;
+    }
+    .np-moon_bloom_noir .np-pt { animation: npTwinkle 2.5s ease-in-out infinite; }
+
+    .np-dark_moon_raven .np-art-img { animation: npDriftSlow 12s ease-in-out infinite; }
+    .np-dark_moon_raven .np-glow-orb {
+      width: 160px; height: 60px; right: 12px; bottom: -18px;
+      background: radial-gradient(ellipse, rgba(210, 222, 238, 0.34), transparent 72%);
+      animation: npDriftSlow 8s ease-in-out infinite;
+    }
+    .np-dark_moon_raven .np-pt { opacity: 0.7; animation: npRiseMote 5.5s ease-in-out infinite; }
+
+    .np-dream_hop .np-art-img { animation: npBunnyHop 5.2s ease-in-out infinite; }
+    .np-dream_hop .np-star { background: #ffe4f6; filter: drop-shadow(0 0 4px rgba(255, 200, 240, 0.95)); }
+    .np-dream_hop .np-pt { animation: npTwinkle 2.4s ease-in-out infinite; }
+
+    .np-dark_roses_white .np-art-img { animation: npWingFlutter 4.8s ease-in-out infinite; }
+    .np-dark_roses_white .np-glow-orb {
+      width: 56px; height: 56px; right: 76px; top: 10%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.34), transparent 70%);
+      animation: npPulseGlow 3.2s ease-in-out infinite;
+    }
+    .np-dark_roses_white .np-pt { animation: npRiseMote 3.8s ease-out infinite; }
+
+    .np-frosty_skater .np-art-img { animation: npSkateGlide 6.4s ease-in-out infinite; }
+    .np-frosty_skater .np-pt { animation: npSnowFall 3.8s linear infinite; }
+
+    .np-ghost_moth .np-art-img { animation: npWingFlutter 4.2s ease-in-out infinite; }
+    .np-ghost_moth .np-star { background: #dffff6; filter: drop-shadow(0 0 5px rgba(182, 247, 228, 0.95)); }
+    .np-ghost_moth .np-pt { animation: npTwinkle 2.6s ease-in-out infinite; }
+
+    .np-moonflowers_spirit .np-art-img { animation: npDriftSlow 11s ease-in-out infinite; }
+    .np-moonflowers_spirit .np-pt { animation: npFireflyPath 4.4s ease-in-out infinite; }
+
+    /* Viewport-only & accessibility pausing */
+    .lb-row.has-nameplate:not(.np-in-view) .np-art-img,
+    .lb-row.has-nameplate:not(.np-in-view) .np-pt,
+    .lb-row.has-nameplate:not(.np-in-view) .np-sheen,
+    .lb-row.has-nameplate:not(.np-in-view) .np-glow-orb {
+      animation-play-state: paused !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-row.has-nameplate .np-art-img,
+      .lb-row.has-nameplate .np-pt,
+      .lb-row.has-nameplate .np-sheen,
+      .lb-row.has-nameplate .np-glow-orb {
+        animation: none !important;
+      }
+    }
+
+    /* Profile Nameplates Shop Card */
+    .profile-shop-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-top: 10px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .profile-shop-card:hover { border-color: var(--gold); }
+    .profile-shop-card:active { transform: scale(0.99); }
+    .profile-shop-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(217, 178, 106, 0.16);
+      color: var(--gold);
+    }
+
+    /* Decorations / Nameplates Modal Tabs & Shop */
+    .decor-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .decor-tab-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .decor-tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .np-shop-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .sugar-balance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(217, 178, 106, 0.14);
+      border: 1px solid rgba(217, 178, 106, 0.42);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .sugar-earn-hint {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .np-preview-stage {
+      background: #141115;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .np-ghost-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      opacity: 0.35;
+    }
+    .np-ghost-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #3d353a;
+      flex-shrink: 0;
+    }
+    .np-ghost-bar {
+      height: 10px;
+      border-radius: 99px;
+      background: #3d353a;
+      width: 48%;
+    }
+    .np-ghost-bar.short { width: 34%; }
+    .np-selected-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .np-selected-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .np-selected-meta {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .np-selected-cta {
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .np-shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .np-thumb-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .np-thumb-card:active { transform: scale(0.97); }
+    .np-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .np-thumb-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(217, 178, 106, 0.35);
+    }
+    .np-thumb-card.equipped {
+      border-color: #2dd4bf;
+    }
+    .np-thumb-none {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .np-thumb-lock {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(14, 11, 15, 0.82);
+      color: #f7efe5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .np-thumb-check {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      color: #0b2622;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .np-thumb-price {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      right: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 2px 5px;
+      border-radius: 99px;
+      background: rgba(14, 11, 15, 0.82);
+      backdrop-filter: blur(4px);
+      color: #f3c86a;
+      font-size: 0.67rem;
+      font-weight: 800;
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .np-thumb-price.owned { color: #d5f5ef; }
   </style>
 </head>
 <body>
@@ -5762,6 +6350,13 @@
                 <div class="lb-standing-lbl">Tea Cups</div>
               </div>
             </div>
+            <button type="button" class="lb-shop-strip" onclick="openDecorationsModal('nameplates')">
+              <span class="lb-shop-strip-left">
+                <svg class="sugar-cube-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z" fill="currentColor" fill-opacity="0.26"/><path d="M12 22V11m0 0L4 6.5M12 11l8-4.5"/></svg>
+                <span><strong id="lb-sugar-balance">0</strong> Sugar Cubes</span>
+              </span>
+              <span class="lb-shop-strip-cta">Nameplates Shop <span aria-hidden="true">›</span></span>
+            </button>
           </div>
 
           <div id="lb-loading" class="empty-state hidden">Loading leaderboard rankings…</div>
@@ -6158,6 +6753,20 @@
           <span class="profile-cloud-pill" id="profile-cloud-pill">Sign In</span>
         </button>
 
+        <!-- NAMEPLATES SHOP STRIP -->
+        <button type="button" class="profile-shop-card" id="profile-shop-card" onclick="openDecorationsModal('nameplates')">
+          <div class="profile-cloud-left">
+            <span class="profile-shop-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z" fill="currentColor" fill-opacity="0.24"/><path d="M12 22V11m0 0L4 6.5M12 11l8-4.5"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="profile-cloud-title">Nameplates Shop</div>
+              <div class="profile-cloud-sub" id="profile-shop-sub">Equipped: Classic • Spend Sugar Cubes</div>
+            </div>
+          </div>
+          <span class="profile-cloud-pill" id="profile-sugar-pill">0 Cubes</span>
+        </button>
+
         <!-- SUBJECT MASTERY BREAKDOWN -->
         <div class="profile-mastery-card">
           <div class="profile-section-head">
@@ -6397,18 +7006,39 @@
       </div>
     </div>
 
-    <!-- AVATAR DECORATIONS PICKER MODAL -->
+    <!-- AVATAR DECORATIONS & NAMEPLATES SHOP MODAL -->
     <div id="decorations-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="decor-modal-title" onclick="if(event.target===this) closeDecorationsModal()">
       <div class="modal-sheet decor-modal-sheet">
-        <div class="section-head" style="margin-bottom:12px; gap:8px;">
+        <div class="section-head" style="margin-bottom:10px; gap:8px;">
           <div>
-            <h3 class="section-title" id="decor-modal-title" style="white-space:nowrap;">Avatar Decorations</h3>
-            <div id="decor-modal-sub" style="font-size:0.75rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Unlock frames by solving questions</div>
+            <h3 class="section-title" id="decor-modal-title" style="white-space:nowrap;">Customize Style</h3>
+            <div id="decor-modal-sub" style="font-size:0.75rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Unlock frames &amp; collect animated nameplates</div>
           </div>
           <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closeDecorationsModal()">Close</button>
         </div>
-        <div id="decor-hero-preview" class="decor-hero-card"></div>
-        <div id="decor-grid" class="decor-grid"></div>
+
+        <div class="decor-tabs" role="tablist" aria-label="Customization tabs">
+          <button type="button" id="decor-tab-frames" class="decor-tab-btn active" role="tab" aria-selected="true" onclick="switchDecorModalTab('frames')">Avatar Frames</button>
+          <button type="button" id="decor-tab-nameplates" class="decor-tab-btn" role="tab" aria-selected="false" onclick="switchDecorModalTab('nameplates')">Nameplates</button>
+        </div>
+
+        <div id="decor-frames-pane">
+          <div id="decor-hero-preview" class="decor-hero-card"></div>
+          <div id="decor-grid" class="decor-grid"></div>
+        </div>
+
+        <div id="decor-nameplates-pane" class="hidden">
+          <div class="np-shop-topbar">
+            <span class="sugar-balance-pill">
+              <svg class="sugar-cube-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z" fill="currentColor" fill-opacity="0.28"/><path d="M12 22V11m0 0L4 6.5M12 11l8-4.5"/></svg>
+              <span id="np-sugar-balance">0 Sugar Cubes</span>
+            </span>
+            <span class="sugar-earn-hint">+1 / 1st-try • +10 / Tea Cup</span>
+          </div>
+          <div id="np-preview-stage" class="np-preview-stage"></div>
+          <div id="np-selected-bar" class="np-selected-bar"></div>
+          <div id="np-shop-grid" class="np-shop-grid"></div>
+        </div>
       </div>
     </div>
 
@@ -8408,10 +9038,272 @@
       }
     }
 
-    function openDecorationsModal() {
+    const NAMEPLATES = [
+      { id: 'none', name: 'Classic', desc: 'Clean default MedVault row', price: 0, base: '', border: '', art: '', thumb: '', fx: [] },
+      {
+        id: 'moon_bloom_noir',
+        name: 'Moon Bloom Noir',
+        desc: 'Glossy chrome crescent & drifting stars',
+        price: 45,
+        base: '#0f0c10',
+        border: 'rgba(218, 224, 235, 0.42)',
+        art: 'images/nameplates/moon_bloom_noir.webp',
+        thumb: 'images/nameplates/thumbs/moon_bloom_noir.webp',
+        fx: [
+          { cls: 'np-sheen' },
+          { cls: 'np-pt np-star', style: 'right:22%; top:18%; animation-delay:0s;' },
+          { cls: 'np-pt np-star', style: 'right:8%; top:58%; animation-delay:0.8s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:34%; bottom:20%; animation-delay:1.5s; width:6px; height:6px;' },
+          { cls: 'np-pt np-dot', style: 'right:16%; top:34%; animation-delay:0.4s;' }
+        ]
+      },
+      {
+        id: 'ghost_moth',
+        name: 'Ghost Moth',
+        desc: 'Luminous silver-jade moth & starlight',
+        price: 55,
+        base: '#121215',
+        border: 'rgba(182, 235, 222, 0.42)',
+        art: 'images/nameplates/ghost_moth.webp',
+        thumb: 'images/nameplates/thumbs/ghost_moth.webp',
+        fx: [
+          { cls: 'np-pt np-star', style: 'right:28%; top:16%; animation-delay:0.2s;' },
+          { cls: 'np-pt np-star', style: 'right:7%; top:28%; animation-delay:1.0s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:20%; bottom:18%; animation-delay:1.7s; width:6px; height:6px;' },
+          { cls: 'np-pt np-dot', style: 'right:36%; top:46%; animation-delay:0.6s; background:#c9f7ec;' }
+        ]
+      },
+      {
+        id: 'star_struck_noir',
+        name: 'Star Struck Noir',
+        desc: 'Crescent moon, silver clouds & sparkles',
+        price: 85,
+        base: '#111013',
+        border: 'rgba(220, 222, 228, 0.46)',
+        art: 'images/nameplates/star_struck_noir.webp',
+        thumb: 'images/nameplates/thumbs/star_struck_noir.webp',
+        fx: [
+          { cls: 'np-pt np-star', style: 'right:10%; top:18%; animation-delay:0s;' },
+          { cls: 'np-pt np-star', style: 'right:32%; top:22%; animation-delay:0.9s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:18%; top:48%; animation-delay:1.8s; width:6px; height:6px;' },
+          { cls: 'np-pt np-dot', style: 'right:42%; top:14%; animation-delay:0.5s;' },
+          { cls: 'np-pt np-dot', style: 'right:25%; top:34%; animation-delay:1.3s;' }
+        ]
+      },
+      {
+        id: 'spirit_wolf_noir',
+        name: 'Spirit Wolf Noir',
+        desc: 'Monochrome wolf fur & pulsing silver eye',
+        price: 95,
+        base: '#121013',
+        border: 'rgba(198, 206, 218, 0.44)',
+        art: 'images/nameplates/spirit_wolf_noir.webp',
+        thumb: 'images/nameplates/thumbs/spirit_wolf_noir.webp',
+        fx: [
+          { cls: 'np-glow-orb' },
+          { cls: 'np-pt np-dot', style: 'right:30%; bottom:12%; animation-delay:0.3s; background:#dbe7f5;' },
+          { cls: 'np-pt np-dot', style: 'right:18%; bottom:16%; animation-delay:1.6s; background:#cbd5e1;' },
+          { cls: 'np-pt np-dot', style: 'right:44%; bottom:10%; animation-delay:2.9s; background:#e2e8f0;' }
+        ]
+      },
+      {
+        id: 'dream_hop',
+        name: 'Dream Hop',
+        desc: 'Winged pastel bunny gliding on starlight clouds',
+        price: 110,
+        base: '#1c162b',
+        border: 'rgba(220, 186, 248, 0.5)',
+        art: 'images/nameplates/dream_hop.webp',
+        thumb: 'images/nameplates/thumbs/dream_hop.webp',
+        fx: [
+          { cls: 'np-pt np-star', style: 'right:36%; top:18%; animation-delay:0.1s;' },
+          { cls: 'np-pt np-star', style: 'right:10%; top:16%; animation-delay:0.9s; width:7px; height:7px;' },
+          { cls: 'np-pt np-star', style: 'right:26%; bottom:18%; animation-delay:1.5s; width:6px; height:6px;' },
+          { cls: 'np-pt np-dot', style: 'right:46%; top:52%; animation-delay:0.6s; background:#fde68a;' }
+        ]
+      },
+      {
+        id: 'dark_roses_white',
+        name: 'Dark Roses (White)',
+        desc: 'Silver-white roses & fluttering light butterfly',
+        price: 120,
+        base: '#141215',
+        border: 'rgba(232, 228, 236, 0.44)',
+        art: 'images/nameplates/dark_roses_white.webp',
+        thumb: 'images/nameplates/thumbs/dark_roses_white.webp',
+        fx: [
+          { cls: 'np-glow-orb' },
+          { cls: 'np-pt np-dot', style: 'right:26%; bottom:24%; animation-delay:0s;' },
+          { cls: 'np-pt np-dot', style: 'right:16%; bottom:18%; animation-delay:1.1s; width:3px; height:3px;' },
+          { cls: 'np-pt np-dot', style: 'right:34%; bottom:20%; animation-delay:2.1s;' },
+          { cls: 'np-pt np-dot', style: 'right:22%; bottom:30%; animation-delay:3.0s; width:3px; height:3px;' }
+        ]
+      },
+      {
+        id: 'phantom_gaze',
+        name: 'Phantom Gaze',
+        desc: 'Swirling violet shadow mist & golden eyes',
+        price: 160,
+        base: '#150f1e',
+        border: 'rgba(182, 118, 240, 0.52)',
+        art: 'images/nameplates/phantom_gaze.webp',
+        thumb: 'images/nameplates/thumbs/phantom_gaze.webp',
+        fx: [
+          { cls: 'np-glow-orb' },
+          { cls: 'np-pt np-dot', style: 'right:18%; bottom:8%; animation-delay:0.2s;' },
+          { cls: 'np-pt np-dot', style: 'right:32%; bottom:14%; animation-delay:1.4s; width:3px; height:3px;' },
+          { cls: 'np-pt np-dot', style: 'right:10%; bottom:18%; animation-delay:2.6s;' }
+        ]
+      },
+      {
+        id: 'dark_moon_raven',
+        name: 'Dark Moon & Raven',
+        desc: 'Gothic spires, silver full moon & rolling fog',
+        price: 180,
+        base: '#111318',
+        border: 'rgba(184, 196, 214, 0.48)',
+        art: 'images/nameplates/dark_moon_raven.webp',
+        thumb: 'images/nameplates/thumbs/dark_moon_raven.webp',
+        fx: [
+          { cls: 'np-glow-orb' },
+          { cls: 'np-pt np-dot', style: 'right:26%; bottom:12%; animation-delay:0s; background:#dbe4f0;' },
+          { cls: 'np-pt np-dot', style: 'right:12%; bottom:18%; animation-delay:1.8s; background:#cbd5e1;' },
+          { cls: 'np-pt np-dot', style: 'right:38%; bottom:10%; animation-delay:3.2s; background:#e2e8f0;' }
+        ]
+      },
+      {
+        id: 'frosty_skater',
+        name: 'Frosty Skater',
+        desc: 'Snowy pines, falling snow & gliding pup',
+        price: 190,
+        base: '#1c2a3a',
+        border: 'rgba(186, 224, 248, 0.58)',
+        art: 'images/nameplates/frosty_skater.webp',
+        thumb: 'images/nameplates/thumbs/frosty_skater.webp',
+        fx: [
+          { cls: 'np-pt np-flake', style: 'right:12%; top:-6px; animation-delay:0s;' },
+          { cls: 'np-pt np-flake', style: 'right:26%; top:-10px; animation-delay:0.9s; width:4px; height:4px;' },
+          { cls: 'np-pt np-flake', style: 'right:40%; top:-4px; animation-delay:1.8s;' },
+          { cls: 'np-pt np-flake', style: 'right:18%; top:-8px; animation-delay:2.7s; width:4px; height:4px;' },
+          { cls: 'np-pt np-flake', style: 'right:33%; top:-12px; animation-delay:3.3s; width:3px; height:3px;' }
+        ]
+      },
+      {
+        id: 'moonflowers_spirit',
+        name: 'Moonflowers Spirit',
+        desc: 'Emerald night garden, hare & warm fireflies',
+        price: 210,
+        base: '#101a16',
+        border: 'rgba(218, 224, 152, 0.52)',
+        art: 'images/nameplates/moonflowers_spirit.webp',
+        thumb: 'images/nameplates/thumbs/moonflowers_spirit.webp',
+        fx: [
+          { cls: 'np-pt np-firefly', style: 'right:12%; top:28%; animation-delay:0s;' },
+          { cls: 'np-pt np-firefly', style: 'right:26%; top:56%; animation-delay:1.1s; width:5px; height:5px;' },
+          { cls: 'np-pt np-firefly', style: 'right:36%; top:26%; animation-delay:2.2s; width:4px; height:4px;' },
+          { cls: 'np-pt np-firefly', style: 'right:20%; top:40%; animation-delay:3.1s; width:5px; height:5px;' }
+        ]
+      }
+    ];
+    window.MEDVAULT_NAMEPLATES = NAMEPLATES;
+
+    let currentDecorTab = 'frames';
+    let selectedNameplateId = 'star_struck_noir';
+    let npActionBusy = false;
+    let npIntersectionObserver = null;
+
+    function getNameplateById(id) {
+      return NAMEPLATES.find(n => n.id === id) || NAMEPLATES[0];
+    }
+    window.getNameplateById = getNameplateById;
+
+    function buildNameplateBg(nameplateId) {
+      const np = getNameplateById(nameplateId);
+      if (!np || np.id === 'none' || !np.art) return null;
+      const wrap = document.createElement('div');
+      wrap.className = 'np-bg-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+
+      const img = document.createElement('img');
+      img.className = 'np-art-img';
+      img.src = np.art;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      wrap.appendChild(img);
+
+      const scrim = document.createElement('div');
+      scrim.className = 'np-scrim';
+      wrap.appendChild(scrim);
+
+      const fx = document.createElement('div');
+      fx.className = 'np-fx';
+      (np.fx || []).forEach(part => {
+        const el = document.createElement('span');
+        el.className = part.cls;
+        if (part.style) el.setAttribute('style', part.style);
+        fx.appendChild(el);
+      });
+      wrap.appendChild(fx);
+      return wrap;
+    }
+    window.buildNameplateBg = buildNameplateBg;
+
+    function observeNameplateRow(el) {
+      if (!el) return;
+      if (!('IntersectionObserver' in window)) {
+        el.classList.add('np-in-view');
+        return;
+      }
+      if (!npIntersectionObserver) {
+        npIntersectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            entry.target.classList.toggle('np-in-view', entry.isIntersecting);
+          });
+        }, { rootMargin: '40px 0px' });
+      }
+      npIntersectionObserver.observe(el);
+    }
+    window.observeNameplateRow = observeNameplateRow;
+
+    function getSugarCubeIconSvg(size = 12) {
+      return `<svg class="sugar-cube-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z" fill="currentColor" fill-opacity="0.28"/><path d="M12 22V11m0 0L4 6.5M12 11l8-4.5"/></svg>`;
+    }
+
+    function switchDecorModalTab(tab) {
+      currentDecorTab = tab === 'nameplates' ? 'nameplates' : 'frames';
+      const framesBtn = document.getElementById('decor-tab-frames');
+      const npBtn = document.getElementById('decor-tab-nameplates');
+      const framesPane = document.getElementById('decor-frames-pane');
+      const npPane = document.getElementById('decor-nameplates-pane');
+      const isNp = currentDecorTab === 'nameplates';
+      if (framesBtn) {
+        framesBtn.classList.toggle('active', !isNp);
+        framesBtn.setAttribute('aria-selected', String(!isNp));
+      }
+      if (npBtn) {
+        npBtn.classList.toggle('active', isNp);
+        npBtn.setAttribute('aria-selected', String(isNp));
+      }
+      if (framesPane) framesPane.classList.toggle('hidden', isNp);
+      if (npPane) npPane.classList.toggle('hidden', !isNp);
+      if (isNp) {
+        renderNameplateShop();
+      } else {
+        renderDecorationsModal();
+      }
+    }
+
+    function openDecorationsModal(initialTab = 'frames') {
       const modal = document.getElementById('decorations-modal');
       if (!modal) return;
-      renderDecorationsModal();
+      const shop = window.MedVaultCloud && typeof window.MedVaultCloud.getShopState === 'function'
+        ? window.MedVaultCloud.getShopState()
+        : { equippedNameplate: 'none' };
+      if (shop.equippedNameplate && shop.equippedNameplate !== 'none') {
+        selectedNameplateId = shop.equippedNameplate;
+      }
+      switchDecorModalTab(initialTab === 'nameplates' ? 'nameplates' : 'frames');
       modal.classList.remove('hidden');
       const sheet = modal.querySelector('.modal-sheet');
       if (sheet) sheet.scrollTop = 0;
@@ -8420,6 +9312,240 @@
     function closeDecorationsModal() {
       const modal = document.getElementById('decorations-modal');
       if (modal) modal.classList.add('hidden');
+    }
+
+    function renderNameplateShop() {
+      const balEl = document.getElementById('np-sugar-balance');
+      const stageEl = document.getElementById('np-preview-stage');
+      const selBarEl = document.getElementById('np-selected-bar');
+      const gridEl = document.getElementById('np-shop-grid');
+      const subEl = document.getElementById('decor-modal-sub');
+      if (!stageEl || !selBarEl || !gridEl) return;
+
+      const shop = window.MedVaultCloud && typeof window.MedVaultCloud.getShopState === 'function'
+        ? window.MedVaultCloud.getShopState()
+        : {
+            signedIn: false,
+            sugarCubes: 0,
+            earnedSugarCubes: 0,
+            spentSugarCubes: 0,
+            ownedNameplates: [],
+            equippedNameplate: 'none',
+            firstTryCorrect: 0,
+            firstTryAccuracy: 0,
+            cupsEarned: 0
+          };
+
+      const ownedSet = new Set(shop.ownedNameplates || []);
+      const equippedId = shop.equippedNameplate || 'none';
+      const selected = getNameplateById(selectedNameplateId);
+      const isOwned = selected.id === 'none' || ownedSet.has(selected.id);
+      const isEquipped = equippedId === selected.id;
+      const cubes = Math.max(0, Number(shop.sugarCubes || 0));
+
+      if (balEl) balEl.textContent = `${cubes} Sugar ${cubes === 1 ? 'Cube' : 'Cubes'}`;
+      if (subEl && currentDecorTab === 'nameplates') {
+        subEl.textContent = `${ownedSet.size} / ${NAMEPLATES.length - 1} collected • ${cubes} Sugar ${cubes === 1 ? 'Cube' : 'Cubes'}`;
+      }
+
+      // Build Discord-style live preview stage
+      const savedName = sanitizeCloudText((localStorage.getItem(NAME_KEY) || '') || (shop.signedIn ? 'Doctor' : 'You'), 40) || 'You';
+      const initial = savedName.charAt(0).toUpperCase() || 'D';
+      const photoUrl = getSavedAvatar();
+      const decorId = getEquippedDecorationId();
+
+      stageEl.innerHTML = '';
+      const ghostTop = document.createElement('div');
+      ghostTop.className = 'np-ghost-row';
+      ghostTop.innerHTML = '<span class="np-ghost-circle"></span><span class="np-ghost-bar"></span>';
+      stageEl.appendChild(ghostTop);
+
+      const previewRow = document.createElement('div');
+      previewRow.className = `lb-row is-me${selected.id !== 'none' ? ` has-nameplate np-${selected.id} np-in-view` : ''}`;
+      if (selected.id !== 'none') {
+        previewRow.style.setProperty('--np-base', selected.base);
+        previewRow.style.setProperty('--np-border', selected.border);
+        const bg = buildNameplateBg(selected.id);
+        if (bg) previewRow.appendChild(bg);
+      }
+
+      const rankSlot = document.createElement('div');
+      rankSlot.className = 'lb-rank-slot';
+      const medal = document.createElement('span');
+      medal.className = 'lb-rank-medal m1';
+      medal.textContent = '#1';
+      rankSlot.appendChild(medal);
+      previewRow.appendChild(rankSlot);
+
+      const avWrap = document.createElement('div');
+      avWrap.className = 'lb-row-avatar';
+      avWrap.id = 'np-preview-avatar-slot';
+      previewRow.appendChild(avWrap);
+
+      const info = document.createElement('div');
+      info.className = 'lb-row-info';
+      const nameLine = document.createElement('div');
+      nameLine.className = 'lb-row-name';
+      const nameTxt = document.createElement('span');
+      nameTxt.className = 'lb-row-name-text';
+      nameTxt.setAttribute('dir', 'auto');
+      nameTxt.textContent = savedName;
+      nameLine.appendChild(nameTxt);
+      info.appendChild(nameLine);
+      const metaLine = document.createElement('div');
+      metaLine.className = 'lb-row-meta';
+      metaLine.textContent = `${shop.firstTryAccuracy || 0}% • ${shop.cupsEarned || 0} cup${(shop.cupsEarned || 0) === 1 ? '' : 's'}`;
+      info.appendChild(metaLine);
+      previewRow.appendChild(info);
+
+      const scoreWrap = document.createElement('div');
+      scoreWrap.className = 'lb-row-score';
+      scoreWrap.innerHTML = `<div class="lb-row-score-val">${Number(shop.firstTryCorrect || 0)}</div><div class="lb-row-score-lbl">1st-try</div>`;
+      previewRow.appendChild(scoreWrap);
+
+      stageEl.appendChild(previewRow);
+      renderAvatarEl(avWrap, initial, photoUrl, decorId, 'npprev');
+
+      const ghostBot = document.createElement('div');
+      ghostBot.className = 'np-ghost-row';
+      ghostBot.innerHTML = '<span class="np-ghost-circle"></span><span class="np-ghost-bar short"></span>';
+      stageEl.appendChild(ghostBot);
+
+      // Selected action bar
+      let metaText = selected.desc;
+      let btnLabel = '';
+      let btnClass = 'btn-primary';
+      let btnDisabled = npActionBusy;
+      if (isEquipped) {
+        metaText = 'Currently equipped on Leaderboard';
+        btnLabel = 'Equipped ✓';
+        btnClass = 'btn-soft';
+        btnDisabled = true;
+      } else if (isOwned) {
+        metaText = selected.id === 'none' ? 'Default row style' : 'Owned — tap to equip';
+        btnLabel = 'Equip Nameplate';
+        btnClass = 'btn-gold';
+      } else if (!shop.signedIn) {
+        metaText = `${selected.price} Sugar Cubes • Sign in to collect`;
+        btnLabel = 'Sign in to Buy';
+        btnClass = 'btn-primary';
+      } else if (cubes >= selected.price) {
+        metaText = `${selected.price} Sugar Cubes • Keeps your rank score`;
+        btnLabel = `Buy (${selected.price})`;
+        btnClass = 'btn-gold';
+      } else {
+        const short = selected.price - cubes;
+        metaText = `Need ${short} more Sugar ${short === 1 ? 'Cube' : 'Cubes'}`;
+        btnLabel = `${selected.price} Cubes`;
+        btnClass = 'btn-outline';
+        btnDisabled = true;
+      }
+
+      selBarEl.innerHTML = '';
+      const selInfo = document.createElement('div');
+      selInfo.style.minWidth = '0';
+      selInfo.style.flex = '1 1 150px';
+      const selTitle = document.createElement('div');
+      selTitle.className = 'np-selected-title';
+      selTitle.textContent = selected.name;
+      const selMeta = document.createElement('div');
+      selMeta.className = 'np-selected-meta';
+      selMeta.textContent = metaText;
+      selInfo.appendChild(selTitle);
+      selInfo.appendChild(selMeta);
+      selBarEl.appendChild(selInfo);
+
+      const cta = document.createElement('button');
+      cta.type = 'button';
+      cta.className = `${btnClass} np-selected-cta`;
+      cta.disabled = btnDisabled;
+      cta.textContent = npActionBusy ? 'Working…' : btnLabel;
+      cta.onclick = () => handleNameplateAction(selected.id);
+      selBarEl.appendChild(cta);
+
+      // 3-column thumbnail grid
+      gridEl.innerHTML = '';
+      NAMEPLATES.forEach((np) => {
+        const npOwned = np.id === 'none' || ownedSet.has(np.id);
+        const npEquipped = equippedId === np.id;
+        const npSelected = selected.id === np.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `np-thumb-card${npSelected ? ' selected' : ''}${npEquipped ? ' equipped' : ''}`;
+        card.setAttribute('aria-label', np.name);
+        card.onclick = () => {
+          selectedNameplateId = np.id;
+          renderNameplateShop();
+        };
+
+        if (np.id === 'none') {
+          card.innerHTML = `<span class="np-thumb-none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/></svg><span>Classic</span></span>`;
+        } else {
+          const img = document.createElement('img');
+          img.src = np.thumb;
+          img.alt = np.name;
+          img.loading = 'lazy';
+          card.appendChild(img);
+        }
+
+        if (npEquipped) {
+          const chk = document.createElement('span');
+          chk.className = 'np-thumb-check';
+          chk.setAttribute('aria-label', 'Equipped');
+          chk.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+          card.appendChild(chk);
+        } else if (!npOwned) {
+          const lock = document.createElement('span');
+          lock.className = 'np-thumb-lock';
+          lock.setAttribute('aria-label', 'Locked');
+          lock.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+          card.appendChild(lock);
+        }
+
+        if (np.id !== 'none') {
+          const pill = document.createElement('span');
+          pill.className = `np-thumb-price${npOwned ? ' owned' : ''}`;
+          pill.innerHTML = npOwned
+            ? 'Owned'
+            : `${getSugarCubeIconSvg(10)}<span>${np.price}</span>`;
+          card.appendChild(pill);
+        }
+
+        gridEl.appendChild(card);
+      });
+    }
+    window.renderNameplateShop = renderNameplateShop;
+
+    async function handleNameplateAction(nameplateId) {
+      if (npActionBusy) return;
+      const np = getNameplateById(nameplateId);
+      const shop = window.MedVaultCloud && typeof window.MedVaultCloud.getShopState === 'function'
+        ? window.MedVaultCloud.getShopState()
+        : null;
+      if (!shop || !shop.signedIn) {
+        triggerGoogleSignIn();
+        return;
+      }
+      const ownedSet = new Set(shop.ownedNameplates || []);
+      const isOwned = np.id === 'none' || ownedSet.has(np.id);
+      if (shop.equippedNameplate === np.id) return;
+
+      npActionBusy = true;
+      renderNameplateShop();
+      try {
+        if (isOwned) {
+          await window.MedVaultCloud.equipNameplate(np.id);
+          showToast(np.id === 'none' ? 'Equipped: Classic row' : `Equipped: ${np.name}`);
+        } else {
+          await window.MedVaultCloud.buyNameplate(np.id);
+          showToast(`Unlocked & equipped: ${np.name}!`);
+        }
+      } catch (err) {
+        showToast(err && err.message ? err.message : 'Could not update nameplate right now');
+      } finally {
+        npActionBusy = false;
+        renderNameplateShop();
+      }
     }
 
     function equipAvatarDecoration(decorId) {
@@ -14011,6 +15137,20 @@
         }
       }
 
+      // Nameplates Shop strip (Profile + Leaderboard)
+      const shopState = getShopState();
+      const profShopSub = document.getElementById('profile-shop-sub');
+      const profSugarPill = document.getElementById('profile-sugar-pill');
+      const eqNp = typeof window.getNameplateById === 'function' ? window.getNameplateById(shopState.equippedNameplate) : { name: 'Classic' };
+      if (profShopSub) {
+        profShopSub.textContent = signedIn
+          ? `Equipped: ${eqNp.name} • ${(shopState.ownedNameplates || []).length} collected`
+          : 'Preview animated nameplates • Sign in to collect';
+      }
+      if (profSugarPill) {
+        profSugarPill.textContent = `${shopState.sugarCubes} ${shopState.sugarCubes === 1 ? 'Cube' : 'Cubes'}`;
+      }
+
       // Leaderboard tab
       const authCard = document.getElementById('lb-auth-card');
       const hiddenBanner = document.getElementById('lb-hidden-banner');
@@ -14044,10 +15184,12 @@
         const corEl = document.getElementById('lb-my-correct');
         const accEl = document.getElementById('lb-my-acc');
         const cupsEl = document.getElementById('lb-my-cups');
+        const lbSugarEl = document.getElementById('lb-sugar-balance');
         if (rankEl) rankEl.textContent = myRank ? `#${myRank}` : '--';
         if (corEl) corEl.textContent = String(ft.firstTryCorrect || 0);
         if (accEl) accEl.textContent = (ft.firstTryAttempted || 0) > 0 ? `${ft.firstTryAccuracy || 0}%` : '--';
         if (cupsEl) cupsEl.textContent = String(cupsVal || 0);
+        if (lbSugarEl) lbSugarEl.textContent = String(shopState.sugarCubes || 0);
         setSyncPillEl(document.getElementById('lb-standing-sync-pill'), lastSyncState);
       }
 
@@ -14089,68 +15231,50 @@
         profPill.textContent = myRank ? `#${myRank}` : 'View';
       }
 
-      // Render Top 3 Podium (order visually as #2, #1, #3 when 3 entries exist)
+      // Hide legacy vertical podium — all ranks (#1, #2, #3, #4+) render as horizontal rows
       if (podiumEl) {
         podiumEl.innerHTML = '';
-        const topCount = Math.min(3, sorted.length);
-        if (topCount > 0) {
-          const order = topCount === 3 ? [1, 0, 2] : (topCount === 2 ? [1, 0] : [0]);
-          podiumEl.style.gridTemplateColumns = topCount === 1 ? 'minmax(0, 220px)' : (topCount === 2 ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))');
-          podiumEl.style.justifyContent = topCount === 1 ? 'center' : 'stretch';
-          order.forEach((idx) => {
-            const entry = sorted[idx];
-            if (!entry) return;
-            const rank = idx + 1;
-            const isMe = entry.uid === myUid;
-            const card = document.createElement('div');
-            card.className = `lb-podium-card rank-${rank}${isMe ? ' is-me' : ''}`;
-
-            const medal = document.createElement('div');
-            medal.className = `lb-medal m${rank}`;
-            medal.textContent = `#${rank}`;
-            card.appendChild(medal);
-
-            card.appendChild(buildLbAvatarEl('lb-podium-avatar', entry, `lbp${rank}`));
-
-            const name = document.createElement('div');
-            name.className = 'lb-podium-name';
-            name.setAttribute('dir', 'auto');
-            const cleanName = cleanText(entry.displayName || 'Doctor', 40) || 'Doctor';
-            name.textContent = isMe ? `${cleanName} (You)` : cleanName;
-            card.appendChild(name);
-
-            const score = document.createElement('div');
-            score.className = 'lb-podium-score';
-            score.textContent = String(entry.firstTryCorrect || 0);
-            card.appendChild(score);
-
-            const meta = document.createElement('div');
-            meta.className = 'lb-podium-meta';
-            meta.textContent = `${entry.firstTryAccuracy || 0}% • ${entry.cupsEarned || 0} cup${(entry.cupsEarned || 0) === 1 ? '' : 's'}`;
-            card.appendChild(meta);
-
-            podiumEl.appendChild(card);
-          });
-          podiumEl.classList.remove('hidden');
-        } else {
-          podiumEl.classList.add('hidden');
-        }
+        podiumEl.classList.add('hidden');
       }
 
-      // Render Ranks #4+
+      // Render ALL ranks horizontally with animated Discord-style Nameplates
       if (listEl) {
         listEl.innerHTML = '';
-        const rest = sorted.slice(3);
-        rest.forEach((entry, i) => {
-          const rank = i + 4;
+        sorted.forEach((entry, i) => {
+          const rank = i + 1;
           const isMe = entry.uid === myUid;
-          const row = document.createElement('div');
-          row.className = `lb-row${isMe ? ' is-me' : ''}`;
+          const rawNpId = typeof entry.nameplate === 'string' ? entry.nameplate : 'none';
+          const np = typeof window.getNameplateById === 'function' ? window.getNameplateById(rawNpId) : { id: 'none' };
+          const hasNp = np && np.id !== 'none' && !!np.art;
 
-          const rankEl = document.createElement('div');
-          rankEl.className = 'lb-rank-num';
-          rankEl.textContent = `#${rank}`;
-          row.appendChild(rankEl);
+          const row = document.createElement('div');
+          const classes = ['lb-row'];
+          if (rank <= 3) classes.push(`rank-${rank}`);
+          if (isMe) classes.push('is-me');
+          if (hasNp) classes.push('has-nameplate', `np-${np.id}`);
+          row.className = classes.join(' ');
+
+          if (hasNp) {
+            if (np.base) row.style.setProperty('--np-base', np.base);
+            if (np.border) row.style.setProperty('--np-border', np.border);
+            const bg = typeof window.buildNameplateBg === 'function' ? window.buildNameplateBg(np.id) : null;
+            if (bg) row.appendChild(bg);
+          }
+
+          const rankSlot = document.createElement('div');
+          rankSlot.className = 'lb-rank-slot';
+          if (rank <= 3) {
+            const medal = document.createElement('span');
+            medal.className = `lb-rank-medal m${rank}`;
+            medal.textContent = `#${rank}`;
+            rankSlot.appendChild(medal);
+          } else {
+            const rankEl = document.createElement('div');
+            rankEl.className = 'lb-rank-num';
+            rankEl.textContent = `#${rank}`;
+            rankSlot.appendChild(rankEl);
+          }
+          row.appendChild(rankSlot);
 
           row.appendChild(buildLbAvatarEl('lb-row-avatar', entry, `lbr${rank}`));
 
@@ -14174,7 +15298,7 @@
 
           const meta = document.createElement('div');
           meta.className = 'lb-row-meta';
-          meta.textContent = `${entry.firstTryAccuracy || 0}% acc • ${entry.cupsEarned || 0} cup${(entry.cupsEarned || 0) === 1 ? '' : 's'} • ${entry.streakCount || 0}d streak`;
+          meta.textContent = `${entry.firstTryAccuracy || 0}% • ${entry.cupsEarned || 0} cup${(entry.cupsEarned || 0) === 1 ? '' : 's'} • ${entry.streakCount || 0}d`;
           info.appendChild(meta);
           row.appendChild(info);
 
@@ -14191,8 +15315,17 @@
           row.appendChild(scoreWrap);
 
           listEl.appendChild(row);
+          if (hasNp && typeof window.observeNameplateRow === 'function') {
+            window.observeNameplateRow(row);
+          }
         });
-        listEl.classList.toggle('hidden', rest.length === 0);
+        listEl.classList.toggle('hidden', sorted.length === 0);
+      }
+
+      const decorModal = document.getElementById('decorations-modal');
+      const npPane = document.getElementById('decor-nameplates-pane');
+      if (decorModal && !decorModal.classList.contains('hidden') && npPane && !npPane.classList.contains('hidden')) {
+        if (typeof window.renderNameplateShop === 'function') window.renderNameplateShop();
       }
     }
 
@@ -14515,6 +15648,88 @@
       refreshCloudUi();
     }
 
+    function getShopState() {
+      const signedIn = !!currentUser;
+      const myEntry = signedIn ? leaderboardRows.find((r) => r.uid === currentUser.uid) : null;
+      const ft = myVerifiedStats || myEntry || getFirstTrySummary();
+      const firstTryCorrect = Number(ft.firstTryCorrect || 0);
+      const firstTryAttempted = Number(ft.firstTryAttempted || 0);
+      const firstTryAccuracy = Number(ft.firstTryAccuracy || (firstTryAttempted > 0 ? Math.round((firstTryCorrect / firstTryAttempted) * 100) : 0));
+      const cupsEarned = Number((myVerifiedStats && myVerifiedStats.cupsEarned !== undefined ? myVerifiedStats.cupsEarned : (myEntry ? myEntry.cupsEarned : 0)) || 0);
+      const earnedSugarCubes = Number(myVerifiedStats && typeof myVerifiedStats.earnedSugarCubes === 'number'
+        ? myVerifiedStats.earnedSugarCubes
+        : (firstTryCorrect + cupsEarned * 10));
+      const spentSugarCubes = Number(myVerifiedStats && typeof myVerifiedStats.spentSugarCubes === 'number'
+        ? myVerifiedStats.spentSugarCubes
+        : 0);
+      const sugarCubes = Number(myVerifiedStats && typeof myVerifiedStats.sugarCubes === 'number'
+        ? myVerifiedStats.sugarCubes
+        : Math.max(0, earnedSugarCubes - spentSugarCubes));
+      const ownedNameplates = Array.isArray(myVerifiedStats && myVerifiedStats.ownedNameplates)
+        ? myVerifiedStats.ownedNameplates
+        : [];
+      const equippedNameplate = (myVerifiedStats && typeof myVerifiedStats.equippedNameplate === 'string')
+        ? myVerifiedStats.equippedNameplate
+        : ((myEntry && typeof myEntry.nameplate === 'string') ? myEntry.nameplate : 'none');
+
+      return {
+        signedIn,
+        firstTryCorrect,
+        firstTryAttempted,
+        firstTryAccuracy,
+        cupsEarned,
+        earnedSugarCubes,
+        spentSugarCubes,
+        sugarCubes,
+        ownedNameplates,
+        equippedNameplate
+      };
+    }
+
+    async function callNameplateApi(path, nameplateId) {
+      if (!fb || !currentUser) throw new Error('Sign in with Google to use the Nameplates Shop');
+      // Flush any unsynced local attempts so the student's latest Sugar Cubes are credited first
+      if (path === '/api/nameplate/buy' && getPendingLbAttempts().length > 0) {
+        await pushUserProgressDoc(false);
+        await flushLeaderboardApi();
+      }
+      const idToken = await currentUser.getIdToken();
+      const resp = await fetch(`${LEADERBOARD_API_URL}${path}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`
+        },
+        body: JSON.stringify({ nameplateId })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || `Request failed (HTTP ${resp.status})`);
+      }
+      myVerifiedStats = {
+        ...(myVerifiedStats || {}),
+        ownedNameplates: Array.isArray(data.ownedNameplates) ? data.ownedNameplates : [],
+        equippedNameplate: typeof data.equippedNameplate === 'string' ? data.equippedNameplate : 'none',
+        earnedSugarCubes: typeof data.earnedSugarCubes === 'number' ? data.earnedSugarCubes : 0,
+        spentSugarCubes: typeof data.spentSugarCubes === 'number' ? data.spentSugarCubes : 0,
+        sugarCubes: typeof data.sugarCubes === 'number' ? data.sugarCubes : 0
+      };
+      // Reflect immediately in local rows array without waiting for Firestore refetch
+      leaderboardRows = leaderboardRows.map((r) => (
+        r.uid === currentUser.uid ? { ...r, nameplate: myVerifiedStats.equippedNameplate } : r
+      ));
+      refreshCloudUi();
+      return data;
+    }
+
+    async function buyNameplate(nameplateId) {
+      return await callNameplateApi('/api/nameplate/buy', nameplateId);
+    }
+
+    async function equipNameplate(nameplateId) {
+      return await callNameplateApi('/api/nameplate/equip', nameplateId);
+    }
+
     function applyViewState(cfg = {}) {
       if ('user' in cfg) currentUser = cfg.user;
       if ('rows' in cfg && Array.isArray(cfg.rows)) leaderboardRows = cfg.rows;
@@ -14540,6 +15755,9 @@
         else ensureFirebaseLoaded();
       },
       setLeaderboardVisibility,
+      getShopState,
+      buyNameplate,
+      equipNameplate,
       refreshCloudUi,
       applyViewState
     };

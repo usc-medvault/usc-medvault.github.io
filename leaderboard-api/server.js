@@ -31,6 +31,20 @@ const MAX_ATTEMPTS_PER_REQ = 100;
 const CATALOG_TTL_MS = 5 * 60 * 1000;
 const MIN_REFRESH_INTERVAL_MS = 30 * 1000;
 const TEA_CUP_MIN_PCT = 75;
+const TEA_CUP_SUGAR_BONUS = 10;
+
+export const NAMEPLATE_PRICES = Object.freeze({
+  moon_bloom_noir: 45,
+  ghost_moth: 55,
+  star_struck_noir: 85,
+  spirit_wolf_noir: 95,
+  dream_hop: 110,
+  dark_roses_white: 120,
+  phantom_gaze: 160,
+  dark_moon_raven: 180,
+  frosty_skater: 190,
+  moonflowers_spirit: 210
+});
 
 const DECOR_MIN_SOLVED = Object.freeze({
   none: 0,
@@ -41,6 +55,52 @@ const DECOR_MIN_SOLVED = Object.freeze({
   royal_halo: 400,
   hizb_crown: 600
 });
+
+export function sanitizeOwnedNameplates(input) {
+  if (!Array.isArray(input)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of input) {
+    if (typeof item === 'string' && Object.prototype.hasOwnProperty.call(NAMEPLATE_PRICES, item) && !seen.has(item)) {
+      seen.add(item);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+export function sanitizeEquippedNameplate(id, owned) {
+  if (typeof id === 'string' && id === 'none') return 'none';
+  if (typeof id === 'string' && Array.isArray(owned) && owned.includes(id) && Object.prototype.hasOwnProperty.call(NAMEPLATE_PRICES, id)) {
+    return id;
+  }
+  return 'none';
+}
+
+export function computeSugarEconomy(firstTryCorrect, cupsEarned, spentSugarCubes) {
+  const safeFirstTry = clampInt(firstTryCorrect || 0, 0, 10000);
+  const safeCups = clampInt(cupsEarned || 0, 0, 500);
+  const earnedSugarCubes = clampInt(safeFirstTry + safeCups * TEA_CUP_SUGAR_BONUS, 0, 1000000);
+  const safeSpent = clampInt(spentSugarCubes || 0, 0, 1000000);
+  const sugarCubes = Math.max(0, earnedSugarCubes - safeSpent);
+  return { earnedSugarCubes, spentSugarCubes: safeSpent, sugarCubes };
+}
+
+function computeCupsFromQuizStats(quizStats, maxCups = 500) {
+  let verifiedCups = 0;
+  if (quizStats && typeof quizStats === 'object') {
+    for (const qs of Object.values(quizStats)) {
+      if (!qs || typeof qs !== 'object') continue;
+      const safeAttempted = clampInt(qs.attempted || 0, 0, 10000);
+      const safeCorrect = clampInt(qs.correct || 0, 0, safeAttempted);
+      const safeTotal = clampInt(qs.totalMcqs || 0, 0, 10000);
+      if (safeTotal > 0 && safeAttempted >= safeTotal && Math.round((safeCorrect / safeTotal) * 100) >= TEA_CUP_MIN_PCT) {
+        verifiedCups++;
+      }
+    }
+  }
+  return clampInt(verifiedCups, 0, Math.min(500, Math.max(maxCups, 1)));
+}
 
 const GOOGLE_PHOTO_RE = /^https:\/\/lh[0-9]+\.googleusercontent\.com\/[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+$/;
 const SAFE_QUIZ_FILE_RE = /^[a-zA-Z0-9._-]+\.json$/;
@@ -378,11 +438,12 @@ function parseBearerToken(req) {
   return header.slice(7).trim();
 }
 
-async function handleSync(req, res) {
+async function verifyGoogleUser(req, res) {
   const { auth, db } = ensureFirebase();
   const idToken = parseBearerToken(req);
   if (!idToken) {
-    return sendJson(res, 401, { ok: false, error: 'Missing Authorization Bearer token' });
+    sendJson(res, 401, { ok: false, error: 'Missing Authorization Bearer token' });
+    return null;
   }
 
   let decoded;
@@ -390,12 +451,21 @@ async function handleSync(req, res) {
     decoded = await auth.verifyIdToken(idToken, false);
   } catch (err) {
     console.warn('ID token verification failed:', err && err.code ? err.code : 'unknown', err && err.message ? err.message : '');
-    return sendJson(res, 401, { ok: false, error: 'Invalid or expired ID token' });
+    sendJson(res, 401, { ok: false, error: 'Invalid or expired ID token' });
+    return null;
   }
 
   if (!decoded || !decoded.uid || decoded.firebase?.sign_in_provider !== 'google.com') {
-    return sendJson(res, 403, { ok: false, error: 'Google Sign-In is required' });
+    sendJson(res, 403, { ok: false, error: 'Google Sign-In is required' });
+    return null;
   }
+  return { decoded, db };
+}
+
+async function handleSync(req, res) {
+  const verified = await verifyGoogleUser(req, res);
+  if (!verified) return;
+  const { decoded, db } = verified;
 
   const body = await readJsonBody(req);
   const rawAttempts = Array.isArray(body.attempts) ? body.attempts : [];
@@ -547,21 +617,23 @@ async function handleSync(req, res) {
 
     // Every published leaderboard metric derives strictly from server-verified ledger data
     const quizStatsObj = {};
-    let verifiedCups = 0;
     for (const [qid, qs] of Object.entries(quizStats)) {
       const safeAttempted = clampInt(qs.attempted, 0, 10000);
       const safeCorrect = clampInt(qs.correct, 0, safeAttempted);
       const safeTotal = clampInt(qs.totalMcqs, 0, 10000);
       quizStatsObj[qid] = { attempted: safeAttempted, correct: safeCorrect, totalMcqs: safeTotal };
-      if (safeTotal > 0 && safeAttempted >= safeTotal && Math.round((safeCorrect / safeTotal) * 100) >= TEA_CUP_MIN_PCT) {
-        verifiedCups++;
-      }
     }
     const maxCups = Math.min(500, Math.max(catalog.items.length, 1));
-    const cupsEarned = clampInt(verifiedCups, 0, maxCups);
+    const cupsEarned = computeCupsFromQuizStats(quizStatsObj, maxCups);
     const totalSolved = firstTryAttempted;
     const nextStreak = computeNextServerStreak(prevLedger ? prevLedger.streak : null, newRecordedCount > 0);
     const streakCount = clampInt(nextStreak.count, 0, 3650);
+
+    // Preserve Sugar Cubes spending and owned/equipped nameplates across syncs
+    const ownedNameplates = sanitizeOwnedNameplates(prevLedger && prevLedger.ownedNameplates);
+    const equippedNameplate = sanitizeEquippedNameplate(prevLedger && prevLedger.equippedNameplate, ownedNameplates);
+    const spentSugarCubes = clampInt((prevLedger && prevLedger.spentSugarCubes) || 0, 0, 1000000);
+    const economy = computeSugarEconomy(firstTryCorrect, cupsEarned, spentSugarCubes);
 
     // Authoritative opt-in: /userProgress/{uid} MUST exist and explicitly have showOnLeaderboard === true
     const showOnLeaderboard = !!(progData && progData.showOnLeaderboard === true);
@@ -584,6 +656,9 @@ async function handleSync(req, res) {
       firstTryCorrect,
       firstTryAttempted,
       showOnLeaderboard,
+      ownedNameplates,
+      equippedNameplate,
+      spentSugarCubes: economy.spentSugarCubes,
       createdAt: prevLedger && prevLedger.createdAt ? prevLedger.createdAt : FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
     };
@@ -594,6 +669,7 @@ async function handleSync(req, res) {
         uid,
         displayName,
         avatarDecoration,
+        nameplate: equippedNameplate,
         avatarDataUrl,
         photoURL: '',
         firstTryCorrect,
@@ -616,7 +692,10 @@ async function handleSync(req, res) {
       totalSolved,
       streakCount,
       avatarDecoration,
-      showOnLeaderboard
+      showOnLeaderboard,
+      ownedNameplates,
+      equippedNameplate,
+      ...economy
     };
   });
 
@@ -1006,6 +1085,151 @@ async function handlePushSend(req, res) {
   });
 }
 
+async function handleNameplateBuy(req, res) {
+  const verified = await verifyGoogleUser(req, res);
+  if (!verified) return;
+  const { decoded, db } = verified;
+
+  const body = await readJsonBody(req);
+  const nameplateId = typeof body.nameplateId === 'string' ? body.nameplateId.trim() : '';
+  if (!Object.prototype.hasOwnProperty.call(NAMEPLATE_PRICES, nameplateId)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid nameplate ID' });
+  }
+
+  const price = NAMEPLATE_PRICES[nameplateId];
+  const uid = decoded.uid;
+  const ledgerRef = db.collection('leaderboardLedger').doc(uid);
+  const progressRef = db.collection('userProgress').doc(uid);
+  const leaderboardRef = db.collection('leaderboard').doc(uid);
+
+  const result = await db.runTransaction(async (tx) => {
+    const [ledgerSnap, progressSnap, lbSnap] = await Promise.all([
+      tx.get(ledgerRef),
+      tx.get(progressRef),
+      tx.get(leaderboardRef)
+    ]);
+
+    const prevLedger = ledgerSnap.exists ? (ledgerSnap.data() || {}) : {};
+    const progData = progressSnap.exists ? (progressSnap.data() || {}) : null;
+    const firstTryCorrect = clampInt(prevLedger.firstTryCorrect || 0, 0, 10000);
+    const cupsEarned = computeCupsFromQuizStats(prevLedger.quizStats, 500);
+    const owned = sanitizeOwnedNameplates(prevLedger.ownedNameplates);
+    let spent = clampInt(prevLedger.spentSugarCubes || 0, 0, 1000000);
+
+    let nextOwned = owned;
+    if (!owned.includes(nameplateId)) {
+      const currentEcon = computeSugarEconomy(firstTryCorrect, cupsEarned, spent);
+      if (currentEcon.sugarCubes < price) {
+        throw Object.assign(new Error('Not enough Sugar Cubes'), { statusCode: 400 });
+      }
+      nextOwned = [...owned, nameplateId];
+      spent = clampInt(spent + price, 0, 1000000);
+    }
+
+    const equippedNameplate = nameplateId;
+    const nextEconomy = computeSugarEconomy(firstTryCorrect, cupsEarned, spent);
+
+    const ledgerPatch = {
+      uid,
+      ownedNameplates: nextOwned,
+      equippedNameplate,
+      spentSugarCubes: nextEconomy.spentSugarCubes,
+      updatedAt: FieldValue.serverTimestamp()
+    };
+    if (!ledgerSnap.exists) {
+      ledgerPatch.recorded = {};
+      ledgerPatch.quizStats = {};
+      ledgerPatch.streak = { count: 0, best: 0, lastDate: '' };
+      ledgerPatch.firstTryCorrect = 0;
+      ledgerPatch.firstTryAttempted = 0;
+      ledgerPatch.showOnLeaderboard = !!(progData && progData.showOnLeaderboard === true);
+      ledgerPatch.createdAt = FieldValue.serverTimestamp();
+    }
+    tx.set(ledgerRef, ledgerPatch, { merge: true });
+
+    if (lbSnap.exists && progData && progData.showOnLeaderboard === true) {
+      tx.update(leaderboardRef, {
+        nameplate: equippedNameplate,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    }
+
+    return {
+      ownedNameplates: nextOwned,
+      equippedNameplate,
+      ...nextEconomy
+    };
+  });
+
+  return sendJson(res, 200, { ok: true, ...result });
+}
+
+async function handleNameplateEquip(req, res) {
+  const verified = await verifyGoogleUser(req, res);
+  if (!verified) return;
+  const { decoded, db } = verified;
+
+  const body = await readJsonBody(req);
+  const nameplateId = typeof body.nameplateId === 'string' ? body.nameplateId.trim() : '';
+  if (nameplateId !== 'none' && !Object.prototype.hasOwnProperty.call(NAMEPLATE_PRICES, nameplateId)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid nameplate ID' });
+  }
+
+  const uid = decoded.uid;
+  const ledgerRef = db.collection('leaderboardLedger').doc(uid);
+  const lbRef = db.collection('leaderboard').doc(uid);
+
+  const result = await db.runTransaction(async (tx) => {
+    const [ledgerSnap, lbSnap] = await Promise.all([
+      tx.get(ledgerRef),
+      tx.get(lbRef)
+    ]);
+
+    const prevLedger = ledgerSnap.exists ? (ledgerSnap.data() || {}) : {};
+    const firstTryCorrect = clampInt(prevLedger.firstTryCorrect || 0, 0, 10000);
+    const cupsEarned = computeCupsFromQuizStats(prevLedger.quizStats, 500);
+    const owned = sanitizeOwnedNameplates(prevLedger.ownedNameplates);
+    const spent = clampInt(prevLedger.spentSugarCubes || 0, 0, 1000000);
+
+    if (nameplateId !== 'none' && !owned.includes(nameplateId)) {
+      throw Object.assign(new Error('You do not own this nameplate yet'), { statusCode: 403 });
+    }
+
+    const ledgerPatch = {
+      uid,
+      ownedNameplates: owned,
+      equippedNameplate: nameplateId,
+      spentSugarCubes: spent,
+      updatedAt: FieldValue.serverTimestamp()
+    };
+    if (!ledgerSnap.exists) {
+      ledgerPatch.recorded = {};
+      ledgerPatch.quizStats = {};
+      ledgerPatch.streak = { count: 0, best: 0, lastDate: '' };
+      ledgerPatch.firstTryCorrect = 0;
+      ledgerPatch.firstTryAttempted = 0;
+      ledgerPatch.showOnLeaderboard = false;
+      ledgerPatch.createdAt = FieldValue.serverTimestamp();
+    }
+    tx.set(ledgerRef, ledgerPatch, { merge: true });
+
+    if (lbSnap.exists) {
+      tx.update(lbRef, {
+        nameplate: nameplateId,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    }
+
+    return {
+      ownedNameplates: owned,
+      equippedNameplate: nameplateId,
+      ...computeSugarEconomy(firstTryCorrect, cupsEarned, spent)
+    };
+  });
+
+  return sendJson(res, 200, { ok: true, ...result });
+}
+
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
@@ -1030,6 +1254,14 @@ export function createServer() {
 
       if (req.method === 'POST' && urlPath === '/api/leaderboard/sync') {
         return await handleSync(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/nameplate/buy') {
+        return await handleNameplateBuy(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/nameplate/equip') {
+        return await handleNameplateEquip(req, res);
       }
 
       if (req.method === 'GET' && urlPath === '/api/push/public-key') {
