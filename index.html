@@ -5875,8 +5875,8 @@
       -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 24%, #000 46%, #000 84%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 24%, #000 46%, #000 84%, transparent 100%);
     }
-    .np-star_struck_noir .np-art-img,
-    #lb-list .lb-row.np-star_struck_noir .np-art-img {
+    .np-amethyst_moon .np-art-img,
+    #lb-list .lb-row.np-amethyst_moon .np-art-img {
       right: 0;
       width: min(82%, 310px);
       object-position: right 28%;
@@ -5982,9 +5982,27 @@
     }
 
     /* Per-nameplate object animations */
-    .np-star_struck_noir .np-star,
-    .np-star_struck_noir .np-dot { animation: npTwinkle 2.4s ease-in-out infinite; }
-    .np-star_struck_noir .np-shoot { animation: npShootStar 5.2s ease-out infinite; }
+    .np-amethyst_moon .np-mist-band {
+      background: radial-gradient(ellipse, rgba(212, 168, 255, 0.34), transparent 72%);
+      animation: npMistGlide 10s linear infinite;
+    }
+    .np-amethyst_moon .np-sheen {
+      background: linear-gradient(90deg, transparent, rgba(232, 204, 255, 0.32), transparent);
+      animation: npSheenSweep 7.0s ease-in-out infinite;
+    }
+    .np-amethyst_moon .np-star {
+      background: #f3e8ff;
+      filter: drop-shadow(0 0 5px rgba(216, 180, 254, 0.95));
+      animation: npTwinkle 2.4s ease-in-out infinite;
+    }
+    .np-amethyst_moon .np-dot {
+      background: #e9d5ff;
+      animation: npRiseMote 4.2s ease-out infinite;
+    }
+    .np-amethyst_moon .np-shoot {
+      background: linear-gradient(90deg, rgba(240, 224, 255, 0), rgba(248, 238, 255, 0.95));
+      animation: npShootStar 5.2s ease-out infinite;
+    }
 
     .np-spirit_wolf_noir .np-glow-orb {
       width: 30px; height: 22px; right: 92px; top: 38%;
@@ -9302,15 +9320,17 @@
         ]
       },
       {
-        id: 'star_struck_noir',
-        name: 'Star Struck Noir',
-        desc: 'Twinkling stars, shooting star & crisp moon',
+        id: 'amethyst_moon',
+        name: 'Amethyst Moon',
+        desc: 'Purple crescent moon, drifting clouds & lilac stars',
         price: 135,
-        base: '#111013',
-        border: 'rgba(220, 222, 228, 0.46)',
-        art: 'images/nameplates/star_struck_noir.webp?v=55',
-        thumb: 'images/nameplates/thumbs/star_struck_noir.webp?v=55',
+        base: '#181024',
+        border: 'rgba(202, 152, 250, 0.56)',
+        art: 'images/nameplates/amethyst_moon.webp?v=56',
+        thumb: 'images/nameplates/thumbs/amethyst_moon.webp?v=56',
         fx: [
+          { cls: 'np-sheen' },
+          { cls: 'np-obj np-mist-band', style: 'right:14%; bottom:8%; animation-delay:0s;' },
           { cls: 'np-obj np-shoot', style: 'right:10%; top:20%; animation-delay:0s;' },
           { cls: 'np-pt np-star', style: 'right:10%; top:18%; animation-delay:0s;' },
           { cls: 'np-pt np-star', style: 'right:32%; top:22%; animation-delay:0.9s; width:8px; height:8px;' },
@@ -9450,7 +9470,7 @@
     window.MEDVAULT_NAMEPLATES = NAMEPLATES;
 
     let currentDecorTab = 'frames';
-    let selectedNameplateId = 'star_struck_noir';
+    let selectedNameplateId = 'amethyst_moon';
     let npActionBusy = false;
     let npIntersectionObserver = null;
 
