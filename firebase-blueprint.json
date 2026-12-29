@@ -235,6 +235,76 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "PushSubscription": {
+      "title": "Push Subscription",
+      "description": "Strictly server-only anonymous Web Push subscription managed exclusively by medvault-leaderboard-api via Firebase Admin SDK (no sign-in required, zero PII linked). Blocked to all direct clients by the catch-all deny rule in firestore.rules.",
+      "type": "object",
+      "properties": {
+        "subscription": {
+          "type": "object",
+          "description": "Standard browser PushSubscription payload.",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "HTTPS push delivery endpoint URL (16-1024 chars).",
+              "maxLength": 1024
+            },
+            "keys": {
+              "type": "object",
+              "description": "Browser-generated Web Push encryption keys.",
+              "properties": {
+                "p256dh": {
+                  "type": "string",
+                  "description": "Base64url-encoded P-256 public key.",
+                  "maxLength": 140
+                },
+                "auth": {
+                  "type": "string",
+                  "description": "Base64url-encoded authentication secret.",
+                  "maxLength": 48
+                }
+              },
+              "required": ["p256dh", "auth"]
+            }
+          },
+          "required": ["endpoint", "keys"]
+        },
+        "prefs": {
+          "type": "object",
+          "description": "Per-category opt-in flags controlling which push notifications the device receives.",
+          "properties": {
+            "newContent": {
+              "type": "boolean",
+              "description": "New lectures and sections uploaded."
+            },
+            "sessions": {
+              "type": "boolean",
+              "description": "Online session reminders."
+            },
+            "motivation": {
+              "type": "boolean",
+              "description": "Motivational messages, Arabic quotes, and poetry."
+            },
+            "announcements": {
+              "type": "boolean",
+              "description": "General announcements and notices."
+            }
+          },
+          "required": ["newContent", "sessions", "motivation", "announcements"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp set at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp updated on every subscribe/preference sync."
+        }
+      },
+      "required": ["subscription", "prefs", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -249,6 +319,10 @@
     "/leaderboardLedger/{userId}": {
       "schema": "LeaderboardLedger",
       "description": "Strictly server-only immutable first-try MCQ grading ledger (allow read, write: if false)."
+    },
+    "/pushSubscriptions/{subscriptionHash}": {
+      "schema": "PushSubscription",
+      "description": "Strictly server-only anonymous Web Push subscriptions keyed by SHA-256 hash prefix of endpoint (denied to all direct clients by catch-all deny rule)."
     }
   }
 }

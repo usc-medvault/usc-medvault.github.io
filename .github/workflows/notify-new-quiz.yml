@@ -44,16 +44,34 @@ jobs:
 
           node -e '
             const fs = require("node:fs");
+            const path = require("node:path");
             const files = process.argv.slice(1);
+            let catalogByFile = new Map();
+            try {
+              const catalog = JSON.parse(fs.readFileSync("quizzes/index.json", "utf8"));
+              if (Array.isArray(catalog)) {
+                for (const entry of catalog) {
+                  if (entry && entry.file && entry.id) {
+                    catalogByFile.set(path.basename(String(entry.file)), String(entry.id).trim());
+                  }
+                }
+              }
+            } catch (e) {
+              console.warn("Could not read quizzes/index.json:", e.message);
+            }
+
             const items = [];
             for (const f of files) {
               try {
                 const data = JSON.parse(fs.readFileSync(f, "utf8"));
-                const title = String(data.title || f.replace(/^quizzes\/|\.json$/g, "")).trim();
+                const baseName = path.basename(f);
+                const fallbackId = baseName.replace(/\.json$/i, "");
+                const id = catalogByFile.get(baseName) || String(data.id || fallbackId).trim() || fallbackId;
+                const title = String(data.title || fallbackId).trim();
                 const subject = String(data.subject || "").trim();
                 const moduleName = String(data.module || "").trim();
                 const bank = String(data.bank || "").trim().toLowerCase() === "sections" ? "Section" : "Lecture";
-                items.push({ title, subject, moduleName, bank });
+                items.push({ id, title, subject, moduleName, bank });
               } catch (e) {
                 console.warn("Skipping unreadable quiz file:", f, e.message);
               }
@@ -62,11 +80,13 @@ jobs:
 
             let pushTitle;
             let pushBody;
+            let pushUrl = "./";
             if (items.length === 1) {
               const it = items[0];
               pushTitle = `New ${it.bank} Added`;
               const meta = [it.moduleName, it.subject].filter(Boolean).join(" • ");
               pushBody = meta ? `${it.title} (${meta})` : it.title;
+              pushUrl = `./#quiz=${encodeURIComponent(it.id)}`;
             } else {
               pushTitle = `${items.length} New Quizzes Added`;
               pushBody = items.map(i => i.title).slice(0, 3).join(", ") + (items.length > 3 ? ", ..." : "");
@@ -80,9 +100,9 @@ jobs:
               },
               body: JSON.stringify({
                 category: "newContent",
-                title: pushTitle.slice(0, 80),
-                body: pushBody.slice(0, 240),
-                url: "./",
+                title: Array.from(pushTitle).slice(0, 100).join(""),
+                body: Array.from(pushBody).slice(0, 400).join(""),
+                url: pushUrl,
                 tag: `new-quiz-${Date.now()}`
               })
             }).then(async (res) => {

@@ -741,6 +741,32 @@ async function handleFirebaseAuthProxy(req, res, urlPath) {
   return true;
 }
 
+const PUSH_CATEGORIES = Object.freeze(['newContent', 'sessions', 'motivation', 'announcements']);
+const TRUSTED_EXTERNAL_PUSH_HOSTS = new Set([
+  'meet.google.com',
+  'zoom.us',
+  'teams.microsoft.com',
+  'teams.live.com',
+  't.me',
+  'telegram.me',
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtu.be',
+  'discord.gg',
+  'discord.com',
+  'chat.whatsapp.com',
+  'drive.google.com',
+  'docs.google.com',
+  'forms.gle'
+]);
+
+function isTrustedExternalPushHost(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  if (!host) return false;
+  return TRUSTED_EXTERNAL_PUSH_HOSTS.has(host) || host.endsWith('.zoom.us');
+}
+
 function isValidPushEndpoint(endpoint) {
   if (typeof endpoint !== 'string' || endpoint.length < 16 || endpoint.length > 1024) return false;
   let parsed;
@@ -765,32 +791,57 @@ function pushSubDocId(endpoint) {
   return crypto.createHash('sha256').update(endpoint).digest('hex').slice(0, 40);
 }
 
-function normalizePushPrefs(input) {
+export function normalizePushPrefs(input) {
   const src = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
   return {
     newContent: src.newContent !== false,
+    sessions: src.sessions !== false,
+    motivation: src.motivation !== false,
     announcements: src.announcements !== false
   };
 }
 
-function sanitizeNotificationUrl(rawUrl) {
+export function sanitizeNotificationUrl(rawUrl, category = 'announcements') {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return './';
   const trimmed = rawUrl.trim();
   if (trimmed.startsWith('./') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
-    return trimmed.slice(0, 256);
+    return trimmed.slice(0, 512);
   }
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' && parsed.hostname === 'usc-medvault.github.io') {
-      return parsed.toString().slice(0, 256);
+    if (parsed.protocol === 'https:') {
+      const host = parsed.hostname.toLowerCase();
+      if (host === 'usc-medvault.github.io') {
+        return parsed.toString().slice(0, 512);
+      }
+      if ((category === 'sessions' || category === 'announcements') && isTrustedExternalPushHost(host)) {
+        return parsed.toString().slice(0, 512);
+      }
     }
   } catch {}
   return './';
 }
 
-function sanitizePushText(val, maxLen) {
+export function sanitizePushTitle(val, maxLen = 100) {
   if (typeof val !== 'string') return '';
-  return val.replace(UNICODE_CTRL_OR_FMT_RE, '').trim().slice(0, maxLen);
+  const cleaned = val
+    .replace(/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return Array.from(cleaned).slice(0, maxLen).join('');
+}
+
+export function sanitizePushBody(val, maxLen = 400) {
+  if (typeof val !== 'string') return '';
+  const cleaned = val
+    .replace(/\r\n|\r|\u2028|\u2029/g, '\n')
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F]/g, '')
+    .split('\n')
+    .map(line => line.replace(/[ \t]+$/g, ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return Array.from(cleaned).slice(0, maxLen).join('');
 }
 
 function verifyAdminToken(req) {
@@ -833,23 +884,40 @@ async function handlePushSubscribe(req, res) {
     return sendJson(res, 400, { ok: false, error: 'Invalid push encryption keys' });
   }
 
-  const prefs = normalizePushPrefs(body.prefs);
+  const oldEndpoint = typeof body.oldEndpoint === 'string' ? body.oldEndpoint.trim() : '';
+  const keepExistingPrefs = body.keepExistingPrefs === true;
+  const hasRotation = keepExistingPrefs && isValidPushEndpoint(oldEndpoint) && oldEndpoint !== endpoint;
+  let savedPrefs = normalizePushPrefs(body.prefs);
+
   const { db } = ensureFirebase();
   const ref = db.collection(PUSH_COLLECTION).doc(pushSubDocId(endpoint));
+  const oldRef = hasRotation ? db.collection(PUSH_COLLECTION).doc(pushSubDocId(oldEndpoint)) : null;
+
   await db.runTransaction(async (tx) => {
-    const snap = await tx.get(ref);
+    const reads = [tx.get(ref)];
+    if (oldRef) reads.push(tx.get(oldRef));
+    const [snap, oldSnap] = await Promise.all(reads);
+
+    if (hasRotation && oldSnap && oldSnap.exists) {
+      savedPrefs = normalizePushPrefs(oldSnap.data()?.prefs);
+    }
+
     tx.set(ref, {
       subscription: {
         endpoint,
         keys: { p256dh, auth }
       },
-      prefs,
+      prefs: savedPrefs,
       createdAt: snap.exists && snap.data()?.createdAt ? snap.data().createdAt : FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
     });
+
+    if (oldRef) {
+      tx.delete(oldRef);
+    }
   });
 
-  return sendJson(res, 200, { ok: true, prefs });
+  return sendJson(res, 200, { ok: true, prefs: savedPrefs });
 }
 
 async function handlePushUnsubscribe(req, res) {
@@ -872,11 +940,17 @@ async function handlePushSend(req, res) {
   }
 
   const body = await readJsonBody(req);
-  const category = body && body.category === 'newContent' ? 'newContent' : 'announcements';
-  const title = sanitizePushText(body && body.title, 80);
-  const message = sanitizePushText(body && body.body, 240);
-  const url = sanitizeNotificationUrl(body && body.url);
-  const tag = sanitizePushText((body && body.tag) || `${category}-${Date.now()}`, 64);
+  const rawCategory = body && body.category !== undefined ? String(body.category).trim() : '';
+  const category = rawCategory === '' ? 'announcements' : rawCategory;
+  if (!PUSH_CATEGORIES.includes(category)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid notification category' });
+  }
+
+  const title = sanitizePushTitle(body && body.title, 100);
+  const message = sanitizePushBody(body && body.body, 400);
+  const url = sanitizeNotificationUrl(body && body.url, category);
+  const tag = sanitizePushTitle((body && body.tag) || `${category}-${Date.now()}`, 64) || `${category}-${Date.now()}`;
+  const renotify = body && body.renotify === true;
 
   if (!title || !message) {
     return sendJson(res, 400, { ok: false, error: 'title and body are required' });
@@ -893,7 +967,11 @@ async function handlePushSend(req, res) {
     }
   });
 
-  const payload = JSON.stringify({ title, body: message, url, tag, category });
+  const payload = JSON.stringify({ title, body: message, url, tag, category, renotify });
+  const pushOptions = {
+    TTL: category === 'sessions' ? 7200 : 86400,
+    urgency: category === 'sessions' ? 'high' : 'normal'
+  };
   let sent = 0;
   let failed = 0;
   let pruned = 0;
@@ -902,7 +980,7 @@ async function handlePushSend(req, res) {
     const batch = targets.slice(i, i + PUSH_SEND_CONCURRENCY);
     await Promise.all(batch.map(async (target) => {
       try {
-        await webpush.sendNotification(target.subscription, payload, { TTL: 86400 });
+        await webpush.sendNotification(target.subscription, payload, pushOptions);
         sent++;
       } catch (err) {
         const status = err && err.statusCode;
@@ -920,6 +998,7 @@ async function handlePushSend(req, res) {
   return sendJson(res, 200, {
     ok: true,
     category,
+    totalSubscribers: snap.size,
     targeted: targets.length,
     sent,
     failed,

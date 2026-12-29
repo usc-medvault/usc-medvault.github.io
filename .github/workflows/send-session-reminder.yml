@@ -1,0 +1,69 @@
+name: Remind Online Session
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Session title (e.g., Physiology Online Session / حصة الفسيولوجي أونلاين)'
+        required: true
+        type: string
+      time_note:
+        description: 'Time & details (use \n for new line, e.g., تبدأ بعد 15 دقيقة — الساعة 8:00 مساءً)'
+        required: true
+        type: string
+      meeting_url:
+        description: 'Meeting link (Zoom, Google Meet, Telegram, YouTube, Teams) or ./'
+        required: false
+        default: './'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send online session reminder
+        env:
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          PUSH_API_URL: https://usc-medvault.cloud.run/api/push/send
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_TIME_NOTE: ${{ inputs.time_note }}
+          INPUT_MEETING_URL: ${{ inputs.meeting_url }}
+        run: |
+          if [ -z "$PUSH_ADMIN_TOKEN" ]; then
+            echo "::error::PUSH_ADMIN_TOKEN secret is not set in repository Settings → Secrets → Actions."
+            exit 1
+          fi
+
+          node -e '
+            const rawBody = String(process.env.INPUT_TIME_NOTE || "").replace(/\\n/g, "\n");
+            const payload = {
+              category: "sessions",
+              title: Array.from(String(process.env.INPUT_TITLE || "").trim()).slice(0, 100).join(""),
+              body: Array.from(rawBody.trim()).slice(0, 400).join(""),
+              url: String(process.env.INPUT_MEETING_URL || "./").trim() || "./",
+              renotify: true,
+              tag: `online-session-${Date.now()}`
+            };
+            if (!payload.title || !payload.body) {
+              console.error("title and time_note are required");
+              process.exit(1);
+            }
+            fetch(process.env.PUSH_API_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${process.env.PUSH_ADMIN_TOKEN}`
+              },
+              body: JSON.stringify(payload)
+            }).then(async (res) => {
+              const txt = await res.text();
+              console.log("Push response:", res.status, txt);
+              if (!res.ok) process.exit(1);
+            }).catch((err) => {
+              console.error("Push request failed:", err);
+              process.exit(1);
+            });
+          '
