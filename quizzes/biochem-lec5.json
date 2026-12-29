@@ -624,13 +624,43 @@
     },
     {
       "id": "q44",
+      "type": "mcq",
+      "topic": "Site and tissues",
+      "question": "Glycolysis is of particular importance in testes and leucocytes because these tissues:",
+      "options": [
+        "Have no mitochondria",
+        "Lack glucose transporters",
+        "Work only without oxygen",
+        "Have few mitochondria"
+      ],
+      "correctIndex": 3,
+      "explanation": "The deck groups them as tissues with few mitochondria.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "Site and tissues",
+      "question": "In skeletal muscle during exercise, glycolysis is important because the tissue:",
+      "options": [
+        "Has no mitochondria",
+        "Often lacks oxygen",
+        "Cannot use fatty acids",
+        "Produces no lactate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The deck lists exercising muscle among tissues that undergo frequent oxygen lack.",
+      "tag": "tanta"
+    },
+    {
+      "id": "q46",
       "type": "essay",
       "topic": "Shuttles",
       "question": "Describe the malate-aspartate shuttle.",
       "modelAnswer": "Cytosolic oxaloacetate is reduced to malate by cytosolic malate dehydrogenase, which oxidizes cytosolic NADH to NAD+. Malate crosses the inner mitochondrial membrane on the malate-ketoglutarate antiporter. Inside, mitochondrial malate dehydrogenase oxidizes malate back to oxaloacetate and generates matrix NADH, which enters the chain at Complex I. Because oxaloacetate cannot leave directly, it is transaminated to aspartate, exported on the glutamate-aspartate antiporter, and converted back to oxaloacetate in the cytosol. It dominates in heart, liver and kidney, and preserves the NADH equivalent at about 2.5 ATP per cytosolic NADH."
     },
     {
-      "id": "q45",
+      "id": "q47",
       "type": "essay",
       "topic": "Shuttles",
       "question": "Describe the glycerol-3-phosphate shuttle.",

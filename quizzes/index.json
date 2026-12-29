@@ -50,9 +50,9 @@
     "subject": "Biochemistry",
     "bank": "lectures",
     "date": "2026-12-28",
-    "questionCount": 45,
+    "questionCount": 47,
     "file": "biochem-lec5.json",
-    "rev": "b1ded056"
+    "rev": "9dd4bbae"
   },
   {
     "id": "histo-lec1",
@@ -108,6 +108,17 @@
     "questionCount": 21,
     "file": "biochem-sec1.json",
     "rev": "91b76cae"
+  },
+  {
+    "id": "biochem-sec2",
+    "title": "Section 2: Glucose Tolerance Test",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "sections",
+    "date": "2026-12-29",
+    "questionCount": 28,
+    "file": "biochem-sec2.json",
+    "rev": "22d19ba6"
   },
   {
     "id": "physio-sec2",
