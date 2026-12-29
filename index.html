@@ -7,7 +7,7 @@
   <meta name="description" content="Medical lecture quizzes and Doctors' Banks for USC students" />
   <meta name="theme-color" content="#121012" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MedVault" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=30" />
@@ -149,7 +149,7 @@
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* ================= HOME HEADER & STATS ================= */
-    .home-pad { padding: 20px 18px 0; }
+    .home-pad { padding: calc(18px + env(safe-area-inset-top)) 18px 0; }
 
     .home-top {
       display: flex;
@@ -641,7 +641,7 @@
     .purple-top-header {
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 60%, var(--primary-dark) 100%);
       color: var(--on-primary);
-      padding: 20px 18px 28px;
+      padding: calc(20px + env(safe-area-inset-top)) 18px 28px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
       position: relative;
@@ -919,7 +919,7 @@
     .quiz-purple-backdrop {
       background: linear-gradient(150deg, var(--primary-light) 0%, var(--primary) 50%, var(--primary-dark) 100%);
       color: var(--on-primary);
-      padding: 16px 18px 66px;
+      padding: calc(16px + env(safe-area-inset-top)) 18px 66px;
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       position: relative;
@@ -1497,7 +1497,7 @@
     .result-hero {
       background: linear-gradient(150deg, var(--primary-light), var(--primary-dark));
       color: var(--on-primary);
-      padding: 24px 18px 34px;
+      padding: calc(24px + env(safe-area-inset-top)) 18px 34px;
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       text-align: center;
@@ -1857,7 +1857,7 @@
     }
     .lightbox-close {
       position: absolute;
-      top: 16px;
+      top: calc(16px + env(safe-area-inset-top));
       right: 16px;
       width: 40px;
       height: 40px;
@@ -2091,7 +2091,7 @@
     /* Scroll Progress Hairline Bar */
     .scroll-progress-bar {
       position: fixed;
-      top: 0;
+      top: env(safe-area-inset-top);
       left: 0;
       right: 0;
       height: 2.5px;
@@ -2112,7 +2112,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 54px;
+      height: calc(54px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
       background: var(--glass-bg);
       backdrop-filter: blur(18px) saturate(145%);
       -webkit-backdrop-filter: blur(18px) saturate(145%);
@@ -2613,6 +2614,7 @@
       .result-hero {
         border-radius: 26px;
         margin: 22px 18px 0;
+        padding: 24px 18px 34px;
         border: 1px solid rgba(217, 178, 106, 0.22);
       }
       .quiz-purple-backdrop {
@@ -4682,9 +4684,147 @@
         transition: none !important;
       }
     }
+    /* ================= iOS STANDALONE STATUS BAR & SAFARI TRANSFER ================= */
+    .ios-status-bar-cover {
+      display: none;
+    }
+    body.ios-standalone .ios-status-bar-cover {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: max(env(safe-area-inset-top), 12px);
+      background-color: var(--status-bar-bg, var(--bg));
+      z-index: 40;
+      pointer-events: none;
+      transition: background-color 0.2s ease;
+    }
+    @media (max-width: 899px) {
+      body.ios-standalone .home-pad {
+        padding-top: calc(18px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .purple-top-header {
+        padding-top: calc(20px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .quiz-purple-backdrop {
+        padding-top: calc(16px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .result-hero {
+        padding-top: calc(24px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .profile-hero {
+        padding-top: calc(18px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .scroll-progress-bar {
+        top: max(env(safe-area-inset-top), 12px);
+      }
+      body.ios-standalone .sticky-scroll-bar {
+        height: calc(54px + max(env(safe-area-inset-top), 12px));
+        padding-top: max(env(safe-area-inset-top), 12px);
+      }
+    }
+
+    .ios-transfer-card {
+      background: var(--gold-soft);
+      color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ios-transfer-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ios-transfer-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--gold) 24%, transparent);
+      color: var(--gold-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ios-transfer-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+    .ios-transfer-copy {
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .ios-transfer-copy strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .ios-transfer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ios-transfer-actions .btn-primary,
+    .ios-transfer-actions .btn-outline {
+      flex: 1 1 130px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .sync-code-sheet {
+      padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+    }
+    .sync-code-desc {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+    .sync-code-textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.4;
+      word-break: break-all;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .sync-code-textarea:focus {
+      border-color: var(--gold);
+    }
+    .sync-code-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-code-actions button {
+      flex: 1 1 140px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
   </style>
 </head>
 <body>
+  <div id="ios-status-bar-cover" class="ios-status-bar-cover" aria-hidden="true"></div>
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
   <header id="sticky-scroll-bar" class="sticky-scroll-bar" aria-hidden="true">
@@ -4805,6 +4945,22 @@
               <div class="stat-val" id="stat-accuracy">--</div>
               <div class="stat-lbl">Overall Accuracy</div>
             </div>
+          </div>
+        </div>
+
+        <div id="ios-transfer-card" class="ios-transfer-card hidden reveal-item" role="region" aria-label="Transfer progress from Safari">
+          <div class="ios-transfer-head">
+            <div class="ios-transfer-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="ios-transfer-title">Installed from Safari?</div>
+              <div class="ios-transfer-copy">iPhone keeps Safari and Home Screen apps separate, so your Safari progress is still safe in Safari. Open MedVault in Safari → Settings → <strong>Copy Sync Code</strong>, then tap below to bring it over.</div>
+            </div>
+          </div>
+          <div class="ios-transfer-actions">
+            <button type="button" class="btn-primary" onclick="openSyncCodeModal('import')">Paste Sync Code</button>
+            <button type="button" class="btn-outline" onclick="dismissIosTransferCard()">Start Fresh</button>
           </div>
         </div>
 
@@ -4976,10 +5132,12 @@
               <span class="settings-icon gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.16"/><path d="m9 12 2 2 4-4"/></svg></span>
               <div style="font-weight:700;">Backup &amp; Restore Progress</div>
             </div>
-            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Save your answers, bookmarks, notes, and attempt history as a file to transfer or restore later</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="exportProgressBackup()">Export Backup</button>
-              <button class="btn-soft" onclick="document.getElementById('restore-backup-input').click()">Restore Backup</button>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Move your progress between Safari and the installed iPhone app using a quick sync code, or save a backup file for another device</div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
+              <button type="button" class="btn-primary" onclick="copyProgressSyncCode()">Copy Sync Code</button>
+              <button type="button" class="btn-soft" onclick="openSyncCodeModal('import')">Paste Sync Code</button>
+              <button type="button" class="btn-outline" onclick="exportProgressBackup()">Export Backup</button>
+              <button type="button" class="btn-outline" onclick="document.getElementById('restore-backup-input').click()">Restore Backup</button>
             </div>
             <input type="file" id="restore-backup-input" class="hidden" accept=".json" onchange="importProgressBackup(event)" />
           </div>
@@ -5450,6 +5608,29 @@
       </div>
     </div>
 
+    <!-- TRANSFER PROGRESS SYNC CODE MODAL -->
+    <div id="sync-code-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sync-code-title" onclick="if(event.target===this) closeSyncCodeModal()">
+      <div class="modal-sheet sync-code-sheet">
+        <div class="section-head" style="margin-bottom:8px; gap:8px;">
+          <div>
+            <h3 class="section-title" id="sync-code-title" style="white-space:nowrap;">Transfer Progress Code</h3>
+            <div style="font-size:0.74rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Safari ↔ Installed iPhone App</div>
+          </div>
+          <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closeSyncCodeModal()">Close</button>
+        </div>
+        <p class="sync-code-desc" id="sync-code-desc">Copy your sync code from Safari, then paste it here to transfer all solved questions, tea cups, bookmarks, and streak.</p>
+        <textarea id="sync-code-input" class="sync-code-textarea" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste your MEDVAULT1:... code here"></textarea>
+        <div class="sync-code-actions" id="sync-code-import-actions">
+          <button type="button" class="btn-soft" onclick="pasteSyncCodeFromClipboard()">Paste from Clipboard</button>
+          <button type="button" class="btn-primary" onclick="restoreProgressFromSyncCode()">Restore Progress</button>
+        </div>
+        <div class="sync-code-actions hidden" id="sync-code-export-actions">
+          <button type="button" class="btn-soft" onclick="selectAllSyncCode()">Select All</button>
+          <button type="button" class="btn-primary" onclick="copySyncCodeFromModal()">Copy Code</button>
+        </div>
+      </div>
+    </div>
+
     <!-- PROFILE PHOTO CROP & ZOOM MODAL -->
     <div id="photo-crop-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="photo-crop-title" onclick="if(event.target===this) closePhotoCropModal()">
       <div class="modal-sheet crop-modal-sheet">
@@ -5728,6 +5909,7 @@
     const STREAK_KEY = 'student_study_streak_v1';
     const BANTER_KEY = 'student_study_banter_v1';
     const FRIDAY_BANTER_KEY = 'student_friday_banter_date_v1';
+    const IOS_TRANSFER_DISMISSED_KEY = 'student_ios_transfer_dismissed_v1';
     // Master feature flag: set to true when ready to re-enable randomized Arabic study banter
     const STUDY_BANTER_FEATURE_ENABLED = true;
     const BANTER_MSG = {
@@ -6041,7 +6223,57 @@
       updateScrollEffects();
     }
 
+    function isIosStandaloneApp() {
+      const ua = navigator.userAgent || '';
+      const isIosDevice = /iPad|iPhone|iPod/.test(ua);
+      const standaloneMedia = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      return window.navigator.standalone === true || Boolean(isIosDevice && standaloneMedia);
+    }
+
+    function syncStatusBarSurface() {
+      const isDark = document.body.classList.contains('dark');
+      let color = '#8a1c3a';
+      if (currentScreenName === 'tabs' && activeTab === 'home') {
+        color = isDark ? '#121012' : '#f7f3ee';
+      } else if (currentScreenName === 'module') {
+        const hdr = document.getElementById('module-view-header');
+        if (hdr && hdr.classList.contains('gold-header')) color = '#d9b26a';
+        else if (hdr && hdr.classList.contains('sections-header')) color = isDark ? '#1f7a80' : '#1d6f74';
+      } else if (currentScreenName === 'subject') {
+        const hdr = document.getElementById('subject-view-header');
+        if (hdr && hdr.classList.contains('gold-header')) color = '#d9b26a';
+        else if (hdr && hdr.classList.contains('sections-header')) color = isDark ? '#1f7a80' : '#1d6f74';
+      } else if (currentScreenName === 'quiz' || currentScreenName === 'result') {
+        const view = document.getElementById(currentScreenName === 'quiz' ? 'quiz-view' : 'result-view');
+        if (view && view.classList.contains('doctors-theme')) color = '#d9b26a';
+        else if (view && view.classList.contains('sections-theme')) color = isDark ? '#1f7a80' : '#1d6f74';
+      }
+      document.documentElement.style.setProperty('--status-bar-bg', color);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', color);
+    }
+
+    function syncIosTransferCard(totalSolved) {
+      const card = document.getElementById('ios-transfer-card');
+      if (!card) return;
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(IOS_TRANSFER_DISMISSED_KEY) === '1'; } catch {}
+      const inIosStandalone = isIosStandaloneApp() || document.body.classList.contains('ios-standalone');
+      const solvedCount = typeof totalSolved === 'number' ? totalSolved : getActiveTotalSolved();
+      const shouldShow = inIosStandalone && solvedCount === 0 && Object.keys(progressMap).length === 0 && !dismissed;
+      card.classList.toggle('hidden', !shouldShow);
+    }
+
+    function dismissIosTransferCard() {
+      try { localStorage.setItem(IOS_TRANSFER_DISMISSED_KEY, '1'); } catch {}
+      const card = document.getElementById('ios-transfer-card');
+      if (card) card.classList.add('hidden');
+    }
+
     window.onload = async () => {
+      if (isIosStandaloneApp()) {
+        document.body.classList.add('ios-standalone');
+      }
       if (localStorage.getItem('theme') !== 'light') {
         document.body.classList.add('dark');
       }
@@ -6463,8 +6695,7 @@
       if (sideBtn) sideBtn.innerHTML = iconHtml;
       if (stickyBtn) stickyBtn.innerHTML = iconHtml;
       document.getElementById('dark-mode-switch').checked = isDark;
-      const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121012' : '#8a1c3a');
+      syncStatusBarSurface();
     }
 
     function toggleTheme() {
@@ -8089,6 +8320,7 @@
         el.classList.toggle('doctors-theme', isDoctors);
         el.classList.toggle('sections-theme', isSections);
       });
+      syncStatusBarSurface();
     }
 
     const TEA_CUP_MIN_PCT = 75;
@@ -8498,6 +8730,7 @@
       document.getElementById('subject-view').classList.toggle('hidden', screen !== 'subject');
       document.getElementById('quiz-view').classList.toggle('hidden', screen !== 'quiz');
       document.getElementById('result-view').classList.toggle('hidden', screen !== 'result');
+      syncStatusBarSurface();
       window.scrollTo(0, 0);
       requestAnimationFrame(() => {
         updateScrollEffects();
@@ -8516,6 +8749,7 @@
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       showScreen('tabs');
+      syncStatusBarSurface();
       if (!opts.skipHash) {
         const hash = tab === 'saved' && savedSubtab === 'mistakes' ? '#saved/mistakes' : ('#' + tab);
         pushRouteHash(hash);
@@ -8915,6 +9149,7 @@
       }
 
       // Global Continue Studying Card (most recent quiz across all modules)
+      syncIosTransferCard(totalSolved);
       populateRecentCard('recent-quiz', allItems, true, () => {
         openModuleName = null;
         openSubjectName = null;
@@ -9010,6 +9245,7 @@
       const modHeaderEl = document.getElementById('module-view-header');
       modHeaderEl.classList.toggle('gold-header', isDoctors);
       modHeaderEl.classList.toggle('sections-header', isSections);
+      syncStatusBarSurface();
       document.getElementById('module-view-title').textContent = openModuleName;
       document.getElementById('module-view-sub').textContent =
         `${totalSubjects} ${totalSubjects === 1 ? 'subject' : 'subjects'} • ${modItems.length} ${modItems.length === 1 ? 'quiz' : 'quizzes'}${totalQs ? ' • ' + totalQs + ' questions' : ''}`;
@@ -9113,6 +9349,7 @@
       const subjHeaderEl = document.getElementById('subject-view-header');
       subjHeaderEl.classList.toggle('gold-header', isDoctors);
       subjHeaderEl.classList.toggle('sections-header', isSections);
+      syncStatusBarSurface();
       document.getElementById('subject-view-title').textContent = subjectName;
       const bankLabel = isDoctors ? "Doctors' Banks" : (isSections ? 'Sections' : 'Lecture Quizzes');
       const modPrefix = openModuleName ? `${openModuleName} • ` : '';
@@ -10897,15 +11134,14 @@
       renderQuestion();
     }
 
-    /* ================= BACKUP, RESTORE, IMPORT, DELETE & RESET ================= */
-    function exportProgressBackup() {
+    /* ================= BACKUP, RESTORE, SYNC CODE, IMPORT, DELETE & RESET ================= */
+    function buildBackupPayload({ includeAvatar = true } = {}) {
       const payload = {
         app: 'USC MedVault',
         backupVersion: 1,
         exportedAt: new Date().toISOString(),
         displayName: (localStorage.getItem(NAME_KEY) || '').trim(),
         profileBio: getSavedBio(),
-        avatarDataUrl: getSavedAvatar(),
         avatarDecoration: getEquippedDecorationId(),
         lifetimeSolved: getLifetimeSolvedCount(),
         theme: document.body.classList.contains('dark') ? 'dark' : 'light',
@@ -10914,6 +11150,303 @@
         progressMap,
         importedQuizzes
       };
+      if (includeAvatar) {
+        payload.avatarDataUrl = getSavedAvatar();
+      }
+      return payload;
+    }
+
+    function applyRestoredBackupPayload(parsed, opts = {}) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Invalid backup format.');
+      }
+      if (Array.isArray(parsed.questions) && !parsed.progressMap) {
+        throw new Error('That looks like a quiz file, not a progress backup. Use "Import Local Quiz" above instead.');
+      }
+      if (!parsed.progressMap || typeof parsed.progressMap !== 'object' || Array.isArray(parsed.progressMap)) {
+        throw new Error('Backup is missing valid progress data.');
+      }
+
+      const quizCount = Object.keys(parsed.progressMap).length;
+      const importedList = Array.isArray(parsed.importedQuizzes) ? parsed.importedQuizzes : [];
+      const dateLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleDateString('en-US') : 'this backup';
+      if (!opts.skipConfirm) {
+        const ok = confirm(
+          `Restore backup from ${dateLabel} (${quizCount} quiz record${quizCount === 1 ? '' : 's'}${importedList.length ? ', ' + importedList.length + ' local quiz(zes)' : ''})?\nThis will replace your current progress on this device.`
+        );
+        if (!ok) return false;
+      }
+
+      progressMap = parsed.progressMap;
+      importedQuizzes = importedList.filter(q => q && q.id && Array.isArray(q.questions));
+      importedQuizzes.forEach(quiz => {
+        quiz.module = normalizeModule(quiz.module);
+        ensureQuestionKeys(quiz.questions);
+        if (progressMap[quiz.id]) {
+          migrateQuizProgress(quiz, progressMap[quiz.id]);
+          syncQuizStats(quiz);
+        }
+      });
+      essayRevealed = {};
+      savedModule = null;
+
+      if (parsed.studyStreak && typeof parsed.studyStreak === 'object') {
+        studyStreak = {
+          count: Number(parsed.studyStreak.count) || 0,
+          best: Number(parsed.studyStreak.best) || 0,
+          lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
+        };
+        saveStreak();
+      }
+
+      if (typeof parsed.displayName === 'string') {
+        localStorage.setItem(NAME_KEY, parsed.displayName.trim());
+      }
+      if (typeof parsed.profileBio === 'string') {
+        const cleanBio = parsed.profileBio.trim();
+        if (cleanBio) localStorage.setItem(BIO_KEY, cleanBio);
+        else localStorage.removeItem(BIO_KEY);
+      }
+      if (typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')) {
+        try { localStorage.setItem(AVATAR_KEY, parsed.avatarDataUrl); } catch {}
+      }
+      if (typeof parsed.lifetimeSolved === 'number' && parsed.lifetimeSolved >= 0) {
+        const restoredLifetime = Math.max(Math.floor(parsed.lifetimeSolved), getActiveTotalSolved());
+        try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(restoredLifetime)); } catch {}
+      }
+      if (typeof parsed.avatarDecoration === 'string') {
+        const validDecor = AVATAR_DECORATIONS.find(d => d.id === parsed.avatarDecoration);
+        const solvedNow = getLifetimeSolvedCount();
+        if (validDecor && solvedNow >= validDecor.minSolved) {
+          try { localStorage.setItem(DECOR_KEY, validDecor.id); } catch {}
+        } else {
+          localStorage.removeItem(DECOR_KEY);
+        }
+      }
+      if (parsed.theme === 'dark' || parsed.theme === 'light') {
+        document.body.classList.toggle('dark', parsed.theme === 'dark');
+        localStorage.setItem('theme', parsed.theme);
+      }
+      if (typeof parsed.recentQuizId === 'string' && parsed.recentQuizId) {
+        localStorage.setItem(RECENT_KEY, parsed.recentQuizId);
+      } else {
+        localStorage.removeItem(RECENT_KEY);
+      }
+
+      saveProgress();
+      saveImported();
+      syncThemeUI();
+      loadDisplayName();
+      renderStreakUI();
+      renderHome();
+      syncIosTransferCard();
+      if (currentScreenName === 'profile') renderProfileView();
+      if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
+      else if (openModuleName) renderModuleView();
+      if (activeTab === 'discover') renderDiscover();
+      if (activeTab === 'saved') renderSaved();
+      showToast(opts.successMsg || 'Progress restored successfully!');
+      return true;
+    }
+
+    function bytesToBase64Url(bytes) {
+      const chunkSize = 0x2000;
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function base64UrlToBytes(str) {
+      const clean = String(str || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+      if (!clean || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) {
+        throw new Error('Sync code contains invalid characters.');
+      }
+      const padLen = clean.length % 4;
+      const padded = padLen === 0 ? clean : clean + '='.repeat(4 - padLen);
+      const binary = atob(padded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encodeProgressSyncCode(payload) {
+      const jsonStr = JSON.stringify(payload);
+      const utf8Bytes = new TextEncoder().encode(jsonStr);
+      if (typeof CompressionStream === 'function') {
+        const cs = new CompressionStream('gzip');
+        const writer = cs.writable.getWriter();
+        writer.write(utf8Bytes);
+        writer.close();
+        const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+        return 'MEDVAULT1:' + bytesToBase64Url(compressed);
+      }
+      return 'MEDVAULT0:' + bytesToBase64Url(utf8Bytes);
+    }
+
+    async function decodeProgressSyncCode(rawText) {
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) {
+        throw new Error('Please paste your sync code first.');
+      }
+      if (trimmed.startsWith('MEDVAULT1:')) {
+        if (typeof DecompressionStream !== 'function') {
+          throw new Error('This browser cannot decompress MEDVAULT1 codes. Please use Export / Restore Backup file instead.');
+        }
+        const bytes = base64UrlToBytes(trimmed.slice('MEDVAULT1:'.length));
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const outBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        const jsonStr = new TextDecoder('utf-8').decode(outBytes);
+        return JSON.parse(jsonStr);
+      }
+      if (trimmed.startsWith('MEDVAULT0:')) {
+        const bytes = base64UrlToBytes(trimmed.slice('MEDVAULT0:'.length));
+        const jsonStr = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+      return JSON.parse(trimmed);
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function openSyncCodeModal(mode = 'import', prefillCode = '') {
+      const modal = document.getElementById('sync-code-modal');
+      const titleEl = document.getElementById('sync-code-title');
+      const descEl = document.getElementById('sync-code-desc');
+      const inputEl = document.getElementById('sync-code-input');
+      const importBtns = document.getElementById('sync-code-import-actions');
+      const exportBtns = document.getElementById('sync-code-export-actions');
+      if (!modal || !inputEl) return;
+
+      const isExport = mode === 'export';
+      if (titleEl) titleEl.textContent = isExport ? 'Your Progress Sync Code' : 'Transfer Progress Code';
+      if (descEl) {
+        descEl.textContent = isExport
+          ? 'Copy this code, then open the installed MedVault app → Settings → Paste Sync Code to transfer your progress.'
+          : 'Copy your sync code from Safari, then paste it here to transfer all solved questions, tea cups, bookmarks, and streak.';
+      }
+      inputEl.readOnly = isExport;
+      inputEl.value = isExport ? prefillCode : (prefillCode || '');
+      if (importBtns) importBtns.classList.toggle('hidden', isExport);
+      if (exportBtns) exportBtns.classList.toggle('hidden', !isExport);
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        inputEl.focus();
+        if (isExport) inputEl.select();
+      }, 60);
+    }
+
+    function closeSyncCodeModal() {
+      const modal = document.getElementById('sync-code-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectAllSyncCode() {
+      const inputEl = document.getElementById('sync-code-input');
+      if (!inputEl) return;
+      inputEl.focus();
+      inputEl.select();
+      inputEl.setSelectionRange(0, inputEl.value.length);
+    }
+
+    async function copySyncCodeFromModal() {
+      const inputEl = document.getElementById('sync-code-input');
+      const code = inputEl ? inputEl.value.trim() : '';
+      if (!code) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) copied = fallbackCopyText(code);
+      if (copied) {
+        showToast('Sync code copied! Open the installed app → Settings → Paste Sync Code.', { duration: 4200 });
+        closeSyncCodeModal();
+      } else {
+        selectAllSyncCode();
+        showToast('Tap and hold the highlighted code to copy it.', { duration: 3600 });
+      }
+    }
+
+    async function copyProgressSyncCode() {
+      try {
+        const payload = buildBackupPayload({ includeAvatar: false });
+        const code = await encodeProgressSyncCode(payload);
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+          }
+        } catch {}
+        if (!copied) copied = fallbackCopyText(code);
+        if (copied) {
+          showToast('Sync code copied! Open the installed app → Settings → Paste Sync Code.', { duration: 4200 });
+        } else {
+          openSyncCodeModal('export', code);
+        }
+      } catch (err) {
+        alert('Could not create sync code: ' + err.message);
+      }
+    }
+
+    async function pasteSyncCodeFromClipboard() {
+      const inputEl = document.getElementById('sync-code-input');
+      if (!inputEl) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const txt = await navigator.clipboard.readText();
+          if (txt && txt.trim()) {
+            inputEl.value = txt.trim();
+            showToast('Sync code pasted! Tap Restore Progress.');
+            return;
+          }
+        }
+      } catch {}
+      inputEl.focus();
+      showToast('Tap the box and choose Paste', { duration: 3000 });
+    }
+
+    async function restoreProgressFromSyncCode() {
+      const inputEl = document.getElementById('sync-code-input');
+      const raw = inputEl ? inputEl.value : '';
+      try {
+        const parsed = await decodeProgressSyncCode(raw);
+        const restored = applyRestoredBackupPayload(parsed, {
+          successMsg: 'Progress transferred successfully!'
+        });
+        if (restored) {
+          if (inputEl) inputEl.value = '';
+          closeSyncCodeModal();
+        }
+      } catch (err) {
+        alert('Restore failed: ' + (err && err.message ? err.message : 'Invalid sync code.'));
+      }
+    }
+
+    function exportProgressBackup() {
+      const payload = buildBackupPayload({ includeAvatar: true });
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -10934,92 +11467,7 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-            throw new Error('Invalid backup file format.');
-          }
-          if (Array.isArray(parsed.questions) && !parsed.progressMap) {
-            throw new Error('That looks like a quiz file, not a progress backup. Use "Import Local Quiz" above instead.');
-          }
-          if (!parsed.progressMap || typeof parsed.progressMap !== 'object' || Array.isArray(parsed.progressMap)) {
-            throw new Error('Backup file is missing valid progress data.');
-          }
-
-          const quizCount = Object.keys(parsed.progressMap).length;
-          const importedList = Array.isArray(parsed.importedQuizzes) ? parsed.importedQuizzes : [];
-          const dateLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleDateString('en-US') : 'this file';
-          const ok = confirm(
-            `Restore backup from ${dateLabel} (${quizCount} quiz record${quizCount === 1 ? '' : 's'}${importedList.length ? ', ' + importedList.length + ' local quiz(zes)' : ''})?\nThis will replace your current progress on this device.`
-          );
-          if (!ok) return;
-
-          progressMap = parsed.progressMap;
-          importedQuizzes = importedList.filter(q => q && q.id && Array.isArray(q.questions));
-          importedQuizzes.forEach(quiz => {
-            quiz.module = normalizeModule(quiz.module);
-            ensureQuestionKeys(quiz.questions);
-            if (progressMap[quiz.id]) {
-              migrateQuizProgress(quiz, progressMap[quiz.id]);
-              syncQuizStats(quiz);
-            }
-          });
-          essayRevealed = {};
-          savedModule = null;
-
-          if (parsed.studyStreak && typeof parsed.studyStreak === 'object') {
-            studyStreak = {
-              count: Number(parsed.studyStreak.count) || 0,
-              best: Number(parsed.studyStreak.best) || 0,
-              lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
-            };
-            saveStreak();
-          }
-
-          if (typeof parsed.displayName === 'string') {
-            localStorage.setItem(NAME_KEY, parsed.displayName.trim());
-          }
-          if (typeof parsed.profileBio === 'string') {
-            const cleanBio = parsed.profileBio.trim();
-            if (cleanBio) localStorage.setItem(BIO_KEY, cleanBio);
-            else localStorage.removeItem(BIO_KEY);
-          }
-          if (typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')) {
-            try { localStorage.setItem(AVATAR_KEY, parsed.avatarDataUrl); } catch {}
-          }
-          if (typeof parsed.lifetimeSolved === 'number' && parsed.lifetimeSolved >= 0) {
-            const restoredLifetime = Math.max(Math.floor(parsed.lifetimeSolved), getActiveTotalSolved());
-            try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(restoredLifetime)); } catch {}
-          }
-          if (typeof parsed.avatarDecoration === 'string') {
-            const validDecor = AVATAR_DECORATIONS.find(d => d.id === parsed.avatarDecoration);
-            const solvedNow = getLifetimeSolvedCount();
-            if (validDecor && solvedNow >= validDecor.minSolved) {
-              try { localStorage.setItem(DECOR_KEY, validDecor.id); } catch {}
-            } else {
-              localStorage.removeItem(DECOR_KEY);
-            }
-          }
-          if (parsed.theme === 'dark' || parsed.theme === 'light') {
-            document.body.classList.toggle('dark', parsed.theme === 'dark');
-            localStorage.setItem('theme', parsed.theme);
-          }
-          if (typeof parsed.recentQuizId === 'string' && parsed.recentQuizId) {
-            localStorage.setItem(RECENT_KEY, parsed.recentQuizId);
-          } else {
-            localStorage.removeItem(RECENT_KEY);
-          }
-
-          saveProgress();
-          saveImported();
-          syncThemeUI();
-          loadDisplayName();
-          renderStreakUI();
-          renderHome();
-          if (currentScreenName === 'profile') renderProfileView();
-          if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
-          else if (openModuleName) renderModuleView();
-          if (activeTab === 'discover') renderDiscover();
-          if (activeTab === 'saved') renderSaved();
-          showToast('Progress restored successfully!');
+          applyRestoredBackupPayload(parsed);
         } catch (err) {
           alert('Restore failed: ' + err.message);
         } finally {
@@ -11155,6 +11603,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           closeShareCardModal();
+        }
+        return;
+      }
+
+      const syncCodeModal = document.getElementById('sync-code-modal');
+      if (syncCodeModal && !syncCodeModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSyncCodeModal();
         }
         return;
       }
