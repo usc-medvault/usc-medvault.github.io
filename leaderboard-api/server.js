@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 
 const PORT = Number(process.env.PORT || 8080);
 const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT || 'responsible-seat-34flp';
