@@ -5802,6 +5802,45 @@
             </div>
           </div>
 
+          <div class="settings-card reveal-item" id="notifications-settings-card">
+            <div class="settings-row">
+              <div class="settings-card-head">
+                <span class="settings-icon gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" fill-opacity="0.16"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+                <div>
+                  <div style="font-weight:700;">Notifications</div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary);" id="push-status-text">Alerts for new lectures, sections &amp; announcements</div>
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="push-notifications-switch" onchange="togglePushNotifications()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div id="push-prefs-group" class="hidden" style="margin-top:4px;">
+              <div class="cloud-divider"></div>
+              <div class="settings-row" style="margin-bottom:10px;">
+                <div>
+                  <div style="font-weight:600; font-size:0.9rem;">New Lectures &amp; Sections</div>
+                  <div style="font-size:0.78rem; color:var(--text-secondary);">Get notified when new quizzes are added</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="push-pref-new-content" checked onchange="updatePushCategoryPref()" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div style="font-weight:600; font-size:0.9rem;">Announcements</div>
+                  <div style="font-size:0.78rem; color:var(--text-secondary);">Updates and notices from Hizb al-Shay</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="push-pref-announcements" checked onchange="updatePushCategoryPref()" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
           <div id="study-banter-settings-card" class="settings-card reveal-item hidden">
             <div class="settings-row">
               <div class="settings-card-head">
@@ -7258,7 +7297,218 @@
 
     function registerServiceWorker() {
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.register('sw.js').then(() => {
+          initPushNotificationsUI();
+        }).catch(() => {});
+      } else {
+        initPushNotificationsUI();
+      }
+    }
+
+    const PUSH_PREFS_KEY = 'medvault_push_prefs_v1';
+    const PUSH_API_BASE = 'https://usc-medvault.cloud.run';
+    let pushBusy = false;
+
+    function getPushPrefs() {
+      try {
+        const raw = localStorage.getItem(PUSH_PREFS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            newContent: parsed.newContent !== false,
+            announcements: parsed.announcements !== false
+          };
+        }
+      } catch {}
+      return { newContent: true, announcements: true };
+    }
+
+    function savePushPrefs(prefs) {
+      const clean = {
+        newContent: prefs.newContent !== false,
+        announcements: prefs.announcements !== false
+      };
+      try { localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(clean)); } catch {}
+      return clean;
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const out = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i++) out[i] = rawData.charCodeAt(i);
+      return out;
+    }
+
+    function isIOSNotInstalled() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!isIOS) return false;
+      const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      return !(standalone || navigator.standalone === true);
+    }
+
+    function isPushSupported() {
+      return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+    }
+
+    function setPushStatus(text, disabled, checked, showPrefs) {
+      const statusEl = document.getElementById('push-status-text');
+      const masterEl = document.getElementById('push-notifications-switch');
+      const groupEl = document.getElementById('push-prefs-group');
+      if (statusEl && typeof text === 'string') statusEl.textContent = text;
+      if (masterEl) {
+        if (typeof disabled === 'boolean') masterEl.disabled = disabled;
+        if (typeof checked === 'boolean') masterEl.checked = checked;
+      }
+      if (groupEl && typeof showPrefs === 'boolean') {
+        groupEl.classList.toggle('hidden', !showPrefs);
+      }
+    }
+
+    function syncPushPrefCheckboxes() {
+      const prefs = getPushPrefs();
+      const newEl = document.getElementById('push-pref-new-content');
+      const annEl = document.getElementById('push-pref-announcements');
+      if (newEl) newEl.checked = prefs.newContent;
+      if (annEl) annEl.checked = prefs.announcements;
+    }
+
+    async function sendPushSubscriptionToServer(sub, prefs) {
+      const res = await fetch(`${PUSH_API_BASE}/api/push/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub, prefs })
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Could not save notification settings');
+      }
+    }
+
+    async function initPushNotificationsUI() {
+      syncPushPrefCheckboxes();
+      if (isIOSNotInstalled()) {
+        setPushStatus('On iPhone, install MedVault to your Home Screen first to enable alerts', true, false, false);
+        return;
+      }
+      if (!isPushSupported()) {
+        setPushStatus('Push notifications are not supported on this browser', true, false, false);
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        setPushStatus('Blocked in browser settings — allow notifications to enable', true, false, false);
+        return;
+      }
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          setPushStatus('On — choose which alerts you want below', false, true, true);
+        } else {
+          setPushStatus('Alerts for new lectures, sections & announcements', false, false, false);
+        }
+      } catch {
+        setPushStatus('Alerts for new lectures, sections & announcements', false, false, false);
+      }
+    }
+
+    async function togglePushNotifications() {
+      const masterEl = document.getElementById('push-notifications-switch');
+      if (!masterEl || pushBusy) return;
+      const wantOn = masterEl.checked;
+      pushBusy = true;
+      masterEl.disabled = true;
+
+      try {
+        if (!isPushSupported()) {
+          throw new Error('Push notifications are not supported on this browser');
+        }
+        const reg = await navigator.serviceWorker.ready;
+
+        if (!wantOn) {
+          const existing = await reg.pushManager.getSubscription();
+          if (existing) {
+            const endpoint = existing.endpoint;
+            await existing.unsubscribe().catch(() => {});
+            fetch(`${PUSH_API_BASE}/api/push/unsubscribe`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ endpoint })
+            }).catch(() => {});
+          }
+          setPushStatus('Alerts for new lectures, sections & announcements', false, false, false);
+          showToast('Notifications turned off');
+          return;
+        }
+
+        const keyRes = await fetch(`${PUSH_API_BASE}/api/push/public-key`, { cache: 'no-cache' });
+        const keyData = await keyRes.json().catch(() => ({}));
+        if (!keyRes.ok || !keyData.enabled || !keyData.publicKey) {
+          throw new Error('Notifications server is still finishing setup — try again shortly');
+        }
+
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          const msg = perm === 'denied'
+            ? 'Blocked in browser settings — allow notifications to enable'
+            : 'Alerts for new lectures, sections & announcements';
+          setPushStatus(msg, perm === 'denied', false, false);
+          showToast(perm === 'denied' ? 'Notifications are blocked in browser settings' : 'Notification permission not granted');
+          return;
+        }
+
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(keyData.publicKey)
+          });
+        }
+
+        const prefs = savePushPrefs(getPushPrefs());
+        syncPushPrefCheckboxes();
+        await sendPushSubscriptionToServer(sub, prefs);
+        setPushStatus('On — choose which alerts you want below', false, true, true);
+        showToast('Notifications enabled');
+      } catch (err) {
+        setPushStatus(
+          Notification.permission === 'denied'
+            ? 'Blocked in browser settings — allow notifications to enable'
+            : 'Alerts for new lectures, sections & announcements',
+          Notification.permission === 'denied',
+          false,
+          false
+        );
+        showToast(err && err.message ? err.message : 'Could not update notifications');
+      } finally {
+        pushBusy = false;
+        if (masterEl && Notification.permission !== 'denied' && !isIOSNotInstalled() && isPushSupported()) {
+          masterEl.disabled = false;
+        }
+      }
+    }
+
+    async function updatePushCategoryPref() {
+      const newEl = document.getElementById('push-pref-new-content');
+      const annEl = document.getElementById('push-pref-announcements');
+      const prefs = savePushPrefs({
+        newContent: newEl ? newEl.checked : true,
+        announcements: annEl ? annEl.checked : true
+      });
+      if (!isPushSupported()) return;
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          await sendPushSubscriptionToServer(sub, prefs);
+          showToast(!prefs.newContent && !prefs.announcements
+            ? 'All notification types muted'
+            : 'Notification preferences saved');
+        }
+      } catch {
+        showToast('Saved locally — will sync when online');
       }
     }
 

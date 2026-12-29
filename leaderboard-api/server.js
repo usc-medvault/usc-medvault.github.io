@@ -4,11 +4,27 @@ import { pathToFileURL } from 'node:url';
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import * as webpush from 'web-push';
 
 const PORT = Number(process.env.PORT || 8080);
 const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT || 'responsible-seat-34flp';
 const DATABASE_ID = process.env.FIRESTORE_DATABASE_ID || 'medvault-db';
 const QUIZ_BASE_URL = (process.env.QUIZ_BASE_URL || 'https://usc-medvault.github.io/quizzes').replace(/\/+$/, '');
+const VAPID_PUBLIC_KEY = (process.env.VAPID_PUBLIC_KEY || '').trim();
+const VAPID_PRIVATE_KEY = (process.env.VAPID_PRIVATE_KEY || '').trim();
+const VAPID_SUBJECT = (process.env.VAPID_SUBJECT || 'mailto:95.zaak@gmail.com').trim();
+const PUSH_ADMIN_TOKEN = (process.env.PUSH_ADMIN_TOKEN || '').trim();
+const PUSH_COLLECTION = 'pushSubscriptions';
+const PUSH_SEND_CONCURRENCY = 20;
+
+let vapidConfigured = false;
+function ensureWebPush() {
+  if (vapidConfigured) return true;
+  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return false;
+  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+  vapidConfigured = true;
+  return true;
+}
 
 const MAX_BODY_BYTES = 128 * 1024;
 const MAX_ATTEMPTS_PER_REQ = 100;
@@ -725,6 +741,192 @@ async function handleFirebaseAuthProxy(req, res, urlPath) {
   return true;
 }
 
+function isValidPushEndpoint(endpoint) {
+  if (typeof endpoint !== 'string' || endpoint.length < 16 || endpoint.length > 1024) return false;
+  let parsed;
+  try {
+    parsed = new URL(endpoint);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  const host = parsed.hostname.toLowerCase();
+  if (!host || host === 'localhost' || host.endsWith('.local') || /^[0-9.]+$/.test(host) || host.includes(':')) {
+    return false;
+  }
+  return true;
+}
+
+function isValidBase64UrlKey(val, minLen, maxLen) {
+  return typeof val === 'string' && val.length >= minLen && val.length <= maxLen && /^[A-Za-z0-9_-]+=*$/.test(val);
+}
+
+function pushSubDocId(endpoint) {
+  return crypto.createHash('sha256').update(endpoint).digest('hex').slice(0, 40);
+}
+
+function normalizePushPrefs(input) {
+  const src = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
+  return {
+    newContent: src.newContent !== false,
+    announcements: src.announcements !== false
+  };
+}
+
+function sanitizeNotificationUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return './';
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('./') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
+    return trimmed.slice(0, 256);
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' && parsed.hostname === 'usc-medvault.github.io') {
+      return parsed.toString().slice(0, 256);
+    }
+  } catch {}
+  return './';
+}
+
+function sanitizePushText(val, maxLen) {
+  if (typeof val !== 'string') return '';
+  return val.replace(UNICODE_CTRL_OR_FMT_RE, '').trim().slice(0, maxLen);
+}
+
+function verifyAdminToken(req) {
+  if (!PUSH_ADMIN_TOKEN) return false;
+  const supplied = parseBearerToken(req);
+  if (!supplied) return false;
+  const a = Buffer.from(supplied, 'utf8');
+  const b = Buffer.from(PUSH_ADMIN_TOKEN, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+async function handlePushPublicKey(req, res) {
+  const enabled = ensureWebPush();
+  return sendJson(res, 200, {
+    ok: true,
+    enabled,
+    publicKey: enabled ? VAPID_PUBLIC_KEY : ''
+  });
+}
+
+async function handlePushSubscribe(req, res) {
+  if (!ensureWebPush()) {
+    return sendJson(res, 503, { ok: false, error: 'Push notifications are not configured yet' });
+  }
+  const body = await readJsonBody(req);
+  const sub = body && body.subscription;
+  if (!sub || typeof sub !== 'object' || Array.isArray(sub)) {
+    return sendJson(res, 400, { ok: false, error: 'Missing subscription object' });
+  }
+  const endpoint = String(sub.endpoint || '').trim();
+  const keys = sub.keys && typeof sub.keys === 'object' ? sub.keys : {};
+  const p256dh = String(keys.p256dh || '').trim();
+  const auth = String(keys.auth || '').trim();
+
+  if (!isValidPushEndpoint(endpoint)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid push endpoint' });
+  }
+  if (!isValidBase64UrlKey(p256dh, 60, 140) || !isValidBase64UrlKey(auth, 16, 48)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid push encryption keys' });
+  }
+
+  const prefs = normalizePushPrefs(body.prefs);
+  const { db } = ensureFirebase();
+  const ref = db.collection(PUSH_COLLECTION).doc(pushSubDocId(endpoint));
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    tx.set(ref, {
+      subscription: {
+        endpoint,
+        keys: { p256dh, auth }
+      },
+      prefs,
+      createdAt: snap.exists && snap.data()?.createdAt ? snap.data().createdAt : FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp()
+    });
+  });
+
+  return sendJson(res, 200, { ok: true, prefs });
+}
+
+async function handlePushUnsubscribe(req, res) {
+  const body = await readJsonBody(req);
+  const endpoint = String((body && body.endpoint) || '').trim();
+  if (!isValidPushEndpoint(endpoint)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid push endpoint' });
+  }
+  const { db } = ensureFirebase();
+  await db.collection(PUSH_COLLECTION).doc(pushSubDocId(endpoint)).delete();
+  return sendJson(res, 200, { ok: true });
+}
+
+async function handlePushSend(req, res) {
+  if (!PUSH_ADMIN_TOKEN || !ensureWebPush()) {
+    return sendJson(res, 503, { ok: false, error: 'Push admin sending is not configured' });
+  }
+  if (!verifyAdminToken(req)) {
+    return sendJson(res, 401, { ok: false, error: 'Unauthorized' });
+  }
+
+  const body = await readJsonBody(req);
+  const category = body && body.category === 'newContent' ? 'newContent' : 'announcements';
+  const title = sanitizePushText(body && body.title, 80);
+  const message = sanitizePushText(body && body.body, 240);
+  const url = sanitizeNotificationUrl(body && body.url);
+  const tag = sanitizePushText((body && body.tag) || `${category}-${Date.now()}`, 64);
+
+  if (!title || !message) {
+    return sendJson(res, 400, { ok: false, error: 'title and body are required' });
+  }
+
+  const { db } = ensureFirebase();
+  const snap = await db.collection(PUSH_COLLECTION).get();
+  const targets = [];
+  snap.forEach((doc) => {
+    const data = doc.data() || {};
+    const prefs = normalizePushPrefs(data.prefs);
+    if (prefs[category] && data.subscription && isValidPushEndpoint(data.subscription.endpoint)) {
+      targets.push({ ref: doc.ref, subscription: data.subscription });
+    }
+  });
+
+  const payload = JSON.stringify({ title, body: message, url, tag, category });
+  let sent = 0;
+  let failed = 0;
+  let pruned = 0;
+
+  for (let i = 0; i < targets.length; i += PUSH_SEND_CONCURRENCY) {
+    const batch = targets.slice(i, i + PUSH_SEND_CONCURRENCY);
+    await Promise.all(batch.map(async (target) => {
+      try {
+        await webpush.sendNotification(target.subscription, payload, { TTL: 86400 });
+        sent++;
+      } catch (err) {
+        const status = err && err.statusCode;
+        if (status === 404 || status === 410) {
+          pruned++;
+          try { await target.ref.delete(); } catch {}
+        } else {
+          failed++;
+          console.warn('Web push send failed:', status || 'unknown', err && err.message ? err.message : '');
+        }
+      }
+    }));
+  }
+
+  return sendJson(res, 200, {
+    ok: true,
+    category,
+    targeted: targets.length,
+    sent,
+    failed,
+    pruned
+  });
+}
+
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
@@ -749,6 +951,22 @@ export function createServer() {
 
       if (req.method === 'POST' && urlPath === '/api/leaderboard/sync') {
         return await handleSync(req, res);
+      }
+
+      if (req.method === 'GET' && urlPath === '/api/push/public-key') {
+        return await handlePushPublicKey(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/subscribe') {
+        return await handlePushSubscribe(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/unsubscribe') {
+        return await handlePushUnsubscribe(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/send') {
+        return await handlePushSend(req, res);
       }
 
       return sendJson(res, 404, { ok: false, error: 'Not found' });

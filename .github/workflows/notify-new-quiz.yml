@@ -1,0 +1,96 @@
+name: Notify New Quiz
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'quizzes/*.json'
+      - '!quizzes/index.json'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Send push notification for new quizzes
+        env:
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          PUSH_API_URL: https://usc-medvault.cloud.run/api/push/send
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ -z "$PUSH_ADMIN_TOKEN" ]; then
+            echo "::warning::PUSH_ADMIN_TOKEN secret is not set; skipping push notification."
+            exit 0
+          fi
+
+          BASE_REF="$BEFORE_SHA"
+          if [ -z "$BASE_REF" ] || [ "$BASE_REF" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE_REF^{commit}" 2>/dev/null; then
+            BASE_REF="HEAD~1"
+          fi
+
+          mapfile -t NEW_FILES < <(git -c core.quotepath=false diff --diff-filter=A --name-only "$BASE_REF" HEAD -- 'quizzes/*.json' ':!quizzes/index.json')
+          if [ "${#NEW_FILES[@]}" -eq 0 ]; then
+            echo "No newly added quiz files detected."
+            exit 0
+          fi
+
+          node -e '
+            const fs = require("node:fs");
+            const files = process.argv.slice(1);
+            const items = [];
+            for (const f of files) {
+              try {
+                const data = JSON.parse(fs.readFileSync(f, "utf8"));
+                const title = String(data.title || f.replace(/^quizzes\/|\.json$/g, "")).trim();
+                const subject = String(data.subject || "").trim();
+                const moduleName = String(data.module || "").trim();
+                const bank = String(data.bank || "").trim().toLowerCase() === "sections" ? "Section" : "Lecture";
+                items.push({ title, subject, moduleName, bank });
+              } catch (e) {
+                console.warn("Skipping unreadable quiz file:", f, e.message);
+              }
+            }
+            if (!items.length) process.exit(0);
+
+            let pushTitle;
+            let pushBody;
+            if (items.length === 1) {
+              const it = items[0];
+              pushTitle = `New ${it.bank} Added`;
+              const meta = [it.moduleName, it.subject].filter(Boolean).join(" • ");
+              pushBody = meta ? `${it.title} (${meta})` : it.title;
+            } else {
+              pushTitle = `${items.length} New Quizzes Added`;
+              pushBody = items.map(i => i.title).slice(0, 3).join(", ") + (items.length > 3 ? ", ..." : "");
+            }
+
+            fetch(process.env.PUSH_API_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${process.env.PUSH_ADMIN_TOKEN}`
+              },
+              body: JSON.stringify({
+                category: "newContent",
+                title: pushTitle.slice(0, 80),
+                body: pushBody.slice(0, 240),
+                url: "./",
+                tag: `new-quiz-${Date.now()}`
+              })
+            }).then(async (res) => {
+              const txt = await res.text();
+              console.log("Push response:", res.status, txt);
+              if (!res.ok) process.exit(1);
+            }).catch((err) => {
+              console.error("Push request failed:", err);
+              process.exit(1);
+            });
+          ' "${NEW_FILES[@]}"
