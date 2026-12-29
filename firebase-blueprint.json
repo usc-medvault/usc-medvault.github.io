@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "StudyStreak": {
+      "title": "Study Streak",
+      "description": "User's daily study streak snapshot stored in private /userProgress.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Current consecutive days studied (0-3650)."
+        },
+        "best": {
+          "type": "integer",
+          "description": "Best consecutive days studied (0-3650, >= count)."
+        },
+        "lastDate": {
+          "type": "string",
+          "description": "Valid calendar YYYY-MM-DD date string or empty string (required non-empty when count > 0).",
+          "maxLength": 16
+        }
+      },
+      "required": ["count", "best", "lastDate"]
+    },
+    "UserProgress": {
+      "title": "User Progress",
+      "description": "Private owner-only cloud sync snapshot for a student's MedVault progress, profile customization, and authoritative leaderboard opt-in preference. Contains zero PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID (immutable).",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Custom display name shown in the app (clean text, no control/zero-width/bidi chars).",
+          "maxLength": 40
+        },
+        "profileBio": {
+          "type": "string",
+          "description": "Optional short profile bio (clean text, no control/zero-width/bidi chars).",
+          "maxLength": 120
+        },
+        "avatarDecoration": {
+          "type": "string",
+          "description": "Equipped avatar decoration frame ID: one of 'none', 'bronze', 'tea_steam', 'clinical_pulse', 'laurel', 'royal_halo', 'hizb_crown'.",
+          "maxLength": 32
+        },
+        "avatarDataUrl": {
+          "type": "string",
+          "description": "Optional compressed avatar data URL (image/jpeg, image/png, or image/webp base64, <= 150000 UTF-8 bytes) or empty string.",
+          "maxLength": 150000
+        },
+        "lifetimeSolved": {
+          "type": "integer",
+          "description": "Private device total lifetime solved questions (0-100000)."
+        },
+        "showOnLeaderboard": {
+          "type": "boolean",
+          "description": "Authoritative preference controlling whether the student appears on /leaderboard."
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred UI theme: 'dark' or 'light'.",
+          "maxLength": 10
+        },
+        "recentQuizId": {
+          "type": "string",
+          "description": "Most recently opened quiz ID or empty string (clean text, <= 80 chars).",
+          "maxLength": 80
+        },
+        "studyStreak": {
+          "type": "object",
+          "description": "StudyStreak object (count, best, lastDate)."
+        },
+        "progressJson": {
+          "type": "string",
+          "description": "Serialized JSON string (<= 400000 UTF-8 bytes) containing progressMap (including first-try attempt markers) and importedQuizzes metadata.",
+          "maxLength": 400000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp (serverTimestamp at creation, immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp (serverTimestamp on every write)."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "profileBio",
+        "avatarDecoration",
+        "avatarDataUrl",
+        "lifetimeSolved",
+        "showOnLeaderboard",
+        "theme",
+        "recentQuizId",
+        "studyStreak",
+        "progressJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "Leaderboard Entry",
+      "description": "Server-written PII-free leaderboard row visible to Google-signed-in students. Every numeric stat and decoration unlock is computed strictly server-side from /leaderboardLedger (official MCQs only; essay self-grades excluded). Clients cannot create or update this document; owners may delete their own row for instant privacy opt-out. List queries must specify 1 <= limit <= 100.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Sanitized non-empty display name shown on the leaderboard (1-40 chars).",
+          "maxLength": 40
+        },
+        "avatarDecoration": {
+          "type": "string",
+          "description": "Equipped avatar decoration frame ID verified server-side against server-verified totalSolved: 'none', 'bronze', 'tea_steam', 'clinical_pulse', 'laurel', 'royal_halo', or 'hizb_crown'.",
+          "maxLength": 32
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Verified Google-hosted HTTPS photo URL from ID token (lh*.googleusercontent.com) or empty string.",
+          "maxLength": 512
+        },
+        "firstTryCorrect": {
+          "type": "integer",
+          "description": "Server-verified primary ranking score: total official MCQs answered correctly on the first try (0-10000)."
+        },
+        "firstTryAttempted": {
+          "type": "integer",
+          "description": "Server-verified total official MCQs with a locked first-try attempt (0-10000, >= firstTryCorrect)."
+        },
+        "firstTryAccuracy": {
+          "type": "integer",
+          "description": "Server-verified rounded integer percentage 0-100 matching firstTryCorrect / firstTryAttempted (0 if none attempted)."
+        },
+        "cupsEarned": {
+          "type": "integer",
+          "description": "Server-verified count of official quizzes where all MCQs have first-try ledger records at >= 75% accuracy (0-500)."
+        },
+        "totalSolved": {
+          "type": "integer",
+          "description": "Server-verified total official MCQs recorded in leaderboardLedger (equals firstTryAttempted, 0-10000)."
+        },
+        "streakCount": {
+          "type": "integer",
+          "description": "Server-verified consecutive days with newly graded official MCQ submissions (0-3650)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp (serverTimestamp on every write)."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarDecoration",
+        "photoURL",
+        "firstTryCorrect",
+        "firstTryAttempted",
+        "firstTryAccuracy",
+        "cupsEarned",
+        "totalSolved",
+        "streakCount",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardLedger": {
+      "title": "Leaderboard Ledger",
+      "description": "Strictly server-only record storing immutable SHA-256-keyed per-MCQ first-try grading results, per-quiz completion counters, and server-verified study streak. Zero client read or write access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128
+        },
+        "recorded": {
+          "type": "object",
+          "description": "Map of SHA-256 key (32 hex chars) to immutable 1 (correct) or 0 (incorrect) for official MCQs only."
+        },
+        "quizStats": {
+          "type": "object",
+          "description": "Map of official quizId to server-tracked { attempted, correct, totalMcqs }."
+        },
+        "streak": {
+          "type": "object",
+          "description": "Server-tracked { count, best, lastDate } updated only when new official MCQs are graded."
+        },
+        "firstTryCorrect": {
+          "type": "integer",
+          "description": "Server-computed count of recorded MCQ entries equal to 1."
+        },
+        "firstTryAttempted": {
+          "type": "integer",
+          "description": "Server-computed count of recorded MCQ entries."
+        },
+        "showOnLeaderboard": {
+          "type": "boolean",
+          "description": "Opt-in visibility flag mirrored strictly from authoritative /userProgress/{uid}."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp set at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore timestamp updated on every sync."
+        }
+      },
+      "required": [
+        "uid",
+        "recorded",
+        "quizStats",
+        "streak",
+        "firstTryCorrect",
+        "firstTryAttempted",
+        "showOnLeaderboard",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/userProgress/{userId}": {
+      "schema": "UserProgress",
+      "description": "Private owner-only cloud backup, preferences, and authoritative leaderboard opt-in flag (no list access; opting out or deleting requires /leaderboard/{userId} absent via !existsAfter)."
+    },
+    "/leaderboard/{userId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Server-written PII-free leaderboard entries derived solely from /leaderboardLedger (readable by Google-signed-in students with 1 <= limit <= 100; client create/update denied; owner delete permitted for instant opt-out)."
+    },
+    "/leaderboardLedger/{userId}": {
+      "schema": "LeaderboardLedger",
+      "description": "Strictly server-only immutable first-try MCQ grading ledger (allow read, write: if false)."
+    }
+  }
+}

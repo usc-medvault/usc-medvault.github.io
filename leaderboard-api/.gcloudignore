@@ -1,0 +1,7 @@
+.git/
+.env*
+*.map
+*.d.ts
+*.log
+test*.js
+.DS_Store
