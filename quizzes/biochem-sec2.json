@@ -1,0 +1,401 @@
+{
+  "title": "Section 2: Glucose Tolerance Test",
+  "module": "Metabolism",
+  "subject": "Biochemistry",
+  "bank": "sections",
+  "date": "2026-12-29",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "The test",
+      "question": "What does the OGTT mainly evaluate?",
+      "options": [
+        "Handling of an oral glucose load",
+        "Average glucose over three months",
+        "Kidney threshold for glucose loss",
+        "Response to injected insulin"
+      ],
+      "correctIndex": 0,
+      "explanation": "It assesses how the body handles a standardized oral glucose load."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "The test",
+      "question": "The standard adult glucose dose for the OGTT is:",
+      "options": [
+        "25 g",
+        "50 g",
+        "75 g",
+        "100 g"
+      ],
+      "correctIndex": 2,
+      "explanation": "75 g of anhydrous glucose is the standard adult load."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "The test",
+      "question": "GOD-POD is best described as a:",
+      "options": [
+        "Clinical tolerance test protocol",
+        "Method for measuring glucose",
+        "Tube additive that blocks glycolysis",
+        "Timed glucose loading procedure"
+      ],
+      "correctIndex": 1,
+      "explanation": "It is a colorimetric laboratory method; the OGTT is the clinical protocol."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "The test",
+      "question": "About how much glucose monohydrate equals 75 g of anhydrous glucose?",
+      "options": [
+        "67.5 g",
+        "82.5 g",
+        "90 g",
+        "100 g"
+      ],
+      "correctIndex": 1,
+      "explanation": "The monohydrate carries water, so about 82.5 g is needed."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Principle",
+      "question": "Which hormone is released as blood glucose rises after the load?",
+      "options": [
+        "Adrenaline",
+        "Glucagon",
+        "Cortisol",
+        "Insulin"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rising glucose stimulates the pancreatic beta cells to release insulin."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Principle",
+      "question": "Which is an action of insulin during the OGTT?",
+      "options": [
+        "Suppressing hepatic glucose output",
+        "Raising hepatic glucose output further",
+        "Reducing tissue glucose uptake",
+        "Slowing glucose storage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Insulin promotes uptake and storage and suppresses liver glucose output."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Principle",
+      "question": "In normal glucose tolerance, the glucose curve:",
+      "options": [
+        "Stays flat at fasting level",
+        "Rises and stays high",
+        "Rises, then falls back",
+        "Falls, then rises above"
+      ],
+      "correctIndex": 2,
+      "explanation": "It rises with absorption and returns toward the fasting level."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Principle",
+      "question": "In impaired glucose regulation, the curve typically shows:",
+      "options": [
+        "A lower rise and a faster return",
+        "A flat line at the fasting level",
+        "A steady fall below the fasting line",
+        "A higher rise and a slower return"
+      ],
+      "correctIndex": 3,
+      "explanation": "The rise may be higher and the return toward baseline delayed."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Patient preparation",
+      "question": "The minimum fast before the OGTT is:",
+      "options": [
+        "4 hours",
+        "6 hours",
+        "8 hours",
+        "24 hours"
+      ],
+      "correctIndex": 2,
+      "explanation": "At least 8 hours of fasting."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Patient preparation",
+      "question": "What is advised about a prescribed medicine that may affect glucose?",
+      "options": [
+        "Continue unless told otherwise",
+        "Stop it 3 days before the test",
+        "Stop it on the morning of the test",
+        "Halve the dose during the fast"
+      ],
+      "correctIndex": 0,
+      "explanation": "Medicines are reviewed, not stopped without instruction from the clinician."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Patient preparation",
+      "question": "What should the patient do during the 2-hour waiting period?",
+      "options": [
+        "Smoke only if needed",
+        "Rest and stay seated",
+        "Walk briskly indoors",
+        "Eat a light snack"
+      ],
+      "correctIndex": 1,
+      "explanation": "Exercise, eating and smoking can make the result unreliable."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Procedure",
+      "question": "The glucose load is dissolved in about:",
+      "options": [
+        "50-100 mL of water",
+        "250-300 mL of water",
+        "500-600 mL of water",
+        "750-800 mL of water"
+      ],
+      "correctIndex": 1,
+      "explanation": "75 g of anhydrous glucose goes in about 250 to 300 mL of water."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Procedure",
+      "question": "The glucose drink should be finished within:",
+      "options": [
+        "5 minutes",
+        "15 minutes",
+        "30 minutes",
+        "60 minutes"
+      ],
+      "correctIndex": 0,
+      "explanation": "The full dose is taken within 5 minutes."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Procedure",
+      "question": "Timing of the 2-hour sample starts when the:",
+      "options": [
+        "Fasting sample is taken",
+        "Drink is finished",
+        "Patient first arrives",
+        "Drink is started"
+      ],
+      "correctIndex": 3,
+      "explanation": "The sample is collected 2 hours after ingestion begins."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Procedure",
+      "question": "Which specimen is preferred for diagnostic interpretation?",
+      "options": [
+        "Venous whole blood",
+        "Random urine sample",
+        "Venous plasma",
+        "Capillary whole blood"
+      ],
+      "correctIndex": 2,
+      "explanation": "Venous plasma is used unless the local protocol says otherwise."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "A fasting plasma glucose of 92 mg/dL is in the:",
+      "options": [
+        "Impaired fasting glucose range",
+        "Diabetes range",
+        "Hypoglycemic range",
+        "Normal range"
+      ],
+      "correctIndex": 3,
+      "explanation": "Below 100 mg/dL is normal."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "A fasting plasma glucose of 112 mg/dL indicates:",
+      "options": [
+        "Impaired fasting glucose",
+        "Impaired glucose tolerance",
+        "Diabetes-range glucose",
+        "Normal fasting glucose"
+      ],
+      "correctIndex": 0,
+      "explanation": "100 to 125 mg/dL fasting is impaired fasting glucose."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "A 2-hour plasma glucose of 165 mg/dL after a 75-g load indicates:",
+      "options": [
+        "Normal glucose tolerance",
+        "Impaired glucose tolerance",
+        "A diabetes-range result",
+        "Hypoglycemia requiring treatment"
+      ],
+      "correctIndex": 1,
+      "explanation": "140 to 199 mg/dL at two hours is impaired glucose tolerance."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "A 2-hour OGTT plasma glucose of 200 mg/dL falls in the:",
+      "options": [
+        "Normal range",
+        "Impaired tolerance range",
+        "Diabetes range",
+        "Impaired fasting range"
+      ],
+      "correctIndex": 2,
+      "explanation": "200 mg/dL or more at two hours is in the diabetes range."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "A fasting plasma glucose of 130 mg/dL is in the:",
+      "options": [
+        "Hypoglycemic range",
+        "Normal range",
+        "Impaired fasting glucose range",
+        "Diabetes range"
+      ],
+      "correctIndex": 3,
+      "explanation": "126 mg/dL or more fasting is in the diabetes range."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "Fasting glucose is 96 mg/dL and the 2-hour value is 152 mg/dL. This is:",
+      "options": [
+        "Isolated IGT",
+        "Isolated IFG",
+        "Combined IFG and IGT",
+        "Normal tolerance"
+      ],
+      "correctIndex": 0,
+      "explanation": "The fasting value is normal and the 2-hour value is in the 140-199 range."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Interpretation",
+      "question": "Without clear hyperglycemia, diagnosing diabetes requires:",
+      "options": [
+        "A family history of diabetes",
+        "Two abnormal test results",
+        "One abnormal fasting result",
+        "One abnormal 2-hour result"
+      ],
+      "correctIndex": 1,
+      "explanation": "An abnormal result must be confirmed by a second one."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Specimen handling",
+      "question": "Delayed plasma separation gives a falsely low glucose because:",
+      "options": [
+        "Glucose sticks to the tube wall",
+        "Plasma water evaporates",
+        "Blood cells keep using glucose",
+        "Insulin breaks down glucose"
+      ],
+      "correctIndex": 2,
+      "explanation": "Continued glycolysis by the blood cells consumes glucose."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Specimen handling",
+      "question": "Which tube best helps to minimize early glycolysis?",
+      "options": [
+        "Plain serum tube",
+        "Heparin tube with gel",
+        "EDTA tube",
+        "Citrate-buffer tube"
+      ],
+      "correctIndex": 3,
+      "explanation": "A validated citrate-buffer tube limits this pre-analytical error."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Factors affecting the result",
+      "question": "Fasting for less than 8 hours is most likely to cause:",
+      "options": [
+        "Falsely high results",
+        "Hemolysis of the sample",
+        "Falsely low results",
+        "No change in results"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inadequate fasting can falsely raise glucose."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Factors affecting the result",
+      "question": "How can acute infection or stress affect the result?",
+      "options": [
+        "Slows red cell glycolysis",
+        "Raises blood glucose",
+        "Lowers blood glucose",
+        "Leaves glucose unchanged"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stress hormones such as cortisol and adrenaline raise glucose."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Factors affecting the result",
+      "question": "A very low-carbohydrate diet before the test may cause:",
+      "options": [
+        "Lower glucose at 2 hours",
+        "No effect on insulin response",
+        "A falsely abnormal tolerance",
+        "Better tolerance than usual"
+      ],
+      "correctIndex": 2,
+      "explanation": "It may reduce the insulin response and mimic poor tolerance."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Factors affecting the result",
+      "question": "If the patient does not take the full glucose dose, the test:",
+      "options": [
+        "Is still valid",
+        "Gives a falsely high two-hour value",
+        "Needs no second sample",
+        "Is invalid"
+      ],
+      "correctIndex": 3,
+      "explanation": "The full dose must be taken, so a partial dose invalidates the result."
+    }
+  ]
+}
