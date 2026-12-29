@@ -34,17 +34,17 @@ const TEA_CUP_MIN_PCT = 75;
 const TEA_CUP_SUGAR_BONUS = 10;
 
 export const NAMEPLATE_PRICES = Object.freeze({
-  moon_bloom_noir: 245,
-  ghost_moth: 255,
-  star_struck_noir: 285,
-  spirit_wolf_noir: 295,
-  dream_hop: 310,
-  dark_roses_white: 320,
-  amethyst_moon: 340,
-  phantom_gaze: 360,
-  dark_moon_raven: 380,
-  frosty_skater: 390,
-  moonflowers_spirit: 410
+  moon_bloom_noir: 95,
+  ghost_moth: 105,
+  star_struck_noir: 135,
+  spirit_wolf_noir: 145,
+  dream_hop: 155,
+  dark_roses_white: 165,
+  amethyst_moon: 175,
+  phantom_gaze: 185,
+  dark_moon_raven: 190,
+  frosty_skater: 195,
+  moonflowers_spirit: 200
 });
 
 const DECOR_MIN_SOLVED = Object.freeze({
