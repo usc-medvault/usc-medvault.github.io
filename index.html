@@ -7,7 +7,7 @@
   <meta name="description" content="Medical lecture quizzes and Doctors' Banks for USC students" />
   <meta name="theme-color" content="#121012" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MedVault" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=30" />
@@ -149,7 +149,7 @@
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* ================= HOME HEADER & STATS ================= */
-    .home-pad { padding: 20px 18px 0; }
+    .home-pad { padding: calc(18px + env(safe-area-inset-top)) 18px 0; }
 
     .home-top {
       display: flex;
@@ -641,7 +641,7 @@
     .purple-top-header {
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 60%, var(--primary-dark) 100%);
       color: var(--on-primary);
-      padding: 20px 18px 28px;
+      padding: calc(20px + env(safe-area-inset-top)) 18px 28px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
       position: relative;
@@ -919,7 +919,7 @@
     .quiz-purple-backdrop {
       background: linear-gradient(150deg, var(--primary-light) 0%, var(--primary) 50%, var(--primary-dark) 100%);
       color: var(--on-primary);
-      padding: 16px 18px 66px;
+      padding: calc(16px + env(safe-area-inset-top)) 18px 66px;
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       position: relative;
@@ -1497,7 +1497,7 @@
     .result-hero {
       background: linear-gradient(150deg, var(--primary-light), var(--primary-dark));
       color: var(--on-primary);
-      padding: 24px 18px 34px;
+      padding: calc(24px + env(safe-area-inset-top)) 18px 34px;
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       text-align: center;
@@ -1857,7 +1857,7 @@
     }
     .lightbox-close {
       position: absolute;
-      top: 16px;
+      top: calc(16px + env(safe-area-inset-top));
       right: 16px;
       width: 40px;
       height: 40px;
@@ -2091,7 +2091,7 @@
     /* Scroll Progress Hairline Bar */
     .scroll-progress-bar {
       position: fixed;
-      top: 0;
+      top: env(safe-area-inset-top);
       left: 0;
       right: 0;
       height: 2.5px;
@@ -2112,7 +2112,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 54px;
+      height: calc(54px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
       background: var(--glass-bg);
       backdrop-filter: blur(18px) saturate(145%);
       -webkit-backdrop-filter: blur(18px) saturate(145%);
@@ -2613,6 +2614,7 @@
       .result-hero {
         border-radius: 26px;
         margin: 22px 18px 0;
+        padding: 24px 18px 34px;
         border: 1px solid rgba(217, 178, 106, 0.22);
       }
       .quiz-purple-backdrop {
@@ -4682,9 +4684,706 @@
         transition: none !important;
       }
     }
+    /* ================= iOS STANDALONE STATUS BAR & SAFARI TRANSFER ================= */
+    .ios-status-bar-cover {
+      display: none;
+    }
+    body.ios-standalone .ios-status-bar-cover {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: max(env(safe-area-inset-top), 12px);
+      background-color: var(--status-bar-bg, var(--bg));
+      z-index: 40;
+      pointer-events: none;
+      transition: background-color 0.2s ease;
+    }
+    @media (max-width: 899px) {
+      body.ios-standalone .home-pad {
+        padding-top: calc(18px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .purple-top-header {
+        padding-top: calc(20px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .quiz-purple-backdrop {
+        padding-top: calc(16px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .result-hero {
+        padding-top: calc(24px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .profile-hero {
+        padding-top: calc(18px + max(env(safe-area-inset-top), 12px));
+      }
+      body.ios-standalone .scroll-progress-bar {
+        top: max(env(safe-area-inset-top), 12px);
+      }
+      body.ios-standalone .sticky-scroll-bar {
+        height: calc(54px + max(env(safe-area-inset-top), 12px));
+        padding-top: max(env(safe-area-inset-top), 12px);
+      }
+    }
+
+    .ios-transfer-card {
+      background: var(--gold-soft);
+      color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ios-transfer-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ios-transfer-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--gold) 24%, transparent);
+      color: var(--gold-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ios-transfer-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+    .ios-transfer-copy {
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .ios-transfer-copy strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .ios-transfer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ios-transfer-actions .btn-primary,
+    .ios-transfer-actions .btn-outline {
+      flex: 1 1 130px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .sync-code-sheet {
+      padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+    }
+    .sync-code-desc {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+    .sync-code-textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.4;
+      word-break: break-all;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .sync-code-textarea:focus {
+      border-color: var(--gold);
+    }
+    .sync-code-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-code-actions button {
+      flex: 1 1 140px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* ================= 5-TAB MOBILE BOTTOM NAV ================= */
+    .bottom-nav {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 7px 4px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav .nav-tab {
+      padding: 6px 2px;
+      font-size: 0.65rem;
+      gap: 3px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bottom-nav .nav-tab svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ================= LEADERBOARD & CLOUD SYNC ================= */
+    .google-signin-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #1f1a1d;
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .google-signin-btn:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+    .google-signin-btn:active { transform: scale(0.985); }
+    .google-signin-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .lb-open-browser-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border: 1px solid rgba(217, 178, 106, 0.45);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      width: 100%;
+    }
+    .lb-open-browser-link.hidden { display: none; }
+
+    .cloud-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      margin: 4px 0 12px;
+    }
+    .cloud-account-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .cloud-account-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+    }
+    .cloud-account-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cloud-account-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cloud-account-email {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cloud-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cloud-sync-pill.pending {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+    .cloud-sync-pill.error {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+    .cloud-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cloud-actions-row button {
+      flex: 1 1 120px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+    .cloud-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0 12px;
+    }
+
+    .profile-cloud-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .profile-cloud-card:hover { border-color: var(--gold); }
+    .profile-cloud-card:active { transform: scale(0.99); }
+    .profile-cloud-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .profile-cloud-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      color: var(--accent-text);
+    }
+    .profile-cloud-title {
+      font-weight: 800;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+    .profile-cloud-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .profile-cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lb-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 20px;
+    }
+    .lb-auth-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .lb-auth-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      margin: 0 auto 12px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(217, 178, 106, 0.42);
+    }
+    .lb-auth-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+    .lb-auth-copy {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0 0 16px;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .lb-auth-note {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+    .lb-hidden-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1.5px solid rgba(217, 178, 106, 0.45);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .lb-hidden-banner strong { color: var(--accent-text); }
+    .lb-my-standing {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border: 1px solid rgba(217, 178, 106, 0.4);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+    }
+    .lb-standing-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lb-standing-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+    }
+    .lb-standing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .lb-standing-cell {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .lb-standing-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .lb-standing-lbl {
+      font-size: 0.66rem;
+      color: rgba(245, 240, 234, 0.82);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-podium {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      padding: 8px 0 4px;
+    }
+    .lb-podium-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 8px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      position: relative;
+    }
+    .lb-podium-card.rank-1 {
+      border-color: rgba(217, 178, 106, 0.85);
+      background: linear-gradient(180deg, var(--gold-soft), var(--surface) 62%);
+      padding-top: 18px;
+      padding-bottom: 16px;
+      box-shadow: var(--shadow-gold);
+    }
+    .lb-podium-card.rank-2 {
+      border-color: rgba(180, 188, 200, 0.65);
+    }
+    .lb-podium-card.rank-3 {
+      border-color: rgba(205, 147, 97, 0.65);
+    }
+    .lb-podium-card.is-me {
+      outline: 2px solid var(--accent-text);
+      outline-offset: -2px;
+    }
+    .lb-medal {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .lb-medal.m1 { background: #f3c86a; color: #2b1d08; }
+    .lb-medal.m2 { background: #d5dce4; color: #222933; }
+    .lb-medal.m3 { background: #dca77e; color: #361d0b; }
+    .lb-podium-avatar {
+      width: 52px;
+      height: 52px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .lb-podium-card.rank-1 .lb-podium-avatar {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+    }
+    .lb-podium-avatar .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .lb-podium-avatar .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .lb-podium-avatar .avatar-decor-layer {
+      position: absolute;
+      inset: -26%;
+      width: 152%;
+      height: 152%;
+      pointer-events: none;
+    }
+    .lb-podium-name {
+      font-size: 0.74rem;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text);
+      width: 100%;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .lb-podium-score {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      margin-top: 3px;
+    }
+    .lb-podium-meta {
+      font-size: 0.67rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lb-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .lb-row.is-me {
+      background: var(--primary-soft);
+      border-color: var(--gold);
+    }
+    .lb-rank-num {
+      width: 28px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .lb-row.is-me .lb-rank-num { color: var(--accent-text); }
+    .lb-row-avatar {
+      width: 40px;
+      height: 40px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lb-row-avatar .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+    .lb-row-avatar .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .lb-row-avatar .avatar-decor-layer {
+      position: absolute;
+      inset: -26%;
+      width: 152%;
+      height: 152%;
+      pointer-events: none;
+    }
+    .lb-row-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .lb-row-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .lb-row-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-you-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--gold);
+      color: var(--on-gold);
+      flex-shrink: 0;
+    }
+    .lb-row-meta {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lb-row-score {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .lb-row-score-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.1;
+    }
+    .lb-row-score-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .lb-footer-note {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 4px 8px 8px;
+    }
   </style>
 </head>
 <body>
+  <div id="ios-status-bar-cover" class="ios-status-bar-cover" aria-hidden="true"></div>
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
   <header id="sticky-scroll-bar" class="sticky-scroll-bar" aria-hidden="true">
@@ -4721,6 +5420,10 @@
       <button class="nav-tab sidebar-nav-btn" data-tab="discover" onclick="switchTab('discover')">
         <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1C12.4 9.5 14.5 11.6 23 12C14.5 12.4 12.4 14.5 12 23C11.6 14.5 9.5 12.4 1 12C9.5 11.6 11.6 9.5 12 1Z"/></svg>
         <span>Discover</span>
+      </button>
+      <button class="nav-tab sidebar-nav-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.14"/></svg>
+        <span>Leaderboard</span>
       </button>
       <button class="nav-tab sidebar-nav-btn" data-tab="saved" onclick="switchTab('saved')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
@@ -4808,6 +5511,22 @@
           </div>
         </div>
 
+        <div id="ios-transfer-card" class="ios-transfer-card hidden reveal-item" role="region" aria-label="Transfer progress from Safari">
+          <div class="ios-transfer-head">
+            <div class="ios-transfer-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="ios-transfer-title">Installed from Safari?</div>
+              <div class="ios-transfer-copy">iPhone keeps Safari and Home Screen apps separate, so your Safari progress is still safe in Safari. Open MedVault in Safari → Settings → <strong>Copy Sync Code</strong>, then tap below to bring it over.</div>
+            </div>
+          </div>
+          <div class="ios-transfer-actions">
+            <button type="button" class="btn-primary" onclick="openSyncCodeModal('import')">Paste Sync Code</button>
+            <button type="button" class="btn-outline" onclick="dismissIosTransferCard()">Start Fresh</button>
+          </div>
+        </div>
+
         <div id="recent-quiz-card" class="recent-card hidden reveal-item">
           <div style="min-width:0;">
             <div class="recent-tag-row">
@@ -4884,6 +5603,81 @@
         <div id="discover-list" class="content-pad cards-grid"></div>
       </section>
 
+      <!-- TAB 2.5: LEADERBOARD -->
+      <section id="tab-leaderboard" class="hidden">
+        <div class="purple-top-header" data-parallax-hero="header">
+          <div class="hero-ambient-orb" aria-hidden="true"></div>
+          <div class="purple-header-row">
+            <div class="header-title-with-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.18"/></svg>
+              <h2 class="purple-header-title">Leaderboard</h2>
+            </div>
+            <button type="button" class="back-btn-light" title="Refresh Leaderboard" aria-label="Refresh Leaderboard" onclick="window.MedVaultCloud ? window.MedVaultCloud.refreshLeaderboard(true) : showToast('Sign in to load rankings')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+          </div>
+          <div class="purple-header-sub">Ranked by official MCQs solved right on the first try</div>
+        </div>
+
+        <div class="content-pad lb-body">
+          <div id="lb-auth-card" class="lb-auth-card">
+            <div class="lb-auth-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.22"/></svg>
+            </div>
+            <h3 class="lb-auth-title">Join the MedVault Leaderboard</h3>
+            <p class="lb-auth-copy">Sign in with Google to sync your progress across Safari, iPhone &amp; laptop, and see how you rank on first-try MCQ accuracy. You can hide yourself from the board anytime in Settings.</p>
+            <button type="button" class="google-signin-btn" id="lb-signin-btn" onclick="triggerGoogleSignIn()">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.5-5.2l-6.2-5.2C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.2 5.2C41.2 35.3 44 30.1 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+            <a id="lb-open-browser-link" class="lb-open-browser-link hidden" href="#" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>
+            <div class="lb-auth-note">Studying offline without an account keeps working 100% locally.</div>
+          </div>
+
+          <div id="lb-hidden-banner" class="lb-hidden-banner hidden">
+            <span><strong>You're hidden from the leaderboard</strong> — you can still view rankings.</span>
+            <button type="button" class="btn-soft" style="flex:0 0 auto; min-width:auto; padding:6px 11px; font-size:0.76rem;" onclick="switchTab('settings')">Settings</button>
+          </div>
+
+          <div id="lb-my-standing" class="lb-my-standing hidden">
+            <div class="lb-standing-top">
+              <span class="lb-standing-eyebrow">Your Verified Standing</span>
+              <span class="cloud-sync-pill" id="lb-standing-sync-pill">Synced</span>
+            </div>
+            <div class="lb-standing-grid">
+              <div class="lb-standing-cell">
+                <div class="lb-standing-val" id="lb-my-rank">--</div>
+                <div class="lb-standing-lbl">Rank</div>
+              </div>
+              <div class="lb-standing-cell">
+                <div class="lb-standing-val" id="lb-my-correct">0</div>
+                <div class="lb-standing-lbl">1st-Try</div>
+              </div>
+              <div class="lb-standing-cell">
+                <div class="lb-standing-val" id="lb-my-acc">--</div>
+                <div class="lb-standing-lbl">1st-Try Acc</div>
+              </div>
+              <div class="lb-standing-cell">
+                <div class="lb-standing-val" id="lb-my-cups">0</div>
+                <div class="lb-standing-lbl">Tea Cups</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="lb-loading" class="empty-state hidden">Loading leaderboard rankings…</div>
+          <div id="lb-error" class="empty-state hidden" role="alert"></div>
+          <div id="lb-empty" class="empty-state hidden">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 8px; display:block; color:var(--gold);"><path d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" fill-opacity="0.28" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.6"/></svg>
+            <div style="font-weight:800; color:var(--text); margin-bottom:4px;">No rankings yet</div>
+            <div style="font-size:0.82rem;">Solve your first new official MCQ while signed in to claim #1!</div>
+          </div>
+
+          <div id="lb-podium" class="lb-podium hidden"></div>
+          <div id="lb-list" class="lb-list hidden"></div>
+          <div id="lb-footer-note" class="lb-footer-note hidden">Counting starts fresh from new official MCQ attempts after this update. Tie-breakers: Tea Cups, 1st-try accuracy, streak.</div>
+        </div>
+      </section>
+
       <!-- TAB 3: SAVED & MISTAKES -->
       <section id="tab-saved" class="hidden">
         <div class="purple-top-header" data-parallax-hero="header">
@@ -4923,6 +5717,48 @@
             <div style="display:flex; gap:8px; margin-top:10px;">
               <input type="text" id="name-input" class="text-input" placeholder="e.g., Your Name" maxlength="24" />
               <button class="btn-primary" style="flex:0 0 auto; min-width:82px;" onclick="saveDisplayName()">Save</button>
+            </div>
+          </div>
+
+          <div class="settings-card reveal-item" id="cloud-settings-card">
+            <div class="settings-card-head">
+              <span class="settings-icon gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="currentColor" fill-opacity="0.16"/></svg></span>
+              <div style="font-weight:700;">Cloud Sync &amp; Leaderboard</div>
+            </div>
+
+            <div id="cloud-settings-signedout">
+              <div class="cloud-card-sub">Sign in with Google to automatically sync your progress across devices and join the first-try MCQ leaderboard. Optional — offline local studying always works.</div>
+              <button type="button" class="google-signin-btn" id="settings-signin-btn" onclick="triggerGoogleSignIn()">
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.5-5.2l-6.2-5.2C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.2 5.2C41.2 35.3 44 30.1 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+                <span>Sign in with Google</span>
+              </button>
+              <a id="cloud-open-browser-link" class="lb-open-browser-link hidden" href="#" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>
+            </div>
+
+            <div id="cloud-settings-signedin" class="hidden" style="margin-top:10px;">
+              <div class="cloud-account-row">
+                <div class="cloud-account-avatar" id="cloud-account-avatar">D</div>
+                <div style="min-width:0; flex:1;">
+                  <div class="cloud-account-name" id="cloud-account-name">Doctor</div>
+                  <div class="cloud-account-email" id="cloud-account-email"></div>
+                </div>
+                <span class="cloud-sync-pill" id="cloud-sync-status">Synced</span>
+              </div>
+              <div class="cloud-actions-row">
+                <button type="button" class="btn-soft" id="cloud-sync-now-btn" onclick="window.MedVaultCloud && window.MedVaultCloud.syncNow(true)">Sync Now</button>
+                <button type="button" class="btn-outline" onclick="window.MedVaultCloud && window.MedVaultCloud.signOutUser()">Sign Out</button>
+              </div>
+              <div class="cloud-divider"></div>
+              <div class="settings-row">
+                <div>
+                  <div style="font-weight:700;">Show me on Leaderboard</div>
+                  <div style="font-size:0.78rem; color:var(--text-secondary);">When off, others can't see you — you can still view the leaderboard &amp; keep private sync</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="show-on-leaderboard-switch" checked onchange="toggleShowOnLeaderboard()" />
+                  <span class="slider"></span>
+                </label>
+              </div>
             </div>
           </div>
 
@@ -4976,10 +5812,12 @@
               <span class="settings-icon gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.16"/><path d="m9 12 2 2 4-4"/></svg></span>
               <div style="font-weight:700;">Backup &amp; Restore Progress</div>
             </div>
-            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Save your answers, bookmarks, notes, and attempt history as a file to transfer or restore later</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="exportProgressBackup()">Export Backup</button>
-              <button class="btn-soft" onclick="document.getElementById('restore-backup-input').click()">Restore Backup</button>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Move your progress between Safari and the installed iPhone app using a quick sync code, or save a backup file for another device</div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
+              <button type="button" class="btn-primary" onclick="copyProgressSyncCode()">Copy Sync Code</button>
+              <button type="button" class="btn-soft" onclick="openSyncCodeModal('import')">Paste Sync Code</button>
+              <button type="button" class="btn-outline" onclick="exportProgressBackup()">Export Backup</button>
+              <button type="button" class="btn-outline" onclick="document.getElementById('restore-backup-input').click()">Restore Backup</button>
             </div>
             <input type="file" id="restore-backup-input" class="hidden" accept=".json" onchange="importProgressBackup(event)" />
           </div>
@@ -5152,6 +5990,20 @@
           <div class="profile-tea-track">
             <div class="profile-tea-fill" id="profile-tea-fill" style="width:0%"></div>
           </div>
+        </button>
+
+        <!-- CLOUD SYNC & LEADERBOARD STRIP -->
+        <button type="button" class="profile-cloud-card" id="profile-cloud-card" onclick="handleProfileCloudClick()">
+          <div class="profile-cloud-left">
+            <span class="profile-cloud-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.16"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="profile-cloud-title" id="profile-cloud-title">Cloud Sync &amp; Leaderboard</div>
+              <div class="profile-cloud-sub" id="profile-cloud-sub">Sign in with Google to sync &amp; join rankings</div>
+            </div>
+          </div>
+          <span class="profile-cloud-pill" id="profile-cloud-pill">Sign In</span>
         </button>
 
         <!-- SUBJECT MASTERY BREAKDOWN -->
@@ -5450,6 +6302,29 @@
       </div>
     </div>
 
+    <!-- TRANSFER PROGRESS SYNC CODE MODAL -->
+    <div id="sync-code-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sync-code-title" onclick="if(event.target===this) closeSyncCodeModal()">
+      <div class="modal-sheet sync-code-sheet">
+        <div class="section-head" style="margin-bottom:8px; gap:8px;">
+          <div>
+            <h3 class="section-title" id="sync-code-title" style="white-space:nowrap;">Transfer Progress Code</h3>
+            <div style="font-size:0.74rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Safari ↔ Installed iPhone App</div>
+          </div>
+          <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closeSyncCodeModal()">Close</button>
+        </div>
+        <p class="sync-code-desc" id="sync-code-desc">Copy your sync code from Safari, then paste it here to transfer all solved questions, tea cups, bookmarks, and streak.</p>
+        <textarea id="sync-code-input" class="sync-code-textarea" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste your MEDVAULT1:... code here"></textarea>
+        <div class="sync-code-actions" id="sync-code-import-actions">
+          <button type="button" class="btn-soft" onclick="pasteSyncCodeFromClipboard()">Paste from Clipboard</button>
+          <button type="button" class="btn-primary" onclick="restoreProgressFromSyncCode()">Restore Progress</button>
+        </div>
+        <div class="sync-code-actions hidden" id="sync-code-export-actions">
+          <button type="button" class="btn-soft" onclick="selectAllSyncCode()">Select All</button>
+          <button type="button" class="btn-primary" onclick="copySyncCodeFromModal()">Copy Code</button>
+        </div>
+      </div>
+    </div>
+
     <!-- PROFILE PHOTO CROP & ZOOM MODAL -->
     <div id="photo-crop-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="photo-crop-title" onclick="if(event.target===this) closePhotoCropModal()">
       <div class="modal-sheet crop-modal-sheet">
@@ -5704,6 +6579,10 @@
         <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1C12.4 9.5 14.5 11.6 23 12C14.5 12.4 12.4 14.5 12 23C11.6 14.5 9.5 12.4 1 12C9.5 11.6 11.6 9.5 12 1Z"/></svg>
         <span>Discover</span>
       </button>
+      <button class="nav-tab" data-tab="leaderboard" onclick="switchTab('leaderboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.14"/></svg>
+        <span>Ranks</span>
+      </button>
       <button class="nav-tab" data-tab="saved" onclick="switchTab('saved')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         <span>Saved</span>
@@ -5728,6 +6607,124 @@
     const STREAK_KEY = 'student_study_streak_v1';
     const BANTER_KEY = 'student_study_banter_v1';
     const FRIDAY_BANTER_KEY = 'student_friday_banter_date_v1';
+    const IOS_TRANSFER_DISMISSED_KEY = 'student_ios_transfer_dismissed_v1';
+    const SHOW_ON_LB_KEY = 'student_show_on_leaderboard_v1';
+    const PENDING_LB_KEY = 'student_lb_pending_v1';
+    const CLOUD_UID_KEY = 'student_cloud_uid_v1';
+    const LOCAL_MODIFIED_KEY = 'student_local_modified_v1';
+
+    function sanitizeCloudText(raw, maxLen = 40) {
+      if (typeof raw !== 'string') return '';
+      const normalized = raw
+        .replace(/[\r\n\t]+/g, ' ')
+        .replace(/\p{Cc}|\p{Cf}|\p{Zl}|\p{Zp}/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return Array.from(normalized).slice(0, maxLen).join('').trim();
+    }
+
+    function getShowOnLeaderboard() {
+      try { return localStorage.getItem(SHOW_ON_LB_KEY) !== '0'; } catch { return true; }
+    }
+
+    function setShowOnLeaderboardLocal(show) {
+      try { localStorage.setItem(SHOW_ON_LB_KEY, show ? '1' : '0'); } catch {}
+      const sw = document.getElementById('show-on-leaderboard-switch');
+      if (sw) sw.checked = !!show;
+    }
+
+    function getPendingLbAttempts() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PENDING_LB_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePendingLbAttempts(list) {
+      try {
+        localStorage.setItem(PENDING_LB_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+      } catch {}
+    }
+
+    function enqueuePendingLbAttempt(quizId, questionKey, answer) {
+      if (!quizId || !questionKey) return;
+      const key = `${quizId}::${questionKey}`;
+      const list = getPendingLbAttempts();
+      if (list.some(a => a && `${a.quizId}::${a.questionKey}` === key)) return;
+      list.push({ quizId, questionKey, answer });
+      savePendingLbAttempts(list);
+    }
+
+    function removePendingLbKeys(keys) {
+      if (!Array.isArray(keys) || keys.length === 0) return;
+      const done = new Set(keys);
+      const next = getPendingLbAttempts().filter(a => a && !done.has(`${a.quizId}::${a.questionKey}`));
+      savePendingLbAttempts(next);
+    }
+
+    function getFirstTrySummary() {
+      const officialIds = new Set(
+        (Array.isArray(remoteCatalog) ? remoteCatalog : [])
+          .filter(i => i && !i.isLocal && i.id)
+          .map(i => i.id)
+      );
+      let firstTryCorrect = 0;
+      let firstTryAttempted = 0;
+      Object.entries(progressMap || {}).forEach(([quizId, prog]) => {
+        if (officialIds.size > 0 && !officialIds.has(quizId)) return;
+        if (!prog || !prog.firstTry || typeof prog.firstTry !== 'object') return;
+        Object.values(prog.firstTry).forEach(val => {
+          if (val === 1) {
+            firstTryAttempted++;
+            firstTryCorrect++;
+          } else if (val === 0) {
+            firstTryAttempted++;
+          }
+        });
+      });
+      const firstTryAccuracy = firstTryAttempted > 0
+        ? Math.round((firstTryCorrect / firstTryAttempted) * 100)
+        : 0;
+      return { firstTryCorrect, firstTryAttempted, firstTryAccuracy };
+    }
+
+    function markLocalModified() {
+      try { localStorage.setItem(LOCAL_MODIFIED_KEY, String(Date.now())); } catch {}
+    }
+
+    function scheduleCloudSync(opts) {
+      if (window.MedVaultCloud && typeof window.MedVaultCloud.scheduleSync === 'function') {
+        window.MedVaultCloud.scheduleSync(opts);
+      }
+    }
+
+    function triggerGoogleSignIn() {
+      if (window.MedVaultCloud && typeof window.MedVaultCloud.signInWithGoogle === 'function') {
+        window.MedVaultCloud.signInWithGoogle();
+      } else {
+        showToast('Connect to the internet to sign in with Google.');
+      }
+    }
+
+    function toggleShowOnLeaderboard() {
+      const sw = document.getElementById('show-on-leaderboard-switch');
+      const next = sw ? !!sw.checked : !getShowOnLeaderboard();
+      setShowOnLeaderboardLocal(next);
+      markLocalModified();
+      if (window.MedVaultCloud && typeof window.MedVaultCloud.setLeaderboardVisibility === 'function') {
+        window.MedVaultCloud.setLeaderboardVisibility(next);
+      }
+    }
+
+    function handleProfileCloudClick() {
+      if (window.MedVaultCloud && window.MedVaultCloud.isSignedIn()) {
+        switchTab('leaderboard');
+      } else {
+        switchTab('leaderboard');
+      }
+    }
     // Master feature flag: set to true when ready to re-enable randomized Arabic study banter
     const STUDY_BANTER_FEATURE_ENABLED = true;
     const BANTER_MSG = {
@@ -6041,7 +7038,57 @@
       updateScrollEffects();
     }
 
+    function isIosStandaloneApp() {
+      const ua = navigator.userAgent || '';
+      const isIosDevice = /iPad|iPhone|iPod/.test(ua);
+      const standaloneMedia = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      return window.navigator.standalone === true || Boolean(isIosDevice && standaloneMedia);
+    }
+
+    function syncStatusBarSurface() {
+      const isDark = document.body.classList.contains('dark');
+      let color = '#8a1c3a';
+      if (currentScreenName === 'tabs' && activeTab === 'home') {
+        color = isDark ? '#121012' : '#f7f3ee';
+      } else if (currentScreenName === 'module') {
+        const hdr = document.getElementById('module-view-header');
+        if (hdr && hdr.classList.contains('gold-header')) color = '#d9b26a';
+        else if (hdr && hdr.classList.contains('sections-header')) color = isDark ? '#1f7a80' : '#1d6f74';
+      } else if (currentScreenName === 'subject') {
+        const hdr = document.getElementById('subject-view-header');
+        if (hdr && hdr.classList.contains('gold-header')) color = '#d9b26a';
+        else if (hdr && hdr.classList.contains('sections-header')) color = isDark ? '#1f7a80' : '#1d6f74';
+      } else if (currentScreenName === 'quiz' || currentScreenName === 'result') {
+        const view = document.getElementById(currentScreenName === 'quiz' ? 'quiz-view' : 'result-view');
+        if (view && view.classList.contains('doctors-theme')) color = '#d9b26a';
+        else if (view && view.classList.contains('sections-theme')) color = isDark ? '#1f7a80' : '#1d6f74';
+      }
+      document.documentElement.style.setProperty('--status-bar-bg', color);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', color);
+    }
+
+    function syncIosTransferCard(totalSolved) {
+      const card = document.getElementById('ios-transfer-card');
+      if (!card) return;
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(IOS_TRANSFER_DISMISSED_KEY) === '1'; } catch {}
+      const inIosStandalone = isIosStandaloneApp() || document.body.classList.contains('ios-standalone');
+      const solvedCount = typeof totalSolved === 'number' ? totalSolved : getActiveTotalSolved();
+      const shouldShow = inIosStandalone && solvedCount === 0 && Object.keys(progressMap).length === 0 && !dismissed;
+      card.classList.toggle('hidden', !shouldShow);
+    }
+
+    function dismissIosTransferCard() {
+      try { localStorage.setItem(IOS_TRANSFER_DISMISSED_KEY, '1'); } catch {}
+      const card = document.getElementById('ios-transfer-card');
+      if (card) card.classList.add('hidden');
+    }
+
     window.onload = async () => {
+      if (isIosStandaloneApp()) {
+        document.body.classList.add('ios-standalone');
+      }
       if (localStorage.getItem('theme') !== 'light') {
         document.body.classList.add('dark');
       }
@@ -6357,6 +7404,8 @@
       if (!prog.answers) prog.answers = {};
       if (!prog.bookmarks) prog.bookmarks = {};
       if (!prog.essayNotes) prog.essayNotes = {};
+      if (!prog.firstTry || typeof prog.firstTry !== 'object') prog.firstTry = {};
+      if (!prog.preUpdateKeys || typeof prog.preUpdateKeys !== 'object') prog.preUpdateKeys = {};
       if (!Array.isArray(prog.history)) prog.history = [];
 
       const validKeys = new Set(quiz.questions.map(q => q.key));
@@ -6463,14 +7512,15 @@
       if (sideBtn) sideBtn.innerHTML = iconHtml;
       if (stickyBtn) stickyBtn.innerHTML = iconHtml;
       document.getElementById('dark-mode-switch').checked = isDark;
-      const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121012' : '#8a1c3a');
+      syncStatusBarSurface();
     }
 
     function toggleTheme() {
       document.body.classList.toggle('dark');
       localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
       syncThemeUI();
+      markLocalModified();
+      scheduleCloudSync();
     }
 
     function getSavedAvatar() {
@@ -6822,6 +7872,8 @@
       try { localStorage.setItem(DECOR_KEY, target.id); } catch {}
       loadDisplayName();
       renderDecorationsModal();
+      markLocalModified();
+      scheduleCloudSync();
       showToast(target.id === 'none' ? 'Equipped: Classic frame' : `Equipped: ${target.name}`);
     }
 
@@ -6907,9 +7959,11 @@
     }
 
     function saveDisplayName() {
-      const val = document.getElementById('name-input').value.trim();
+      const val = sanitizeCloudText(document.getElementById('name-input').value, 40);
       localStorage.setItem(NAME_KEY, val);
       loadDisplayName();
+      markLocalModified();
+      scheduleCloudSync();
       showToast('Display name saved!');
       switchTab('home');
     }
@@ -6927,13 +7981,15 @@
     }
 
     function saveProfileEdits() {
-      const nameVal = (document.getElementById('profile-name-input')?.value || '').trim();
-      const bioVal = (document.getElementById('profile-bio-input')?.value || '').trim();
+      const nameVal = sanitizeCloudText(document.getElementById('profile-name-input')?.value || '', 40);
+      const bioVal = sanitizeCloudText(document.getElementById('profile-bio-input')?.value || '', 120);
       localStorage.setItem(NAME_KEY, nameVal);
       if (bioVal) localStorage.setItem(BIO_KEY, bioVal);
       else localStorage.removeItem(BIO_KEY);
       loadDisplayName();
       toggleProfileEdit(false);
+      markLocalModified();
+      scheduleCloudSync();
       showToast('Profile updated!');
     }
 
@@ -7205,6 +8261,8 @@
         localStorage.setItem(AVATAR_KEY, dataUrl);
         closePhotoCropModal();
         loadDisplayName();
+        markLocalModified();
+        scheduleCloudSync();
         showToast('Profile photo updated!');
       } catch {
         showToast('Could not save photo — try a smaller image.');
@@ -7246,6 +8304,8 @@
     function removeProfilePhoto() {
       localStorage.removeItem(AVATAR_KEY);
       loadDisplayName();
+      markLocalModified();
+      scheduleCloudSync();
       showToast('Profile photo removed');
     }
 
@@ -7365,6 +8425,7 @@
 
     function renderProfileView() {
       loadDisplayName();
+      if (window.MedVaultCloud) window.MedVaultCloud.refreshCloudUi();
       const stats = computeProfileStats();
 
       const cupsEl = document.getElementById('profile-kpi-cups');
@@ -8043,6 +9104,8 @@
     function saveProgress() {
       try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressMap)); }
       catch { alert('Browser storage is full.'); }
+      markLocalModified();
+      scheduleCloudSync();
     }
 
     function saveImported() {
@@ -8056,6 +9119,8 @@
           answers: {},
           bookmarks: {},
           essayNotes: {},
+          firstTry: {},
+          preUpdateKeys: {},
           history: [],
           mode: 'study',
           submitted: true,
@@ -8069,6 +9134,8 @@
       if (!progressMap[quizId].answers) progressMap[quizId].answers = {};
       if (!progressMap[quizId].bookmarks) progressMap[quizId].bookmarks = {};
       if (!progressMap[quizId].essayNotes) progressMap[quizId].essayNotes = {};
+      if (!progressMap[quizId].firstTry || typeof progressMap[quizId].firstTry !== 'object') progressMap[quizId].firstTry = {};
+      if (!progressMap[quizId].preUpdateKeys || typeof progressMap[quizId].preUpdateKeys !== 'object') progressMap[quizId].preUpdateKeys = {};
       if (!Array.isArray(progressMap[quizId].history)) progressMap[quizId].history = [];
       if (!progressMap[quizId].currentAttemptId) progressMap[quizId].currentAttemptId = Date.now();
       // Normalize any legacy exam-mode records now that Exam Mode is removed
@@ -8089,6 +9156,7 @@
         el.classList.toggle('doctors-theme', isDoctors);
         el.classList.toggle('sections-theme', isSections);
       });
+      syncStatusBarSurface();
     }
 
     const TEA_CUP_MIN_PCT = 75;
@@ -8346,6 +9414,7 @@
       const clean = String(rawHash || '').replace(/^#/, '').trim();
       if (!clean || clean === 'home') return { type: 'tab', tab: 'home' };
       if (clean === 'discover') return { type: 'tab', tab: 'discover' };
+      if (clean === 'leaderboard') return { type: 'tab', tab: 'leaderboard' };
       if (clean === 'saved') return { type: 'tab', tab: 'saved', subtab: 'bookmarks' };
       if (clean === 'saved/mistakes') return { type: 'tab', tab: 'saved', subtab: 'mistakes' };
       if (clean === 'settings') return { type: 'tab', tab: 'settings' };
@@ -8498,6 +9567,7 @@
       document.getElementById('subject-view').classList.toggle('hidden', screen !== 'subject');
       document.getElementById('quiz-view').classList.toggle('hidden', screen !== 'quiz');
       document.getElementById('result-view').classList.toggle('hidden', screen !== 'result');
+      syncStatusBarSurface();
       window.scrollTo(0, 0);
       requestAnimationFrame(() => {
         updateScrollEffects();
@@ -8509,19 +9579,24 @@
       activeTab = tab;
       openModuleName = null;
       openSubjectName = null;
-      ['home', 'discover', 'saved', 'settings'].forEach(t => {
+      ['home', 'discover', 'leaderboard', 'saved', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       showScreen('tabs');
+      syncStatusBarSurface();
       if (!opts.skipHash) {
         const hash = tab === 'saved' && savedSubtab === 'mistakes' ? '#saved/mistakes' : ('#' + tab);
         pushRouteHash(hash);
       }
       if (tab === 'home') renderHome();
       else if (tab === 'discover') renderDiscover();
+      else if (tab === 'leaderboard') {
+        if (window.MedVaultCloud) window.MedVaultCloud.onLeaderboardTabOpen();
+        refreshMotionReveals(document.getElementById('tab-leaderboard'));
+      }
       else if (tab === 'saved') renderSaved();
       else refreshMotionReveals(document.getElementById('tab-settings'));
     }
@@ -8818,6 +9893,8 @@
 
     function saveStreak() {
       try { localStorage.setItem(STREAK_KEY, JSON.stringify(studyStreak)); } catch {}
+      markLocalModified();
+      scheduleCloudSync();
     }
 
     function recordStudyActivity() {
@@ -8915,6 +9992,7 @@
       }
 
       // Global Continue Studying Card (most recent quiz across all modules)
+      syncIosTransferCard(totalSolved);
       populateRecentCard('recent-quiz', allItems, true, () => {
         openModuleName = null;
         openSubjectName = null;
@@ -9010,6 +10088,7 @@
       const modHeaderEl = document.getElementById('module-view-header');
       modHeaderEl.classList.toggle('gold-header', isDoctors);
       modHeaderEl.classList.toggle('sections-header', isSections);
+      syncStatusBarSurface();
       document.getElementById('module-view-title').textContent = openModuleName;
       document.getElementById('module-view-sub').textContent =
         `${totalSubjects} ${totalSubjects === 1 ? 'subject' : 'subjects'} • ${modItems.length} ${modItems.length === 1 ? 'quiz' : 'quizzes'}${totalQs ? ' • ' + totalQs + ' questions' : ''}`;
@@ -9113,6 +10192,7 @@
       const subjHeaderEl = document.getElementById('subject-view-header');
       subjHeaderEl.classList.toggle('gold-header', isDoctors);
       subjHeaderEl.classList.toggle('sections-header', isSections);
+      syncStatusBarSurface();
       document.getElementById('subject-view-title').textContent = subjectName;
       const bankLabel = isDoctors ? "Doctors' Banks" : (isSections ? 'Sections' : 'Lecture Quizzes');
       const modPrefix = openModuleName ? `${openModuleName} • ` : '';
@@ -10385,12 +11465,22 @@
       if (!q) return;
       const prevAns = getQuestionAnswer(q, realIdx);
       const wasGraded = isAnswerGraded(q, prevAns);
+      const wasRetestPending = retestPendingKeys.has(q.key);
       lastAnsweredRealIdx = realIdx;
       const streakToasted = recordStudyActivity();
       const completionToasted = setQuestionAnswer(q, realIdx, optVal);
       const justGraded = !wasGraded && isAnswerGraded(q, optVal);
       let newlyUnlockedDecor = null;
       if (justGraded) {
+        if (!activeQuiz.isVirtual && q.type !== 'essay' && !wasRetestPending) {
+          const curProg = getProgress(activeQuiz.id);
+          if (!(q.key in curProg.firstTry) && !(curProg.preUpdateKeys && curProg.preUpdateKeys[q.key])) {
+            curProg.firstTry[q.key] = isAnswerCorrect(q, optVal) ? 1 : 0;
+            if (!activeQuiz.isLocal) {
+              enqueuePendingLbAttempt(activeQuiz.id, q.key, optVal);
+            }
+          }
+        }
         if (isAnswerCorrect(q, optVal)) {
           answerRunStreak++;
           wrongRunStreak = 0;
@@ -10858,12 +11948,19 @@
       const preservedCupPct = preservedCup
         ? (prevProg.cupEarnedPct || Math.max(TEA_CUP_MIN_PCT, getBestAttemptPct(prevProg) || TEA_CUP_MIN_PCT))
         : null;
+      const preservedFirstTry = prevProg.firstTry && typeof prevProg.firstTry === 'object' ? { ...prevProg.firstTry } : {};
+      const preservedPreUpdate = prevProg.preUpdateKeys && typeof prevProg.preUpdateKeys === 'object' ? { ...prevProg.preUpdateKeys } : {};
+      Object.keys(prevProg.answers || {}).forEach(k => {
+        if (!(k in preservedFirstTry)) preservedPreUpdate[k] = true;
+      });
 
       activeQuiz.questions.forEach(q => delete essayRevealed[getEssayRevealKey(q)]);
       progressMap[activeQuiz.id] = {
         answers: {},
         bookmarks: preservedBookmarks,
         essayNotes: {},
+        firstTry: preservedFirstTry,
+        preUpdateKeys: preservedPreUpdate,
         history: preservedHistory,
         mode: 'study',
         submitted: true,
@@ -10897,23 +11994,328 @@
       renderQuestion();
     }
 
-    /* ================= BACKUP, RESTORE, IMPORT, DELETE & RESET ================= */
-    function exportProgressBackup() {
+    /* ================= BACKUP, RESTORE, SYNC CODE, IMPORT, DELETE & RESET ================= */
+    function buildBackupPayload({ includeAvatar = true } = {}) {
       const payload = {
         app: 'USC MedVault',
         backupVersion: 1,
         exportedAt: new Date().toISOString(),
         displayName: (localStorage.getItem(NAME_KEY) || '').trim(),
         profileBio: getSavedBio(),
-        avatarDataUrl: getSavedAvatar(),
         avatarDecoration: getEquippedDecorationId(),
         lifetimeSolved: getLifetimeSolvedCount(),
+        showOnLeaderboard: getShowOnLeaderboard(),
         theme: document.body.classList.contains('dark') ? 'dark' : 'light',
         recentQuizId: localStorage.getItem(RECENT_KEY) || '',
         studyStreak,
         progressMap,
         importedQuizzes
       };
+      if (includeAvatar) {
+        payload.avatarDataUrl = getSavedAvatar();
+      }
+      return payload;
+    }
+
+    function applyRestoredBackupPayload(parsed, opts = {}) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Invalid backup format.');
+      }
+      if (Array.isArray(parsed.questions) && !parsed.progressMap) {
+        throw new Error('That looks like a quiz file, not a progress backup. Use "Import Local Quiz" above instead.');
+      }
+      if (!parsed.progressMap || typeof parsed.progressMap !== 'object' || Array.isArray(parsed.progressMap)) {
+        throw new Error('Backup is missing valid progress data.');
+      }
+
+      const quizCount = Object.keys(parsed.progressMap).length;
+      const importedList = Array.isArray(parsed.importedQuizzes) ? parsed.importedQuizzes : [];
+      const dateLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleDateString('en-US') : 'this backup';
+      if (!opts.skipConfirm) {
+        const ok = confirm(
+          `Restore backup from ${dateLabel} (${quizCount} quiz record${quizCount === 1 ? '' : 's'}${importedList.length ? ', ' + importedList.length + ' local quiz(zes)' : ''})?\nThis will replace your current progress on this device.`
+        );
+        if (!ok) return false;
+      }
+
+      progressMap = parsed.progressMap;
+      importedQuizzes = importedList.filter(q => q && q.id && Array.isArray(q.questions));
+      importedQuizzes.forEach(quiz => {
+        quiz.module = normalizeModule(quiz.module);
+        ensureQuestionKeys(quiz.questions);
+        if (progressMap[quiz.id]) {
+          migrateQuizProgress(quiz, progressMap[quiz.id]);
+          syncQuizStats(quiz);
+        }
+      });
+      essayRevealed = {};
+      savedModule = null;
+
+      if (parsed.studyStreak && typeof parsed.studyStreak === 'object') {
+        studyStreak = {
+          count: Number(parsed.studyStreak.count) || 0,
+          best: Number(parsed.studyStreak.best) || 0,
+          lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
+        };
+        saveStreak();
+      }
+
+      if (typeof parsed.displayName === 'string') {
+        localStorage.setItem(NAME_KEY, parsed.displayName.trim());
+      }
+      if (typeof parsed.profileBio === 'string') {
+        const cleanBio = parsed.profileBio.trim();
+        if (cleanBio) localStorage.setItem(BIO_KEY, cleanBio);
+        else localStorage.removeItem(BIO_KEY);
+      }
+      if (typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')) {
+        try { localStorage.setItem(AVATAR_KEY, parsed.avatarDataUrl); } catch {}
+      }
+      if (typeof parsed.lifetimeSolved === 'number' && parsed.lifetimeSolved >= 0) {
+        const restoredLifetime = Math.max(Math.floor(parsed.lifetimeSolved), getActiveTotalSolved());
+        try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(restoredLifetime)); } catch {}
+      }
+      if (typeof parsed.avatarDecoration === 'string') {
+        const validDecor = AVATAR_DECORATIONS.find(d => d.id === parsed.avatarDecoration);
+        const solvedNow = getLifetimeSolvedCount();
+        if (validDecor && solvedNow >= validDecor.minSolved) {
+          try { localStorage.setItem(DECOR_KEY, validDecor.id); } catch {}
+        } else {
+          localStorage.removeItem(DECOR_KEY);
+        }
+      }
+      if (parsed.theme === 'dark' || parsed.theme === 'light') {
+        document.body.classList.toggle('dark', parsed.theme === 'dark');
+        localStorage.setItem('theme', parsed.theme);
+      }
+      if (typeof parsed.showOnLeaderboard === 'boolean') {
+        setShowOnLeaderboardLocal(parsed.showOnLeaderboard);
+      }
+      if (typeof parsed.recentQuizId === 'string' && parsed.recentQuizId) {
+        localStorage.setItem(RECENT_KEY, parsed.recentQuizId);
+      } else {
+        localStorage.removeItem(RECENT_KEY);
+      }
+
+      saveProgress();
+      saveImported();
+      syncThemeUI();
+      loadDisplayName();
+      renderStreakUI();
+      renderHome();
+      syncIosTransferCard();
+      if (currentScreenName === 'profile') renderProfileView();
+      if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
+      else if (openModuleName) renderModuleView();
+      if (activeTab === 'discover') renderDiscover();
+      if (activeTab === 'saved') renderSaved();
+      if (window.MedVaultCloud) window.MedVaultCloud.refreshCloudUi();
+      if (!opts.skipCloudSync) {
+        markLocalModified();
+        scheduleCloudSync({ delay: 300 });
+      }
+      showToast(opts.successMsg || 'Progress restored successfully!');
+      return true;
+    }
+
+    function bytesToBase64Url(bytes) {
+      const chunkSize = 0x2000;
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function base64UrlToBytes(str) {
+      const clean = String(str || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+      if (!clean || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) {
+        throw new Error('Sync code contains invalid characters.');
+      }
+      const padLen = clean.length % 4;
+      const padded = padLen === 0 ? clean : clean + '='.repeat(4 - padLen);
+      const binary = atob(padded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encodeProgressSyncCode(payload) {
+      const jsonStr = JSON.stringify(payload);
+      const utf8Bytes = new TextEncoder().encode(jsonStr);
+      if (typeof CompressionStream === 'function') {
+        const cs = new CompressionStream('gzip');
+        const writer = cs.writable.getWriter();
+        writer.write(utf8Bytes);
+        writer.close();
+        const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+        return 'MEDVAULT1:' + bytesToBase64Url(compressed);
+      }
+      return 'MEDVAULT0:' + bytesToBase64Url(utf8Bytes);
+    }
+
+    async function decodeProgressSyncCode(rawText) {
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) {
+        throw new Error('Please paste your sync code first.');
+      }
+      if (trimmed.startsWith('MEDVAULT1:')) {
+        if (typeof DecompressionStream !== 'function') {
+          throw new Error('This browser cannot decompress MEDVAULT1 codes. Please use Export / Restore Backup file instead.');
+        }
+        const bytes = base64UrlToBytes(trimmed.slice('MEDVAULT1:'.length));
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const outBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        const jsonStr = new TextDecoder('utf-8').decode(outBytes);
+        return JSON.parse(jsonStr);
+      }
+      if (trimmed.startsWith('MEDVAULT0:')) {
+        const bytes = base64UrlToBytes(trimmed.slice('MEDVAULT0:'.length));
+        const jsonStr = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+      return JSON.parse(trimmed);
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function openSyncCodeModal(mode = 'import', prefillCode = '') {
+      const modal = document.getElementById('sync-code-modal');
+      const titleEl = document.getElementById('sync-code-title');
+      const descEl = document.getElementById('sync-code-desc');
+      const inputEl = document.getElementById('sync-code-input');
+      const importBtns = document.getElementById('sync-code-import-actions');
+      const exportBtns = document.getElementById('sync-code-export-actions');
+      if (!modal || !inputEl) return;
+
+      const isExport = mode === 'export';
+      if (titleEl) titleEl.textContent = isExport ? 'Your Progress Sync Code' : 'Transfer Progress Code';
+      if (descEl) {
+        descEl.textContent = isExport
+          ? 'Copy this code, then open the installed MedVault app → Settings → Paste Sync Code to transfer your progress.'
+          : 'Copy your sync code from Safari, then paste it here to transfer all solved questions, tea cups, bookmarks, and streak.';
+      }
+      inputEl.readOnly = isExport;
+      inputEl.value = isExport ? prefillCode : (prefillCode || '');
+      if (importBtns) importBtns.classList.toggle('hidden', isExport);
+      if (exportBtns) exportBtns.classList.toggle('hidden', !isExport);
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        inputEl.focus();
+        if (isExport) inputEl.select();
+      }, 60);
+    }
+
+    function closeSyncCodeModal() {
+      const modal = document.getElementById('sync-code-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectAllSyncCode() {
+      const inputEl = document.getElementById('sync-code-input');
+      if (!inputEl) return;
+      inputEl.focus();
+      inputEl.select();
+      inputEl.setSelectionRange(0, inputEl.value.length);
+    }
+
+    async function copySyncCodeFromModal() {
+      const inputEl = document.getElementById('sync-code-input');
+      const code = inputEl ? inputEl.value.trim() : '';
+      if (!code) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) copied = fallbackCopyText(code);
+      if (copied) {
+        showToast('Sync code copied! Open the installed app → Settings → Paste Sync Code.', { duration: 4200 });
+        closeSyncCodeModal();
+      } else {
+        selectAllSyncCode();
+        showToast('Tap and hold the highlighted code to copy it.', { duration: 3600 });
+      }
+    }
+
+    async function copyProgressSyncCode() {
+      try {
+        const payload = buildBackupPayload({ includeAvatar: false });
+        const code = await encodeProgressSyncCode(payload);
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+          }
+        } catch {}
+        if (!copied) copied = fallbackCopyText(code);
+        if (copied) {
+          showToast('Sync code copied! Open the installed app → Settings → Paste Sync Code.', { duration: 4200 });
+        } else {
+          openSyncCodeModal('export', code);
+        }
+      } catch (err) {
+        alert('Could not create sync code: ' + err.message);
+      }
+    }
+
+    async function pasteSyncCodeFromClipboard() {
+      const inputEl = document.getElementById('sync-code-input');
+      if (!inputEl) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const txt = await navigator.clipboard.readText();
+          if (txt && txt.trim()) {
+            inputEl.value = txt.trim();
+            showToast('Sync code pasted! Tap Restore Progress.');
+            return;
+          }
+        }
+      } catch {}
+      inputEl.focus();
+      showToast('Tap the box and choose Paste', { duration: 3000 });
+    }
+
+    async function restoreProgressFromSyncCode() {
+      const inputEl = document.getElementById('sync-code-input');
+      const raw = inputEl ? inputEl.value : '';
+      try {
+        const parsed = await decodeProgressSyncCode(raw);
+        const restored = applyRestoredBackupPayload(parsed, {
+          successMsg: 'Progress transferred successfully!'
+        });
+        if (restored) {
+          if (inputEl) inputEl.value = '';
+          closeSyncCodeModal();
+        }
+      } catch (err) {
+        alert('Restore failed: ' + (err && err.message ? err.message : 'Invalid sync code.'));
+      }
+    }
+
+    function exportProgressBackup() {
+      const payload = buildBackupPayload({ includeAvatar: true });
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -10934,92 +12336,7 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-            throw new Error('Invalid backup file format.');
-          }
-          if (Array.isArray(parsed.questions) && !parsed.progressMap) {
-            throw new Error('That looks like a quiz file, not a progress backup. Use "Import Local Quiz" above instead.');
-          }
-          if (!parsed.progressMap || typeof parsed.progressMap !== 'object' || Array.isArray(parsed.progressMap)) {
-            throw new Error('Backup file is missing valid progress data.');
-          }
-
-          const quizCount = Object.keys(parsed.progressMap).length;
-          const importedList = Array.isArray(parsed.importedQuizzes) ? parsed.importedQuizzes : [];
-          const dateLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleDateString('en-US') : 'this file';
-          const ok = confirm(
-            `Restore backup from ${dateLabel} (${quizCount} quiz record${quizCount === 1 ? '' : 's'}${importedList.length ? ', ' + importedList.length + ' local quiz(zes)' : ''})?\nThis will replace your current progress on this device.`
-          );
-          if (!ok) return;
-
-          progressMap = parsed.progressMap;
-          importedQuizzes = importedList.filter(q => q && q.id && Array.isArray(q.questions));
-          importedQuizzes.forEach(quiz => {
-            quiz.module = normalizeModule(quiz.module);
-            ensureQuestionKeys(quiz.questions);
-            if (progressMap[quiz.id]) {
-              migrateQuizProgress(quiz, progressMap[quiz.id]);
-              syncQuizStats(quiz);
-            }
-          });
-          essayRevealed = {};
-          savedModule = null;
-
-          if (parsed.studyStreak && typeof parsed.studyStreak === 'object') {
-            studyStreak = {
-              count: Number(parsed.studyStreak.count) || 0,
-              best: Number(parsed.studyStreak.best) || 0,
-              lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
-            };
-            saveStreak();
-          }
-
-          if (typeof parsed.displayName === 'string') {
-            localStorage.setItem(NAME_KEY, parsed.displayName.trim());
-          }
-          if (typeof parsed.profileBio === 'string') {
-            const cleanBio = parsed.profileBio.trim();
-            if (cleanBio) localStorage.setItem(BIO_KEY, cleanBio);
-            else localStorage.removeItem(BIO_KEY);
-          }
-          if (typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')) {
-            try { localStorage.setItem(AVATAR_KEY, parsed.avatarDataUrl); } catch {}
-          }
-          if (typeof parsed.lifetimeSolved === 'number' && parsed.lifetimeSolved >= 0) {
-            const restoredLifetime = Math.max(Math.floor(parsed.lifetimeSolved), getActiveTotalSolved());
-            try { localStorage.setItem(LIFETIME_SOLVED_KEY, String(restoredLifetime)); } catch {}
-          }
-          if (typeof parsed.avatarDecoration === 'string') {
-            const validDecor = AVATAR_DECORATIONS.find(d => d.id === parsed.avatarDecoration);
-            const solvedNow = getLifetimeSolvedCount();
-            if (validDecor && solvedNow >= validDecor.minSolved) {
-              try { localStorage.setItem(DECOR_KEY, validDecor.id); } catch {}
-            } else {
-              localStorage.removeItem(DECOR_KEY);
-            }
-          }
-          if (parsed.theme === 'dark' || parsed.theme === 'light') {
-            document.body.classList.toggle('dark', parsed.theme === 'dark');
-            localStorage.setItem('theme', parsed.theme);
-          }
-          if (typeof parsed.recentQuizId === 'string' && parsed.recentQuizId) {
-            localStorage.setItem(RECENT_KEY, parsed.recentQuizId);
-          } else {
-            localStorage.removeItem(RECENT_KEY);
-          }
-
-          saveProgress();
-          saveImported();
-          syncThemeUI();
-          loadDisplayName();
-          renderStreakUI();
-          renderHome();
-          if (currentScreenName === 'profile') renderProfileView();
-          if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
-          else if (openModuleName) renderModuleView();
-          if (activeTab === 'discover') renderDiscover();
-          if (activeTab === 'saved') renderSaved();
-          showToast('Progress restored successfully!');
+          applyRestoredBackupPayload(parsed);
         } catch (err) {
           alert('Restore failed: ' + err.message);
         } finally {
@@ -11092,7 +12409,7 @@
     }
 
     function resetAllProgress() {
-      if (!confirm('Clear all saved answers, bookmarks, and history across every quiz on this device?')) return;
+      if (!confirm('Clear all saved answers, bookmarks, and history across every quiz on this device? Locked first-try leaderboard records will stay unchanged.')) return;
       progressMap = {};
       essayRevealed = {};
       savedModule = null;
@@ -11106,9 +12423,12 @@
       localStorage.removeItem(FRIDAY_BANTER_KEY);
       localStorage.removeItem(DECOR_KEY);
       localStorage.removeItem(LIFETIME_SOLVED_KEY);
+      localStorage.removeItem(PENDING_LB_KEY);
       loadDisplayName();
       renderStreakUI();
       renderHome();
+      markLocalModified();
+      scheduleCloudSync({ delay: 300 });
       showToast('All progress cleared.');
     }
 
@@ -11155,6 +12475,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           closeShareCardModal();
+        }
+        return;
+      }
+
+      const syncCodeModal = document.getElementById('sync-code-modal');
+      if (syncCodeModal && !syncCodeModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSyncCodeModal();
         }
         return;
       }
@@ -11657,6 +12986,1006 @@
       html = html.replace(/(\d\s*)(c?m|mm)([23])\b/g, '$1$2<sup>$3</sup>');
       return html;
     }
+  </script>
+  <script type="module">
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyAjap2QC4MMvI_fVcnNc725d3o4fQR2GkQ',
+      appId: '1:880325293821:web:3b21f969d6a14f888b7094',
+      authDomain: 'responsible-seat-34flp.firebaseapp.com',
+      messagingSenderId: '880325293821',
+      projectId: 'responsible-seat-34flp',
+      projectNumber: '880325293821',
+      storageBucket: 'responsible-seat-34flp.firebasestorage.app',
+      version: '2',
+      firestoreDatabaseId: 'medvault-db'
+    };
+    const LEADERBOARD_API_URL = 'https://medvault-leaderboard-api-880325293821.europe-west2.run.app';
+    const FIREBASE_SDK_BASE = 'https://www.gstatic.com/firebasejs/11.6.0';
+    const ALLOWED_DECOR_IDS = new Set(['none', 'bronze', 'tea_steam', 'clinical_pulse', 'laurel', 'royal_halo', 'hizb_crown']);
+    const AVATAR_DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+    const GOOGLE_PHOTO_RE = /^https:\/\/lh[0-9]+\.googleusercontent\.com\/[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+$/;
+    const VALID_DATE_RE = /^[0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-9]))$/;
+    const MAX_AVATAR_BYTES = 150000;
+    const MAX_PROGRESS_BYTES = 400000;
+    const LB_QUERY_LIMIT = 100;
+    const utf8Encoder = new TextEncoder();
+
+    const OperationType = {
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write'
+    };
+
+    let fb = null; // { auth, db, fns }
+    let sdkLoadPromise = null;
+    let sdkUnavailable = false;
+    let currentUser = null;
+    let authReady = false;
+    let cloudHasDoc = false;
+    let syncInFlight = false;
+    let syncQueued = false;
+    let syncDebounceTimer = null;
+    let lastSyncState = 'idle'; // 'idle' | 'syncing' | 'synced' | 'pending' | 'error'
+    let lastSyncError = '';
+    let leaderboardRows = [];
+    let leaderboardLoadedAt = 0;
+    let leaderboardLoading = false;
+    let leaderboardError = '';
+    let myRank = null;
+    let myVerifiedStats = null;
+    let previewBrowserFallback = false;
+
+    function byteLen(str) {
+      return utf8Encoder.encode(String(str || '')).length;
+    }
+
+    function getStandaloneUrl() {
+      const u = new URL(window.location.href);
+      if (u.hostname === '127.0.0.1') u.hostname = 'localhost';
+      return u.toString();
+    }
+
+    function showOpenInBrowserLinks(show) {
+      previewBrowserFallback = !!show;
+      const href = getStandaloneUrl();
+      ['lb-open-browser-link', 'cloud-open-browser-link'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = href;
+        el.classList.toggle('hidden', !show);
+      });
+    }
+
+    function handleFirestoreError(error, operationType, path) {
+      const u = fb && fb.auth ? fb.auth.currentUser : null;
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        operationType,
+        path,
+        authInfo: {
+          userId: u ? u.uid : null,
+          email: u ? u.email : null,
+          emailVerified: u ? u.emailVerified : null,
+          isAnonymous: u ? u.isAnonymous : null,
+          tenantId: u ? u.tenantId : null,
+          providerInfo: u && Array.isArray(u.providerData)
+            ? u.providerData.map((p) => ({ providerId: p.providerId, email: p.email }))
+            : []
+        }
+      };
+      console.error('Firestore Error: ', JSON.stringify(errInfo));
+      return new Error(JSON.stringify(errInfo));
+    }
+
+    function cleanText(raw, maxLen) {
+      if (typeof sanitizeCloudText === 'function') return sanitizeCloudText(raw, maxLen);
+      return Array.from(
+        String(typeof raw === 'string' ? raw : '')
+          .replace(/[\r\n\t]+/g, ' ')
+          .replace(/\p{Cc}|\p{Cf}|\p{Zl}|\p{Zp}/gu, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+      ).slice(0, maxLen).join('').trim();
+    }
+
+    function safeAvatarDataUrl(raw) {
+      if (typeof raw !== 'string' || !raw) return '';
+      if (byteLen(raw) > MAX_AVATAR_BYTES) return '';
+      return AVATAR_DATA_URL_RE.test(raw) ? raw : '';
+    }
+
+    function safePhotoUrl(raw) {
+      if (typeof raw !== 'string' || !raw) return '';
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed.length > 512) return '';
+      return GOOGLE_PHOTO_RE.test(trimmed) ? trimmed : '';
+    }
+
+    function normalizeStreakForCloud(raw) {
+      const src = raw && typeof raw === 'object' ? raw : {};
+      let lastDate = typeof src.lastDate === 'string' && VALID_DATE_RE.test(src.lastDate) ? src.lastDate : '';
+      let count = Number.isFinite(Number(src.count)) ? Math.max(0, Math.min(3650, Math.floor(Number(src.count)))) : 0;
+      if (count > 0 && !lastDate) count = 0;
+      let best = Number.isFinite(Number(src.best)) ? Math.max(count, Math.min(3650, Math.floor(Number(src.best)))) : count;
+      return { count, best, lastDate };
+    }
+
+    function buildSafeProgressJson(pm, importedList) {
+      const cleanPm = pm && typeof pm === 'object' && !Array.isArray(pm) ? pm : {};
+      const cleanImported = Array.isArray(importedList) ? importedList : [];
+      let json = JSON.stringify({ progressMap: cleanPm, importedQuizzes: cleanImported });
+      if (byteLen(json) <= MAX_PROGRESS_BYTES) return json;
+      json = JSON.stringify({ progressMap: cleanPm, importedQuizzes: [] });
+      if (byteLen(json) <= MAX_PROGRESS_BYTES) return json;
+      const trimmedPm = {};
+      Object.entries(cleanPm).forEach(([k, v]) => {
+        if (!v || typeof v !== 'object') return;
+        trimmedPm[k] = {
+          answers: v.answers || {},
+          bookmarks: v.bookmarks || {},
+          firstTry: v.firstTry || {},
+          preUpdateKeys: v.preUpdateKeys || {},
+          mode: 'study',
+          submitted: true,
+          lastIndex: Number(v.lastIndex) || 0,
+          lastAccessedAt: Number(v.lastAccessedAt) || 0,
+          cupEarned: !!v.cupEarned,
+          cupEarnedAt: v.cupEarnedAt || null,
+          cupEarnedPct: typeof v.cupEarnedPct === 'number' ? v.cupEarnedPct : null,
+          keyFormat: 'v3',
+          catalogRev: v.catalogRev || null,
+          totalCount: Number(v.totalCount) || 0,
+          answeredCount: Number(v.answeredCount) || 0,
+          gradedCount: Number(v.gradedCount) || 0,
+          correctCount: Number(v.correctCount) || 0,
+          wrongCount: Number(v.wrongCount) || 0,
+          ungradedEssayCount: Number(v.ungradedEssayCount) || 0
+        };
+      });
+      json = JSON.stringify({ progressMap: trimmedPm, importedQuizzes: [] });
+      if (byteLen(json) <= MAX_PROGRESS_BYTES) return json;
+      return JSON.stringify({ progressMap: {}, importedQuizzes: [] });
+    }
+
+    function buildUserProgressPayload(uid, includeCreatedAt) {
+      const nameVal = cleanText(localStorage.getItem(NAME_KEY) || '', 40);
+      const bioVal = cleanText(getSavedBio(), 120);
+      const decorRaw = getEquippedDecorationId();
+      const decorVal = ALLOWED_DECOR_IDS.has(decorRaw) ? decorRaw : 'none';
+      const avatarVal = safeAvatarDataUrl(getSavedAvatar());
+      const lifetimeSolved = Math.max(0, Math.min(100000, Math.floor(Number(getLifetimeSolvedCount()) || 0)));
+      const showOnLb = getShowOnLeaderboard();
+      const themeVal = document.body.classList.contains('dark') ? 'dark' : 'light';
+      const recentQuizId = cleanText(localStorage.getItem(RECENT_KEY) || '', 80);
+      const streakVal = normalizeStreakForCloud(studyStreak);
+      const progressJson = buildSafeProgressJson(progressMap, importedQuizzes);
+
+      const docData = {
+        uid,
+        displayName: nameVal,
+        profileBio: bioVal,
+        avatarDecoration: decorVal,
+        avatarDataUrl: avatarVal,
+        lifetimeSolved,
+        showOnLeaderboard: !!showOnLb,
+        theme: themeVal,
+        recentQuizId,
+        studyStreak: streakVal,
+        progressJson,
+        updatedAt: fb.fns.serverTimestamp()
+      };
+      if (includeCreatedAt) {
+        docData.createdAt = fb.fns.serverTimestamp();
+      }
+      return docData;
+    }
+
+    function countProgressWeight(pm) {
+      if (!pm || typeof pm !== 'object') return 0;
+      return Object.values(pm).reduce((sum, p) => {
+        if (!p || typeof p !== 'object') return sum;
+        const ans = p.answers && typeof p.answers === 'object' ? Object.keys(p.answers).length : 0;
+        const bm = p.bookmarks && typeof p.bookmarks === 'object' ? Object.keys(p.bookmarks).length : 0;
+        const ft = p.firstTry && typeof p.firstTry === 'object' ? Object.keys(p.firstTry).length : 0;
+        return sum + ans + bm + ft;
+      }, 0);
+    }
+
+    function hasAnyLocalProgress() {
+      return countProgressWeight(progressMap) > 0 || (Array.isArray(importedQuizzes) && importedQuizzes.length > 0);
+    }
+
+    function mergeProgressMaps(localPm, cloudPm) {
+      const merged = {};
+      const allIds = new Set([...Object.keys(localPm || {}), ...Object.keys(cloudPm || {})]);
+      allIds.forEach((qid) => {
+        const l = localPm && localPm[qid];
+        const c = cloudPm && cloudPm[qid];
+        if (l && !c) {
+          merged[qid] = { ...l };
+          return;
+        }
+        if (c && !l) {
+          merged[qid] = { ...c };
+          return;
+        }
+        const lGraded = Number(l.gradedCount) || Object.keys(l.answers || {}).length;
+        const cGraded = Number(c.gradedCount) || Object.keys(c.answers || {}).length;
+        const lTime = Number(l.lastAccessedAt) || 0;
+        const cTime = Number(c.lastAccessedAt) || 0;
+        const base = (cGraded > lGraded || (cGraded === lGraded && cTime > lTime)) ? { ...c } : { ...l };
+
+        base.bookmarks = { ...(c.bookmarks || {}), ...(l.bookmarks || {}) };
+        base.essayNotes = { ...(c.essayNotes || {}), ...(l.essayNotes || {}) };
+        base.firstTry = { ...(c.firstTry || {}), ...(l.firstTry || {}) };
+        base.preUpdateKeys = { ...(c.preUpdateKeys || {}), ...(l.preUpdateKeys || {}) };
+
+        const histById = new Map();
+        [...(Array.isArray(c.history) ? c.history : []), ...(Array.isArray(l.history) ? l.history : [])].forEach((h) => {
+          if (!h) return;
+          const key = h.id || h.timestamp || JSON.stringify(h);
+          histById.set(key, h);
+        });
+        base.history = Array.from(histById.values()).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0)).slice(-40);
+
+        base.cupEarned = !!(l.cupEarned || c.cupEarned);
+        if (base.cupEarned) {
+          const pctVals = [l.cupEarnedPct, c.cupEarnedPct].filter((n) => typeof n === 'number');
+          base.cupEarnedPct = pctVals.length ? Math.max(...pctVals) : null;
+          const atVals = [l.cupEarnedAt, c.cupEarnedAt].filter((n) => typeof n === 'number' && n > 0);
+          base.cupEarnedAt = atVals.length ? Math.min(...atVals) : Date.now();
+        }
+        base.mode = 'study';
+        base.submitted = true;
+        merged[qid] = base;
+      });
+      return merged;
+    }
+
+    function applyCloudSnapshotToLocal(data, mergeWithLocal) {
+      if (!data || typeof data !== 'object') return;
+      let cloudParsed = { progressMap: {}, importedQuizzes: [] };
+      try {
+        const parsed = JSON.parse(data.progressJson || '{}');
+        if (parsed && typeof parsed === 'object') {
+          cloudParsed.progressMap = parsed.progressMap && typeof parsed.progressMap === 'object' ? parsed.progressMap : {};
+          cloudParsed.importedQuizzes = Array.isArray(parsed.importedQuizzes) ? parsed.importedQuizzes : [];
+        }
+      } catch {}
+
+      const nextPm = mergeWithLocal
+        ? mergeProgressMaps(progressMap, cloudParsed.progressMap)
+        : cloudParsed.progressMap;
+
+      const impMap = new Map();
+      [...(mergeWithLocal ? (importedQuizzes || []) : []), ...cloudParsed.importedQuizzes].forEach((q) => {
+        if (q && q.id && Array.isArray(q.questions)) impMap.set(q.id, q);
+      });
+
+      const localStreak = normalizeStreakForCloud(studyStreak);
+      const cloudStreak = normalizeStreakForCloud(data.studyStreak);
+      let nextStreak = cloudStreak;
+      if (mergeWithLocal) {
+        const useLocal = localStreak.lastDate > cloudStreak.lastDate
+          || (localStreak.lastDate === cloudStreak.lastDate && localStreak.count >= cloudStreak.count);
+        nextStreak = {
+          count: useLocal ? localStreak.count : cloudStreak.count,
+          best: Math.max(localStreak.best, cloudStreak.best),
+          lastDate: useLocal ? localStreak.lastDate : cloudStreak.lastDate
+        };
+      }
+
+      const nextLifetime = mergeWithLocal
+        ? Math.max(getLifetimeSolvedCount(), Number(data.lifetimeSolved) || 0)
+        : Math.max(0, Number(data.lifetimeSolved) || 0);
+
+      const nextName = mergeWithLocal
+        ? ((localStorage.getItem(NAME_KEY) || '').trim() || data.displayName || '')
+        : (data.displayName || '');
+      const nextBio = mergeWithLocal
+        ? (getSavedBio() || data.profileBio || '')
+        : (data.profileBio || '');
+      const nextAvatar = mergeWithLocal
+        ? (getSavedAvatar() || safeAvatarDataUrl(data.avatarDataUrl))
+        : safeAvatarDataUrl(data.avatarDataUrl);
+      const nextDecor = mergeWithLocal
+        ? (getEquippedDecorationId(nextLifetime) !== 'none' ? getEquippedDecorationId(nextLifetime) : (data.avatarDecoration || 'none'))
+        : (data.avatarDecoration || 'none');
+
+      const nextShowOnLb = typeof data.showOnLeaderboard === 'boolean' ? data.showOnLeaderboard : getShowOnLeaderboard();
+      setShowOnLeaderboardLocal(nextShowOnLb);
+
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        displayName: nextName,
+        profileBio: nextBio,
+        avatarDecoration: nextDecor,
+        avatarDataUrl: nextAvatar,
+        lifetimeSolved: nextLifetime,
+        showOnLeaderboard: nextShowOnLb,
+        theme: data.theme === 'light' || data.theme === 'dark' ? data.theme : (document.body.classList.contains('dark') ? 'dark' : 'light'),
+        recentQuizId: (mergeWithLocal ? localStorage.getItem(RECENT_KEY) : '') || data.recentQuizId || '',
+        studyStreak: { count: nextStreak.count, best: nextStreak.best, lastDate: nextStreak.lastDate || null },
+        progressMap: nextPm,
+        importedQuizzes: Array.from(impMap.values())
+      };
+
+      applyRestoredBackupPayload(payload, {
+        skipConfirm: true,
+        skipCloudSync: true,
+        successMsg: mergeWithLocal ? 'Synced & merged cloud progress!' : 'Restored your cloud progress!'
+      });
+    }
+
+    function setSyncPillEl(el, state) {
+      if (!el) return;
+      el.classList.remove('pending', 'error');
+      if (state === 'syncing') {
+        el.textContent = 'Syncing…';
+        el.classList.add('pending');
+      } else if (state === 'pending') {
+        el.textContent = 'Pending';
+        el.classList.add('pending');
+      } else if (state === 'error') {
+        el.textContent = 'Offline / Retry';
+        el.classList.add('error');
+      } else {
+        el.textContent = 'Synced';
+      }
+    }
+
+    function sortLeaderboardRows(rows) {
+      return [...rows].sort((a, b) => {
+        if ((b.firstTryCorrect || 0) !== (a.firstTryCorrect || 0)) return (b.firstTryCorrect || 0) - (a.firstTryCorrect || 0);
+        if ((b.cupsEarned || 0) !== (a.cupsEarned || 0)) return (b.cupsEarned || 0) - (a.cupsEarned || 0);
+        if ((b.firstTryAccuracy || 0) !== (a.firstTryAccuracy || 0)) return (b.firstTryAccuracy || 0) - (a.firstTryAccuracy || 0);
+        if ((b.streakCount || 0) !== (a.streakCount || 0)) return (b.streakCount || 0) - (a.streakCount || 0);
+        return String(a.displayName || '').localeCompare(String(b.displayName || ''));
+      });
+    }
+
+    function buildLbAvatarEl(className, entry, uidTag) {
+      const wrap = document.createElement('div');
+      wrap.className = className;
+      const inner = document.createElement('span');
+      inner.className = 'avatar-inner';
+      const displayName = cleanText(entry.displayName || 'Doctor', 40) || 'Doctor';
+      const initial = displayName.charAt(0).toUpperCase() || 'D';
+      const safePhoto = safePhotoUrl(entry.photoURL || '');
+
+      if (safePhoto) {
+        const img = document.createElement('img');
+        img.src = safePhoto;
+        img.alt = displayName;
+        img.referrerPolicy = 'no-referrer';
+        img.loading = 'lazy';
+        img.onerror = () => {
+          img.remove();
+          inner.textContent = initial;
+        };
+        inner.appendChild(img);
+      } else {
+        inner.textContent = initial;
+      }
+      wrap.appendChild(inner);
+
+      const decorId = ALLOWED_DECOR_IDS.has(entry.avatarDecoration) ? entry.avatarDecoration : 'none';
+      if (typeof buildDecorationSvg === 'function') {
+        const svgMarkup = buildDecorationSvg(decorId, uidTag);
+        if (svgMarkup) {
+          const layer = document.createElement('span');
+          layer.className = 'avatar-decor-layer';
+          layer.setAttribute('aria-hidden', 'true');
+          layer.innerHTML = svgMarkup;
+          wrap.appendChild(layer);
+        }
+      }
+      return wrap;
+    }
+
+    function refreshCloudUi() {
+      const signedIn = !!currentUser;
+      const showOnLb = getShowOnLeaderboard();
+      const myUid = signedIn ? currentUser.uid : null;
+
+      // Settings card
+      const outBox = document.getElementById('cloud-settings-signedout');
+      const inBox = document.getElementById('cloud-settings-signedin');
+      if (outBox) outBox.classList.toggle('hidden', signedIn);
+      if (inBox) inBox.classList.toggle('hidden', !signedIn);
+      const lbSwitch = document.getElementById('show-on-leaderboard-switch');
+      if (lbSwitch) lbSwitch.checked = showOnLb;
+
+      if (signedIn) {
+        const accName = document.getElementById('cloud-account-name');
+        const accEmail = document.getElementById('cloud-account-email');
+        const accAvatar = document.getElementById('cloud-account-avatar');
+        const label = cleanText((localStorage.getItem(NAME_KEY) || '') || currentUser.displayName || 'Doctor', 40) || 'Doctor';
+        if (accName) accName.textContent = label;
+        if (accEmail) accEmail.textContent = currentUser.email || '';
+        if (accAvatar) {
+          accAvatar.innerHTML = '';
+          const pUrl = safePhotoUrl(currentUser.photoURL || '');
+          if (pUrl) {
+            const img = document.createElement('img');
+            img.src = pUrl;
+            img.alt = label;
+            img.referrerPolicy = 'no-referrer';
+            img.onerror = () => {
+              img.remove();
+              accAvatar.textContent = label.charAt(0).toUpperCase();
+            };
+            accAvatar.appendChild(img);
+          } else {
+            accAvatar.textContent = label.charAt(0).toUpperCase();
+          }
+        }
+      }
+      setSyncPillEl(document.getElementById('cloud-sync-status'), lastSyncState);
+
+      // Profile strip
+      const profTitle = document.getElementById('profile-cloud-title');
+      const profSub = document.getElementById('profile-cloud-sub');
+      const profPill = document.getElementById('profile-cloud-pill');
+      if (profTitle && profSub && profPill) {
+        if (!signedIn) {
+          profTitle.textContent = 'Cloud Sync & Leaderboard';
+          profSub.textContent = 'Sign in with Google to sync & join rankings';
+          profPill.textContent = 'Sign In';
+        } else if (!showOnLb) {
+          profTitle.textContent = 'Hidden from Leaderboard';
+          profSub.textContent = 'Private cloud sync active • Tap to view rankings';
+          profPill.textContent = 'Hidden';
+        } else {
+          const ft = myVerifiedStats || getFirstTrySummary();
+          profTitle.textContent = 'Leaderboard & Cloud Sync';
+          profSub.textContent = `${ft.firstTryCorrect} first-try right • ${lastSyncState === 'syncing' ? 'Syncing…' : lastSyncState === 'error' ? 'Retry needed' : 'Cloud synced'}`;
+          profPill.textContent = myRank ? `#${myRank}` : 'View';
+        }
+      }
+
+      // Leaderboard tab
+      const authCard = document.getElementById('lb-auth-card');
+      const hiddenBanner = document.getElementById('lb-hidden-banner');
+      const standingCard = document.getElementById('lb-my-standing');
+      const loadingEl = document.getElementById('lb-loading');
+      const errorEl = document.getElementById('lb-error');
+      const emptyEl = document.getElementById('lb-empty');
+      const podiumEl = document.getElementById('lb-podium');
+      const listEl = document.getElementById('lb-list');
+      const noteEl = document.getElementById('lb-footer-note');
+
+      if (!authCard) return;
+
+      authCard.classList.toggle('hidden', signedIn);
+      if (!signedIn) {
+        [hiddenBanner, standingCard, loadingEl, errorEl, emptyEl, podiumEl, listEl, noteEl].forEach((el) => {
+          if (el) el.classList.add('hidden');
+        });
+        showOpenInBrowserLinks(previewBrowserFallback || window.self !== window.top);
+        return;
+      }
+
+      if (hiddenBanner) hiddenBanner.classList.toggle('hidden', showOnLb);
+      if (standingCard) standingCard.classList.toggle('hidden', !showOnLb);
+
+      if (showOnLb) {
+        const myEntry = leaderboardRows.find((r) => r.uid === myUid);
+        const ft = myEntry || myVerifiedStats || getFirstTrySummary();
+        const cupsVal = myEntry ? myEntry.cupsEarned : (myVerifiedStats ? myVerifiedStats.cupsEarned : 0);
+        const rankEl = document.getElementById('lb-my-rank');
+        const corEl = document.getElementById('lb-my-correct');
+        const accEl = document.getElementById('lb-my-acc');
+        const cupsEl = document.getElementById('lb-my-cups');
+        if (rankEl) rankEl.textContent = myRank ? `#${myRank}` : '--';
+        if (corEl) corEl.textContent = String(ft.firstTryCorrect || 0);
+        if (accEl) accEl.textContent = (ft.firstTryAttempted || 0) > 0 ? `${ft.firstTryAccuracy || 0}%` : '--';
+        if (cupsEl) cupsEl.textContent = String(cupsVal || 0);
+        setSyncPillEl(document.getElementById('lb-standing-sync-pill'), lastSyncState);
+      }
+
+      if (loadingEl) loadingEl.classList.toggle('hidden', !leaderboardLoading || leaderboardRows.length > 0);
+      if (errorEl) {
+        errorEl.textContent = leaderboardError || '';
+        errorEl.classList.toggle('hidden', !leaderboardError);
+      }
+
+      if (leaderboardLoading && leaderboardRows.length === 0) {
+        if (emptyEl) emptyEl.classList.add('hidden');
+        if (podiumEl) podiumEl.classList.add('hidden');
+        if (listEl) listEl.classList.add('hidden');
+        if (noteEl) noteEl.classList.add('hidden');
+        return;
+      }
+
+      if (leaderboardRows.length === 0) {
+        if (emptyEl) emptyEl.classList.toggle('hidden', !!leaderboardError);
+        if (podiumEl) podiumEl.classList.add('hidden');
+        if (listEl) listEl.classList.add('hidden');
+        if (noteEl) noteEl.classList.add('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+      if (noteEl) noteEl.classList.remove('hidden');
+
+      const sorted = sortLeaderboardRows(leaderboardRows);
+      myRank = null;
+      sorted.forEach((entry, idx) => {
+        if (entry.uid === myUid) myRank = idx + 1;
+      });
+      if (showOnLb) {
+        const rankEl = document.getElementById('lb-my-rank');
+        if (rankEl) rankEl.textContent = myRank ? `#${myRank}` : '--';
+      }
+      if (profPill && signedIn && showOnLb) {
+        profPill.textContent = myRank ? `#${myRank}` : 'View';
+      }
+
+      // Render Top 3 Podium (order visually as #2, #1, #3 when 3 entries exist)
+      if (podiumEl) {
+        podiumEl.innerHTML = '';
+        const topCount = Math.min(3, sorted.length);
+        if (topCount > 0) {
+          const order = topCount === 3 ? [1, 0, 2] : (topCount === 2 ? [1, 0] : [0]);
+          podiumEl.style.gridTemplateColumns = topCount === 1 ? 'minmax(0, 220px)' : (topCount === 2 ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))');
+          podiumEl.style.justifyContent = topCount === 1 ? 'center' : 'stretch';
+          order.forEach((idx) => {
+            const entry = sorted[idx];
+            if (!entry) return;
+            const rank = idx + 1;
+            const isMe = entry.uid === myUid;
+            const card = document.createElement('div');
+            card.className = `lb-podium-card rank-${rank}${isMe ? ' is-me' : ''}`;
+
+            const medal = document.createElement('div');
+            medal.className = `lb-medal m${rank}`;
+            medal.textContent = `#${rank}`;
+            card.appendChild(medal);
+
+            card.appendChild(buildLbAvatarEl('lb-podium-avatar', entry, `lbp${rank}`));
+
+            const name = document.createElement('div');
+            name.className = 'lb-podium-name';
+            name.setAttribute('dir', 'auto');
+            const cleanName = cleanText(entry.displayName || 'Doctor', 40) || 'Doctor';
+            name.textContent = isMe ? `${cleanName} (You)` : cleanName;
+            card.appendChild(name);
+
+            const score = document.createElement('div');
+            score.className = 'lb-podium-score';
+            score.textContent = String(entry.firstTryCorrect || 0);
+            card.appendChild(score);
+
+            const meta = document.createElement('div');
+            meta.className = 'lb-podium-meta';
+            meta.textContent = `${entry.firstTryAccuracy || 0}% • ${entry.cupsEarned || 0} cup${(entry.cupsEarned || 0) === 1 ? '' : 's'}`;
+            card.appendChild(meta);
+
+            podiumEl.appendChild(card);
+          });
+          podiumEl.classList.remove('hidden');
+        } else {
+          podiumEl.classList.add('hidden');
+        }
+      }
+
+      // Render Ranks #4+
+      if (listEl) {
+        listEl.innerHTML = '';
+        const rest = sorted.slice(3);
+        rest.forEach((entry, i) => {
+          const rank = i + 4;
+          const isMe = entry.uid === myUid;
+          const row = document.createElement('div');
+          row.className = `lb-row${isMe ? ' is-me' : ''}`;
+
+          const rankEl = document.createElement('div');
+          rankEl.className = 'lb-rank-num';
+          rankEl.textContent = `#${rank}`;
+          row.appendChild(rankEl);
+
+          row.appendChild(buildLbAvatarEl('lb-row-avatar', entry, `lbr${rank}`));
+
+          const info = document.createElement('div');
+          info.className = 'lb-row-info';
+
+          const nameLine = document.createElement('div');
+          nameLine.className = 'lb-row-name';
+          const nameTxt = document.createElement('span');
+          nameTxt.className = 'lb-row-name-text';
+          nameTxt.setAttribute('dir', 'auto');
+          nameTxt.textContent = cleanText(entry.displayName || 'Doctor', 40) || 'Doctor';
+          nameLine.appendChild(nameTxt);
+          if (isMe) {
+            const you = document.createElement('span');
+            you.className = 'lb-you-badge';
+            you.textContent = 'You';
+            nameLine.appendChild(you);
+          }
+          info.appendChild(nameLine);
+
+          const meta = document.createElement('div');
+          meta.className = 'lb-row-meta';
+          meta.textContent = `${entry.firstTryAccuracy || 0}% acc • ${entry.cupsEarned || 0} cup${(entry.cupsEarned || 0) === 1 ? '' : 's'} • ${entry.streakCount || 0}d streak`;
+          info.appendChild(meta);
+          row.appendChild(info);
+
+          const scoreWrap = document.createElement('div');
+          scoreWrap.className = 'lb-row-score';
+          const scoreVal = document.createElement('div');
+          scoreVal.className = 'lb-row-score-val';
+          scoreVal.textContent = String(entry.firstTryCorrect || 0);
+          const scoreLbl = document.createElement('div');
+          scoreLbl.className = 'lb-row-score-lbl';
+          scoreLbl.textContent = '1st-try';
+          scoreWrap.appendChild(scoreVal);
+          scoreWrap.appendChild(scoreLbl);
+          row.appendChild(scoreWrap);
+
+          listEl.appendChild(row);
+        });
+        listEl.classList.toggle('hidden', rest.length === 0);
+      }
+    }
+
+    async function ensureFirebaseLoaded() {
+      if (fb) return fb;
+      if (sdkLoadPromise) return sdkLoadPromise;
+      sdkLoadPromise = (async () => {
+        try {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import(`${FIREBASE_SDK_BASE}/firebase-app.js`),
+            import(`${FIREBASE_SDK_BASE}/firebase-auth.js`),
+            import(`${FIREBASE_SDK_BASE}/firebase-firestore.js`)
+          ]);
+          const app = appMod.getApps().length > 0 ? appMod.getApps()[0] : appMod.initializeApp(FIREBASE_CONFIG);
+          const auth = authMod.getAuth(app);
+          const db = fsMod.getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
+          fb = {
+            auth,
+            db,
+            fns: {
+              GoogleAuthProvider: authMod.GoogleAuthProvider,
+              signInWithPopup: authMod.signInWithPopup,
+              signOut: authMod.signOut,
+              onAuthStateChanged: authMod.onAuthStateChanged,
+              doc: fsMod.doc,
+              collection: fsMod.collection,
+              getDoc: fsMod.getDoc,
+              getDocs: fsMod.getDocs,
+              setDoc: fsMod.setDoc,
+              updateDoc: fsMod.updateDoc,
+              writeBatch: fsMod.writeBatch,
+              query: fsMod.query,
+              orderBy: fsMod.orderBy,
+              limit: fsMod.limit,
+              serverTimestamp: fsMod.serverTimestamp
+            }
+          };
+          fb.fns.onAuthStateChanged(fb.auth, handleAuthChange);
+          sdkUnavailable = false;
+          return fb;
+        } catch (err) {
+          sdkUnavailable = true;
+          sdkLoadPromise = null;
+          console.warn('Firebase SDK unavailable (offline or blocked):', err && err.message ? err.message : err);
+          return null;
+        }
+      })();
+      return sdkLoadPromise;
+    }
+
+    async function handleAuthChange(user) {
+      authReady = true;
+      currentUser = user || null;
+      if (!currentUser) {
+        leaderboardRows = [];
+        leaderboardError = '';
+        myRank = null;
+        myVerifiedStats = null;
+        lastSyncState = 'idle';
+        refreshCloudUi();
+        return;
+      }
+
+      showOpenInBrowserLinks(false);
+      lastSyncState = 'syncing';
+      refreshCloudUi();
+
+      const uid = currentUser.uid;
+      const prevUid = localStorage.getItem(CLOUD_UID_KEY) || '';
+      localStorage.setItem(CLOUD_UID_KEY, uid);
+
+      try {
+        const ref = fb.fns.doc(fb.db, 'userProgress', uid);
+        let snap;
+        try {
+          snap = await fb.fns.getDoc(ref);
+        } catch (err) {
+          throw handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
+        }
+
+        if (!snap.exists()) {
+          cloudHasDoc = false;
+          if (!(localStorage.getItem(NAME_KEY) || '').trim() && currentUser.displayName) {
+            localStorage.setItem(NAME_KEY, cleanText(currentUser.displayName, 40));
+            loadDisplayName();
+          }
+          await pushUserProgressDoc(true);
+        } else {
+          cloudHasDoc = true;
+          const data = snap.data() || {};
+          const mergeWithLocal = hasAnyLocalProgress() || (prevUid && prevUid !== uid);
+          applyCloudSnapshotToLocal(data, mergeWithLocal);
+          if (mergeWithLocal) {
+            await pushUserProgressDoc(false);
+          }
+        }
+        await flushLeaderboardApi();
+        await loadLeaderboard(true);
+        lastSyncState = 'synced';
+      } catch (err) {
+        lastSyncState = 'error';
+        lastSyncError = err && err.message ? err.message : String(err);
+      }
+      refreshCloudUi();
+    }
+
+    async function pushUserProgressDoc(forceCreate) {
+      if (!fb || !currentUser) return;
+      const uid = currentUser.uid;
+      const progRef = fb.fns.doc(fb.db, 'userProgress', uid);
+      const lbRef = fb.fns.doc(fb.db, 'leaderboard', uid);
+      const isCreate = forceCreate || !cloudHasDoc;
+      const payload = buildUserProgressPayload(uid, isCreate);
+
+      try {
+        if (!payload.showOnLeaderboard) {
+          // Atomic writeBatch satisfies !existsAfter(/leaderboard/{uid}) and removes entry immediately
+          const batch = fb.fns.writeBatch(fb.db);
+          if (isCreate) batch.set(progRef, payload);
+          else batch.update(progRef, payload);
+          batch.delete(lbRef);
+          await batch.commit();
+        } else if (isCreate) {
+          await fb.fns.setDoc(progRef, payload);
+        } else {
+          await fb.fns.updateDoc(progRef, payload);
+        }
+        cloudHasDoc = true;
+      } catch (err) {
+        throw handleFirestoreError(err, isCreate ? OperationType.CREATE : OperationType.UPDATE, `userProgress/${uid}`);
+      }
+    }
+
+    async function flushLeaderboardApi() {
+      if (!fb || !currentUser) return;
+      const idToken = await currentUser.getIdToken();
+      const showOnLb = getShowOnLeaderboard();
+      const profile = {
+        displayName: cleanText((localStorage.getItem(NAME_KEY) || '') || currentUser.displayName || 'Doctor', 40),
+        avatarDecoration: getEquippedDecorationId(),
+        showOnLeaderboard: showOnLb
+      };
+
+      const pending = getPendingLbAttempts();
+      const chunks = [];
+      for (let i = 0; i < pending.length; i += 100) {
+        chunks.push(pending.slice(i, i + 100));
+      }
+      if (chunks.length === 0) chunks.push([]);
+
+      for (const batchAttempts of chunks) {
+        const resp = await fetch(`${LEADERBOARD_API_URL}/api/leaderboard/sync`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ attempts: batchAttempts, profile })
+        });
+        if (!resp.ok) {
+          throw new Error(`Leaderboard sync failed (HTTP ${resp.status})`);
+        }
+        const data = await resp.json();
+        if (Array.isArray(data.processedKeys) && data.processedKeys.length > 0) {
+          removePendingLbKeys(data.processedKeys);
+        }
+        if (data.stats) {
+          myVerifiedStats = data.stats;
+        }
+      }
+    }
+
+    async function performFullSync(manual = false) {
+      if (!fb || !currentUser) return;
+      if (syncInFlight) {
+        syncQueued = true;
+        return;
+      }
+      syncInFlight = true;
+      lastSyncState = 'syncing';
+      refreshCloudUi();
+      try {
+        // CRITICAL: Always persist /userProgress/{uid} BEFORE calling the leaderboard API
+        await pushUserProgressDoc(false);
+        await flushLeaderboardApi();
+        lastSyncState = 'synced';
+        lastSyncError = '';
+        if (manual || activeTab === 'leaderboard') {
+          await loadLeaderboard(true);
+        }
+        if (manual) showToast('Cloud & leaderboard synced!');
+      } catch (err) {
+        lastSyncState = 'error';
+        lastSyncError = err && err.message ? err.message : String(err);
+        if (manual) showToast('Sync failed — will retry when online.');
+      } finally {
+        syncInFlight = false;
+        refreshCloudUi();
+        if (syncQueued) {
+          syncQueued = false;
+          scheduleSync({ delay: 800 });
+        }
+      }
+    }
+
+    function scheduleSync(opts = {}) {
+      if (!currentUser || !fb) return;
+      if (lastSyncState !== 'syncing') {
+        lastSyncState = 'pending';
+        refreshCloudUi();
+      }
+      if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+      const delay = typeof opts.delay === 'number' ? opts.delay : 1500;
+      syncDebounceTimer = setTimeout(() => {
+        syncDebounceTimer = null;
+        performFullSync(false);
+      }, delay);
+    }
+
+    async function loadLeaderboard(force = false) {
+      if (!fb || !currentUser) return;
+      const now = Date.now();
+      if (!force && leaderboardRows.length > 0 && (now - leaderboardLoadedAt) < 30000) {
+        refreshCloudUi();
+        return;
+      }
+      leaderboardLoading = true;
+      leaderboardError = '';
+      refreshCloudUi();
+      try {
+        const q = fb.fns.query(
+          fb.fns.collection(fb.db, 'leaderboard'),
+          fb.fns.orderBy('firstTryCorrect', 'desc'),
+          fb.fns.limit(LB_QUERY_LIMIT)
+        );
+        const snap = await fb.fns.getDocs(q);
+        leaderboardRows = snap.docs.map((d) => d.data() || {});
+        leaderboardLoadedAt = now;
+      } catch (err) {
+        handleFirestoreError(err, OperationType.LIST, 'leaderboard');
+        leaderboardError = 'Could not load rankings right now. Check your connection and tap refresh.';
+      } finally {
+        leaderboardLoading = false;
+        refreshCloudUi();
+      }
+    }
+
+    async function signInWithGoogle() {
+      // Normalize 127.0.0.1 -> localhost so Firebase Auth authorized domain matches
+      const url = new URL(window.location.href);
+      if (url.hostname === '127.0.0.1') {
+        url.hostname = 'localhost';
+        window.location.replace(url.toString());
+        return;
+      }
+      if (window.self !== window.top) {
+        showOpenInBrowserLinks(true);
+      }
+      const sdk = await ensureFirebaseLoaded();
+      if (!sdk) {
+        showToast('Connect to the internet to sign in with Google.');
+        return;
+      }
+      const btns = [document.getElementById('lb-signin-btn'), document.getElementById('settings-signin-btn')];
+      btns.forEach((b) => { if (b) b.disabled = true; });
+      try {
+        const provider = new sdk.fns.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await sdk.fns.signInWithPopup(sdk.auth, provider);
+        showOpenInBrowserLinks(false);
+        showToast('Signed in with Google!');
+      } catch (err) {
+        const code = err && err.code ? err.code : '';
+        if (
+          code === 'auth/popup-blocked' ||
+          code === 'auth/popup-closed-by-user' ||
+          code === 'auth/cancelled-popup-request' ||
+          code === 'auth/unauthorized-domain'
+        ) {
+          showOpenInBrowserLinks(true);
+          showToast('Popup blocked — use "Open in Browser to Sign In" below.');
+        } else {
+          showToast('Could not sign in right now. Try again online.');
+        }
+      } finally {
+        btns.forEach((b) => { if (b) b.disabled = false; });
+      }
+    }
+
+    async function signOutUser() {
+      if (!fb) return;
+      try {
+        if (syncDebounceTimer) {
+          clearTimeout(syncDebounceTimer);
+          syncDebounceTimer = null;
+        }
+        await fb.fns.signOut(fb.auth);
+        showToast('Signed out — local progress stays safe on this device.');
+      } catch {
+        showToast('Could not sign out right now.');
+      }
+    }
+
+    async function setLeaderboardVisibility(show) {
+      setShowOnLeaderboardLocal(!!show);
+      refreshCloudUi();
+      if (!fb || !currentUser) return;
+      lastSyncState = 'syncing';
+      refreshCloudUi();
+      try {
+        await pushUserProgressDoc(false);
+        await flushLeaderboardApi();
+        await loadLeaderboard(true);
+        lastSyncState = 'synced';
+        showToast(show ? 'You are now visible on the Leaderboard!' : 'Hidden from Leaderboard — you can still view rankings.');
+      } catch {
+        lastSyncState = 'error';
+        showToast('Updated locally — will sync visibility when online.');
+      }
+      refreshCloudUi();
+    }
+
+    function applyViewState(cfg = {}) {
+      if ('user' in cfg) currentUser = cfg.user;
+      if ('rows' in cfg && Array.isArray(cfg.rows)) leaderboardRows = cfg.rows;
+      if ('syncState' in cfg) lastSyncState = cfg.syncState;
+      if ('verifiedStats' in cfg) myVerifiedStats = cfg.verifiedStats;
+      if ('loading' in cfg) leaderboardLoading = !!cfg.loading;
+      if ('error' in cfg) leaderboardError = cfg.error || '';
+      if ('showOnLeaderboard' in cfg) setShowOnLeaderboardLocal(!!cfg.showOnLeaderboard);
+      refreshCloudUi();
+    }
+
+    window.MedVaultCloud = {
+      isSignedIn: () => !!currentUser,
+      getUser: () => currentUser ? { uid: currentUser.uid, displayName: currentUser.displayName, email: currentUser.email } : null,
+      signInWithGoogle,
+      signOutUser,
+      scheduleSync,
+      syncNow: (manual = true) => performFullSync(manual),
+      refreshLeaderboard: (force = true) => loadLeaderboard(force),
+      onLeaderboardTabOpen: () => {
+        refreshCloudUi();
+        if (currentUser && fb) loadLeaderboard(false);
+        else ensureFirebaseLoaded();
+      },
+      setLeaderboardVisibility,
+      refreshCloudUi,
+      applyViewState
+    };
+
+    if (navigator.onLine) {
+      ensureFirebaseLoaded();
+    } else {
+      window.addEventListener('online', () => { ensureFirebaseLoaded(); }, { once: true });
+    }
+    refreshCloudUi();
   </script>
 </body>
 </html>

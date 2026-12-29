@@ -1,0 +1,640 @@
+import http from 'node:http';
+import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { initializeApp, getApps } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+
+const PORT = Number(process.env.PORT || 8080);
+const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT || 'responsible-seat-34flp';
+const DATABASE_ID = process.env.FIRESTORE_DATABASE_ID || 'medvault-db';
+const QUIZ_BASE_URL = (process.env.QUIZ_BASE_URL || 'https://usc-medvault.github.io/quizzes').replace(/\/+$/, '');
+
+const MAX_BODY_BYTES = 128 * 1024;
+const MAX_ATTEMPTS_PER_REQ = 100;
+const CATALOG_TTL_MS = 5 * 60 * 1000;
+const MIN_REFRESH_INTERVAL_MS = 30 * 1000;
+const TEA_CUP_MIN_PCT = 75;
+
+const DECOR_MIN_SOLVED = Object.freeze({
+  none: 0,
+  bronze: 25,
+  tea_steam: 75,
+  clinical_pulse: 150,
+  laurel: 250,
+  royal_halo: 400,
+  hizb_crown: 600
+});
+
+const GOOGLE_PHOTO_RE = /^https:\/\/lh[0-9]+\.googleusercontent\.com\/[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+$/;
+const SAFE_QUIZ_FILE_RE = /^[a-zA-Z0-9._-]+\.json$/;
+const LOCALHOST_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+const UNICODE_CTRL_OR_FMT_RE = /\p{Cc}|\p{Cf}|\p{Zl}|\p{Zp}/gu;
+const DAY_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Cairo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+});
+
+const catalogCache = {
+  items: [],
+  byId: new Map(),
+  fetchedAt: 0,
+  quizCache: new Map(), // quizId -> { rev, questionsByKey: Map, mcqCount: number, fetchedAt }
+  quizFailAt: new Map() // quizId -> timestamp of last failed fetch
+};
+
+let firebaseAuth = null;
+let firestoreDb = null;
+
+function ensureFirebase() {
+  if (firestoreDb && firebaseAuth) return { auth: firebaseAuth, db: firestoreDb };
+  const app = getApps().length > 0 ? getApps()[0] : initializeApp({ projectId: PROJECT_ID });
+  firebaseAuth = getAuth(app);
+  firestoreDb = getFirestore(app, DATABASE_ID);
+  return { auth: firebaseAuth, db: firestoreDb };
+}
+
+export function hashString(str) {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= (ch + i);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return 'q_' + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
+}
+
+export function computeQuestionBaseKey(q) {
+  const normType = q && q.type === 'essay' ? 'essay' : 'mcq';
+  const normText = String((q && q.question) || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (normType === 'mcq' && Array.isArray(q.options)) {
+    const normOpts = q.options
+      .map(o => String(o || '').trim().toLowerCase().replace(/\s+/g, ' '))
+      .join('||');
+    return hashString('v3|mcq|' + normText + '|' + normOpts + '|' + q.correctIndex);
+  }
+  const normModel = String((q && q.modelAnswer) || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return hashString('v3|essay|' + normText + '|' + normModel);
+}
+
+export function ensureQuestionKeys(questions) {
+  if (!Array.isArray(questions)) return questions;
+  const seen = Object.create(null);
+  questions.forEach(q => {
+    if (!q) return;
+    const base = computeQuestionBaseKey(q);
+    const count = (seen[base] || 0) + 1;
+    seen[base] = count;
+    q.key = count === 1 ? base : `${base}_${count}`;
+  });
+  return questions;
+}
+
+// Server-verified leaderboard grading accepts official MCQs ONLY (no self-graded essays).
+export function isAnswerGraded(q, ans) {
+  if (!q || q.type === 'essay' || ans === undefined || ans === null) return false;
+  if (!Array.isArray(q.options) || !Number.isInteger(q.correctIndex)) return false;
+  if (q.correctIndex < 0 || q.correctIndex >= q.options.length) return false;
+  return Number.isInteger(ans) && ans >= 0 && ans < q.options.length;
+}
+
+export function isAnswerCorrect(q, ans) {
+  if (!isAnswerGraded(q, ans)) return false;
+  return ans === q.correctIndex;
+}
+
+export function sanitizeDisplayName(raw, fallback = 'Doctor') {
+  const clean = (val) => {
+    if (typeof val !== 'string') return '';
+    const normalized = val
+      .replace(/[\r\n\t]+/g, ' ')
+      .replace(UNICODE_CTRL_OR_FMT_RE, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return Array.from(normalized).slice(0, 40).join('').trim();
+  };
+  return clean(raw) || clean(fallback) || 'Doctor';
+}
+
+export function sanitizePhotoUrl(raw) {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (trimmed.length === 0 || trimmed.length > 512) return '';
+  return GOOGLE_PHOTO_RE.test(trimmed) ? trimmed : '';
+}
+
+export function resolveDecoration(rawId, verifiedTotalSolved) {
+  if (typeof rawId !== 'string') return 'none';
+  if (!Object.prototype.hasOwnProperty.call(DECOR_MIN_SOLVED, rawId)) return 'none';
+  return verifiedTotalSolved >= DECOR_MIN_SOLVED[rawId] ? rawId : 'none';
+}
+
+export function clampInt(val, min, max) {
+  const n = typeof val === 'number' ? val : Number(val);
+  if (!Number.isFinite(n)) return min;
+  return Math.max(min, Math.min(max, Math.floor(n)));
+}
+
+export function makeLedgerKey(quizId, questionKey) {
+  return crypto
+    .createHash('sha256')
+    .update(`${quizId}\0${questionKey}`, 'utf8')
+    .digest('hex')
+    .slice(0, 32);
+}
+
+function getCairoDateStr(dateObj = new Date()) {
+  return DAY_FORMATTER.format(dateObj);
+}
+
+function getYesterdayCairoStr(todayStr) {
+  const [y, m, d] = todayStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  dt.setUTCDate(dt.getUTCDate() - 1);
+  return dt.toISOString().slice(0, 10);
+}
+
+export function computeNextServerStreak(prevStreak, hasNewVerifiedAttempt, todayStr = getCairoDateStr()) {
+  const prev = prevStreak && typeof prevStreak === 'object' ? prevStreak : {};
+  let count = clampInt(prev.count || 0, 0, 3650);
+  let best = clampInt(Math.max(prev.best || 0, count), 0, 3650);
+  let lastDate = typeof prev.lastDate === 'string' ? prev.lastDate : '';
+  const yesterdayStr = getYesterdayCairoStr(todayStr);
+
+  if (hasNewVerifiedAttempt) {
+    if (lastDate === todayStr) {
+      if (count < 1) count = 1;
+    } else if (lastDate === yesterdayStr) {
+      count = Math.min(3650, count + 1);
+      lastDate = todayStr;
+    } else {
+      count = 1;
+      lastDate = todayStr;
+    }
+    best = Math.max(best, count);
+  } else if (lastDate !== todayStr && lastDate !== yesterdayStr) {
+    count = 0;
+  }
+
+  return { count, best, lastDate };
+}
+
+function isAllowedOrigin(origin) {
+  if (!origin || typeof origin !== 'string') return false;
+  if (origin === 'https://usc-medvault.github.io') return true;
+  return LOCALHOST_ORIGIN_RE.test(origin);
+}
+
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+  res.setHeader('Vary', 'Origin');
+  if (isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+}
+
+function sendJson(res, status, payload) {
+  const body = JSON.stringify(payload);
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(body);
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    let tooLarge = false;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        tooLarge = true;
+        req.destroy();
+        reject(Object.assign(new Error('Payload too large'), { statusCode: 413 }));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (tooLarge) return;
+      if (chunks.length === 0) {
+        resolve({});
+        return;
+      }
+      try {
+        const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          reject(Object.assign(new Error('Body must be a JSON object'), { statusCode: 400 }));
+          return;
+        }
+        resolve(parsed);
+      } catch {
+        reject(Object.assign(new Error('Invalid JSON body'), { statusCode: 400 }));
+      }
+    });
+    req.on('error', (err) => {
+      if (!tooLarge) reject(err);
+    });
+  });
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(url, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' }
+    });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status} fetching ${url}`);
+    }
+    return await resp.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadCatalog(force = false) {
+  const now = Date.now();
+  const age = now - catalogCache.fetchedAt;
+  if (!force && catalogCache.items.length > 0 && age < CATALOG_TTL_MS) {
+    return catalogCache;
+  }
+  if (force && catalogCache.fetchedAt > 0 && age < MIN_REFRESH_INTERVAL_MS) {
+    return catalogCache;
+  }
+  const raw = await fetchJsonWithTimeout(`${QUIZ_BASE_URL}/index.json`);
+  if (!Array.isArray(raw)) throw new Error('Invalid quiz catalog index');
+  const items = [];
+  const byId = new Map();
+  for (const item of raw) {
+    if (!item || typeof item.id !== 'string' || typeof item.file !== 'string') continue;
+    if (!SAFE_QUIZ_FILE_RE.test(item.file) || item.file.includes('..')) continue;
+    const entry = {
+      id: item.id,
+      file: item.file,
+      rev: typeof item.rev === 'string' ? item.rev : '',
+      questionCount: clampInt(item.questionCount || 0, 0, 10000)
+    };
+    items.push(entry);
+    byId.set(entry.id, entry);
+  }
+  catalogCache.items = items;
+  catalogCache.byId = byId;
+  catalogCache.fetchedAt = now;
+  return catalogCache;
+}
+
+async function loadQuizQuestions(quizId, forceRefresh = false) {
+  await loadCatalog(forceRefresh);
+  let meta = catalogCache.byId.get(quizId);
+  if (!meta && !forceRefresh) {
+    await loadCatalog(true);
+    meta = catalogCache.byId.get(quizId);
+  }
+  if (!meta) return null;
+
+  const now = Date.now();
+  const lastFailAt = catalogCache.quizFailAt.get(quizId) || 0;
+  if (lastFailAt > 0 && (now - lastFailAt) < MIN_REFRESH_INTERVAL_MS) {
+    return null;
+  }
+  const cached = catalogCache.quizCache.get(quizId);
+  if (cached && cached.rev === meta.rev && !forceRefresh && (now - cached.fetchedAt) < CATALOG_TTL_MS) {
+    return cached;
+  }
+  if (cached && forceRefresh && (now - cached.fetchedAt) < MIN_REFRESH_INTERVAL_MS) {
+    return cached;
+  }
+
+  let data;
+  try {
+    data = await fetchJsonWithTimeout(`${QUIZ_BASE_URL}/${encodeURIComponent(meta.file)}`);
+    catalogCache.quizFailAt.delete(quizId);
+  } catch (err) {
+    catalogCache.quizFailAt.set(quizId, now);
+    throw err;
+  }
+  const questions = Array.isArray(data && data.questions) ? data.questions.map(q => ({ ...q })) : [];
+  ensureQuestionKeys(questions);
+  const questionsByKey = new Map();
+  let mcqCount = 0;
+  for (const q of questions) {
+    if (q && typeof q.key === 'string') {
+      questionsByKey.set(q.key, q);
+      if (
+        q.type !== 'essay' &&
+        Array.isArray(q.options) &&
+        Number.isInteger(q.correctIndex) &&
+        q.correctIndex >= 0 &&
+        q.correctIndex < q.options.length
+      ) {
+        mcqCount++;
+      }
+    }
+  }
+  const entry = { rev: meta.rev, questionsByKey, mcqCount, fetchedAt: now };
+  catalogCache.quizCache.set(quizId, entry);
+  return entry;
+}
+
+function parseBearerToken(req) {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Bearer ')) return '';
+  return header.slice(7).trim();
+}
+
+async function handleSync(req, res) {
+  const { auth, db } = ensureFirebase();
+  const idToken = parseBearerToken(req);
+  if (!idToken) {
+    return sendJson(res, 401, { ok: false, error: 'Missing Authorization Bearer token' });
+  }
+
+  let decoded;
+  try {
+    decoded = await auth.verifyIdToken(idToken, true);
+  } catch {
+    return sendJson(res, 401, { ok: false, error: 'Invalid, expired, or revoked ID token' });
+  }
+
+  if (!decoded || !decoded.uid || decoded.firebase?.sign_in_provider !== 'google.com') {
+    return sendJson(res, 403, { ok: false, error: 'Google Sign-In is required' });
+  }
+
+  const body = await readJsonBody(req);
+  const rawAttempts = Array.isArray(body.attempts) ? body.attempts : [];
+  if (rawAttempts.length > MAX_ATTEMPTS_PER_REQ) {
+    return sendJson(res, 400, { ok: false, error: `Maximum ${MAX_ATTEMPTS_PER_REQ} attempts per request` });
+  }
+
+  const profileInput = body.profile && typeof body.profile === 'object' && !Array.isArray(body.profile)
+    ? body.profile
+    : {};
+
+  let catalog;
+  try {
+    catalog = await loadCatalog(false);
+  } catch (err) {
+    console.error('Catalog load failed:', err.message);
+    return sendJson(res, 502, { ok: false, error: 'Failed to load official quiz catalog' });
+  }
+
+  const gradedAttempts = [];
+  const skippedKeys = [];
+  const quizIdsNeeded = new Set();
+  for (const a of rawAttempts) {
+    if (a && typeof a.quizId === 'string' && a.quizId.length > 0 && a.quizId.length <= 80 &&
+        typeof a.questionKey === 'string' && a.questionKey.length > 0 && a.questionKey.length <= 80) {
+      quizIdsNeeded.add(a.quizId.trim());
+    }
+  }
+
+  const loadedQuizzes = new Map();
+  const retriedQuizIds = new Set();
+  for (const quizId of quizIdsNeeded) {
+    if (!catalog.byId.has(quizId)) continue;
+    try {
+      const qEntry = await loadQuizQuestions(quizId, false);
+      if (qEntry) loadedQuizzes.set(quizId, qEntry);
+    } catch (err) {
+      console.error(`Failed loading quiz ${quizId}:`, err.message);
+    }
+  }
+
+  for (const a of rawAttempts) {
+    if (!a || typeof a.quizId !== 'string' || typeof a.questionKey !== 'string') continue;
+    const quizId = a.quizId.trim();
+    const questionKey = a.questionKey.trim();
+    if (!quizId || !questionKey || quizId.length > 80 || questionKey.length > 80) continue;
+    if (!catalog.byId.has(quizId)) continue;
+
+    let qEntry = loadedQuizzes.get(quizId);
+    let q = qEntry ? qEntry.questionsByKey.get(questionKey) : null;
+    if (!q && !retriedQuizIds.has(quizId)) {
+      retriedQuizIds.add(quizId);
+      try {
+        qEntry = await loadQuizQuestions(quizId, true);
+        if (qEntry) {
+          loadedQuizzes.set(quizId, qEntry);
+          q = qEntry.questionsByKey.get(questionKey);
+        }
+      } catch (err) {
+        console.error(`Retry quiz load failed ${quizId}:`, err.message);
+      }
+    }
+
+    if (!q) continue;
+    // Exclude self-graded essay questions from server-verified leaderboard; drain them from client queue
+    if (q.type === 'essay') {
+      skippedKeys.push(`${quizId}::${questionKey}`);
+      continue;
+    }
+    if (!isAnswerGraded(q, a.answer)) continue;
+
+    gradedAttempts.push({
+      quizId,
+      questionKey,
+      entryKey: makeLedgerKey(quizId, questionKey),
+      rawKey: `${quizId}::${questionKey}`,
+      totalMcqs: qEntry.mcqCount,
+      correct: isAnswerCorrect(q, a.answer) ? 1 : 0
+    });
+  }
+
+  const uid = decoded.uid;
+  const ledgerRef = db.collection('leaderboardLedger').doc(uid);
+  const progressRef = db.collection('userProgress').doc(uid);
+  const leaderboardRef = db.collection('leaderboard').doc(uid);
+  const photoURL = sanitizePhotoUrl(decoded.picture || '');
+  const processedKeys = [...skippedKeys];
+
+  const resultStats = await db.runTransaction(async (tx) => {
+    const [ledgerSnap, progressSnap] = await Promise.all([
+      tx.get(ledgerRef),
+      tx.get(progressRef)
+    ]);
+
+    const prevLedger = ledgerSnap.exists ? (ledgerSnap.data() || {}) : null;
+    const progData = progressSnap.exists ? (progressSnap.data() || {}) : null;
+
+    const recorded = Object.create(null);
+    if (prevLedger && prevLedger.recorded && typeof prevLedger.recorded === 'object') {
+      for (const [k, v] of Object.entries(prevLedger.recorded)) {
+        if (/^[a-f0-9]{32}$/.test(k) && (v === 1 || v === 0)) {
+          recorded[k] = v;
+        }
+      }
+    }
+
+    const quizStats = Object.create(null);
+    if (prevLedger && prevLedger.quizStats && typeof prevLedger.quizStats === 'object') {
+      for (const [qid, qs] of Object.entries(prevLedger.quizStats)) {
+        if (!catalog.byId.has(qid) || !qs || typeof qs !== 'object') continue;
+        quizStats[qid] = {
+          attempted: clampInt(qs.attempted || 0, 0, 10000),
+          correct: clampInt(qs.correct || 0, 0, 10000),
+          totalMcqs: clampInt(qs.totalMcqs || 0, 0, 10000)
+        };
+      }
+    }
+
+    let newRecordedCount = 0;
+    for (const item of gradedAttempts) {
+      if (!Object.prototype.hasOwnProperty.call(recorded, item.entryKey)) {
+        recorded[item.entryKey] = item.correct;
+        newRecordedCount++;
+        const prevQs = quizStats[item.quizId] || { attempted: 0, correct: 0, totalMcqs: item.totalMcqs };
+        quizStats[item.quizId] = {
+          attempted: clampInt(prevQs.attempted + 1, 0, 10000),
+          correct: clampInt(prevQs.correct + item.correct, 0, 10000),
+          totalMcqs: clampInt(item.totalMcqs || prevQs.totalMcqs, 0, 10000)
+        };
+      } else if (quizStats[item.quizId] && item.totalMcqs > 0) {
+        quizStats[item.quizId].totalMcqs = clampInt(item.totalMcqs, 0, 10000);
+      }
+      processedKeys.push(item.rawKey);
+    }
+
+    let firstTryAttempted = 0;
+    let firstTryCorrect = 0;
+    const recordedObj = {};
+    for (const [k, v] of Object.entries(recorded)) {
+      recordedObj[k] = v;
+      firstTryAttempted++;
+      if (v === 1) firstTryCorrect++;
+    }
+    firstTryAttempted = clampInt(firstTryAttempted, 0, 10000);
+    firstTryCorrect = clampInt(firstTryCorrect, 0, firstTryAttempted);
+    const firstTryAccuracy = firstTryAttempted > 0
+      ? clampInt(Math.round((firstTryCorrect / firstTryAttempted) * 100), 0, 100)
+      : 0;
+
+    // Every published leaderboard metric derives strictly from server-verified ledger data
+    const quizStatsObj = {};
+    let verifiedCups = 0;
+    for (const [qid, qs] of Object.entries(quizStats)) {
+      const safeAttempted = clampInt(qs.attempted, 0, 10000);
+      const safeCorrect = clampInt(qs.correct, 0, safeAttempted);
+      const safeTotal = clampInt(qs.totalMcqs, 0, 10000);
+      quizStatsObj[qid] = { attempted: safeAttempted, correct: safeCorrect, totalMcqs: safeTotal };
+      if (safeTotal > 0 && safeAttempted >= safeTotal && Math.round((safeCorrect / safeTotal) * 100) >= TEA_CUP_MIN_PCT) {
+        verifiedCups++;
+      }
+    }
+    const maxCups = Math.min(500, Math.max(catalog.items.length, 1));
+    const cupsEarned = clampInt(verifiedCups, 0, maxCups);
+    const totalSolved = firstTryAttempted;
+    const nextStreak = computeNextServerStreak(prevLedger ? prevLedger.streak : null, newRecordedCount > 0);
+    const streakCount = clampInt(nextStreak.count, 0, 3650);
+
+    // Authoritative opt-in: /userProgress/{uid} MUST exist and explicitly have showOnLeaderboard === true
+    const showOnLeaderboard = !!(progData && progData.showOnLeaderboard === true);
+
+    const displayName = sanitizeDisplayName(
+      (progData && progData.displayName) || profileInput.displayName || '',
+      decoded.name || 'Doctor'
+    );
+    const avatarDecoration = resolveDecoration(
+      (progData && progData.avatarDecoration) || profileInput.avatarDecoration || 'none',
+      totalSolved
+    );
+
+    const ledgerWrite = {
+      uid,
+      recorded: recordedObj,
+      quizStats: quizStatsObj,
+      streak: nextStreak,
+      firstTryCorrect,
+      firstTryAttempted,
+      showOnLeaderboard,
+      createdAt: prevLedger && prevLedger.createdAt ? prevLedger.createdAt : FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp()
+    };
+    tx.set(ledgerRef, ledgerWrite);
+
+    if (showOnLeaderboard) {
+      tx.set(leaderboardRef, {
+        uid,
+        displayName,
+        avatarDecoration,
+        photoURL,
+        firstTryCorrect,
+        firstTryAttempted,
+        firstTryAccuracy,
+        cupsEarned,
+        totalSolved,
+        streakCount,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    } else {
+      tx.delete(leaderboardRef);
+    }
+
+    return {
+      firstTryCorrect,
+      firstTryAttempted,
+      firstTryAccuracy,
+      cupsEarned,
+      totalSolved,
+      streakCount,
+      avatarDecoration,
+      showOnLeaderboard
+    };
+  });
+
+  const uniqueProcessed = Array.from(new Set(processedKeys));
+  return sendJson(res, 200, {
+    ok: true,
+    processedKeys: uniqueProcessed,
+    stats: resultStats
+  });
+}
+
+export function createServer() {
+  return http.createServer(async (req, res) => {
+    try {
+      applyCors(req, res);
+      const urlPath = (req.url || '/').split('?')[0];
+
+      if (req.method === 'OPTIONS') {
+        res.statusCode = 204;
+        res.end();
+        return;
+      }
+
+      if (req.method === 'GET' && urlPath === '/health') {
+        return sendJson(res, 200, { ok: true, service: 'medvault-leaderboard-api' });
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/leaderboard/sync') {
+        return await handleSync(req, res);
+      }
+
+      return sendJson(res, 404, { ok: false, error: 'Not found' });
+    } catch (err) {
+      const code = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+      if (code >= 500) console.error('Unhandled API error:', err);
+      return sendJson(res, code, { ok: false, error: code >= 500 ? 'Internal server error' : err.message });
+    }
+  });
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  ensureFirebase();
+  const server = createServer();
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`medvault-leaderboard-api listening on :${PORT} (project=${PROJECT_ID}, db=${DATABASE_ID})`);
+  });
+}
