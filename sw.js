@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v45';
+const CACHE_NAME = 'usc-medvault-v46';
 
 const APP_SHELL_URLS = [
   './',
@@ -123,6 +123,56 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
+const PUSH_API_BASE = 'https://usc-medvault.cloud.run';
+const TRUSTED_EXTERNAL_PUSH_HOSTS = new Set([
+  'meet.google.com',
+  'zoom.us',
+  'teams.microsoft.com',
+  'teams.live.com',
+  't.me',
+  'telegram.me',
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtu.be',
+  'discord.gg',
+  'discord.com',
+  'chat.whatsapp.com',
+  'drive.google.com',
+  'docs.google.com',
+  'forms.gle'
+]);
+
+function isTrustedExternalPushHost(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  if (!host) return false;
+  return TRUSTED_EXTERNAL_PUSH_HOSTS.has(host) || host.endsWith('.zoom.us');
+}
+
+function resolveNotificationUrl(rawUrl) {
+  const fallback = new URL('./', self.location.origin).href;
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return fallback;
+  try {
+    const parsed = new URL(rawUrl.trim(), self.location.origin);
+    if (parsed.origin === self.location.origin) {
+      return parsed.href;
+    }
+    if (parsed.protocol === 'https:' && isTrustedExternalPushHost(parsed.hostname)) {
+      return parsed.href;
+    }
+  } catch {}
+  return fallback;
+}
+
+function base64UrlToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = atob(base64);
+  const out = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; i++) out[i] = rawData.charCodeAt(i);
+  return out;
+}
+
 self.addEventListener('push', (event) => {
   let payload = {};
   try {
@@ -135,15 +185,10 @@ self.addEventListener('push', (event) => {
     ? payload.title.trim()
     : 'USC MedVault';
   const body = typeof payload.body === 'string' ? payload.body.trim() : '';
-  const rawUrl = typeof payload.url === 'string' && payload.url.trim() ? payload.url.trim() : './';
-  let targetUrl = './';
-  try {
-    const parsed = new URL(rawUrl, self.location.origin);
-    if (parsed.origin === self.location.origin) {
-      targetUrl = parsed.href;
-    }
-  } catch {}
-
+  const targetUrl = resolveNotificationUrl(payload.url);
+  const category = typeof payload.category === 'string' && payload.category.trim()
+    ? payload.category.trim()
+    : 'announcements';
   const tag = typeof payload.tag === 'string' && payload.tag.trim()
     ? payload.tag.trim()
     : `medvault-${Date.now()}`;
@@ -154,32 +199,86 @@ self.addEventListener('push', (event) => {
       dir: 'auto',
       icon: './icons/icon-192.png?v=30',
       badge: './icons/icon-192.png?v=30',
+      vibrate: [120, 60, 120],
       tag,
-      renotify: false,
-      data: { url: targetUrl }
+      renotify: Boolean(payload.renotify),
+      data: { url: targetUrl, category }
     })
   );
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || './';
+  const targetUrl = resolveNotificationUrl(event.notification.data && event.notification.data.url);
 
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
+    (async () => {
+      const parsed = new URL(targetUrl, self.location.origin);
+      if (parsed.origin !== self.location.origin) {
+        if (self.clients.openWindow) {
+          return self.clients.openWindow(parsed.href);
+        }
+        return undefined;
+      }
+
+      const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of windowClients) {
-        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
-          client.focus();
-          if (targetUrl && 'navigate' in client && targetUrl !== client.url) {
-            return client.navigate(targetUrl).catch(() => client);
+        let clientUrl;
+        try {
+          clientUrl = new URL(client.url);
+        } catch {
+          continue;
+        }
+        if (clientUrl.origin === self.location.origin && 'focus' in client) {
+          await client.focus();
+          if (parsed.pathname === clientUrl.pathname && typeof client.postMessage === 'function') {
+            client.postMessage({ type: 'MEDVAULT_NAVIGATE', hash: parsed.hash || '#home' });
+            return client;
+          }
+          if ('navigate' in client && parsed.href !== client.url) {
+            return client.navigate(parsed.href).catch(() => client);
           }
           return client;
         }
       }
       if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
+        return self.clients.openWindow(parsed.href);
       }
       return undefined;
-    })
+    })()
+  );
+});
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        let applicationServerKey = event.oldSubscription && event.oldSubscription.options
+          ? event.oldSubscription.options.applicationServerKey
+          : null;
+
+        if (!applicationServerKey) {
+          const keyRes = await fetch(`${PUSH_API_BASE}/api/push/public-key`, { cache: 'no-cache' });
+          const keyData = await keyRes.json().catch(() => ({}));
+          if (!keyRes.ok || !keyData.enabled || !keyData.publicKey) return;
+          applicationServerKey = base64UrlToUint8Array(keyData.publicKey);
+        }
+
+        const newSub = await self.registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey
+        });
+
+        await fetch(`${PUSH_API_BASE}/api/push/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            subscription: newSub.toJSON ? newSub.toJSON() : newSub,
+            oldEndpoint: (event.oldSubscription && event.oldSubscription.endpoint) || '',
+            keepExistingPrefs: true
+          })
+        });
+      } catch {}
+    })()
   );
 });

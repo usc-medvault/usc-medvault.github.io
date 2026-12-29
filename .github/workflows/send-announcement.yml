@@ -1,4 +1,4 @@
-name: Send Announcement
+name: Send Notification
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       body:
-        description: 'Notification message'
+        description: 'Message (Arabic, mixed English, emojis; use \n for a new line in poems)'
         required: true
         type: string
       category:
@@ -18,9 +18,11 @@ on:
         type: choice
         options:
           - announcements
+          - motivation
+          - sessions
           - newContent
       url:
-        description: 'Optional relative path to open on tap'
+        description: 'Optional link on tap (./, ./#quiz=id, or Zoom/Meet/Telegram/YouTube URL)'
         required: false
         default: './'
         type: string
@@ -32,7 +34,7 @@ jobs:
   send:
     runs-on: ubuntu-latest
     steps:
-      - name: Send push announcement
+      - name: Send push notification
         env:
           PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
           PUSH_API_URL: https://usc-medvault.cloud.run/api/push/send
@@ -47,12 +49,16 @@ jobs:
           fi
 
           node -e '
+            const allowedCategories = ["announcements", "motivation", "sessions", "newContent"];
+            const rawCategory = String(process.env.INPUT_CATEGORY || "announcements").trim();
+            const category = allowedCategories.includes(rawCategory) ? rawCategory : "announcements";
+            const rawBody = String(process.env.INPUT_BODY || "").replace(/\\n/g, "\n");
             const payload = {
-              category: process.env.INPUT_CATEGORY === "newContent" ? "newContent" : "announcements",
-              title: String(process.env.INPUT_TITLE || "").trim().slice(0, 80),
-              body: String(process.env.INPUT_BODY || "").trim().slice(0, 240),
+              category,
+              title: Array.from(String(process.env.INPUT_TITLE || "").trim()).slice(0, 100).join(""),
+              body: Array.from(rawBody.trim()).slice(0, 400).join(""),
               url: String(process.env.INPUT_URL || "./").trim() || "./",
-              tag: `manual-${Date.now()}`
+              tag: `manual-${category}-${Date.now()}`
             };
             if (!payload.title || !payload.body) {
               console.error("title and body are required");
