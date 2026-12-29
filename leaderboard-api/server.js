@@ -128,6 +128,14 @@ export function sanitizePhotoUrl(raw) {
   return GOOGLE_PHOTO_RE.test(trimmed) ? trimmed : '';
 }
 
+const AVATAR_DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+
+export function sanitizeAvatarDataUrl(raw) {
+  if (typeof raw !== 'string' || !raw) return '';
+  if (Buffer.byteLength(raw, 'utf8') > 150000) return '';
+  return AVATAR_DATA_URL_RE.test(raw) ? raw : '';
+}
+
 export function resolveDecoration(rawId, verifiedTotalSolved) {
   if (typeof rawId !== 'string') return 'none';
   if (!Object.prototype.hasOwnProperty.call(DECOR_MIN_SOLVED, rawId)) return 'none';
@@ -549,6 +557,7 @@ async function handleSync(req, res) {
       (progData && progData.avatarDecoration) || profileInput.avatarDecoration || 'none',
       totalSolved
     );
+    const avatarDataUrl = sanitizeAvatarDataUrl(progData && progData.avatarDataUrl);
 
     const ledgerWrite = {
       uid,
@@ -568,7 +577,8 @@ async function handleSync(req, res) {
         uid,
         displayName,
         avatarDecoration,
-        photoURL,
+        avatarDataUrl,
+        photoURL: '',
         firstTryCorrect,
         firstTryAttempted,
         firstTryAccuracy,

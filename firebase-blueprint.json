@@ -125,9 +125,14 @@
           "description": "Equipped avatar decoration frame ID verified server-side against server-verified totalSolved: 'none', 'bronze', 'tea_steam', 'clinical_pulse', 'laurel', 'royal_halo', or 'hizb_crown'.",
           "maxLength": 32
         },
+        "avatarDataUrl": {
+          "type": "string",
+          "description": "In-app chosen compressed profile photo (image/jpeg, image/png, or image/webp base64, <= 150000 UTF-8 bytes) or empty string.",
+          "maxLength": 150000
+        },
         "photoURL": {
           "type": "string",
-          "description": "Verified Google-hosted HTTPS photo URL from ID token (lh*.googleusercontent.com) or empty string.",
+          "description": "Unused legacy field kept empty (Gmail photos are not displayed on the leaderboard).",
           "maxLength": 512
         },
         "firstTryCorrect": {

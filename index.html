@@ -5041,6 +5041,26 @@
       gap: 14px;
       padding-bottom: 20px;
     }
+    .lb-fresh-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 178, 106, 0.48);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 0.78rem;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    .lb-fresh-notice svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--gold-text);
+    }
+    .lb-fresh-notice strong {
+      color: var(--gold-text);
+    }
     .lb-auth-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -5620,6 +5640,10 @@
         </div>
 
         <div class="content-pad lb-body">
+          <div class="lb-fresh-notice" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span><strong>Note:</strong> Past questions and past Tea Cups aren't counted here — only new official MCQs count toward the leaderboard.</span>
+          </div>
           <div id="lb-auth-card" class="lb-auth-card">
             <div class="lb-auth-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.22"/></svg>
@@ -13354,13 +13378,12 @@
       inner.className = 'avatar-inner';
       const displayName = cleanText(entry.displayName || 'Doctor', 40) || 'Doctor';
       const initial = displayName.charAt(0).toUpperCase() || 'D';
-      const safePhoto = safePhotoUrl(entry.photoURL || '');
+      const appPhoto = safeAvatarDataUrl(entry.avatarDataUrl || '');
 
-      if (safePhoto) {
+      if (appPhoto) {
         const img = document.createElement('img');
-        img.src = safePhoto;
+        img.src = appPhoto;
         img.alt = displayName;
-        img.referrerPolicy = 'no-referrer';
         img.loading = 'lazy';
         img.onerror = () => {
           img.remove();
@@ -13408,12 +13431,11 @@
         if (accEmail) accEmail.textContent = currentUser.email || '';
         if (accAvatar) {
           accAvatar.innerHTML = '';
-          const pUrl = safePhotoUrl(currentUser.photoURL || '');
-          if (pUrl) {
+          const appPhoto = safeAvatarDataUrl(getSavedAvatar());
+          if (appPhoto) {
             const img = document.createElement('img');
-            img.src = pUrl;
+            img.src = appPhoto;
             img.alt = label;
-            img.referrerPolicy = 'no-referrer';
             img.onerror = () => {
               img.remove();
               accAvatar.textContent = label.charAt(0).toUpperCase();
