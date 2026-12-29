@@ -1,0 +1,187 @@
+rules_version = '2';
+
+// Assumed Data Model (matches firebase-blueprint.json):
+// - Collection /userProgress/{userId} (ID: Firebase Auth UID)
+//   Fields (all required): uid (string, immutable, 1..128), displayName (clean string <=40),
+//   profileBio (clean string <=120), avatarDecoration (enum of 7 exact app frame IDs <=32),
+//   avatarDataUrl ('' or base64 data:image/(jpeg|png|webp) <=150000 UTF-8 bytes),
+//   lifetimeSolved (int 0..100000), showOnLeaderboard (bool, authoritative opt-in flag),
+//   theme ('dark'|'light'), recentQuizId (clean string <=80),
+//   studyStreak (map {count: int 0..3650, best: int count..3650,
+//   lastDate: '' or valid calendar YYYY-MM-DD, non-empty if count > 0}),
+//   progressJson (string, <=400000 UTF-8 bytes), createdAt (timestamp, immutable),
+//   updatedAt (timestamp). Zero PII (no email, phone, or address).
+// - Collection /leaderboard/{userId} (ID: Firebase Auth UID, server-written only)
+//   Every numeric stat and decoration unlock is computed strictly server-side from
+//   /leaderboardLedger (official MCQs only) by medvault-leaderboard-api via Firebase Admin SDK.
+// - Collection /leaderboardLedger/{userId} (ID: Firebase Auth UID, strictly server-only)
+//   Immutable SHA-256-keyed MCQ grading ledger managed exclusively via Firebase Admin SDK.
+//
+// Access Matrix:
+// - /userProgress/{userId} -> get: owner only (Google Sign-In, userId == request.auth.uid);
+//   list: denied; create: owner only (schema valid, uid == userId, server timestamps, and if
+//   showOnLeaderboard == false then /leaderboard/{userId} must not exist after);
+//   update: owner only (schema valid, uid & createdAt immutable, updatedAt == request.time,
+//   and if showOnLeaderboard == false then /leaderboard/{userId} must not exist after);
+//   delete: owner only (and /leaderboard/{userId} must not exist after).
+// - /leaderboard/{userId} -> get: any Google-authenticated user; list: any Google-authenticated
+//   user with integer 1 <= request.query.limit <= 100 (opted-out users can still view rankings);
+//   create, update: denied (server Admin SDK only); delete: owner only for instant opt-out.
+// - /leaderboardLedger/{userId} -> read, write: denied (server Admin SDK only).
+// - All other paths -> denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidDecoration(id) {
+      return id is string
+        && id.size() <= 32
+        && id in [
+          'none',
+          'bronze',
+          'tea_steam',
+          'clinical_pulse',
+          'laurel',
+          'royal_halo',
+          'hizb_crown'
+        ];
+    }
+
+    function isCleanText(str, maxLen) {
+      return str is string
+        && str.size() <= maxLen
+        && !str.matches('(?s).*[\\p{Cc}\\p{Cf}].*');
+    }
+
+    function isValidAvatarData(url) {
+      return url is string
+        && url.toUtf8().size() <= 150000
+        && (url == '' || url.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$'));
+    }
+
+    function isValidStreak(s) {
+      return s is map
+        && s.keys().hasAll(['count', 'best', 'lastDate'])
+        && s.keys().hasOnly(['count', 'best', 'lastDate'])
+        && s.count is int
+        && s.count >= 0
+        && s.count <= 3650
+        && s.best is int
+        && s.best >= 0
+        && s.best <= 3650
+        && s.best >= s.count
+        && s.lastDate is string
+        && s.lastDate.size() <= 16
+        && (s.lastDate == ''
+            || s.lastDate.matches('^[0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-9]))$'))
+        && (s.count == 0 || s.lastDate != '');
+    }
+
+    function isValidUserProgress(data) {
+      return hasRequiredFields(data, [
+          'uid',
+          'displayName',
+          'profileBio',
+          'avatarDecoration',
+          'avatarDataUrl',
+          'lifetimeSolved',
+          'showOnLeaderboard',
+          'theme',
+          'recentQuizId',
+          'studyStreak',
+          'progressJson',
+          'createdAt',
+          'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'uid',
+          'displayName',
+          'profileBio',
+          'avatarDecoration',
+          'avatarDataUrl',
+          'lifetimeSolved',
+          'showOnLeaderboard',
+          'theme',
+          'recentQuizId',
+          'studyStreak',
+          'progressJson',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && isCleanText(data.displayName, 40)
+        && isCleanText(data.profileBio, 120)
+        && isValidDecoration(data.avatarDecoration)
+        && isValidAvatarData(data.avatarDataUrl)
+        && data.lifetimeSolved is int && data.lifetimeSolved >= 0 && data.lifetimeSolved <= 100000
+        && data.showOnLeaderboard is bool
+        && data.theme is string && data.theme in ['dark', 'light']
+        && isCleanText(data.recentQuizId, 80)
+        && isValidStreak(data.studyStreak)
+        && data.progressJson is string && data.progressJson.toUtf8().size() <= 400000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function leaderboardAbsentAfter(userId) {
+      return !existsAfter(/databases/$(database)/documents/leaderboard/$(userId));
+    }
+
+    match /userProgress/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidUserProgress(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (request.resource.data.showOnLeaderboard == true || leaderboardAbsentAfter(userId));
+      allow update: if isOwner(userId)
+        && isValidUserProgress(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        && request.resource.data.updatedAt == request.time
+        && (request.resource.data.showOnLeaderboard == true || leaderboardAbsentAfter(userId));
+      allow delete: if isOwner(userId)
+        && leaderboardAbsentAfter(userId);
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isAuthenticated();
+      allow list: if isAuthenticated()
+        && ('limit' in request.query)
+        && request.query.limit is int
+        && request.query.limit > 0
+        && request.query.limit <= 100;
+      allow create, update: if false;
+      allow delete: if isOwner(userId);
+    }
+
+    match /leaderboardLedger/{userId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
