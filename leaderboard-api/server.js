@@ -1117,29 +1117,40 @@ async function handlePushSubscribe(req, res) {
   const ref = db.collection(PUSH_COLLECTION).doc(pushSubDocId(endpoint));
   const oldRef = hasRotation ? db.collection(PUSH_COLLECTION).doc(pushSubDocId(oldEndpoint)) : null;
 
-  await db.runTransaction(async (tx) => {
-    const reads = [tx.get(ref)];
-    if (oldRef) reads.push(tx.get(oldRef));
-    const [snap, oldSnap] = await Promise.all(reads);
+  try {
+    await db.runTransaction(async (tx) => {
+      const reads = [tx.get(ref)];
+      if (oldRef) reads.push(tx.get(oldRef));
+      const [snap, oldSnap] = await Promise.all(reads);
 
-    if (hasRotation && oldSnap && oldSnap.exists) {
-      savedPrefs = normalizePushPrefs(oldSnap.data()?.prefs);
-    }
+      if (hasRotation && oldSnap && oldSnap.exists) {
+        savedPrefs = normalizePushPrefs(oldSnap.data()?.prefs);
+      }
 
-    tx.set(ref, {
-      subscription: {
-        endpoint,
-        keys: { p256dh, auth }
-      },
-      prefs: savedPrefs,
-      createdAt: snap.exists && snap.data()?.createdAt ? snap.data().createdAt : FieldValue.serverTimestamp(),
-      updatedAt: FieldValue.serverTimestamp()
+      tx.set(ref, {
+        subscription: {
+          endpoint,
+          keys: { p256dh, auth }
+        },
+        prefs: savedPrefs,
+        createdAt: snap.exists && snap.data()?.createdAt ? snap.data().createdAt : FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      });
+
+      if (oldRef) {
+        tx.delete(oldRef);
+      }
     });
-
-    if (oldRef) {
-      tx.delete(oldRef);
+  } catch (err) {
+    if (isFirestoreQuotaErr(err)) {
+      return sendJson(res, 429, {
+        ok: false,
+        code: 'resource-exhausted',
+        error: 'Daily cloud quota reached — will retry automatically after reset.'
+      });
     }
-  });
+    throw err;
+  }
 
   return sendJson(res, 200, { ok: true, prefs: savedPrefs });
 }
@@ -1153,6 +1164,122 @@ async function handlePushUnsubscribe(req, res) {
   const { db } = ensureFirebase();
   await db.collection(PUSH_COLLECTION).doc(pushSubDocId(endpoint)).delete();
   return sendJson(res, 200, { ok: true });
+}
+
+const PUSH_TEST_COOLDOWN_MS = 15000;
+const pushTestLastSent = new Map();
+
+function prunePushTestCooldowns(now) {
+  if (pushTestLastSent.size <= 2000) return;
+  for (const [k, ts] of pushTestLastSent.entries()) {
+    if ((now - ts) >= PUSH_TEST_COOLDOWN_MS) {
+      pushTestLastSent.delete(k);
+    }
+  }
+}
+
+async function handlePushTest(req, res) {
+  if (!ensureWebPush()) {
+    return sendJson(res, 503, { ok: false, error: 'Push notifications are not configured yet' });
+  }
+  const body = await readJsonBody(req);
+  const sub = body && body.subscription;
+  if (!sub || typeof sub !== 'object' || Array.isArray(sub)) {
+    return sendJson(res, 400, { ok: false, error: 'Missing subscription object' });
+  }
+  const endpoint = String(sub.endpoint || '').trim();
+  const keys = sub.keys && typeof sub.keys === 'object' ? sub.keys : {};
+  const p256dh = String(keys.p256dh || '').trim();
+  const auth = String(keys.auth || '').trim();
+
+  if (!isValidPushEndpoint(endpoint)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid push endpoint' });
+  }
+  if (!isValidBase64UrlKey(p256dh, 60, 140) || !isValidBase64UrlKey(auth, 16, 48)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid push encryption keys' });
+  }
+
+  const docId = pushSubDocId(endpoint);
+  const now = Date.now();
+  prunePushTestCooldowns(now);
+  const lastSent = pushTestLastSent.get(docId) || 0;
+  if (lastSent > 0 && (now - lastSent) < PUSH_TEST_COOLDOWN_MS) {
+    return sendJson(res, 429, { ok: false, error: 'Please wait a few seconds before testing again.' });
+  }
+
+  let savedPrefs = normalizePushPrefs(body.prefs);
+  const { db } = ensureFirebase();
+  const ref = db.collection(PUSH_COLLECTION).doc(docId);
+
+  try {
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (snap.exists) {
+        const existing = snap.data() || {};
+        const exSub = existing.subscription || {};
+        const exKeys = exSub.keys || {};
+        const exPrefs = normalizePushPrefs(existing.prefs);
+        const same = exSub.endpoint === endpoint
+          && exKeys.p256dh === p256dh
+          && exKeys.auth === auth
+          && exPrefs.newContent === savedPrefs.newContent
+          && exPrefs.sessions === savedPrefs.sessions
+          && exPrefs.motivation === savedPrefs.motivation
+          && exPrefs.announcements === savedPrefs.announcements;
+        if (same) return;
+      }
+      tx.set(ref, {
+        subscription: {
+          endpoint,
+          keys: { p256dh, auth }
+        },
+        prefs: savedPrefs,
+        createdAt: snap.exists && snap.data()?.createdAt ? snap.data().createdAt : FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    });
+  } catch (err) {
+    if (isFirestoreQuotaErr(err)) {
+      return sendJson(res, 429, {
+        ok: false,
+        code: 'resource-exhausted',
+        error: 'Daily cloud quota reached — will retry automatically after reset.'
+      });
+    }
+    throw err;
+  }
+
+  const payload = JSON.stringify({
+    title: 'USC MedVault',
+    body: 'الإشعارات شغالة بنجاح — أهلاً بك في حزب الشاي ☕',
+    url: './',
+    tag: 'medvault-test',
+    category: 'announcements',
+    renotify: true
+  });
+
+  try {
+    await webpush.sendNotification(
+      { endpoint, keys: { p256dh, auth } },
+      payload,
+      { TTL: 300, urgency: 'high' }
+    );
+  } catch (err) {
+    const status = err && err.statusCode;
+    if (status === 404 || status === 410) {
+      ref.delete().catch(() => {});
+      return sendJson(res, 410, {
+        ok: false,
+        expired: true,
+        error: 'Push subscription expired — renewing automatically'
+      });
+    }
+    console.warn('Web push test send failed:', status || 'unknown', err && err.message ? err.message : '');
+    return sendJson(res, 502, { ok: false, error: 'Push service could not reach this device right now' });
+  }
+
+  pushTestLastSent.set(docId, Date.now());
+  return sendJson(res, 200, { ok: true, delivered: true, prefs: savedPrefs });
 }
 
 const CAIRO_PARTS_FMT = new Intl.DateTimeFormat('en-CA', {
@@ -1368,7 +1495,7 @@ async function dispatchPushNow(db, { category, title, body, url, tag, renotify }
   const payload = JSON.stringify({ title, body, url, tag, category, renotify });
   const pushOptions = {
     TTL: category === 'sessions' ? 7200 : 86400,
-    urgency: category === 'sessions' ? 'high' : 'normal'
+    urgency: 'high'
   };
   let sent = 0;
   let failed = 0;
@@ -1916,6 +2043,10 @@ export function createServer() {
 
       if (req.method === 'POST' && urlPath === '/api/push/unsubscribe') {
         return await handlePushUnsubscribe(req, res);
+      }
+
+      if (req.method === 'POST' && urlPath === '/api/push/test') {
+        return await handlePushTest(req, res);
       }
 
       if (req.method === 'POST' && urlPath === '/api/push/send') {

@@ -6938,7 +6938,7 @@
               <div class="footer-brand-title">USC MedVault</div>
             </div>
             <div class="footer-bottom-meta">
-              <span>© 2026 USC MedVault • Medical Study Platform • v67</span>
+              <span>© 2026 USC MedVault • Medical Study Platform • v68</span>
               <span>Offline-Ready • Local Privacy First • <a href="privacy.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Privacy</a> • <a href="terms.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Terms</a></span>
             </div>
           </footer>
@@ -8417,6 +8417,7 @@
             swUpdateBound = true;
             document.addEventListener('visibilitychange', () => {
               if (document.visibilityState !== 'visible') return;
+              syncPendingPushPrefs();
               const now = Date.now();
               if (now - lastSwUpdateCheck < 180000) return;
               lastSwUpdateCheck = now;
@@ -8435,13 +8436,41 @@
     const PUSH_PREFS_KEY = 'medvault_push_prefs_v1';
     const PUSH_PREFS_DIRTY_KEY = 'medvault_push_prefs_dirty_v1';
     const PUSH_SCHEMA_KEY = 'medvault_push_schema_v2';
+    const PUSH_SYNCED_ENDPOINT_KEY = 'medvault_push_synced_ep_v1';
     const PUSH_VAPID_KEY_CACHE = 'medvault_push_vapid_pk_v1';
     const PUSH_DEFAULT_VAPID_PK = 'BJLDkCRSXXLaXKYrffluaU0bdCXoZdQJ3rA88e9GesRWjmMPvf7U_JigZH9S5S_Gjf5csXxLHM4wGfsH4ubhwQc';
     const PUSH_API_BASE = 'https://usc-medvault.cloud.run';
     let pushBusy = false;
+    let pushTestBusy = false;
+    let pushSyncInFlight = null;
     let pushOpVersion = 0;
     let pushOpQueue = Promise.resolve();
     let cachedVapidPublicKey = '';
+
+    function isPushEndpointSynced(sub) {
+      if (!sub || !sub.endpoint) return false;
+      try {
+        return localStorage.getItem(PUSH_SYNCED_ENDPOINT_KEY) === sub.endpoint;
+      } catch {
+        return false;
+      }
+    }
+
+    function recordPushSynced(sub) {
+      if (!sub || !sub.endpoint) return;
+      try {
+        localStorage.setItem(PUSH_SYNCED_ENDPOINT_KEY, sub.endpoint);
+        localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
+        localStorage.setItem(PUSH_SCHEMA_KEY, '2');
+      } catch {}
+    }
+
+    function clearPushSynced() {
+      try {
+        localStorage.removeItem(PUSH_SYNCED_ENDPOINT_KEY);
+        localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
+      } catch {}
+    }
 
     function waitForServiceWorkerReady(timeoutMs = 6000) {
       if (!('serviceWorker' in navigator)) {
@@ -8614,27 +8643,45 @@
       }
     }
 
-    async function syncPendingPushPrefs() {
-      if (!isPushSupported() || Notification.permission !== 'granted') return;
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    function syncPendingPushPrefs() {
+      if (pushSyncInFlight) return pushSyncInFlight;
+      if (!isPushSupported() || Notification.permission !== 'granted') return Promise.resolve();
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve();
       let dirty = false;
       let schema = '';
       try {
         dirty = localStorage.getItem(PUSH_PREFS_DIRTY_KEY) === '1';
         schema = localStorage.getItem(PUSH_SCHEMA_KEY) || '';
       } catch {}
-      if (!dirty && schema === '2') return;
-      try {
-        const reg = await waitForServiceWorkerReady(6000);
-        const sub = await reg.pushManager.getSubscription();
-        if (!sub) return;
-        const prefs = getPushPrefs();
-        await sendPushSubscriptionToServer(sub, prefs);
+
+      pushSyncInFlight = (async () => {
         try {
-          localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
-          localStorage.setItem(PUSH_SCHEMA_KEY, '2');
+          const reg = await waitForServiceWorkerReady(6000);
+          let sub = await reg.pushManager.getSubscription();
+          // Auto-heal users who granted permission during a server/quota outage before pushManager.subscribe finished
+          if (!sub && dirty) {
+            const publicKey = getCachedVapidPublicKey();
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(publicKey)
+            });
+          }
+          if (!sub) return;
+          if (!dirty && schema === '2' && isPushEndpointSynced(sub)) return;
+          const prefs = getPushPrefs();
+          await sendPushSubscriptionToServer(sub, prefs);
+          recordPushSynced(sub);
+          const masterEl = document.getElementById('push-notifications-switch');
+          if (!masterEl || masterEl.checked || dirty) {
+            syncPushPrefCheckboxes();
+            setPushStatus(formatPushActiveStatus(prefs), false, true, true);
+            setPushCallout('');
+          }
         } catch {}
-      } catch {}
+      })().finally(() => {
+        pushSyncInFlight = null;
+      });
+      return pushSyncInFlight;
     }
 
     async function initPushNotificationsUI() {
@@ -8663,8 +8710,15 @@
           setPushStatus(formatPushActiveStatus(prefs), false, true, true);
           syncPendingPushPrefs();
         } else {
-          setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
-          refreshVapidPublicKey().catch(() => {});
+          let dirty = false;
+          try { dirty = localStorage.getItem(PUSH_PREFS_DIRTY_KEY) === '1'; } catch {}
+          if (Notification.permission === 'granted' && dirty) {
+            setPushStatus('Restoring notifications…', false, true, true);
+            syncPendingPushPrefs();
+          } else {
+            setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
+            refreshVapidPublicKey().catch(() => {});
+          }
         }
       } catch {
         setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
@@ -8708,7 +8762,7 @@
           // Collapse UI immediately for snappy feedback
           setPushCallout('');
           setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
-          try { localStorage.removeItem(PUSH_PREFS_DIRTY_KEY); } catch {}
+          clearPushSynced();
           showToast('Notifications turned off');
 
           // Serialize unsubscribe in the background so rapid OFF -> ON never unsubscribes an active toggle
@@ -8786,10 +8840,7 @@
             setPushStatus(formatPushActiveStatus(latestPrefs), false, true, true);
             await sendPushSubscriptionToServer(sub, latestPrefs);
             if (opVer !== pushOpVersion) return;
-            try {
-              localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
-              localStorage.setItem(PUSH_SCHEMA_KEY, '2');
-            } catch {}
+            recordPushSynced(sub);
           } catch (err) {
             // If user already turned it back off or toggled again while subscribing, ignore
             if (opVer !== pushOpVersion) return;
@@ -8852,10 +8903,7 @@
         const sub = await reg.pushManager.getSubscription();
         if (sub) {
           await sendPushSubscriptionToServer(sub, prefs);
-          try {
-            localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
-            localStorage.setItem(PUSH_SCHEMA_KEY, '2');
-          } catch {}
+          recordPushSynced(sub);
           showToast(countActivePushPrefs(prefs) === 0
             ? 'All notification types muted'
             : 'Notification preferences saved');
@@ -8869,7 +8917,29 @@
       }
     }
 
+    async function callPushTestApi(sub, prefs) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+      try {
+        return await fetch(`${PUSH_API_BASE}/api/push/test`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub, prefs }),
+          ...(controller ? { signal: controller.signal } : {})
+        });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Notification server timed out — try again');
+        }
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
     async function sendTestPushNotification() {
+      if (pushTestBusy) return;
+      pushTestBusy = true;
       try {
         if (!isPushSupported()) {
           showToast('Push notifications are not supported on this browser');
@@ -8879,19 +8949,58 @@
           showToast('Enable notifications first to send a test');
           return;
         }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          showToast('You are offline — connect to test server notifications');
+          return;
+        }
         const reg = await waitForServiceWorkerReady(6000);
-        await reg.showNotification('USC MedVault', {
-          body: 'الإشعارات شغالة بنجاح — أهلاً بك في حزب الشاي ☕',
-          dir: 'auto',
-          icon: './icons/icon-192.png?v=30',
-          badge: './icons/icon-192.png?v=30',
-          tag: 'medvault-test',
-          renotify: true,
-          data: { url: './' }
-        });
-        showToast('Test notification sent!');
-      } catch {
-        showToast('Could not show test notification on this device');
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(getCachedVapidPublicKey())
+          });
+        }
+        const prefs = getPushPrefs();
+        let resp = await callPushTestApi(sub, prefs);
+        if (resp.status === 410) {
+          // Subscription expired at FCM/APNs — renew automatically and retry once
+          await sub.unsubscribe().catch(() => {});
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(getCachedVapidPublicKey())
+          });
+          resp = await callPushTestApi(sub, prefs);
+        }
+        if (resp.status === 404) {
+          await sendPushSubscriptionToServer(sub, prefs);
+          recordPushSynced(sub);
+          await reg.showNotification('USC MedVault', {
+            body: 'الإشعارات شغالة بنجاح — أهلاً بك في حزب الشاي ☕',
+            dir: 'auto',
+            icon: './icons/icon-192.png?v=30',
+            badge: './icons/badge-96.png?v=68',
+            tag: 'medvault-test',
+            renotify: true,
+            data: { url: './' }
+          });
+          setPushStatus(formatPushActiveStatus(prefs), false, true, true);
+          showToast('Test notification sent!');
+          return;
+        }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          showToast(data.error || 'Server test failed — check your connection and try again');
+          return;
+        }
+        recordPushSynced(sub);
+        setPushStatus(formatPushActiveStatus(prefs), false, true, true);
+        setPushCallout('');
+        showToast('Server test sent — check your notification bar!');
+      } catch (err) {
+        showToast(err && err.message ? err.message : 'Could not send test notification right now');
+      } finally {
+        pushTestBusy = false;
       }
     }
 
