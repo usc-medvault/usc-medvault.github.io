@@ -648,7 +648,7 @@
         "Cannot use fatty acids",
         "Produces no lactate"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The deck lists exercising muscle among tissues that undergo frequent oxygen lack.",
       "tag": "tanta"
     },
