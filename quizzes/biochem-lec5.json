@@ -261,12 +261,12 @@
       "question": "Aerobic glycolysis gives how many ATP per glucose?",
       "options": [
         "12",
-        "8",
+        "7",
         "2",
         "6"
       ],
       "correctIndex": 1,
-      "explanation": "The deck's figure for aerobic glycolysis is 8 ATP.",
+      "explanation": "Aerobic glycolysis yields 7 ATP per glucose (2 ATP plus 2 NADH at 2.5 ATP each).",
       "tag": "tanta"
     },
     {
