@@ -292,10 +292,10 @@
         "1 or 2 ATP",
         "2 or 3 ATP",
         "8 or 10 ATP",
-        "4 or 6 ATP"
+        "3 or 5 ATP"
       ],
       "correctIndex": 3,
-      "explanation": "The deck gives 4 or 6 ATP for the two."
+      "explanation": "The two cytosolic NADH yield 3 ATP via the glycerol-3-phosphate shuttle (1.5 ATP each) or 5 ATP via the malate-aspartate shuttle (2.5 ATP each)."
     },
     {
       "id": "q21",
@@ -648,7 +648,7 @@
         "Cannot use fatty acids",
         "Produces no lactate"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The deck lists exercising muscle among tissues that undergo frequent oxygen lack.",
       "tag": "tanta"
     },
