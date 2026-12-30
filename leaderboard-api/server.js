@@ -705,12 +705,150 @@ async function handleSync(req, res) {
     };
   });
 
+  if (!resultStats.showOnLeaderboard) {
+    removeUserFromLeaderboardCache(uid);
+  }
+
   const uniqueProcessed = Array.from(new Set(processedKeys));
   return sendJson(res, 200, {
     ok: true,
     processedKeys: uniqueProcessed,
     stats: resultStats
   });
+}
+
+const LEADERBOARD_LIMIT = 20;
+const LEADERBOARD_CACHE_TTL_MS = 5 * 60 * 1000;
+const LEADERBOARD_ERROR_BACKOFF_MS = 60 * 1000;
+const leaderboardCache = {
+  rows: [],
+  fetchedAt: 0,
+  inflight: null,
+  lastErrorAt: 0
+};
+
+function isFirestoreQuotaErr(err) {
+  if (!err) return false;
+  if (err.code === 8 || String(err.code || '').toLowerCase() === 'resource-exhausted') return true;
+  return /quota|resource[-_ ]?exhausted/i.test(String(err.message || ''));
+}
+
+function sanitizeLeaderboardRow(data) {
+  const d = data && typeof data === 'object' ? data : {};
+  return {
+    uid: typeof d.uid === 'string' ? d.uid : '',
+    displayName: typeof d.displayName === 'string' ? d.displayName : 'Doctor',
+    avatarDecoration: typeof d.avatarDecoration === 'string' ? d.avatarDecoration : 'none',
+    nameplate: typeof d.nameplate === 'string' ? d.nameplate : 'none',
+    avatarDataUrl: typeof d.avatarDataUrl === 'string' ? d.avatarDataUrl : '',
+    photoURL: '',
+    firstTryCorrect: Number(d.firstTryCorrect) || 0,
+    firstTryAttempted: Number(d.firstTryAttempted) || 0,
+    firstTryAccuracy: Number(d.firstTryAccuracy) || 0,
+    cupsEarned: Number(d.cupsEarned) || 0,
+    totalSolved: Number(d.totalSolved) || 0,
+    streakCount: Number(d.streakCount) || 0
+  };
+}
+
+function removeUserFromLeaderboardCache(uid) {
+  if (!uid || leaderboardCache.rows.length === 0) return;
+  leaderboardCache.rows = leaderboardCache.rows.filter((r) => r && r.uid !== uid);
+}
+
+function patchNameplateInLeaderboardCache(uid, nameplateId) {
+  if (!uid || leaderboardCache.rows.length === 0) return;
+  leaderboardCache.rows = leaderboardCache.rows.map((r) => (
+    r && r.uid === uid ? { ...r, nameplate: nameplateId } : r
+  ));
+}
+
+async function fetchLeaderboardRowsFromDb(db) {
+  const snap = await db.collection('leaderboard')
+    .orderBy('firstTryCorrect', 'desc')
+    .limit(LEADERBOARD_LIMIT)
+    .get();
+  return snap.docs.map((doc) => sanitizeLeaderboardRow(doc.data())).filter((r) => !!r.uid);
+}
+
+async function handleGetLeaderboard(req, res) {
+  const verified = await verifyGoogleUser(req, res);
+  if (!verified) return;
+  const { db } = verified;
+
+  const now = Date.now();
+  const isFresh = leaderboardCache.fetchedAt > 0 && (now - leaderboardCache.fetchedAt) < LEADERBOARD_CACHE_TTL_MS;
+  if (isFresh) {
+    res.setHeader('Cache-Control', 'private, max-age=60');
+    return sendJson(res, 200, {
+      ok: true,
+      limit: LEADERBOARD_LIMIT,
+      fetchedAt: leaderboardCache.fetchedAt,
+      cached: true,
+      rows: leaderboardCache.rows
+    });
+  }
+
+  if (leaderboardCache.lastErrorAt > 0 && (now - leaderboardCache.lastErrorAt) < LEADERBOARD_ERROR_BACKOFF_MS && leaderboardCache.rows.length > 0) {
+    res.setHeader('Cache-Control', 'private, max-age=30');
+    return sendJson(res, 200, {
+      ok: true,
+      limit: LEADERBOARD_LIMIT,
+      fetchedAt: leaderboardCache.fetchedAt,
+      cached: true,
+      stale: true,
+      rows: leaderboardCache.rows
+    });
+  }
+
+  try {
+    if (!leaderboardCache.inflight) {
+      leaderboardCache.inflight = fetchLeaderboardRowsFromDb(db)
+        .then((rows) => {
+          leaderboardCache.rows = rows;
+          leaderboardCache.fetchedAt = Date.now();
+          leaderboardCache.lastErrorAt = 0;
+          return rows;
+        })
+        .catch((err) => {
+          leaderboardCache.lastErrorAt = Date.now();
+          throw err;
+        })
+        .finally(() => {
+          leaderboardCache.inflight = null;
+        });
+    }
+    await leaderboardCache.inflight;
+    res.setHeader('Cache-Control', 'private, max-age=60');
+    return sendJson(res, 200, {
+      ok: true,
+      limit: LEADERBOARD_LIMIT,
+      fetchedAt: leaderboardCache.fetchedAt,
+      cached: false,
+      rows: leaderboardCache.rows
+    });
+  } catch (err) {
+    if (leaderboardCache.rows.length > 0) {
+      res.setHeader('Cache-Control', 'private, max-age=30');
+      return sendJson(res, 200, {
+        ok: true,
+        limit: LEADERBOARD_LIMIT,
+        fetchedAt: leaderboardCache.fetchedAt,
+        cached: true,
+        stale: true,
+        rows: leaderboardCache.rows
+      });
+    }
+    if (isFirestoreQuotaErr(err)) {
+      return sendJson(res, 429, {
+        ok: false,
+        code: 'resource-exhausted',
+        error: 'Daily cloud quota reached — rankings will return after reset.'
+      });
+    }
+    console.error('Leaderboard fetch failed:', err && err.message ? err.message : err);
+    return sendJson(res, 502, { ok: false, error: 'Failed to load leaderboard' });
+  }
 }
 
 const FIREBASE_AUTH_ORIGIN = 'https://responsible-seat-34flp.firebaseapp.com';
@@ -1724,6 +1862,8 @@ async function handleNameplateEquip(req, res) {
     };
   });
 
+  patchNameplateInLeaderboardCache(uid, nameplateId);
+
   return sendJson(res, 200, { ok: true, ...result });
 }
 
@@ -1747,6 +1887,10 @@ export function createServer() {
 
       if (req.method === 'GET' && urlPath === '/health') {
         return sendJson(res, 200, { ok: true, service: 'medvault-leaderboard-api' });
+      }
+
+      if (req.method === 'GET' && urlPath === '/api/leaderboard') {
+        return await handleGetLeaderboard(req, res);
       }
 
       if (req.method === 'POST' && urlPath === '/api/leaderboard/sync') {
