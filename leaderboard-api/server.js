@@ -46,6 +46,7 @@ export const NAMEPLATE_PRICES = Object.freeze({
   spirit_wolf_noir: 145,
   dream_hop: 155,
   dark_roses_white: 165,
+  dark_roses_noir: 165,
   phantom_gaze: 185,
   dark_moon_raven: 190,
   frosty_skater: 195,
