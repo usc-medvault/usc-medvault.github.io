@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v64';
+const CACHE_NAME = 'usc-medvault-v65';
 
 const APP_SHELL_URLS = [
   './',
