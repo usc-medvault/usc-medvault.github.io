@@ -8167,6 +8167,33 @@
       if (el) el.classList.add('hidden');
     }
 
+    let localStateHydrated = false;
+    function hydrateLocalStorageState() {
+      if (localStateHydrated) return;
+      localStateHydrated = true;
+      try {
+        const parsedProgress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+        progressMap = parsedProgress && typeof parsedProgress === 'object' && !Array.isArray(parsedProgress) ? parsedProgress : {};
+        const parsedImported = JSON.parse(localStorage.getItem(IMPORTED_KEY) || '[]');
+        importedQuizzes = Array.isArray(parsedImported) ? parsedImported : [];
+        const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
+        if (savedStreak && typeof savedStreak === 'object') {
+          studyStreak = {
+            count: Number(savedStreak.count) || 0,
+            best: Number(savedStreak.best) || 0,
+            lastDate: typeof savedStreak.lastDate === 'string' ? savedStreak.lastDate : null
+          };
+        }
+      } catch {
+        progressMap = {};
+        importedQuizzes = [];
+      }
+    }
+
+    // Run synchronously so <script type="module"> auth handlers never observe empty local progress or notice flash
+    hydrateLocalStorageState();
+    syncLbNoticeVisibility();
+
     window.onload = async () => {
       syncLbNoticeVisibility();
       if (isIosStandaloneApp()) {
@@ -8181,21 +8208,7 @@
       registerServiceWorker();
       initMotionEngine();
 
-      try {
-        progressMap = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
-        importedQuizzes = JSON.parse(localStorage.getItem(IMPORTED_KEY) || '[]');
-        const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
-        if (savedStreak && typeof savedStreak === 'object') {
-          studyStreak = {
-            count: Number(savedStreak.count) || 0,
-            best: Number(savedStreak.best) || 0,
-            lastDate: typeof savedStreak.lastDate === 'string' ? savedStreak.lastDate : null
-          };
-        }
-      } catch {
-        progressMap = {};
-        importedQuizzes = [];
-      }
+      hydrateLocalStorageState();
       renderStreakUI();
       syncBanterUI();
       loadDisplayName();
@@ -8211,7 +8224,7 @@
           }
         }
       });
-      if (migratedLocal) saveProgress();
+      if (migratedLocal) saveProgress({ skipCloudSync: true });
 
       await loadCatalog(false);
       loadDisplayName();
@@ -8349,7 +8362,24 @@
     const PUSH_DEFAULT_VAPID_PK = 'BJLDkCRSXXLaXKYrffluaU0bdCXoZdQJ3rA88e9GesRWjmMPvf7U_JigZH9S5S_Gjf5csXxLHM4wGfsH4ubhwQc';
     const PUSH_API_BASE = 'https://usc-medvault.cloud.run';
     let pushBusy = false;
+    let pushOpVersion = 0;
+    let pushOpQueue = Promise.resolve();
     let cachedVapidPublicKey = '';
+
+    function waitForServiceWorkerReady(timeoutMs = 6000) {
+      if (!('serviceWorker' in navigator)) {
+        return Promise.reject(new Error('Service worker not supported'));
+      }
+      let timer = null;
+      return Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Service worker not ready')), timeoutMs);
+        })
+      ]).finally(() => {
+        if (timer) clearTimeout(timer);
+      });
+    }
 
     function getCachedVapidPublicKey() {
       if (cachedVapidPublicKey) return cachedVapidPublicKey;
@@ -8484,14 +8514,26 @@
     }
 
     async function sendPushSubscriptionToServer(sub, prefs) {
-      const res = await fetch(`${PUSH_API_BASE}/api/push/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub, prefs })
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || 'Could not save notification settings');
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+      try {
+        const res = await fetch(`${PUSH_API_BASE}/api/push/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub, prefs }),
+          ...(controller ? { signal: controller.signal } : {})
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Could not save notification settings');
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Notification server timed out — will retry when online');
+        }
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
 
@@ -8506,7 +8548,7 @@
       } catch {}
       if (!dirty && schema === '2') return;
       try {
-        const reg = await navigator.serviceWorker.ready;
+        const reg = await waitForServiceWorkerReady(6000);
         const sub = await reg.pushManager.getSubscription();
         if (!sub) return;
         const prefs = getPushPrefs();
@@ -8537,7 +8579,7 @@
       }
       setPushCallout('');
       try {
-        const reg = await navigator.serviceWorker.ready;
+        const reg = await waitForServiceWorkerReady(6000);
         const sub = await reg.pushManager.getSubscription();
         if (sub) {
           const prefs = getPushPrefs();
@@ -8585,20 +8627,24 @@
         }
 
         if (!wantOn) {
+          const opVer = ++pushOpVersion;
           // Collapse UI immediately for snappy feedback
           setPushCallout('');
           setPushStatus('Alerts for lectures, online sessions, motivation & updates', false, false, false);
           try { localStorage.removeItem(PUSH_PREFS_DIRTY_KEY); } catch {}
           showToast('Notifications turned off');
 
-          // Unsubscribe and notify server in the background
-          (async () => {
+          // Serialize unsubscribe in the background so rapid OFF -> ON never unsubscribes an active toggle
+          pushOpQueue = pushOpQueue.then(async () => {
+            if (opVer !== pushOpVersion) return;
             try {
-              const reg = await navigator.serviceWorker.ready;
+              const reg = await waitForServiceWorkerReady(6000);
+              if (opVer !== pushOpVersion) return;
               const existing = await reg.pushManager.getSubscription();
-              if (existing) {
+              if (existing && opVer === pushOpVersion) {
                 const endpoint = existing.endpoint;
                 await existing.unsubscribe().catch(() => {});
+                if (opVer !== pushOpVersion) return;
                 fetch(`${PUSH_API_BASE}/api/push/unsubscribe`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
@@ -8606,7 +8652,7 @@
                 }).catch(() => {});
               }
             } catch {}
-          })();
+          }).catch(() => {});
           return;
         }
 
@@ -8633,6 +8679,7 @@
         }
 
         // Expand the 4 category choices immediately (0ms wait)
+        const opVer = ++pushOpVersion;
         const initialPrefs = savePushPrefs(getPushPrefs());
         syncPushPrefCheckboxes();
         setPushCallout('');
@@ -8640,29 +8687,35 @@
         try { localStorage.setItem(PUSH_PREFS_DIRTY_KEY, '1'); } catch {}
         showToast('Notifications enabled');
 
-        // Subscribe and sync with server in the background using cached/embedded VAPID key
-        (async () => {
+        // Serialize subscribe and sync with server in the background using cached/embedded VAPID key
+        pushOpQueue = pushOpQueue.then(async () => {
+          if (opVer !== pushOpVersion) return;
           try {
             const [reg, publicKey] = await Promise.all([
-              navigator.serviceWorker.ready,
+              waitForServiceWorkerReady(6000),
               Promise.resolve(getCachedVapidPublicKey())
             ]);
+            if (opVer !== pushOpVersion) return;
             let sub = await reg.pushManager.getSubscription();
-            if (!sub) {
+            if (!sub && opVer === pushOpVersion) {
               sub = await reg.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey: urlBase64ToUint8Array(publicKey)
               });
             }
+            if (opVer !== pushOpVersion || !sub) return;
             // Read latest prefs in case the user already toggled one of the 4 options
             const latestPrefs = getPushPrefs();
+            setPushStatus(formatPushActiveStatus(latestPrefs), false, true, true);
             await sendPushSubscriptionToServer(sub, latestPrefs);
+            if (opVer !== pushOpVersion) return;
             try {
               localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
               localStorage.setItem(PUSH_SCHEMA_KEY, '2');
             } catch {}
           } catch (err) {
-            // If user already turned it back off while subscribing, ignore
+            // If user already turned it back off or toggled again while subscribing, ignore
+            if (opVer !== pushOpVersion) return;
             const sw = document.getElementById('push-notifications-switch');
             if (!sw || !sw.checked) return;
             const denied = typeof Notification !== 'undefined' && Notification.permission === 'denied';
@@ -8677,7 +8730,7 @@
             }
             showToast(err && err.message ? err.message : 'Could not finish enabling notifications — try again');
           }
-        })();
+        }).catch(() => {});
       } catch (err) {
         const denied = typeof Notification !== 'undefined' && Notification.permission === 'denied';
         setPushStatus(
@@ -8709,20 +8762,27 @@
         motivation: motEl ? motEl.checked : true,
         announcements: annEl ? annEl.checked : true
       });
+      const masterEl = document.getElementById('push-notifications-switch');
+      if (masterEl && masterEl.checked) {
+        setPushStatus(formatPushActiveStatus(prefs), false, true, true);
+      }
       if (!isPushSupported()) return;
       try {
         localStorage.setItem(PUSH_PREFS_DIRTY_KEY, '1');
       } catch {}
       try {
-        const reg = await navigator.serviceWorker.ready;
+        const reg = await waitForServiceWorkerReady(6000);
         const sub = await reg.pushManager.getSubscription();
         if (sub) {
-          setPushStatus(formatPushActiveStatus(prefs), false, true, true);
           await sendPushSubscriptionToServer(sub, prefs);
           try {
             localStorage.removeItem(PUSH_PREFS_DIRTY_KEY);
             localStorage.setItem(PUSH_SCHEMA_KEY, '2');
           } catch {}
+          showToast(countActivePushPrefs(prefs) === 0
+            ? 'All notification types muted'
+            : 'Notification preferences saved');
+        } else if (masterEl && masterEl.checked) {
           showToast(countActivePushPrefs(prefs) === 0
             ? 'All notification types muted'
             : 'Notification preferences saved');
@@ -8742,7 +8802,7 @@
           showToast('Enable notifications first to send a test');
           return;
         }
-        const reg = await navigator.serviceWorker.ready;
+        const reg = await waitForServiceWorkerReady(6000);
         await reg.showNotification('USC MedVault', {
           body: 'الإشعارات شغالة بنجاح — أهلاً بك في حزب الشاي ☕',
           dir: 'auto',
@@ -11165,11 +11225,13 @@
       downloadProfileCardImage('Saved PNG instead (clipboard copy unavailable)');
     }
 
-    function saveProgress() {
+    function saveProgress(opts = {}) {
       try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressMap)); }
       catch { alert('Browser storage is full.'); }
-      markLocalModified();
-      scheduleCloudSync();
+      if (!opts || !opts.skipCloudSync) {
+        markLocalModified();
+        scheduleCloudSync();
+      }
     }
 
     function saveImported() {
@@ -11960,10 +12022,12 @@
       return { count: 0, best, activeToday: false };
     }
 
-    function saveStreak() {
+    function saveStreak(opts = {}) {
       try { localStorage.setItem(STREAK_KEY, JSON.stringify(studyStreak)); } catch {}
-      markLocalModified();
-      scheduleCloudSync();
+      if (!opts || !opts.skipCloudSync) {
+        markLocalModified();
+        scheduleCloudSync();
+      }
     }
 
     function recordStudyActivity() {
@@ -14091,7 +14155,7 @@
         throw new Error('Invalid backup format.');
       }
       if (Array.isArray(parsed.questions) && !parsed.progressMap) {
-        throw new Error('That looks like a quiz file, not a progress backup. Use "Import Local Quiz" above instead.');
+        throw new Error('That looks like a quiz file, not a progress backup.');
       }
       if (!parsed.progressMap || typeof parsed.progressMap !== 'object' || Array.isArray(parsed.progressMap)) {
         throw new Error('Backup is missing valid progress data.');
@@ -14126,7 +14190,7 @@
           best: Number(parsed.studyStreak.best) || 0,
           lastDate: typeof parsed.studyStreak.lastDate === 'string' ? parsed.studyStreak.lastDate : null
         };
-        saveStreak();
+        saveStreak({ skipCloudSync: !!opts.skipCloudSync });
       }
 
       if (typeof parsed.displayName === 'string') {
@@ -14166,7 +14230,7 @@
         localStorage.removeItem(RECENT_KEY);
       }
 
-      saveProgress();
+      saveProgress({ skipCloudSync: !!opts.skipCloudSync });
       saveImported();
       syncThemeUI();
       loadDisplayName();
@@ -14183,7 +14247,7 @@
         markLocalModified();
         scheduleCloudSync({ delay: 300 });
       }
-      showToast(opts.successMsg || 'Progress restored successfully!');
+      if (!opts.silent) showToast(opts.successMsg || 'Progress restored successfully!');
       return true;
     }
 
@@ -15077,6 +15141,10 @@
     const MAX_AVATAR_BYTES = 150000;
     const MAX_PROGRESS_BYTES = 400000;
     const LB_QUERY_LIMIT = 100;
+    const FIRESTORE_TIMEOUT_MS = 15000;
+    const TOKEN_TIMEOUT_MS = 12000;
+    const API_TIMEOUT_MS = 20000;
+    const SYNC_LOCK_STALE_MS = 45000;
     const utf8Encoder = new TextEncoder();
 
     const OperationType = {
@@ -15093,10 +15161,15 @@
     let sdkUnavailable = false;
     let currentUser = null;
     let authReady = false;
+    let authGeneration = 0;
+    let initialCloudHydrated = false;
     let cloudHasDoc = false;
     let syncInFlight = false;
+    let syncStartedAt = 0;
     let syncQueued = false;
+    let syncQueuedManual = false;
     let syncDebounceTimer = null;
+    let networkResetting = false;
     let lastSyncState = 'idle'; // 'idle' | 'syncing' | 'synced' | 'pending' | 'error'
     let lastSyncError = '';
     let leaderboardRows = [];
@@ -15106,6 +15179,51 @@
     let myRank = null;
     let myVerifiedStats = null;
     let previewBrowserFallback = false;
+
+    function withTimeout(promise, ms, label) {
+      let timer = null;
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => {
+          timer = setTimeout(() => {
+            reject(Object.assign(new Error(label || 'Request timed out'), { isTimeout: true }));
+          }, ms);
+        })
+      ]).finally(() => {
+        if (timer) clearTimeout(timer);
+      });
+    }
+
+    async function fetchWithTimeout(url, options = {}, ms = API_TIMEOUT_MS) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
+      try {
+        return await fetch(url, {
+          ...options,
+          ...(controller ? { signal: controller.signal } : {})
+        });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw Object.assign(new Error('Network request timed out'), { isTimeout: true });
+        }
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function resetFirestoreNetwork() {
+      if (!fb || !fb.fns || !fb.fns.disableNetwork || !fb.fns.enableNetwork || networkResetting) return;
+      networkResetting = true;
+      try {
+        await withTimeout(fb.fns.disableNetwork(fb.db), 4000, 'Network reset timed out');
+      } catch {}
+      try {
+        await withTimeout(fb.fns.enableNetwork(fb.db), 4000, 'Network resume timed out');
+      } catch {} finally {
+        networkResetting = false;
+      }
+    }
 
     function byteLen(str) {
       return utf8Encoder.encode(String(str || '')).length;
@@ -15314,7 +15432,7 @@
       return merged;
     }
 
-    function applyCloudSnapshotToLocal(data, mergeWithLocal) {
+    function applyCloudSnapshotToLocal(data, mergeWithLocal, opts = {}) {
       if (!data || typeof data !== 'object') return;
       let cloudParsed = { progressMap: {}, importedQuizzes: [] };
       try {
@@ -15385,6 +15503,7 @@
       applyRestoredBackupPayload(payload, {
         skipConfirm: true,
         skipCloudSync: true,
+        silent: !!opts.silent,
         successMsg: mergeWithLocal ? 'Synced & merged cloud progress!' : 'Restored your cloud progress!'
       });
     }
@@ -15714,7 +15833,13 @@
           ]);
           const app = appMod.getApps().length > 0 ? appMod.getApps()[0] : appMod.initializeApp(FIREBASE_CONFIG);
           const auth = authMod.getAuth(app);
-          const db = fsMod.getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
+          // Force HTTP long-polling so iOS standalone PWAs and restrictive networks do not stall on WebChannel streams
+          let db;
+          try {
+            db = fsMod.initializeFirestore(app, { experimentalForceLongPolling: true }, FIREBASE_CONFIG.firestoreDatabaseId);
+          } catch {
+            db = fsMod.getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
+          }
           fb = {
             auth,
             db,
@@ -15733,7 +15858,9 @@
               query: fsMod.query,
               orderBy: fsMod.orderBy,
               limit: fsMod.limit,
-              serverTimestamp: fsMod.serverTimestamp
+              serverTimestamp: fsMod.serverTimestamp,
+              disableNetwork: fsMod.disableNetwork,
+              enableNetwork: fsMod.enableNetwork
             }
           };
           fb.fns.onAuthStateChanged(fb.auth, handleAuthChange);
@@ -15749,8 +15876,59 @@
       return sdkLoadPromise;
     }
 
+    async function runInitialCloudHydration(user, gen) {
+      if (typeof hydrateLocalStorageState === 'function') hydrateLocalStorageState();
+      const uid = user.uid;
+      const prevUid = localStorage.getItem(CLOUD_UID_KEY) || '';
+      const ref = fb.fns.doc(fb.db, 'userProgress', uid);
+      let snap;
+      try {
+        snap = await withTimeout(fb.fns.getDoc(ref), FIRESTORE_TIMEOUT_MS, 'Cloud read timed out');
+      } catch (err) {
+        const wrapped = handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
+        if (err && err.isTimeout) wrapped.isTimeout = true;
+        throw wrapped;
+      }
+
+      if (gen !== authGeneration || !currentUser || currentUser.uid !== uid) return;
+      localStorage.setItem(CLOUD_UID_KEY, uid);
+
+      if (!snap.exists()) {
+        cloudHasDoc = false;
+        if (!(localStorage.getItem(NAME_KEY) || '').trim() && currentUser.displayName) {
+          localStorage.setItem(NAME_KEY, cleanText(currentUser.displayName, 40));
+          loadDisplayName();
+        }
+        await pushUserProgressDoc(true);
+      } else {
+        cloudHasDoc = true;
+        const data = snap.data() || {};
+        const mergeWithLocal = hasAnyLocalProgress() || (prevUid && prevUid !== uid);
+        applyCloudSnapshotToLocal(data, mergeWithLocal, { silent: prevUid === uid });
+        if (mergeWithLocal) {
+          await pushUserProgressDoc(false);
+        }
+      }
+
+      if (gen !== authGeneration || !currentUser || currentUser.uid !== uid) return;
+      initialCloudHydrated = true;
+      await flushLeaderboardApi();
+    }
+
     async function handleAuthChange(user) {
       authReady = true;
+      const gen = ++authGeneration;
+      initialCloudHydrated = false;
+      cloudHasDoc = false;
+      syncInFlight = false;
+      syncStartedAt = 0;
+      syncQueued = false;
+      syncQueuedManual = false;
+      if (syncDebounceTimer) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = null;
+      }
+
       currentUser = user || null;
       if (!currentUser) {
         leaderboardRows = [];
@@ -15758,51 +15936,13 @@
         myRank = null;
         myVerifiedStats = null;
         lastSyncState = 'idle';
+        lastSyncError = '';
         refreshCloudUi();
         return;
       }
 
       showOpenInBrowserLinks(false);
-      lastSyncState = 'syncing';
-      refreshCloudUi();
-
-      const uid = currentUser.uid;
-      const prevUid = localStorage.getItem(CLOUD_UID_KEY) || '';
-      localStorage.setItem(CLOUD_UID_KEY, uid);
-
-      try {
-        const ref = fb.fns.doc(fb.db, 'userProgress', uid);
-        let snap;
-        try {
-          snap = await fb.fns.getDoc(ref);
-        } catch (err) {
-          throw handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
-        }
-
-        if (!snap.exists()) {
-          cloudHasDoc = false;
-          if (!(localStorage.getItem(NAME_KEY) || '').trim() && currentUser.displayName) {
-            localStorage.setItem(NAME_KEY, cleanText(currentUser.displayName, 40));
-            loadDisplayName();
-          }
-          await pushUserProgressDoc(true);
-        } else {
-          cloudHasDoc = true;
-          const data = snap.data() || {};
-          const mergeWithLocal = hasAnyLocalProgress() || (prevUid && prevUid !== uid);
-          applyCloudSnapshotToLocal(data, mergeWithLocal);
-          if (mergeWithLocal) {
-            await pushUserProgressDoc(false);
-          }
-        }
-        await flushLeaderboardApi();
-        await loadLeaderboard(true);
-        lastSyncState = 'synced';
-      } catch (err) {
-        lastSyncState = 'error';
-        lastSyncError = err && err.message ? err.message : String(err);
-      }
-      refreshCloudUi();
+      await performFullSync(false, { gen, refreshLeaderboard: true });
     }
 
     async function pushUserProgressDoc(forceCreate) {
@@ -15810,31 +15950,75 @@
       const uid = currentUser.uid;
       const progRef = fb.fns.doc(fb.db, 'userProgress', uid);
       const lbRef = fb.fns.doc(fb.db, 'leaderboard', uid);
-      const isCreate = forceCreate || !cloudHasDoc;
-      const payload = buildUserProgressPayload(uid, isCreate);
 
-      try {
+      if (!forceCreate && !cloudHasDoc) {
+        let snap;
+        try {
+          snap = await withTimeout(fb.fns.getDoc(progRef), FIRESTORE_TIMEOUT_MS, 'Cloud check timed out');
+        } catch (err) {
+          const wrapped = handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
+          if (err && err.isTimeout) wrapped.isTimeout = true;
+          throw wrapped;
+        }
+        cloudHasDoc = snap.exists();
+      }
+
+      const writeDoc = async (asCreate) => {
+        const payload = buildUserProgressPayload(uid, asCreate);
         if (!payload.showOnLeaderboard) {
           // Atomic writeBatch satisfies !existsAfter(/leaderboard/{uid}) and removes entry immediately
           const batch = fb.fns.writeBatch(fb.db);
-          if (isCreate) batch.set(progRef, payload);
+          if (asCreate) batch.set(progRef, payload);
           else batch.update(progRef, payload);
           batch.delete(lbRef);
-          await batch.commit();
-        } else if (isCreate) {
-          await fb.fns.setDoc(progRef, payload);
+          await withTimeout(batch.commit(), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
+        } else if (asCreate) {
+          await withTimeout(fb.fns.setDoc(progRef, payload), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
         } else {
-          await fb.fns.updateDoc(progRef, payload);
+          await withTimeout(fb.fns.updateDoc(progRef, payload), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
         }
         cloudHasDoc = true;
+      };
+
+      let isCreate = forceCreate || !cloudHasDoc;
+      try {
+        await writeDoc(isCreate);
       } catch (err) {
-        throw handleFirestoreError(err, isCreate ? OperationType.CREATE : OperationType.UPDATE, `userProgress/${uid}`);
+        if (!isCreate && err && err.code === 'not-found') {
+          cloudHasDoc = false;
+          isCreate = true;
+          try {
+            await writeDoc(true);
+            return;
+          } catch (retryErr) {
+            const wrapped = handleFirestoreError(retryErr, OperationType.CREATE, `userProgress/${uid}`);
+            if (retryErr && retryErr.isTimeout) wrapped.isTimeout = true;
+            throw wrapped;
+          }
+        }
+        if (isCreate && err && err.code === 'permission-denied') {
+          try {
+            const snap = await withTimeout(fb.fns.getDoc(progRef), FIRESTORE_TIMEOUT_MS, 'Cloud check timed out');
+            if (snap.exists()) {
+              cloudHasDoc = true;
+              await writeDoc(false);
+              return;
+            }
+          } catch (retryErr) {
+            const wrapped = handleFirestoreError(retryErr, OperationType.UPDATE, `userProgress/${uid}`);
+            if (retryErr && retryErr.isTimeout) wrapped.isTimeout = true;
+            throw wrapped;
+          }
+        }
+        const wrapped = handleFirestoreError(err, isCreate ? OperationType.CREATE : OperationType.UPDATE, `userProgress/${uid}`);
+        if (err && err.isTimeout) wrapped.isTimeout = true;
+        throw wrapped;
       }
     }
 
     async function flushLeaderboardApi() {
       if (!fb || !currentUser) return;
-      const idToken = await currentUser.getIdToken();
+      const idToken = await withTimeout(currentUser.getIdToken(), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
       const showOnLb = getShowOnLeaderboard();
       const profile = {
         displayName: cleanText((localStorage.getItem(NAME_KEY) || '') || currentUser.displayName || 'Doctor', 40),
@@ -15850,14 +16034,14 @@
       if (chunks.length === 0) chunks.push([]);
 
       for (const batchAttempts of chunks) {
-        const resp = await fetch(`${LEADERBOARD_API_URL}/api/leaderboard/sync`, {
+        const resp = await fetchWithTimeout(`${LEADERBOARD_API_URL}/api/leaderboard/sync`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${idToken}`
           },
           body: JSON.stringify({ attempts: batchAttempts, profile })
-        });
+        }, API_TIMEOUT_MS);
         if (!resp.ok) {
           throw new Error(`Leaderboard sync failed (HTTP ${resp.status})`);
         }
@@ -15871,35 +16055,91 @@
       }
     }
 
-    async function performFullSync(manual = false) {
-      if (!fb || !currentUser) return;
-      if (syncInFlight) {
-        syncQueued = true;
+    async function performFullSync(manual = false, opts = {}) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (currentUser) {
+          lastSyncState = 'error';
+          lastSyncError = 'Offline';
+          refreshCloudUi();
+        }
+        if (manual) showToast('You are offline — progress stays saved locally and will sync when back online.');
         return;
       }
+      if (!fb) {
+        if (manual) {
+          await ensureFirebaseLoaded();
+          if (!fb || !currentUser) {
+            showToast('Connect to the internet to sync.');
+            return;
+          }
+        } else {
+          return;
+        }
+      }
+      if (!currentUser) return;
+      if (typeof opts.gen === 'number' && opts.gen !== authGeneration) return;
+
+      if (syncInFlight) {
+        if ((Date.now() - syncStartedAt) < SYNC_LOCK_STALE_MS) {
+          syncQueued = true;
+          if (manual) {
+            syncQueuedManual = true;
+            showToast('Sync already in progress…');
+          }
+          return;
+        }
+        // Reset stale lock if a previous request wedged past timeout
+        syncInFlight = false;
+        resetFirestoreNetwork();
+      }
+
+      const activeGen = typeof opts.gen === 'number' ? opts.gen : authGeneration;
       syncInFlight = true;
+      syncStartedAt = Date.now();
       lastSyncState = 'syncing';
       refreshCloudUi();
       try {
         // CRITICAL: Always persist /userProgress/{uid} BEFORE calling the leaderboard API
-        await pushUserProgressDoc(false);
-        await flushLeaderboardApi();
+        if (!initialCloudHydrated) {
+          await runInitialCloudHydration(currentUser, activeGen);
+        } else {
+          await pushUserProgressDoc(false);
+          await flushLeaderboardApi();
+        }
+        if (activeGen !== authGeneration || !currentUser) return;
         lastSyncState = 'synced';
         lastSyncError = '';
-        if (manual || activeTab === 'leaderboard') {
-          await loadLeaderboard(true);
-        }
-        if (manual) showToast('Cloud & leaderboard synced!');
-      } catch (err) {
-        lastSyncState = 'error';
-        lastSyncError = err && err.message ? err.message : String(err);
-        if (manual) showToast('Sync failed — will retry when online.');
-      } finally {
-        syncInFlight = false;
         refreshCloudUi();
-        if (syncQueued) {
-          syncQueued = false;
-          scheduleSync({ delay: 800 });
+        if (manual) showToast(opts.successToast || 'Cloud & leaderboard synced!');
+        if (manual || activeTab === 'leaderboard' || opts.refreshLeaderboard) {
+          loadLeaderboard(true).catch(() => {});
+        }
+      } catch (err) {
+        if (err && err.isTimeout) {
+          resetFirestoreNetwork();
+        }
+        if (activeGen === authGeneration && currentUser) {
+          lastSyncState = 'error';
+          lastSyncError = err && err.message ? err.message : String(err);
+          if (manual) {
+            showToast(opts.errorToast || (err && err.isTimeout ? 'Sync timed out — tap Sync Now to retry.' : 'Sync failed — will retry when online.'));
+          }
+        }
+      } finally {
+        if (activeGen === authGeneration) {
+          syncInFlight = false;
+          syncStartedAt = 0;
+          refreshCloudUi();
+          if (syncQueued && currentUser) {
+            const followUpManual = syncQueuedManual;
+            syncQueued = false;
+            syncQueuedManual = false;
+            if (followUpManual) {
+              setTimeout(() => performFullSync(true), 250);
+            } else {
+              scheduleSync({ delay: 800 });
+            }
+          }
         }
       }
     }
@@ -15920,6 +16160,12 @@
 
     async function loadLeaderboard(force = false) {
       if (!fb || !currentUser) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        leaderboardLoading = false;
+        leaderboardError = 'You are offline — check your connection and tap refresh.';
+        refreshCloudUi();
+        return;
+      }
       const now = Date.now();
       if (!force && leaderboardRows.length > 0 && (now - leaderboardLoadedAt) < 30000) {
         refreshCloudUi();
@@ -15934,12 +16180,17 @@
           fb.fns.orderBy('firstTryCorrect', 'desc'),
           fb.fns.limit(LB_QUERY_LIMIT)
         );
-        const snap = await fb.fns.getDocs(q);
+        const snap = await withTimeout(fb.fns.getDocs(q), FIRESTORE_TIMEOUT_MS, 'Leaderboard load timed out');
         leaderboardRows = snap.docs.map((d) => d.data() || {});
         leaderboardLoadedAt = now;
       } catch (err) {
-        handleFirestoreError(err, OperationType.LIST, 'leaderboard');
-        leaderboardError = 'Could not load rankings right now. Check your connection and tap refresh.';
+        if (err && err.isTimeout) {
+          resetFirestoreNetwork();
+          leaderboardError = 'Connection timed out while loading rankings. Tap refresh to retry.';
+        } else {
+          handleFirestoreError(err, OperationType.LIST, 'leaderboard');
+          leaderboardError = 'Could not load rankings right now. Check your connection and tap refresh.';
+        }
       } finally {
         leaderboardLoading = false;
         refreshCloudUi();
@@ -16006,19 +16257,11 @@
       setShowOnLeaderboardLocal(!!show);
       refreshCloudUi();
       if (!fb || !currentUser) return;
-      lastSyncState = 'syncing';
-      refreshCloudUi();
-      try {
-        await pushUserProgressDoc(false);
-        await flushLeaderboardApi();
-        await loadLeaderboard(true);
-        lastSyncState = 'synced';
-        showToast(show ? 'You are now visible on the Leaderboard!' : 'Hidden from Leaderboard — you can still view rankings.');
-      } catch {
-        lastSyncState = 'error';
-        showToast('Updated locally — will sync visibility when online.');
-      }
-      refreshCloudUi();
+      await performFullSync(true, {
+        refreshLeaderboard: true,
+        successToast: show ? 'You are now visible on the Leaderboard!' : 'Hidden from Leaderboard — you can still view rankings.',
+        errorToast: 'Updated locally — will sync visibility when online.'
+      });
     }
 
     function getShopState() {
@@ -16066,15 +16309,15 @@
         await pushUserProgressDoc(false);
         await flushLeaderboardApi();
       }
-      const idToken = await currentUser.getIdToken();
-      const resp = await fetch(`${LEADERBOARD_API_URL}${path}`, {
+      const idToken = await withTimeout(currentUser.getIdToken(), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
+      const resp = await fetchWithTimeout(`${LEADERBOARD_API_URL}${path}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`
         },
         body: JSON.stringify({ nameplateId })
-      });
+      }, API_TIMEOUT_MS);
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || `Request failed (HTTP ${resp.status})`);
@@ -16114,6 +16357,29 @@
       refreshCloudUi();
     }
 
+    function handleReconnectOrResume() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      if (!fb) {
+        ensureFirebaseLoaded();
+        return;
+      }
+      if (!currentUser) return;
+      if (syncInFlight) {
+        if ((Date.now() - syncStartedAt) > 25000) {
+          resetFirestoreNetwork();
+        }
+        return;
+      }
+      if (
+        lastSyncState === 'error' ||
+        lastSyncState === 'pending' ||
+        !initialCloudHydrated ||
+        getPendingLbAttempts().length > 0
+      ) {
+        scheduleSync({ delay: 600 });
+      }
+    }
+
     window.MedVaultCloud = {
       isSignedIn: () => !!currentUser,
       getUser: () => currentUser ? { uid: currentUser.uid, displayName: currentUser.displayName, email: currentUser.email } : null,
@@ -16137,9 +16403,11 @@
 
     if (navigator.onLine) {
       ensureFirebaseLoaded();
-    } else {
-      window.addEventListener('online', () => { ensureFirebaseLoaded(); }, { once: true });
     }
+    window.addEventListener('online', handleReconnectOrResume);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') handleReconnectOrResume();
+    });
     refreshCloudUi();
   </script>
 </body>
