@@ -4963,6 +4963,17 @@
       background: var(--wrong-bg);
       color: var(--wrong);
     }
+    .cloud-sync-error-detail {
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin: -4px 0 10px;
+      word-break: break-word;
+    }
     .cloud-actions-row {
       display: flex;
       gap: 8px;
@@ -6724,6 +6735,7 @@
                 </div>
                 <span class="cloud-sync-pill" id="cloud-sync-status">Synced</span>
               </div>
+              <div id="cloud-sync-error-detail" class="cloud-sync-error-detail hidden" role="alert"></div>
               <div class="cloud-actions-row">
                 <button type="button" class="btn-soft" id="cloud-sync-now-btn" onclick="window.MedVaultCloud && window.MedVaultCloud.syncNow(true)">Sync Now</button>
                 <button type="button" class="btn-outline" onclick="window.MedVaultCloud && window.MedVaultCloud.signOutUser()">Sign Out</button>
@@ -6891,7 +6903,7 @@
               <div class="footer-brand-title">USC MedVault</div>
             </div>
             <div class="footer-bottom-meta">
-              <span>© 2026 USC MedVault • Medical Study Platform</span>
+              <span>© 2026 USC MedVault • Medical Study Platform • v62</span>
               <span>Offline-Ready • Local Privacy First • <a href="privacy.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Privacy</a> • <a href="terms.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Terms</a></span>
             </div>
           </footer>
@@ -8330,8 +8342,12 @@
     }
 
     let swMessageBound = false;
+    let swUpdateBound = false;
+    let swReloading = false;
+    let lastSwUpdateCheck = 0;
     function registerServiceWorker() {
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        const hadController = !!navigator.serviceWorker.controller;
         if (!swMessageBound) {
           swMessageBound = true;
           navigator.serviceWorker.addEventListener('message', (event) => {
@@ -8344,8 +8360,25 @@
               window.location.hash = targetHash;
             }
           });
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (hadController && !swReloading && currentScreenName !== 'quiz') {
+              swReloading = true;
+              window.location.reload();
+            }
+          });
         }
-        navigator.serviceWorker.register('sw.js').then(() => {
+        navigator.serviceWorker.register('sw.js').then((reg) => {
+          lastSwUpdateCheck = Date.now();
+          if (reg && !swUpdateBound) {
+            swUpdateBound = true;
+            document.addEventListener('visibilitychange', () => {
+              if (document.visibilityState !== 'visible') return;
+              const now = Date.now();
+              if (now - lastSwUpdateCheck < 180000) return;
+              lastSwUpdateCheck = now;
+              reg.update().catch(() => {});
+            });
+          }
           initPushNotificationsUI();
         }).catch(() => {
           initPushNotificationsUI();
@@ -15169,7 +15202,6 @@
     let syncQueued = false;
     let syncQueuedManual = false;
     let syncDebounceTimer = null;
-    let networkResetting = false;
     let lastSyncState = 'idle'; // 'idle' | 'syncing' | 'synced' | 'pending' | 'error'
     let lastSyncError = '';
     let leaderboardRows = [];
@@ -15212,16 +15244,53 @@
       }
     }
 
-    async function resetFirestoreNetwork() {
-      if (!fb || !fb.fns || !fb.fns.disableNetwork || !fb.fns.enableNetwork || networkResetting) return;
-      networkResetting = true;
+    function isUnauthenticatedError(err) {
+      if (!err) return false;
+      const code = String(err.code || '').toLowerCase();
+      if (code === 'unauthenticated' || code === 'auth/id-token-expired' || code === 'auth/user-token-expired') return true;
+      return /unauthenticated|invalid.*token|expired.*token/i.test(String(err.message || err));
+    }
+
+    function scrubSyncErrorText(text) {
+      return String(text || '')
+        .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, 'Bearer [redacted]')
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email]')
+        .replace(/\b(userProgress|leaderboard|leaderboardLedger)\/[A-Za-z0-9_-]+/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 140);
+    }
+
+    function formatSyncErrorSummary(rawErr) {
+      const rawMsg = rawErr && typeof rawErr === 'object' && 'message' in rawErr
+        ? String(rawErr.message || '')
+        : String(rawErr || '');
+      const trimmed = rawMsg.trim();
+      if (!trimmed) return 'Unknown error';
+      if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (parsed && typeof parsed === 'object' && (parsed.error || parsed.operationType || parsed.path)) {
+            const op = String(parsed.operationType || '').toUpperCase();
+            const col = String(parsed.path || '').split('/')[0];
+            const msg = scrubSyncErrorText(parsed.error || 'Unknown error');
+            const prefix = [op, col].filter(Boolean).join(' ');
+            return (prefix ? `${prefix}: ${msg}` : msg).slice(0, 140);
+          }
+        } catch {}
+      }
+      return scrubSyncErrorText(trimmed) || 'Unknown error';
+    }
+
+    async function withFreshTokenRetry(fn) {
       try {
-        await withTimeout(fb.fns.disableNetwork(fb.db), 4000, 'Network reset timed out');
-      } catch {}
-      try {
-        await withTimeout(fb.fns.enableNetwork(fb.db), 4000, 'Network resume timed out');
-      } catch {} finally {
-        networkResetting = false;
+        return await fn();
+      } catch (err) {
+        if (currentUser && isUnauthenticatedError(err)) {
+          await withTimeout(currentUser.getIdToken(true), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
+          return await fn();
+        }
+        throw err;
       }
     }
 
@@ -15611,6 +15680,12 @@
         }
       }
       setSyncPillEl(document.getElementById('cloud-sync-status'), lastSyncState);
+      const errDetailEl = document.getElementById('cloud-sync-error-detail');
+      if (errDetailEl) {
+        const showErr = signedIn && lastSyncState === 'error' && !!lastSyncError;
+        errDetailEl.textContent = showErr ? `Sync issue: ${formatSyncErrorSummary(lastSyncError)}` : '';
+        errDetailEl.classList.toggle('hidden', !showErr);
+      }
 
       // Profile strip
       const profTitle = document.getElementById('profile-cloud-title');
@@ -15829,17 +15904,12 @@
           const [appMod, authMod, fsMod] = await Promise.all([
             import(`${FIREBASE_SDK_BASE}/firebase-app.js`),
             import(`${FIREBASE_SDK_BASE}/firebase-auth.js`),
-            import(`${FIREBASE_SDK_BASE}/firebase-firestore.js`)
+            import(`${FIREBASE_SDK_BASE}/firebase-firestore-lite.js`)
           ]);
           const app = appMod.getApps().length > 0 ? appMod.getApps()[0] : appMod.initializeApp(FIREBASE_CONFIG);
           const auth = authMod.getAuth(app);
-          // Force HTTP long-polling so iOS standalone PWAs and restrictive networks do not stall on WebChannel streams
-          let db;
-          try {
-            db = fsMod.initializeFirestore(app, { experimentalForceLongPolling: true }, FIREBASE_CONFIG.firestoreDatabaseId);
-          } catch {
-            db = fsMod.getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
-          }
+          // Stateless HTTPS REST client (no WebChannel streams or stuck offline write queue)
+          const db = fsMod.getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
           fb = {
             auth,
             db,
@@ -15858,9 +15928,7 @@
               query: fsMod.query,
               orderBy: fsMod.orderBy,
               limit: fsMod.limit,
-              serverTimestamp: fsMod.serverTimestamp,
-              disableNetwork: fsMod.disableNetwork,
-              enableNetwork: fsMod.enableNetwork
+              serverTimestamp: fsMod.serverTimestamp
             }
           };
           fb.fns.onAuthStateChanged(fb.auth, handleAuthChange);
@@ -15883,7 +15951,9 @@
       const ref = fb.fns.doc(fb.db, 'userProgress', uid);
       let snap;
       try {
-        snap = await withTimeout(fb.fns.getDoc(ref), FIRESTORE_TIMEOUT_MS, 'Cloud read timed out');
+        snap = await withFreshTokenRetry(() =>
+          withTimeout(fb.fns.getDoc(ref), FIRESTORE_TIMEOUT_MS, 'Cloud read timed out')
+        );
       } catch (err) {
         const wrapped = handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
         if (err && err.isTimeout) wrapped.isTimeout = true;
@@ -15954,7 +16024,9 @@
       if (!forceCreate && !cloudHasDoc) {
         let snap;
         try {
-          snap = await withTimeout(fb.fns.getDoc(progRef), FIRESTORE_TIMEOUT_MS, 'Cloud check timed out');
+          snap = await withFreshTokenRetry(() =>
+            withTimeout(fb.fns.getDoc(progRef), FIRESTORE_TIMEOUT_MS, 'Cloud check timed out')
+          );
         } catch (err) {
           const wrapped = handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
           if (err && err.isTimeout) wrapped.isTimeout = true;
@@ -15964,19 +16036,21 @@
       }
 
       const writeDoc = async (asCreate) => {
-        const payload = buildUserProgressPayload(uid, asCreate);
-        if (!payload.showOnLeaderboard) {
-          // Atomic writeBatch satisfies !existsAfter(/leaderboard/{uid}) and removes entry immediately
-          const batch = fb.fns.writeBatch(fb.db);
-          if (asCreate) batch.set(progRef, payload);
-          else batch.update(progRef, payload);
-          batch.delete(lbRef);
-          await withTimeout(batch.commit(), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
-        } else if (asCreate) {
-          await withTimeout(fb.fns.setDoc(progRef, payload), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
-        } else {
-          await withTimeout(fb.fns.updateDoc(progRef, payload), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
-        }
+        await withFreshTokenRetry(async () => {
+          const payload = buildUserProgressPayload(uid, asCreate);
+          if (!payload.showOnLeaderboard) {
+            // Atomic writeBatch satisfies !existsAfter(/leaderboard/{uid}) and removes entry immediately
+            const batch = fb.fns.writeBatch(fb.db);
+            if (asCreate) batch.set(progRef, payload);
+            else batch.update(progRef, payload);
+            batch.delete(lbRef);
+            await withTimeout(batch.commit(), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
+          } else if (asCreate) {
+            await withTimeout(fb.fns.setDoc(progRef, payload), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
+          } else {
+            await withTimeout(fb.fns.updateDoc(progRef, payload), FIRESTORE_TIMEOUT_MS, 'Cloud save timed out');
+          }
+        });
         cloudHasDoc = true;
       };
 
@@ -15998,7 +16072,9 @@
         }
         if (isCreate && err && err.code === 'permission-denied') {
           try {
-            const snap = await withTimeout(fb.fns.getDoc(progRef), FIRESTORE_TIMEOUT_MS, 'Cloud check timed out');
+            const snap = await withFreshTokenRetry(() =>
+              withTimeout(fb.fns.getDoc(progRef), FIRESTORE_TIMEOUT_MS, 'Cloud check timed out')
+            );
             if (snap.exists()) {
               cloudHasDoc = true;
               await writeDoc(false);
@@ -16018,7 +16094,7 @@
 
     async function flushLeaderboardApi() {
       if (!fb || !currentUser) return;
-      const idToken = await withTimeout(currentUser.getIdToken(), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
+      let idToken = await withTimeout(currentUser.getIdToken(), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
       const showOnLb = getShowOnLeaderboard();
       const profile = {
         displayName: cleanText((localStorage.getItem(NAME_KEY) || '') || currentUser.displayName || 'Doctor', 40),
@@ -16034,16 +16110,24 @@
       if (chunks.length === 0) chunks.push([]);
 
       for (const batchAttempts of chunks) {
-        const resp = await fetchWithTimeout(`${LEADERBOARD_API_URL}/api/leaderboard/sync`, {
+        const postBatch = (token) => fetchWithTimeout(`${LEADERBOARD_API_URL}/api/leaderboard/sync`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${idToken}`
+            Authorization: `Bearer ${token}`
           },
           body: JSON.stringify({ attempts: batchAttempts, profile })
         }, API_TIMEOUT_MS);
+
+        let resp = await postBatch(idToken);
+        if (resp.status === 401) {
+          idToken = await withTimeout(currentUser.getIdToken(true), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
+          resp = await postBatch(idToken);
+        }
         if (!resp.ok) {
-          throw new Error(`Leaderboard sync failed (HTTP ${resp.status})`);
+          const errJson = await resp.json().catch(() => ({}));
+          const errDetail = errJson && errJson.error ? `: ${errJson.error}` : '';
+          throw new Error(`Leaderboard sync failed (HTTP ${resp.status}${errDetail})`);
         }
         const data = await resp.json();
         if (Array.isArray(data.processedKeys) && data.processedKeys.length > 0) {
@@ -16090,7 +16174,6 @@
         }
         // Reset stale lock if a previous request wedged past timeout
         syncInFlight = false;
-        resetFirestoreNetwork();
       }
 
       const activeGen = typeof opts.gen === 'number' ? opts.gen : authGeneration;
@@ -16115,14 +16198,11 @@
           loadLeaderboard(true).catch(() => {});
         }
       } catch (err) {
-        if (err && err.isTimeout) {
-          resetFirestoreNetwork();
-        }
         if (activeGen === authGeneration && currentUser) {
           lastSyncState = 'error';
-          lastSyncError = err && err.message ? err.message : String(err);
+          lastSyncError = formatSyncErrorSummary(err);
           if (manual) {
-            showToast(opts.errorToast || (err && err.isTimeout ? 'Sync timed out — tap Sync Now to retry.' : 'Sync failed — will retry when online.'));
+            showToast(opts.errorToast || `Sync failed: ${lastSyncError}`);
           }
         }
       } finally {
@@ -16180,12 +16260,13 @@
           fb.fns.orderBy('firstTryCorrect', 'desc'),
           fb.fns.limit(LB_QUERY_LIMIT)
         );
-        const snap = await withTimeout(fb.fns.getDocs(q), FIRESTORE_TIMEOUT_MS, 'Leaderboard load timed out');
+        const snap = await withFreshTokenRetry(() =>
+          withTimeout(fb.fns.getDocs(q), FIRESTORE_TIMEOUT_MS, 'Leaderboard load timed out')
+        );
         leaderboardRows = snap.docs.map((d) => d.data() || {});
         leaderboardLoadedAt = now;
       } catch (err) {
         if (err && err.isTimeout) {
-          resetFirestoreNetwork();
           leaderboardError = 'Connection timed out while loading rankings. Tap refresh to retry.';
         } else {
           handleFirestoreError(err, OperationType.LIST, 'leaderboard');
@@ -16309,15 +16390,21 @@
         await pushUserProgressDoc(false);
         await flushLeaderboardApi();
       }
-      const idToken = await withTimeout(currentUser.getIdToken(), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
-      const resp = await fetchWithTimeout(`${LEADERBOARD_API_URL}${path}`, {
+      let idToken = await withTimeout(currentUser.getIdToken(), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
+      const postReq = (token) => fetchWithTimeout(`${LEADERBOARD_API_URL}${path}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${idToken}`
+          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({ nameplateId })
       }, API_TIMEOUT_MS);
+
+      let resp = await postReq(idToken);
+      if (resp.status === 401) {
+        idToken = await withTimeout(currentUser.getIdToken(true), TOKEN_TIMEOUT_MS, 'Auth token refresh timed out');
+        resp = await postReq(idToken);
+      }
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || `Request failed (HTTP ${resp.status})`);
@@ -16350,6 +16437,7 @@
       if ('user' in cfg) currentUser = cfg.user;
       if ('rows' in cfg && Array.isArray(cfg.rows)) leaderboardRows = cfg.rows;
       if ('syncState' in cfg) lastSyncState = cfg.syncState;
+      if ('syncError' in cfg) lastSyncError = cfg.syncError || '';
       if ('verifiedStats' in cfg) myVerifiedStats = cfg.verifiedStats;
       if ('loading' in cfg) leaderboardLoading = !!cfg.loading;
       if ('error' in cfg) leaderboardError = cfg.error || '';
@@ -16364,12 +16452,7 @@
         return;
       }
       if (!currentUser) return;
-      if (syncInFlight) {
-        if ((Date.now() - syncStartedAt) > 25000) {
-          resetFirestoreNetwork();
-        }
-        return;
-      }
+      if (syncInFlight) return;
       if (
         lastSyncState === 'error' ||
         lastSyncState === 'pending' ||
