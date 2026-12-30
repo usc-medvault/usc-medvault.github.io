@@ -1,0 +1,639 @@
+{
+  "title": "Lecture 2: Liver and Gallbladder",
+  "module": "Metabolism",
+  "subject": "Histology",
+  "bank": "lectures",
+  "date": "2026-12-30",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "The liver as an organ",
+      "question": "The liver is the largest gland in the body and lies in the:",
+      "options": [
+        "Upper right quadrant",
+        "Upper left quadrant",
+        "Lower right quadrant",
+        "The pelvis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Upper right quadrant of the abdomen."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "The liver as an organ",
+      "question": "The endocrine secretion of the liver includes:",
+      "options": [
+        "Mucus",
+        "Glucose, plasma protein and lipoprotein",
+        "Bile, bile salts and bile pigments in the duct",
+        "Digestive enzymes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Endocrine: glucose, plasma proteins and lipoproteins into blood. Exocrine: bile."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The structural and functional unit of the liver is the:",
+      "options": [
+        "Central vein",
+        "Bile canaliculus",
+        "Hepatic lobule",
+        "Portal tract"
+      ],
+      "correctIndex": 2,
+      "explanation": "The lobule is the structural and functional unit; the hepatocyte is its component."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The portal vein supplies about what percentage of the liver's blood?",
+      "options": [
+        "25%",
+        "50%",
+        "75%",
+        "90%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Portal vein about 75%, hepatic artery about 25%."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The classic hepatic lobule is:",
+      "options": [
+        "Hexagonal mass of liver cells",
+        "Triangular mass of liver cells",
+        "Diamond-shaped mass of cells",
+        "Spherical mass of liver cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "It is a hexagonal mass of plates around a central vein."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The angles of the portal lobule are:",
+      "options": [
+        "Three portal tracts of the lobules",
+        "Three central veins",
+        "Two bile ducts",
+        "One hepatic artery"
+      ],
+      "correctIndex": 1,
+      "explanation": "Its three angles are the central veins of three adjacent classic lobules."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The liver acinus is:",
+      "options": [
+        "A hexagon around one central vein",
+        "A sphere around a portal tract",
+        "A diamond shape from two lobules",
+        "A triangle from three lobules"
+      ],
+      "correctIndex": 2,
+      "explanation": "It is a diamond-shaped mass from two adjacent lobules."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "Zone 1 of the liver acinus is:",
+      "options": [
+        "Furthest from the vascular core",
+        "Next to the central vein",
+        "In the portal tract itself",
+        "Closest to the vascular core"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zone 1 lies close to the vascular core and has the best blood supply."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "Zone 3 of the liver acinus has:",
+      "options": [
+        "The poorest blood supply",
+        "The richest blood supply",
+        "No blood supply at all",
+        "Only arterial supply"
+      ],
+      "correctIndex": 0,
+      "explanation": "It lies near the central vein, furthest from the vascular core, so it is supplied worst."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The zone first affected by ischaemia is:",
+      "options": [
+        "All equally",
+        "Zone 3",
+        "Zone 1",
+        "Zone 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "The poorest supply makes zone 3 the first to suffer."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "Sinusoids are:",
+      "options": [
+        "Lymphatic vessels of the liver",
+        "Bile ducts",
+        "Arterioles",
+        "Expanded capillaries"
+      ],
+      "correctIndex": 3,
+      "explanation": "Expanded capillaries that carry blood outwards between the plates."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "In man the interlobular septa are:",
+      "options": [
+        "Made of elastic cartilage",
+        "Thin with indistinct lobulation",
+        "Thick with clear lobulation in the pig",
+        "Absent"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thin in man with indistinct lobulation; thick in the pig and in cirrhosis."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The plates of the classic lobule are separated by:",
+      "options": [
+        "Bile canaliculi",
+        "Portal tracts",
+        "Reticular septa",
+        "Blood sinusoids"
+      ],
+      "correctIndex": 3,
+      "explanation": "Anastomosing plates radiating from centre to periphery, separated by sinusoids."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "The lobules",
+      "question": "The portal lobule drains its bile into:",
+      "options": [
+        "The hepatic vein",
+        "The space of Disse",
+        "A bile duct",
+        "A central vein"
+      ],
+      "correctIndex": 2,
+      "explanation": "A triangular mass of cells draining its bile into a bile duct at the portal tract."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Stroma and portal tract",
+      "question": "The capsule of the liver is made of:",
+      "options": [
+        "Smooth muscle",
+        "Elastic cartilage",
+        "Reticular epithelium",
+        "Connective tissue"
+      ],
+      "correctIndex": 3,
+      "explanation": "It is a thin well-defined capsule of connective tissue."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Stroma and portal tract",
+      "question": "Reticular fibres of the liver are shown by:",
+      "options": [
+        "Masson's trichrome",
+        "Silver stain",
+        "Haematoxylin and eosin",
+        "Periodic acid-Schiff"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reticular fibres are demonstrated with a silver stain."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Stroma and portal tract",
+      "question": "A portal tract contains branches of the portal vein, hepatic artery and bile duct, plus:",
+      "options": [
+        "A lymphatic vessel",
+        "A bile canaliculus",
+        "A central vein",
+        "A sinusoid"
+      ],
+      "correctIndex": 0,
+      "explanation": "The fourth structure is a lymphatic vessel; the canaliculus, central vein and sinusoid are not part of the tract."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Stroma and portal tract",
+      "question": "The space of Mall is:",
+      "options": [
+        "A bile space between hepatocytes",
+        "A space inside the central vein",
+        "A lymphatic space at the portal canal",
+        "A plasma space around the liver sinusoid"
+      ],
+      "correctIndex": 2,
+      "explanation": "Space of Disse is a plasma space; space of Mall is a lymphatic space around the portal canal."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Stroma and portal tract",
+      "question": "A portal triad is formed by branches of the:",
+      "options": [
+        "Bile duct and lymphatic only",
+        "Portal vein, hepatic artery and bile duct",
+        "Portal vein, hepatic vein, and the bile duct",
+        "Hepatic artery and hepatic vein only"
+      ],
+      "correctIndex": 1,
+      "explanation": "The three tubes together are the portal triad; the lymphatic is the fourth structure in the tract."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "The hepatocyte",
+      "question": "Hepatocytes appear acidophilic because they are rich in:",
+      "options": [
+        "Glycogen and fat",
+        "Lysosomes and pigment granules",
+        "Lipid droplets only",
+        "Mitochondria and sER"
+      ],
+      "correctIndex": 3,
+      "explanation": "The book describes them as polygonal acidophilic cells rich in mitochondria and smooth ER."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "The hepatocyte",
+      "question": "The nucleus of the hepatocyte is:",
+      "options": [
+        "Small and very dense",
+        "Elongated and double",
+        "Central and vesicular",
+        "Peripheral and flattened"
+      ],
+      "correctIndex": 2,
+      "explanation": "A central rounded vesicular nucleus, and some cells are binucleated."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "The hepatocyte",
+      "question": "The hepatocyte surface facing the sinusoid has:",
+      "options": [
+        "No specialisation",
+        "Long microvilli",
+        "Short microvilli",
+        "Junctional complexes only"
+      ],
+      "correctIndex": 1,
+      "explanation": "Long microvilli project into the space of Disse."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "The hepatocyte",
+      "question": "The surface facing the bile canaliculus has:",
+      "options": [
+        "Cilia and flagella",
+        "Stereocilia only",
+        "Short microvilli",
+        "Long microvilli"
+      ],
+      "correctIndex": 2,
+      "explanation": "Short microvilli face the bile canaliculus."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "The hepatocyte",
+      "question": "Hepatocytes look vacuolated because:",
+      "options": [
+        "They are packed with large vacuoles",
+        "The nucleus is displaced",
+        "They store bile",
+        "Glycogen and fat dissolve out"
+      ],
+      "correctIndex": 3,
+      "explanation": "The cells are rich in glycogen and fat droplets, which dissolve out and leave the vacuoles."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "The hepatocyte",
+      "question": "The bile canaliculus is sealed from the intercellular spaces by:",
+      "options": [
+        "Tight junctions",
+        "Desmosomes",
+        "Gap junctions",
+        "Hemidesmosome plaques"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bounded by the hepatocyte membrane with short microvilli and sealed by tight junctions."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "The space of Disse lies between the hepatocyte and:",
+      "options": [
+        "The bile canaliculus",
+        "The central vein",
+        "Another hepatocyte",
+        "The sinusoid wall"
+      ],
+      "correctIndex": 3,
+      "explanation": "It is the perisinusoidal space, between hepatocytes and the sinusoid wall."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "Which cell is found in the space of Disse?",
+      "options": [
+        "The Ito cell",
+        "The Von Kupffer cell",
+        "The endothelial cell",
+        "The duct cell"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Ito cell, a branching fat-storing cell, sits in the space of Disse."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "The Ito cell stores:",
+      "options": [
+        "Bile",
+        "Glycogen stores",
+        "Vitamin A",
+        "Iron"
+      ],
+      "correctIndex": 2,
+      "explanation": "It stores fat and vitamin A."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "Von Kupffer cells are:",
+      "options": [
+        "Phagocytic cells of the sinusoid wall",
+        "Fat-storing cells of the space of Disse",
+        "Endothelial cells of the sinusoid",
+        "Secretory cells of the bile duct"
+      ],
+      "correctIndex": 0,
+      "explanation": "Large branching phagocytic cells hanging in the sinusoid or wandering in the space of Disse."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "Von Kupffer cells are shown by:",
+      "options": [
+        "Silver stain",
+        "PAS reaction",
+        "H and E alone",
+        "Trypan blue"
+      ],
+      "correctIndex": 3,
+      "explanation": "They take up vital stains such as trypan blue."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "The sinusoid wall is lined by:",
+      "options": [
+        "Stratified squamous epithelium",
+        "Transitional epithelium",
+        "Fenestrated endothelium",
+        "Simple cuboidal epithelium"
+      ],
+      "correctIndex": 2,
+      "explanation": "A fenestrated endothelium filters the plasma."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "Von Kupffer cells destroy old red cells and form:",
+      "options": [
+        "Bile pigments",
+        "Bile salts",
+        "Plasma proteins",
+        "Glycogen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Destruction of old red cells is followed by formation of bile pigments."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Sinusoids and the space of Disse",
+      "question": "Besides presenting antigen, Von Kupffer cells:",
+      "options": [
+        "Form reticular fibres",
+        "Phagocytose bacteria",
+        "Store vitamin A",
+        "Secrete bile"
+      ],
+      "correctIndex": 1,
+      "explanation": "They phagocytose unwanted material and bacteria, and destroy old red cells."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "Bile passes from the canaliculi to:",
+      "options": [
+        "The canal of Hering",
+        "The central vein",
+        "The space of Disse",
+        "The perisinusoidal space"
+      ],
+      "correctIndex": 0,
+      "explanation": "Canaliculi drain into the canal of Hering, the bile ductule."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "The canal of Hering is lined by:",
+      "options": [
+        "Stratified cuboidal epithelium",
+        "Simple squamous epithelium",
+        "Simple cuboidal epithelium",
+        "Simple columnar epithelium"
+      ],
+      "correctIndex": 2,
+      "explanation": "It is lined by simple cuboidal epithelium."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "The right and left hepatic ducts join to form the:",
+      "options": [
+        "Canal of Hering",
+        "Common hepatic duct",
+        "Cystic duct from the gallbladder",
+        "Common bile duct"
+      ],
+      "correctIndex": 1,
+      "explanation": "They unite to form the common hepatic duct, which the cystic duct then joins."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "The bile ducts within the portal canal are lined by:",
+      "options": [
+        "Stratified cuboidal epithelium",
+        "Pseudostratified epithelium",
+        "Simple cuboidal epithelium",
+        "Simple columnar epithelium"
+      ],
+      "correctIndex": 2,
+      "explanation": "Simple cuboidal, like the canal of Hering."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "The extrahepatic bile ducts are lined by:",
+      "options": [
+        "Simple cuboidal epithelium",
+        "Stratified squamous epithelium",
+        "Transitional epithelium",
+        "Simple columnar epithelium"
+      ],
+      "correctIndex": 3,
+      "explanation": "Simple columnar, unlike the intrahepatic ducts which are cuboidal."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "The common bile duct, unlike the canal of Hering, contains:",
+      "options": [
+        "Mucosal glands",
+        "Goblet cells only",
+        "No epithelium",
+        "Islets"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mucosal glands lie under the connective tissue of the common bile duct."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "The bile passages",
+      "question": "The common bile duct opens into the duodenum at the:",
+      "options": [
+        "Cystic duct",
+        "Canal of Hering",
+        "Portal canal of the tract",
+        "Sphincter of Oddi"
+      ],
+      "correctIndex": 3,
+      "explanation": "The smooth muscle thickens there to form the sphincter of Oddi."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "The gallbladder",
+      "question": "The gallbladder mucosa is lined by:",
+      "options": [
+        "Columnar cells, no goblet cells",
+        "Cuboidal cells with goblet cells",
+        "Stratified squamous epithelium",
+        "Transitional epithelium here"
+      ],
+      "correctIndex": 0,
+      "explanation": "Simple columnar mucous cells rich in mitochondria, with no goblet cells."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "The gallbladder",
+      "question": "The gallbladder wall has no:",
+      "options": [
+        "Serosa coat",
+        "Submucosa",
+        "Mucosa layer",
+        "Musculosa"
+      ],
+      "correctIndex": 1,
+      "explanation": "The wall goes from mucosa to musculosa with no submucosa."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "The gallbladder",
+      "question": "The mucosa of an empty gallbladder shows:",
+      "options": [
+        "Deep crypts",
+        "Villi only",
+        "Abundant folds",
+        "A smooth surface"
+      ],
+      "correctIndex": 2,
+      "explanation": "The folds are most evident when the gallbladder is empty."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "topic": "The gallbladder",
+      "question": "The gallbladder is covered on its peritoneal side by:",
+      "options": [
+        "Muscularis",
+        "Serosa",
+        "Adventitia",
+        "Mucosa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Serosa on the peritoneal side and adventitia elsewhere."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "The gallbladder",
+      "question": "The gallbladder is:",
+      "options": [
+        "A tubular gland secreting bile",
+        "A muscular pump for bile",
+        "A lymph node",
+        "A pear-shaped sac storing bile"
+      ],
+      "correctIndex": 3,
+      "explanation": "A hollow pear-shaped organ that stores, modifies and concentrates bile."
+    }
+  ]
+}
