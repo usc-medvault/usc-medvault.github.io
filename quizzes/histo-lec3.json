@@ -1,0 +1,345 @@
+{
+  "title": "Lecture 3: Pancreas",
+  "module": "Metabolism",
+  "subject": "Histology",
+  "bank": "lectures",
+  "date": "2026-12-30",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "The pancreas as a gland",
+      "question": "The pancreas is:",
+      "options": [
+        "Simple acinar gland",
+        "Compound tubuloalveolar gland",
+        "Simple branched alveolar gland",
+        "Compound tubular gland"
+      ],
+      "correctIndex": 1,
+      "explanation": "It is a compound tubuloalveolar gland."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "The pancreas as a gland",
+      "question": "The pancreas is described as:",
+      "options": [
+        "Mixed endocrine and exocrine",
+        "An exocrine gland only, like the parotid",
+        "An endocrine gland only, like the thyroid",
+        "A holocrine gland"
+      ],
+      "correctIndex": 0,
+      "explanation": "It is a single mixed gland: exocrine acini plus endocrine islets."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "The pancreas as a gland",
+      "question": "The exocrine part of the pancreas is represented by:",
+      "options": [
+        "The main pancreatic duct",
+        "The capsule and septa",
+        "The pancreatic acinus",
+        "The islets of Langerhans"
+      ],
+      "correctIndex": 2,
+      "explanation": "The exocrine part is the pancreatic acinus, which secretes the digestive juice."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "The exocrine part",
+      "question": "Pancreatic acini are:",
+      "options": [
+        "Mucous, wide lumens",
+        "Mixed serous and mucous",
+        "Serous, large lumens",
+        "Serous, small lumens"
+      ],
+      "correctIndex": 3,
+      "explanation": "They are serous acini with very small lumens and little connective tissue around them."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "The exocrine part",
+      "question": "Pancreatic acini lack:",
+      "options": [
+        "Myoepithelial cells",
+        "Secretory granules in the apex",
+        "A lumen",
+        "Basal rER"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pancreatic acini lack myoepithelial cells."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "The exocrine part",
+      "question": "The intercalated ducts of the pancreas lack:",
+      "options": [
+        "An epithelium",
+        "A lumen",
+        "A basement membrane",
+        "Striations"
+      ],
+      "correctIndex": 3,
+      "explanation": "Their intercalated ducts lack striations, unlike the striated ducts of salivary glands."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "The exocrine part",
+      "question": "The apical cytoplasm of the acinar cell is filled with:",
+      "options": [
+        "Secretory vesicles",
+        "Glycogen granules and fat",
+        "Mitochondria",
+        "Rough ER"
+      ],
+      "correctIndex": 0,
+      "explanation": "The apical part holds secretory vesicles with the precursors of digestive enzymes."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "The exocrine part",
+      "question": "By EM the acinar cell shows a well-developed Golgi body in the:",
+      "options": [
+        "Perinuclear region",
+        "Lateral border",
+        "Apical part",
+        "Basal part"
+      ],
+      "correctIndex": 2,
+      "explanation": "An apical well-developed Golgi body for secretion, with basal filamentous mitochondria and rER between them."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "The exocrine part",
+      "question": "The secretory granules in the apical cytoplasm of the acinar cell contain:",
+      "options": [
+        "Glycogen stores",
+        "Enzymes",
+        "Mucus and water",
+        "Bile pigments"
+      ],
+      "correctIndex": 1,
+      "explanation": "Secretory vesicles holding the precursors of the digestive enzymes."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "The first portion of the duct system is the:",
+      "options": [
+        "Main pancreatic duct",
+        "Intralobular duct",
+        "Intercalated duct",
+        "Interlobular duct"
+      ],
+      "correctIndex": 2,
+      "explanation": "The intercalated duct is the first portion."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "The intercalated duct extends into the centre of the acinus and is lined by:",
+      "options": [
+        "Goblet cells of the duct",
+        "Striated cells",
+        "Argentaffin cells",
+        "Centroacinar cells"
+      ],
+      "correctIndex": 3,
+      "explanation": "It extends into the centre of the acinus, lined by the centroacinar cells."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "Centroacinar cells are:",
+      "options": [
+        "Pseudostratified columnar",
+        "Low columnar or cuboidal",
+        "Tall columnar with goblet cells",
+        "Stratified squamous"
+      ],
+      "correctIndex": 1,
+      "explanation": "They are low columnar or cuboidal epithelium."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "The interlobular ducts are lined by:",
+      "options": [
+        "Squamous epithelium",
+        "Transitional epithelium",
+        "Columnar epithelium",
+        "Cuboidal epithelium"
+      ],
+      "correctIndex": 2,
+      "explanation": "Interlobular ducts are lined by a columnar epithelium."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "The main pancreatic duct is lined by:",
+      "options": [
+        "Tall columnar cells",
+        "Simple cuboidal cells",
+        "Stratified squamous cells",
+        "Transitional cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tall columnar epithelium, with goblet cells and entero-endocrine cells."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "The main pancreatic duct opens at the:",
+      "options": [
+        "Lesser duodenal papilla",
+        "Pyloric sphincter",
+        "Cystic duct",
+        "Major duodenal papilla"
+      ],
+      "correctIndex": 3,
+      "explanation": "It opens at the summit of the major duodenal papilla."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "The duct system",
+      "question": "The main pancreatic duct usually opens together with the:",
+      "options": [
+        "Hepatic artery",
+        "Portal vein",
+        "Bile duct",
+        "Cystic duct"
+      ],
+      "correctIndex": 2,
+      "explanation": "Usually in common with the bile duct."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "The islets of Langerhans",
+      "question": "The islets of Langerhans appear:",
+      "options": [
+        "Acidophilic and branched",
+        "Pale and oval or round",
+        "Dark and irregular",
+        "Deeply basophilic"
+      ],
+      "correctIndex": 1,
+      "explanation": "Microscopically pale, poorly vascular, oval or round, and they form the pale area in the middle of the slide."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "The islets of Langerhans",
+      "question": "The islets are mainly localized in the pancreatic:",
+      "options": [
+        "Tail",
+        "Head",
+        "Body",
+        "Duct"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mainly in the pancreatic tail."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Pancreas and parotid",
+      "question": "In the pancreas the intercalary ducts are:",
+      "options": [
+        "Short and not telescoped",
+        "Absent altogether",
+        "Lined by goblet cells",
+        "Long and telescoped"
+      ],
+      "correctIndex": 3,
+      "explanation": "Long and telescoped in the acini; in the parotid they are not telescoped."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Pancreas and parotid",
+      "question": "The intralobular duct in the pancreas:",
+      "options": [
+        "Is lined by stratified cells",
+        "Does not appear in sections",
+        "Is prominent, as in the parotid",
+        "Is lined by goblet cells"
+      ],
+      "correctIndex": 1,
+      "explanation": "The prominent intralobular (striated) duct of the parotid does not appear in pancreatic sections."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Pancreas and parotid",
+      "question": "Compared with the parotid, the pancreatic capsule is:",
+      "options": [
+        "Thin with no fat cells",
+        "Thick and rich in fat cells",
+        "Thick with clear septa",
+        "Absent"
+      ],
+      "correctIndex": 0,
+      "explanation": "Thin, with no fat cells and covered by peritoneum; the parotid capsule is thick and rich in fat."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Pancreas and parotid",
+      "question": "Centroacinar cells are seen in:",
+      "options": [
+        "The parotid, not the pancreas",
+        "Both glands equally",
+        "Neither gland",
+        "The pancreas, not the parotid"
+      ],
+      "correctIndex": 3,
+      "explanation": "They are a feature of the pancreatic acinus; in the parotid they are usually not seen."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Pancreas and parotid",
+      "question": "Islets of Langerhans are seen in:",
+      "options": [
+        "Pancreas only",
+        "Parotid only",
+        "Both glands",
+        "Neither gland"
+      ],
+      "correctIndex": 0,
+      "explanation": "Absent from the parotid, present in the pancreas."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Pancreas and parotid",
+      "question": "The pancreatic capsule has no fat cells because the pancreas:",
+      "options": [
+        "Has no capsule at all",
+        "Lies in the abdomen",
+        "Is a serous gland",
+        "Is covered by skin"
+      ],
+      "correctIndex": 1,
+      "explanation": "The parotid sits under the skin and needs fat cells; the pancreas is inside the abdomen, so it does not."
+    }
+  ]
+}

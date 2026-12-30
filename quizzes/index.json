@@ -66,6 +66,28 @@
     "rev": "0ecc6b13"
   },
   {
+    "id": "histo-lec2",
+    "title": "Lecture 2: Liver and Gallbladder",
+    "module": "Metabolism",
+    "subject": "Histology",
+    "bank": "lectures",
+    "date": "2026-12-30",
+    "questionCount": 45,
+    "file": "histo-lec2.json",
+    "rev": "ba5bc196"
+  },
+  {
+    "id": "histo-lec3",
+    "title": "Lecture 3: Pancreas",
+    "module": "Metabolism",
+    "subject": "Histology",
+    "bank": "lectures",
+    "date": "2026-12-30",
+    "questionCount": 24,
+    "file": "histo-lec3.json",
+    "rev": "8f0a65b4"
+  },
+  {
     "id": "physio-lec1",
     "title": "Lecture 1: Metabolism Rate",
     "module": "Metabolism",
