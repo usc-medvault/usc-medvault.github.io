@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v66';
+const CACHE_NAME = 'usc-medvault-v67';
 
 const APP_SHELL_URLS = [
   './',
@@ -9,6 +9,7 @@ const APP_SHELL_URLS = [
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/badge-96.png',
   './quizzes/index.json'
 ];
 
@@ -200,7 +201,7 @@ self.addEventListener('push', (event) => {
       body,
       dir: 'auto',
       icon: './icons/icon-192.png?v=30',
-      badge: './icons/icon-192.png?v=30',
+      badge: './icons/badge-96.png?v=67',
       vibrate: [120, 60, 120],
       tag,
       renotify: Boolean(payload.renotify),
