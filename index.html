@@ -6593,7 +6593,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
           </div>
-          <div class="purple-header-sub">Ranked by official MCQs solved right on the first try</div>
+          <div class="purple-header-sub">Top 30 ranked by official MCQs solved right on the first try</div>
         </div>
 
         <div class="content-pad lb-body">
@@ -6903,7 +6903,7 @@
               <div class="footer-brand-title">USC MedVault</div>
             </div>
             <div class="footer-bottom-meta">
-              <span>© 2026 USC MedVault • Medical Study Platform • v63</span>
+              <span>© 2026 USC MedVault • Medical Study Platform • v64</span>
               <span>Offline-Ready • Local Privacy First • <a href="privacy.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Privacy</a> • <a href="terms.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Terms</a></span>
             </div>
           </footer>
@@ -7694,6 +7694,7 @@
     const LOCAL_MODIFIED_KEY = 'student_local_modified_v1';
     const LB_STATS_CACHE_KEY = 'student_lb_stats_cache_v1';
     const QUOTA_BACKOFF_KEY = 'student_cloud_quota_backoff_v1';
+    const LB_ROWS_CACHE_KEY = 'student_lb_rows_cache_v1';
 
     function sanitizeCloudText(raw, maxLen = 40) {
       if (typeof raw !== 'string') return '';
@@ -13527,7 +13528,7 @@
             updateQuizScoreInline();
             renderNavGrid();
           }
-          saveProgress({ syncDelay: 30000 });
+          saveProgress({ syncDelay: 120000 });
         };
         optionsBox.appendChild(ta);
 
@@ -13543,7 +13544,7 @@
           markBtn.textContent = userAns === 'written' ? '✓ Marked as Answered' : 'Mark as Answered';
           markBtn.onclick = () => {
             setQuestionAnswer(q, realIdx, userAns === 'written' ? undefined : 'written');
-            saveProgress({ syncDelay: 30000 });
+            saveProgress({ syncDelay: 120000 });
             renderQuestion();
           };
           optionsBox.appendChild(markBtn);
@@ -13669,7 +13670,7 @@
       if (newlyUnlockedDecor && !completionToasted && !streakToasted && !banterToasted) {
         showToast(`Unlocked Avatar Frame: Lv. ${newlyUnlockedDecor.level} ${newlyUnlockedDecor.name}!`, { duration: 3800 });
       }
-      saveProgress({ syncDelay: 45000 });
+      saveProgress({ syncDelay: 300000 });
       renderQuestion();
     }
 
@@ -13683,7 +13684,7 @@
       if (prog.bookmarks[q.key]) delete prog.bookmarks[q.key];
       else prog.bookmarks[q.key] = true;
       prog.lastAccessedAt = Date.now();
-      saveProgress({ syncDelay: 30000 });
+      saveProgress({ syncDelay: 120000 });
       renderQuestion();
     }
 
@@ -15183,8 +15184,9 @@
     const VALID_DATE_RE = /^[0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-9]))$/;
     const MAX_AVATAR_BYTES = 150000;
     const MAX_PROGRESS_BYTES = 400000;
-    const LB_QUERY_LIMIT = 100;
-    const LB_CACHE_TTL_MS = 5 * 60 * 1000;
+    const LB_QUERY_LIMIT = 30;
+    const LB_CACHE_TTL_MS = 15 * 60 * 1000;
+    const LB_REFRESH_COOLDOWN_MS = 60 * 1000;
     const QUOTA_BACKOFF_MS = 15 * 60 * 1000;
     const DEFAULT_SYNC_DELAY_MS = 15000;
     const FIRESTORE_TIMEOUT_MS = 15000;
@@ -15325,6 +15327,116 @@
           cachedAt: Date.now()
         }));
       } catch {}
+    }
+
+    function loadCachedLbRows() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LB_ROWS_CACHE_KEY) || 'null');
+        if (
+          parsed &&
+          parsed.limit === LB_QUERY_LIMIT &&
+          Array.isArray(parsed.rows) &&
+          parsed.rows.length > 0 &&
+          typeof parsed.fetchedAt === 'number' &&
+          Number.isFinite(parsed.fetchedAt) &&
+          parsed.fetchedAt > 0
+        ) {
+          const rows = parsed.rows.filter((r) => r && typeof r === 'object').slice(0, LB_QUERY_LIMIT);
+          if (rows.length > 0) {
+            return { rows, fetchedAt: parsed.fetchedAt };
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    function saveCachedLbRows(rows, fetchedAt) {
+      if (!Array.isArray(rows) || rows.length === 0 || !Number.isFinite(fetchedAt) || fetchedAt <= 0) {
+        try { localStorage.removeItem(LB_ROWS_CACHE_KEY); } catch {}
+        return;
+      }
+      const capped = rows.filter((r) => r && typeof r === 'object').slice(0, LB_QUERY_LIMIT);
+      if (capped.length === 0) {
+        try { localStorage.removeItem(LB_ROWS_CACHE_KEY); } catch {}
+        return;
+      }
+      try {
+        localStorage.setItem(LB_ROWS_CACHE_KEY, JSON.stringify({
+          limit: LB_QUERY_LIMIT,
+          fetchedAt,
+          rows: capped
+        }));
+      } catch (err) {
+        const isStorageQuota = !err || err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED' || err.code === 22 || err.code === 1014;
+        if (!isStorageQuota) return;
+        try {
+          const stripped = capped.map((r) => {
+            const { avatarDataUrl, ...rest } = r;
+            return rest;
+          });
+          localStorage.setItem(LB_ROWS_CACHE_KEY, JSON.stringify({
+            limit: LB_QUERY_LIMIT,
+            fetchedAt,
+            rows: stripped
+          }));
+        } catch {}
+      }
+    }
+
+    function hydrateCachedLeaderboard() {
+      const cached = loadCachedLbRows();
+      if (!cached) return false;
+      if (leaderboardLoadedAt === 0 || cached.fetchedAt > leaderboardLoadedAt) {
+        leaderboardRows = cached.rows;
+        leaderboardLoadedAt = cached.fetchedAt;
+        return true;
+      }
+      return false;
+    }
+
+    function patchSelfInLeaderboardCache() {
+      if (!currentUser) return;
+      if (leaderboardRows.length === 0) hydrateCachedLeaderboard();
+      if (leaderboardLoadedAt <= 0 || leaderboardRows.length === 0) return;
+
+      const showOnLb = getShowOnLeaderboard();
+      const prev = leaderboardRows.find((r) => r && r.uid === currentUser.uid) || null;
+      const nextRows = leaderboardRows.filter((r) => r && r.uid !== currentUser.uid);
+
+      if (!showOnLb) {
+        leaderboardRows = nextRows;
+        saveCachedLbRows(leaderboardRows, leaderboardLoadedAt);
+        return;
+      }
+      if (!myVerifiedStats) return;
+
+      let localAvatar = '';
+      try { localAvatar = localStorage.getItem(AVATAR_KEY) || ''; } catch {}
+      let localName = '';
+      try { localName = localStorage.getItem(NAME_KEY) || ''; } catch {}
+
+      const myRow = {
+        ...(prev || {}),
+        uid: currentUser.uid,
+        displayName: cleanText(localName || currentUser.displayName || (prev && prev.displayName) || 'Doctor', 40) || 'Doctor',
+        avatarDecoration: ALLOWED_DECOR_IDS.has(myVerifiedStats.avatarDecoration)
+          ? myVerifiedStats.avatarDecoration
+          : getEquippedDecorationId(),
+        nameplate: typeof myVerifiedStats.equippedNameplate === 'string'
+          ? myVerifiedStats.equippedNameplate
+          : ((prev && typeof prev.nameplate === 'string') ? prev.nameplate : 'none'),
+        avatarDataUrl: safeAvatarDataUrl(localAvatar) || safeAvatarDataUrl((prev && prev.avatarDataUrl) || '') || '',
+        photoURL: '',
+        firstTryCorrect: Number(myVerifiedStats.firstTryCorrect ?? (prev && prev.firstTryCorrect) ?? 0) || 0,
+        firstTryAttempted: Number(myVerifiedStats.firstTryAttempted ?? (prev && prev.firstTryAttempted) ?? 0) || 0,
+        firstTryAccuracy: Number(myVerifiedStats.firstTryAccuracy ?? (prev && prev.firstTryAccuracy) ?? 0) || 0,
+        cupsEarned: Number(myVerifiedStats.cupsEarned ?? (prev && prev.cupsEarned) ?? 0) || 0,
+        totalSolved: Number(myVerifiedStats.totalSolved ?? (prev && prev.totalSolved) ?? 0) || 0,
+        streakCount: Number(myVerifiedStats.streakCount ?? (prev && prev.streakCount) ?? 0) || 0
+      };
+
+      leaderboardRows = sortLeaderboardRows([...nextRows, myRow]).slice(0, LB_QUERY_LIMIT);
+      saveCachedLbRows(leaderboardRows, leaderboardLoadedAt);
     }
 
     function computeProgressDocSig(dataObj) {
@@ -16116,6 +16228,7 @@
       currentUser = user || null;
       if (!currentUser) {
         leaderboardRows = [];
+        leaderboardLoadedAt = 0;
         leaderboardError = '';
         myRank = null;
         myVerifiedStats = null;
@@ -16125,6 +16238,8 @@
         return;
       }
 
+      hydrateCachedLeaderboard();
+      refreshCloudUi();
       showOpenInBrowserLinks(false);
       await performFullSync(false, { gen });
     }
@@ -16255,6 +16370,7 @@
           myVerifiedStats = data.stats;
           lastSyncedLbProfileSig = computeLbProfileSig(currentUser.uid);
           saveCachedLbStats(currentUser.uid, myVerifiedStats, lastSyncedLbProfileSig);
+          patchSelfInLeaderboardCache();
         }
       }
     }
@@ -16320,6 +16436,9 @@
           if (docChanged || (lbNeedsSync && !cloudHasDoc)) {
             await pushUserProgressDoc(false);
             lastSyncedDocSig = nextDocSig;
+            if (!getShowOnLeaderboard()) {
+              patchSelfInLeaderboardCache();
+            }
           }
           if (lbNeedsSync) {
             await flushLeaderboardApi();
@@ -16331,8 +16450,8 @@
         lastSyncError = '';
         refreshCloudUi();
         if (manual) showToast(opts.successToast || 'Cloud & leaderboard synced!');
-        if (manual || activeTab === 'leaderboard' || opts.refreshLeaderboard) {
-          loadLeaderboard(true).catch(() => {});
+        if (activeTab === 'leaderboard' || opts.refreshLeaderboard) {
+          loadLeaderboard(false).catch(() => {});
         }
       } catch (err) {
         const hitQuota = isQuotaExceededError(err);
@@ -16396,6 +16515,8 @@
 
     async function loadLeaderboard(force = false) {
       if (!fb || !currentUser) return;
+      hydrateCachedLeaderboard();
+      if (leaderboardLoading) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         leaderboardLoading = false;
         leaderboardError = 'You are offline — check your connection and tap refresh.';
@@ -16409,7 +16530,14 @@
         refreshCloudUi();
         return;
       }
-      if (!force && leaderboardRows.length > 0 && (now - leaderboardLoadedAt) < LB_CACHE_TTL_MS) {
+      if (force && !leaderboardError && leaderboardRows.length > 0 && leaderboardLoadedAt > 0 && (now - leaderboardLoadedAt) < LB_REFRESH_COOLDOWN_MS) {
+        const secsLeft = Math.max(1, Math.ceil((LB_REFRESH_COOLDOWN_MS - (now - leaderboardLoadedAt)) / 1000));
+        showToast(`Rankings were just updated — try again in ${secsLeft}s.`);
+        refreshCloudUi();
+        return;
+      }
+      if (!force && leaderboardRows.length > 0 && leaderboardLoadedAt > 0 && (now - leaderboardLoadedAt) < LB_CACHE_TTL_MS) {
+        leaderboardError = '';
         refreshCloudUi();
         return;
       }
@@ -16427,7 +16555,8 @@
         );
         clearQuotaBackoff();
         leaderboardRows = snap.docs.map((d) => d.data() || {});
-        leaderboardLoadedAt = now;
+        leaderboardLoadedAt = Date.now();
+        saveCachedLbRows(leaderboardRows, leaderboardLoadedAt);
       } catch (err) {
         if (isQuotaExceededError(err)) {
           setQuotaBackoff(QUOTA_BACKOFF_MS);
@@ -16502,10 +16631,12 @@
 
     async function setLeaderboardVisibility(show) {
       setShowOnLeaderboardLocal(!!show);
+      if (myVerifiedStats) myVerifiedStats = { ...myVerifiedStats, showOnLeaderboard: !!show };
+      if (!show) patchSelfInLeaderboardCache();
       refreshCloudUi();
       if (!fb || !currentUser) return;
       await performFullSync(true, {
-        refreshLeaderboard: true,
+        refreshLeaderboard: activeTab === 'leaderboard',
         successToast: show ? 'You are now visible on the Leaderboard!' : 'Hidden from Leaderboard — you can still view rankings.',
         errorToast: 'Updated locally — will sync visibility when online.'
       });
@@ -16588,6 +16719,9 @@
       leaderboardRows = leaderboardRows.map((r) => (
         r.uid === currentUser.uid ? { ...r, nameplate: myVerifiedStats.equippedNameplate } : r
       ));
+      if (leaderboardLoadedAt > 0 && leaderboardRows.length > 0) {
+        saveCachedLbRows(leaderboardRows, leaderboardLoadedAt);
+      }
       refreshCloudUi();
       return data;
     }
