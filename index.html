@@ -6903,7 +6903,7 @@
               <div class="footer-brand-title">USC MedVault</div>
             </div>
             <div class="footer-bottom-meta">
-              <span>© 2026 USC MedVault • Medical Study Platform • v62</span>
+              <span>© 2026 USC MedVault • Medical Study Platform • v63</span>
               <span>Offline-Ready • Local Privacy First • <a href="privacy.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Privacy</a> • <a href="terms.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Terms</a></span>
             </div>
           </footer>
@@ -7692,6 +7692,8 @@
     const PENDING_LB_KEY = 'student_lb_pending_v1';
     const CLOUD_UID_KEY = 'student_cloud_uid_v1';
     const LOCAL_MODIFIED_KEY = 'student_local_modified_v1';
+    const LB_STATS_CACHE_KEY = 'student_lb_stats_cache_v1';
+    const QUOTA_BACKOFF_KEY = 'student_cloud_quota_backoff_v1';
 
     function sanitizeCloudText(raw, maxLen = 40) {
       if (typeof raw !== 'string') return '';
@@ -7777,6 +7779,12 @@
     function scheduleCloudSync(opts) {
       if (window.MedVaultCloud && typeof window.MedVaultCloud.scheduleSync === 'function') {
         window.MedVaultCloud.scheduleSync(opts);
+      }
+    }
+
+    function flushCloudSyncIfPending() {
+      if (window.MedVaultCloud && typeof window.MedVaultCloud.flushIfPending === 'function') {
+        window.MedVaultCloud.flushIfPending();
       }
     }
 
@@ -9132,7 +9140,6 @@
       localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
       syncThemeUI();
       markLocalModified();
-      scheduleCloudSync();
     }
 
     function getSavedAvatar() {
@@ -10030,7 +10037,7 @@
       loadDisplayName();
       renderDecorationsModal();
       markLocalModified();
-      scheduleCloudSync();
+      scheduleCloudSync({ delay: 2500 });
       showToast(target.id === 'none' ? 'Equipped: Classic frame' : `Equipped: ${target.name}`);
     }
 
@@ -10120,7 +10127,7 @@
       localStorage.setItem(NAME_KEY, val);
       loadDisplayName();
       markLocalModified();
-      scheduleCloudSync();
+      scheduleCloudSync({ delay: 2500 });
       showToast('Display name saved!');
       switchTab('home');
     }
@@ -10146,7 +10153,7 @@
       loadDisplayName();
       toggleProfileEdit(false);
       markLocalModified();
-      scheduleCloudSync();
+      scheduleCloudSync({ delay: 2500 });
       showToast('Profile updated!');
     }
 
@@ -10419,7 +10426,7 @@
         closePhotoCropModal();
         loadDisplayName();
         markLocalModified();
-        scheduleCloudSync();
+        scheduleCloudSync({ delay: 2500 });
         showToast('Profile photo updated!');
       } catch {
         showToast('Could not save photo — try a smaller image.');
@@ -10462,7 +10469,7 @@
       localStorage.removeItem(AVATAR_KEY);
       loadDisplayName();
       markLocalModified();
-      scheduleCloudSync();
+      scheduleCloudSync({ delay: 2500 });
       showToast('Profile photo removed');
     }
 
@@ -10472,6 +10479,7 @@
       if (currentScreenName === 'tabs') {
         profileReturnTab = activeTab || 'home';
       }
+      flushCloudSyncIfPending();
       toggleProfileEdit(false);
       showScreen('profile');
       renderProfileView();
@@ -11263,7 +11271,7 @@
       catch { alert('Browser storage is full.'); }
       if (!opts || !opts.skipCloudSync) {
         markLocalModified();
-        scheduleCloudSync();
+        scheduleCloudSync(typeof opts.syncDelay === 'number' ? { delay: opts.syncDelay } : undefined);
       }
     }
 
@@ -11837,6 +11845,7 @@
       activeQuiz = null;
       virtualSession = null;
       retestPendingKeys.clear();
+      flushCloudSyncIfPending();
       if (wasVirtual) {
         if (openModuleName) {
           openModuleView(openModuleName, activeModuleBank);
@@ -11913,7 +11922,7 @@
       }));
 
       if (changed) {
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
         renderHome();
         if (openSubjectName) openSubjectView(openSubjectName, openSubjectBank, openModuleName, { skipHash: true });
         else if (openModuleName) renderModuleView();
@@ -12070,7 +12079,7 @@
         if ((Number(studyStreak.count) || 0) < 1) {
           studyStreak.count = 1;
           studyStreak.best = Math.max(Number(studyStreak.best) || 0, 1);
-          saveStreak();
+          saveStreak({ skipCloudSync: true });
           renderStreakUI();
         }
         return false;
@@ -12083,7 +12092,7 @@
         best: Math.max(Number(studyStreak.best) || 0, nextCount),
         lastDate: today
       };
-      saveStreak();
+      saveStreak({ skipCloudSync: true });
       renderStreakUI();
       showToast(nextCount === 1 ? '1-day study streak started!' : `${nextCount}-day study streak! Keep going!`);
       return true;
@@ -12859,7 +12868,7 @@
           });
         });
 
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
         if (combined.length === 0) {
           showToast(targetModule ? `All ${targetModule} mistakes have been cleared!` : 'All mistakes have been cleared!');
           renderHome();
@@ -12953,7 +12962,7 @@
           });
         });
 
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
         if (combined.length === 0) {
           showToast(targetModule ? `No bookmarked questions found in ${targetModule}.` : 'No bookmarked questions found.');
           if (opts.fallbackOnEmpty) {
@@ -13023,7 +13032,7 @@
         prog.mode = 'study';
         prog.submitted = true;
         syncQuizStats(activeQuiz);
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
 
         if (initialReviewMode === 'results') {
           showResults({ skipHash: opts.skipHash });
@@ -13361,7 +13370,7 @@
           filterIndices = null;
           filterLabel = '';
           setActiveIndex(0);
-          saveProgress();
+          saveProgress({ skipCloudSync: true });
           renderTopicPills();
           renderQuestion();
         };
@@ -13518,7 +13527,7 @@
             updateQuizScoreInline();
             renderNavGrid();
           }
-          saveProgress();
+          saveProgress({ syncDelay: 30000 });
         };
         optionsBox.appendChild(ta);
 
@@ -13534,7 +13543,7 @@
           markBtn.textContent = userAns === 'written' ? '✓ Marked as Answered' : 'Mark as Answered';
           markBtn.onclick = () => {
             setQuestionAnswer(q, realIdx, userAns === 'written' ? undefined : 'written');
-            saveProgress();
+            saveProgress({ syncDelay: 30000 });
             renderQuestion();
           };
           optionsBox.appendChild(markBtn);
@@ -13660,7 +13669,7 @@
       if (newlyUnlockedDecor && !completionToasted && !streakToasted && !banterToasted) {
         showToast(`Unlocked Avatar Frame: Lv. ${newlyUnlockedDecor.level} ${newlyUnlockedDecor.name}!`, { duration: 3800 });
       }
-      saveProgress();
+      saveProgress({ syncDelay: 45000 });
       renderQuestion();
     }
 
@@ -13674,7 +13683,7 @@
       if (prog.bookmarks[q.key]) delete prog.bookmarks[q.key];
       else prog.bookmarks[q.key] = true;
       prog.lastAccessedAt = Date.now();
-      saveProgress();
+      saveProgress({ syncDelay: 30000 });
       renderQuestion();
     }
 
@@ -13693,7 +13702,7 @@
           setActiveIndex(nextIdx);
           prog.lastQuestionKey = activeQuiz.questions[nextIdx].key;
           prog.lastAccessedAt = Date.now();
-          saveProgress();
+          saveProgress({ skipCloudSync: true });
           renderTopicPills();
           renderQuestion();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -13710,7 +13719,7 @@
           prog.lastQuestionKey = activeQuiz.questions[list[nextIdx]].key;
         }
         prog.lastAccessedAt = Date.now();
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
       }
       renderQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -13752,7 +13761,7 @@
               prog.lastQuestionKey = q.key;
             }
             prog.lastAccessedAt = Date.now();
-            saveProgress();
+            saveProgress({ skipCloudSync: true });
           }
           toggleMapModal(false);
           renderQuestion();
@@ -13805,8 +13814,9 @@
             prog.cupEarnedPct = Math.max(prog.cupEarnedPct || 0, pct);
           }
           recordQuizAttempt(activeQuiz, prog);
-          saveProgress();
+          saveProgress({ syncDelay: 1500 });
         }
+        flushCloudSyncIfPending();
       }
 
       document.getElementById('res-title').innerHTML = formatMedicalHtml(activeQuiz.title);
@@ -14048,7 +14058,7 @@
       setActiveIndex(0);
       if (!activeQuiz.isVirtual) {
         getProgress(activeQuiz.id).lastAccessedAt = Date.now();
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
         pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       }
       showScreen('quiz');
@@ -14085,7 +14095,7 @@
         prog.submitted = true;
         prog.lastIndex = 0;
         prog.lastAccessedAt = Date.now();
-        saveProgress();
+        saveProgress({ skipCloudSync: true });
         pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       }
 
@@ -14153,7 +14163,7 @@
       answerRunStreak = 0;
       wrongRunStreak = 0;
       retestPendingKeys.clear();
-      saveProgress();
+      saveProgress({ syncDelay: 5000 });
       pushRouteHash(`#quiz=${encodeURIComponent(activeQuiz.id)}`);
       showScreen('quiz');
       renderTopicPills();
@@ -14556,7 +14566,7 @@
       importedQuizzes = importedQuizzes.filter(q => q.id !== id);
       delete progressMap[id];
       saveImported();
-      saveProgress();
+      saveProgress({ syncDelay: 3000 });
       if (openSubjectName) {
         const modStillExists = !openModuleName || getAllCatalogItems().some(i => i.module === openModuleName);
         if (!modStillExists) closeModuleView();
@@ -15174,6 +15184,9 @@
     const MAX_AVATAR_BYTES = 150000;
     const MAX_PROGRESS_BYTES = 400000;
     const LB_QUERY_LIMIT = 100;
+    const LB_CACHE_TTL_MS = 5 * 60 * 1000;
+    const QUOTA_BACKOFF_MS = 15 * 60 * 1000;
+    const DEFAULT_SYNC_DELAY_MS = 15000;
     const FIRESTORE_TIMEOUT_MS = 15000;
     const TOKEN_TIMEOUT_MS = 12000;
     const API_TIMEOUT_MS = 20000;
@@ -15204,6 +15217,8 @@
     let syncDebounceTimer = null;
     let lastSyncState = 'idle'; // 'idle' | 'syncing' | 'synced' | 'pending' | 'error'
     let lastSyncError = '';
+    let lastSyncedDocSig = '';
+    let lastSyncedLbProfileSig = '';
     let leaderboardRows = [];
     let leaderboardLoadedAt = 0;
     let leaderboardLoading = false;
@@ -15261,7 +15276,81 @@
         .slice(0, 140);
     }
 
+    const QUOTA_ERROR_MSG = 'Daily cloud sync limit reached — your progress is saved safely on this device and will auto-sync after daily reset (10:00 AM Egypt time).';
+
+    function isQuotaExceededError(err) {
+      if (!err) return false;
+      if (typeof err === 'object' && String(err.code || '').toLowerCase() === 'resource-exhausted') return true;
+      const msg = typeof err === 'object' && 'message' in err ? String(err.message || '') : String(err || '');
+      return /quota|resource[-_ ]?exhausted/i.test(msg);
+    }
+
+    function getQuotaBackoffUntil() {
+      try {
+        const val = Number(localStorage.getItem(QUOTA_BACKOFF_KEY) || '0');
+        return Number.isFinite(val) ? val : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function setQuotaBackoff(durationMs = QUOTA_BACKOFF_MS) {
+      try { localStorage.setItem(QUOTA_BACKOFF_KEY, String(Date.now() + durationMs)); } catch {}
+    }
+
+    function clearQuotaBackoff() {
+      try { localStorage.removeItem(QUOTA_BACKOFF_KEY); } catch {}
+    }
+
+    function loadCachedLbStats(uid) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LB_STATS_CACHE_KEY) || 'null');
+        if (parsed && parsed.uid === uid && parsed.stats && typeof parsed.stats === 'object') {
+          return {
+            stats: parsed.stats,
+            profileSig: typeof parsed.profileSig === 'string' ? parsed.profileSig : ''
+          };
+        }
+      } catch {}
+      return null;
+    }
+
+    function saveCachedLbStats(uid, stats, profileSig) {
+      if (!uid || !stats || typeof stats !== 'object') return;
+      try {
+        localStorage.setItem(LB_STATS_CACHE_KEY, JSON.stringify({
+          uid,
+          stats,
+          profileSig: typeof profileSig === 'string' ? profileSig : '',
+          cachedAt: Date.now()
+        }));
+      } catch {}
+    }
+
+    function computeProgressDocSig(dataObj) {
+      const d = dataObj && typeof dataObj === 'object' ? dataObj : {};
+      return JSON.stringify({
+        displayName: String(d.displayName || ''),
+        profileBio: String(d.profileBio || ''),
+        avatarDecoration: String(d.avatarDecoration || 'none'),
+        avatarDataUrl: String(d.avatarDataUrl || ''),
+        lifetimeSolved: Number(d.lifetimeSolved) || 0,
+        showOnLeaderboard: !!d.showOnLeaderboard,
+        theme: d.theme === 'light' ? 'light' : 'dark',
+        recentQuizId: String(d.recentQuizId || ''),
+        studyStreak: normalizeStreakForCloud(d.studyStreak),
+        progressJson: String(d.progressJson || '')
+      });
+    }
+
+    function computeLbProfileSig(uid) {
+      const av = safeAvatarDataUrl(getSavedAvatar()) || '';
+      const nameVal = cleanText((localStorage.getItem(NAME_KEY) || '') || (currentUser && currentUser.displayName) || 'Doctor', 40);
+      return `${uid}|${nameVal}|${getEquippedDecorationId()}|${av.length}|${av.slice(-24)}|${getShowOnLeaderboard() ? 1 : 0}`;
+    }
+
     function formatSyncErrorSummary(rawErr) {
+      if (isQuotaExceededError(rawErr)) return QUOTA_ERROR_MSG;
       const rawMsg = rawErr && typeof rawErr === 'object' && 'message' in rawErr
         ? String(rawErr.message || '')
         : String(rawErr || '');
@@ -15271,6 +15360,7 @@
         try {
           const parsed = JSON.parse(trimmed);
           if (parsed && typeof parsed === 'object' && (parsed.error || parsed.operationType || parsed.path)) {
+            if (isQuotaExceededError(parsed.error)) return QUOTA_ERROR_MSG;
             const op = String(parsed.operationType || '').toUpperCase();
             const col = String(parsed.path || '').split('/')[0];
             const msg = scrubSyncErrorText(parsed.error || 'Unknown error');
@@ -15947,6 +16037,11 @@
     async function runInitialCloudHydration(user, gen) {
       if (typeof hydrateLocalStorageState === 'function') hydrateLocalStorageState();
       const uid = user.uid;
+      const cached = loadCachedLbStats(uid);
+      if (cached) {
+        myVerifiedStats = cached.stats;
+        lastSyncedLbProfileSig = cached.profileSig;
+      }
       const prevUid = localStorage.getItem(CLOUD_UID_KEY) || '';
       const ref = fb.fns.doc(fb.db, 'userProgress', uid);
       let snap;
@@ -15957,6 +16052,7 @@
       } catch (err) {
         const wrapped = handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
         if (err && err.isTimeout) wrapped.isTimeout = true;
+        if (err && err.code) wrapped.code = err.code;
         throw wrapped;
       }
 
@@ -15970,19 +16066,35 @@
           loadDisplayName();
         }
         await pushUserProgressDoc(true);
+        lastSyncedDocSig = computeProgressDocSig(buildUserProgressPayload(uid, false));
+        if (gen !== authGeneration || !currentUser || currentUser.uid !== uid) return;
+        initialCloudHydrated = true;
+        await flushLeaderboardApi();
+        return;
+      }
+
+      cloudHasDoc = true;
+      const data = snap.data() || {};
+      const cloudSig = computeProgressDocSig(data);
+      const mergeWithLocal = hasAnyLocalProgress() || (prevUid && prevUid !== uid);
+      applyCloudSnapshotToLocal(data, mergeWithLocal, { silent: prevUid === uid });
+      const localSig = computeProgressDocSig(buildUserProgressPayload(uid, false));
+      if (mergeWithLocal && localSig !== cloudSig) {
+        await pushUserProgressDoc(false);
+        lastSyncedDocSig = localSig;
       } else {
-        cloudHasDoc = true;
-        const data = snap.data() || {};
-        const mergeWithLocal = hasAnyLocalProgress() || (prevUid && prevUid !== uid);
-        applyCloudSnapshotToLocal(data, mergeWithLocal, { silent: prevUid === uid });
-        if (mergeWithLocal) {
-          await pushUserProgressDoc(false);
-        }
+        lastSyncedDocSig = cloudSig;
       }
 
       if (gen !== authGeneration || !currentUser || currentUser.uid !== uid) return;
       initialCloudHydrated = true;
-      await flushLeaderboardApi();
+      if (
+        getPendingLbAttempts().length > 0 ||
+        !myVerifiedStats ||
+        computeLbProfileSig(uid) !== lastSyncedLbProfileSig
+      ) {
+        await flushLeaderboardApi();
+      }
     }
 
     async function handleAuthChange(user) {
@@ -15990,6 +16102,8 @@
       const gen = ++authGeneration;
       initialCloudHydrated = false;
       cloudHasDoc = false;
+      lastSyncedDocSig = '';
+      lastSyncedLbProfileSig = '';
       syncInFlight = false;
       syncStartedAt = 0;
       syncQueued = false;
@@ -16012,7 +16126,7 @@
       }
 
       showOpenInBrowserLinks(false);
-      await performFullSync(false, { gen, refreshLeaderboard: true });
+      await performFullSync(false, { gen });
     }
 
     async function pushUserProgressDoc(forceCreate) {
@@ -16030,6 +16144,7 @@
         } catch (err) {
           const wrapped = handleFirestoreError(err, OperationType.GET, `userProgress/${uid}`);
           if (err && err.isTimeout) wrapped.isTimeout = true;
+          if (err && err.code) wrapped.code = err.code;
           throw wrapped;
         }
         cloudHasDoc = snap.exists();
@@ -16067,6 +16182,7 @@
           } catch (retryErr) {
             const wrapped = handleFirestoreError(retryErr, OperationType.CREATE, `userProgress/${uid}`);
             if (retryErr && retryErr.isTimeout) wrapped.isTimeout = true;
+            if (retryErr && retryErr.code) wrapped.code = retryErr.code;
             throw wrapped;
           }
         }
@@ -16083,11 +16199,13 @@
           } catch (retryErr) {
             const wrapped = handleFirestoreError(retryErr, OperationType.UPDATE, `userProgress/${uid}`);
             if (retryErr && retryErr.isTimeout) wrapped.isTimeout = true;
+            if (retryErr && retryErr.code) wrapped.code = retryErr.code;
             throw wrapped;
           }
         }
         const wrapped = handleFirestoreError(err, isCreate ? OperationType.CREATE : OperationType.UPDATE, `userProgress/${uid}`);
         if (err && err.isTimeout) wrapped.isTimeout = true;
+        if (err && err.code) wrapped.code = err.code;
         throw wrapped;
       }
     }
@@ -16135,6 +16253,8 @@
         }
         if (data.stats) {
           myVerifiedStats = data.stats;
+          lastSyncedLbProfileSig = computeLbProfileSig(currentUser.uid);
+          saveCachedLbStats(currentUser.uid, myVerifiedStats, lastSyncedLbProfileSig);
         }
       }
     }
@@ -16163,6 +16283,13 @@
       if (!currentUser) return;
       if (typeof opts.gen === 'number' && opts.gen !== authGeneration) return;
 
+      if (!manual && Date.now() < getQuotaBackoffUntil()) {
+        lastSyncState = 'error';
+        lastSyncError = QUOTA_ERROR_MSG;
+        refreshCloudUi();
+        return;
+      }
+
       if (syncInFlight) {
         if ((Date.now() - syncStartedAt) < SYNC_LOCK_STALE_MS) {
           syncQueued = true;
@@ -16186,10 +16313,20 @@
         if (!initialCloudHydrated) {
           await runInitialCloudHydration(currentUser, activeGen);
         } else {
-          await pushUserProgressDoc(false);
-          await flushLeaderboardApi();
+          const nextDocSig = computeProgressDocSig(buildUserProgressPayload(currentUser.uid, false));
+          const docChanged = manual || nextDocSig !== lastSyncedDocSig;
+          const nextLbSig = computeLbProfileSig(currentUser.uid);
+          const lbNeedsSync = manual || getPendingLbAttempts().length > 0 || !myVerifiedStats || nextLbSig !== lastSyncedLbProfileSig;
+          if (docChanged || (lbNeedsSync && !cloudHasDoc)) {
+            await pushUserProgressDoc(false);
+            lastSyncedDocSig = nextDocSig;
+          }
+          if (lbNeedsSync) {
+            await flushLeaderboardApi();
+          }
         }
         if (activeGen !== authGeneration || !currentUser) return;
+        clearQuotaBackoff();
         lastSyncState = 'synced';
         lastSyncError = '';
         refreshCloudUi();
@@ -16198,11 +16335,17 @@
           loadLeaderboard(true).catch(() => {});
         }
       } catch (err) {
+        const hitQuota = isQuotaExceededError(err);
+        if (hitQuota) {
+          setQuotaBackoff(QUOTA_BACKOFF_MS);
+          syncQueued = false;
+          syncQueuedManual = false;
+        }
         if (activeGen === authGeneration && currentUser) {
           lastSyncState = 'error';
           lastSyncError = formatSyncErrorSummary(err);
           if (manual) {
-            showToast(opts.errorToast || `Sync failed: ${lastSyncError}`);
+            showToast(opts.errorToast || (hitQuota ? QUOTA_ERROR_MSG : `Sync failed: ${lastSyncError}`));
           }
         }
       } finally {
@@ -16231,11 +16374,24 @@
         refreshCloudUi();
       }
       if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
-      const delay = typeof opts.delay === 'number' ? opts.delay : 1500;
+      const delay = typeof opts.delay === 'number' ? opts.delay : DEFAULT_SYNC_DELAY_MS;
       syncDebounceTimer = setTimeout(() => {
         syncDebounceTimer = null;
         performFullSync(false);
       }, delay);
+    }
+
+    function hasPendingCloudChanges() {
+      return !!(syncDebounceTimer || lastSyncState === 'pending' || getPendingLbAttempts().length > 0);
+    }
+
+    function flushIfPending() {
+      if (!currentUser || !fb || syncInFlight || Date.now() < getQuotaBackoffUntil() || !hasPendingCloudChanges()) return;
+      if (syncDebounceTimer) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = null;
+      }
+      performFullSync(false);
     }
 
     async function loadLeaderboard(force = false) {
@@ -16247,7 +16403,13 @@
         return;
       }
       const now = Date.now();
-      if (!force && leaderboardRows.length > 0 && (now - leaderboardLoadedAt) < 30000) {
+      if (!force && now < getQuotaBackoffUntil()) {
+        leaderboardLoading = false;
+        leaderboardError = 'Daily cloud quota reached — rankings will return automatically after daily reset (10:00 AM Egypt time).';
+        refreshCloudUi();
+        return;
+      }
+      if (!force && leaderboardRows.length > 0 && (now - leaderboardLoadedAt) < LB_CACHE_TTL_MS) {
         refreshCloudUi();
         return;
       }
@@ -16263,10 +16425,14 @@
         const snap = await withFreshTokenRetry(() =>
           withTimeout(fb.fns.getDocs(q), FIRESTORE_TIMEOUT_MS, 'Leaderboard load timed out')
         );
+        clearQuotaBackoff();
         leaderboardRows = snap.docs.map((d) => d.data() || {});
         leaderboardLoadedAt = now;
       } catch (err) {
-        if (err && err.isTimeout) {
+        if (isQuotaExceededError(err)) {
+          setQuotaBackoff(QUOTA_BACKOFF_MS);
+          leaderboardError = 'Daily cloud quota reached — rankings will return automatically after daily reset (10:00 AM Egypt time).';
+        } else if (err && err.isTimeout) {
           leaderboardError = 'Connection timed out while loading rankings. Tap refresh to retry.';
         } else {
           handleFirestoreError(err, OperationType.LIST, 'leaderboard');
@@ -16417,6 +16583,7 @@
         spentSugarCubes: typeof data.spentSugarCubes === 'number' ? data.spentSugarCubes : 0,
         sugarCubes: typeof data.sugarCubes === 'number' ? data.sugarCubes : 0
       };
+      saveCachedLbStats(currentUser.uid, myVerifiedStats, computeLbProfileSig(currentUser.uid));
       // Reflect immediately in local rows array without waiting for Firestore refetch
       leaderboardRows = leaderboardRows.map((r) => (
         r.uid === currentUser.uid ? { ...r, nameplate: myVerifiedStats.equippedNameplate } : r
@@ -16452,14 +16619,14 @@
         return;
       }
       if (!currentUser) return;
-      if (syncInFlight) return;
+      if (syncInFlight || Date.now() < getQuotaBackoffUntil()) return;
       if (
         lastSyncState === 'error' ||
         lastSyncState === 'pending' ||
         !initialCloudHydrated ||
         getPendingLbAttempts().length > 0
       ) {
-        scheduleSync({ delay: 600 });
+        scheduleSync({ delay: 2000 });
       }
     }
 
@@ -16469,12 +16636,20 @@
       signInWithGoogle,
       signOutUser,
       scheduleSync,
+      flushIfPending,
       syncNow: (manual = true) => performFullSync(manual),
       refreshLeaderboard: (force = true) => loadLeaderboard(force),
       onLeaderboardTabOpen: () => {
         refreshCloudUi();
-        if (currentUser && fb) loadLeaderboard(false);
-        else ensureFirebaseLoaded();
+        if (currentUser && fb) {
+          if (hasPendingCloudChanges() && Date.now() >= getQuotaBackoffUntil()) {
+            performFullSync(false, { refreshLeaderboard: true });
+          } else {
+            loadLeaderboard(false);
+          }
+        } else {
+          ensureFirebaseLoaded();
+        }
       },
       setLeaderboardVisibility,
       getShopState,
@@ -16488,8 +16663,10 @@
       ensureFirebaseLoaded();
     }
     window.addEventListener('online', handleReconnectOrResume);
+    window.addEventListener('pagehide', flushIfPending);
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') handleReconnectOrResume();
+      if (document.visibilityState === 'hidden') flushIfPending();
+      else if (document.visibilityState === 'visible') handleReconnectOrResume();
     });
     refreshCloudUi();
   </script>
