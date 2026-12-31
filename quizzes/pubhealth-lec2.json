@@ -1,0 +1,289 @@
+{
+  "title": "Lecture 2: Assessment of Nutritional Status",
+  "module": "Metabolism",
+  "subject": "Public Health",
+  "bank": "lectures",
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "The ABCD of nutritional assessment",
+      "question": "In the ABCD of nutritional assessment, what does \"A\" stand for?",
+      "options": [
+        "Anthropometric measurements",
+        "Albumin level measured in serum",
+        "Activity level and physical mobility",
+        "Appetite and recent dietary intake"
+      ],
+      "correctIndex": 0,
+      "explanation": "A is anthropometry: weight, height, BMI, MUAC and skin folds."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "The ABCD of nutritional assessment",
+      "question": "In the ABCD of nutritional assessment, what does \"D\" stand for?",
+      "options": [
+        "Dehydration and fluid overload",
+        "Diagnosis of the current condition",
+        "Dietary assessment",
+        "Deficiency of a single nutrient"
+      ],
+      "correctIndex": 2,
+      "explanation": "D is dietary assessment: what and how much the patient eats."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Anthropometric measurement technique",
+      "question": "When measuring adult weight accurately, you should:",
+      "options": [
+        "Ignore any fluid retention or oedema",
+        "Zero the scale and stand still",
+        "Measure the patient only once a year",
+        "Keep shoes, belts and heavy coats on"
+      ],
+      "correctIndex": 1,
+      "explanation": "The scale is zeroed and the patient stands still, without shoes or heavy clothing."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Body mass index",
+      "question": "What is the correct formula for Body Mass Index (BMI)?",
+      "options": [
+        "weight (kg) ÷ height² (m²)",
+        "height ÷ weight",
+        "waist ÷ hip",
+        "weight (kg) × height² (m²)"
+      ],
+      "correctIndex": 0,
+      "explanation": "BMI = weight in kilograms divided by height in metres squared."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "BMI classification",
+      "question": "Which adult BMI range is classified as healthy?",
+      "options": [
+        "< 18.5 kg/m²",
+        "18.5 to < 25 kg/m²",
+        "25 to < 30 kg/m²",
+        "30 kg/m² and above"
+      ],
+      "correctIndex": 1,
+      "explanation": "18.5 to < 25 kg/m2 is the healthy adult range."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Weight-loss calculation",
+      "question": "A patient weighed 72 kg three months ago and now weighs 66 kg. How much weight was lost?",
+      "options": [
+        "4 kg",
+        "6 kg",
+        "8 kg",
+        "10 kg"
+      ],
+      "correctIndex": 1,
+      "explanation": "72 - 66 = 6 kg lost."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "MUST screening",
+      "question": "Which screening tool uses BMI, unplanned weight loss, and acute disease effect in adults?",
+      "options": [
+        "BMI-Z",
+        "GCS",
+        "APGAR",
+        "MUST"
+      ],
+      "correctIndex": 3,
+      "explanation": "MUST combines BMI, unplanned weight loss and the effect of acute disease."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "MUST screening",
+      "question": "In the MUST screening tool, a BMI above 20 kg/m² scores:",
+      "options": [
+        "0 points",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "correctIndex": 0,
+      "explanation": "A BMI above 20 kg/m2 scores 0 in MUST."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "MUST screening",
+      "question": "In MUST, a total score of 0 indicates:",
+      "options": [
+        "Low risk, routine care",
+        "Medium risk, monitor intake",
+        "High risk, refer for care",
+        "Severe obesity"
+      ],
+      "correctIndex": 0,
+      "explanation": "A MUST total score of 0 means low risk and routine care."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Child malnutrition: WHO definitions",
+      "question": "For children aged 6–59 months, what does \"wasting\" mean?",
+      "options": [
+        "Low height for age",
+        "High weight for age",
+        "Low weight for height",
+        "Large head circumference"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wasting is low weight for height."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Child malnutrition: WHO definitions",
+      "question": "For children aged 6–59 months, what does \"stunting\" mean?",
+      "options": [
+        "Fluid overload",
+        "High BMI",
+        "Low weight for height",
+        "Low height for age"
+      ],
+      "correctIndex": 3,
+      "explanation": "Stunting is low height for age."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Anthropometric measurement technique",
+      "question": "When measuring an adult's height, the correct technique is to:",
+      "options": [
+        "Sit upright on a chair with a straight back",
+        "Stand with shoes on against the wall",
+        "Stand barefoot with heels together",
+        "Lie flat on the board with the head level"
+      ],
+      "correctIndex": 2,
+      "explanation": "Height is measured standing barefoot with heels together and the head level."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Biochemical assessment",
+      "question": "A low value of which blood test indicates anaemia?",
+      "options": [
+        "Sodium",
+        "Cholesterol",
+        "Creatinine",
+        "Haemoglobin"
+      ],
+      "correctIndex": 3,
+      "explanation": "A low haemoglobin indicates anaemia."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Iron status and inflammation",
+      "question": "Inflammation can raise which iron marker and mask iron deficiency?",
+      "options": [
+        "Potassium",
+        "Haemoglobin",
+        "Calcium",
+        "Ferritin"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ferritin is an acute-phase reactant, so inflammation raises it and can hide iron deficiency."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Serum proteins",
+      "question": "Does a low serum albumin alone establish malnutrition?",
+      "options": [
+        "Only in children under five",
+        "No, it does not",
+        "Only after a fast of 24 hours",
+        "Yes, in every case"
+      ],
+      "correctIndex": 1,
+      "explanation": "Albumin falls in inflammation and illness, so a low value alone does not diagnose malnutrition."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Clinical examination",
+      "question": "Which clinical sign can mask real weight loss during a physical exam?",
+      "options": [
+        "Dry hair",
+        "Pale gums",
+        "Thin nails",
+        "Oedema"
+      ],
+      "correctIndex": 3,
+      "explanation": "Oedema hides tissue loss, so scale weight can look unchanged despite real weight loss."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Dietary assessment methods",
+      "question": "Which dietary method asks what the patient ate or drank the previous day?",
+      "options": [
+        "Anthropometry",
+        "Food frequency questionnaire",
+        "Clinical exam",
+        "24-hour recall"
+      ],
+      "correctIndex": 3,
+      "explanation": "The 24-hour recall asks what was eaten or drunk during the previous day."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Dietary assessment methods",
+      "question": "What is the main limitation of a food record?",
+      "options": [
+        "Gives no information about portion sizes",
+        "Requires a blood sample to be taken",
+        "Cannot be used outside a hospital setting",
+        "Takes time and may change eating habits"
+      ],
+      "correctIndex": 3,
+      "explanation": "A food record takes time, and the act of recording can change what people eat."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "GLIM criteria",
+      "question": "Under GLIM criteria, diagnosing adult malnutrition requires:",
+      "options": [
+        "One phenotypic and one etiologic criterion",
+        "Two phenotypic criteria with no etiologic one",
+        "A single 24-hour dietary recall",
+        "A low serum albumin level measured on its own"
+      ],
+      "correctIndex": 0,
+      "explanation": "GLIM requires at least one phenotypic criterion plus one etiologic criterion."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Weight-loss calculation",
+      "question": "An adult loses weight unintentionally from 80 kg to 74 kg in 4 months. What is the % lost?",
+      "options": [
+        "5.0%",
+        "7.5%",
+        "10.0%",
+        "12.0%"
+      ],
+      "correctIndex": 1,
+      "explanation": "6 kg out of 80 kg is 7.5%."
+    }
+  ]
+}

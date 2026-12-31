@@ -1,0 +1,289 @@
+{
+  "title": "Lecture 3: Nutritional Disorders",
+  "module": "Metabolism",
+  "subject": "Public Health",
+  "bank": "lectures",
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Definition of malnutrition",
+      "question": "What is the best definition of malnutrition?",
+      "options": [
+        "Imbalance between vitamins and minerals only",
+        "A deficiency of energy and protein only",
+        "Excess energy intake with normal nutrients",
+        "Deficiency, excess or imbalance of nutrients"
+      ],
+      "correctIndex": 3,
+      "explanation": "Malnutrition covers deficiency, excess and imbalance of nutrients."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Overnutrition",
+      "question": "Overweight and obesity belong to which category?",
+      "options": [
+        "Overnutrition",
+        "Dehydration",
+        "Undernutrition",
+        "Micronutrient deficiency"
+      ],
+      "correctIndex": 0,
+      "explanation": "Overweight and obesity are forms of overnutrition."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Energy balance and obesity",
+      "question": "Obesity develops primarily due to sustained:",
+      "options": [
+        "Positive energy balance",
+        "Zero protein intake",
+        "Low water intake",
+        "Negative energy balance"
+      ],
+      "correctIndex": 0,
+      "explanation": "Obesity reflects sustained positive energy balance."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "BMI and obesity classes",
+      "question": "Which adult BMI category corresponds to 30 to < 35 kg/m²?",
+      "options": [
+        "Healthy range",
+        "Overweight",
+        "Obesity class I",
+        "Obesity class III"
+      ],
+      "correctIndex": 2,
+      "explanation": "30 to < 35 kg/m2 is obesity class I."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "BMI and obesity classes",
+      "question": "Which adult BMI category corresponds to ≥ 40 kg/m²?",
+      "options": [
+        "Overweight (BMI 25–30)",
+        "Obesity class I",
+        "Obesity class II",
+        "Obesity class III"
+      ],
+      "correctIndex": 3,
+      "explanation": "40 kg/m2 and above is obesity class III."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Metabolic consequences of obesity",
+      "question": "Which condition is a metabolic consequence of obesity?",
+      "options": [
+        "Type 2 diabetes",
+        "Scurvy from vitamin C deficiency",
+        "Beriberi from thiamine deficiency",
+        "Pellagra from niacin deficiency"
+      ],
+      "correctIndex": 0,
+      "explanation": "Type 2 diabetes is a metabolic consequence of obesity; the other options are deficiency diseases."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Cardiovascular consequences of obesity",
+      "question": "Which condition is a cardiovascular consequence of obesity?",
+      "options": [
+        "Xerophthalmia",
+        "Angular stomatitis",
+        "Rickets",
+        "Hypertension"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hypertension is the cardiovascular consequence; the others are deficiency signs."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Clinical assessment of obesity",
+      "question": "Which measurement is routinely included in clinical obesity assessment?",
+      "options": [
+        "Resting ECG tracing",
+        "Waist circumference",
+        "Hearing test results",
+        "Chest X-ray appearance"
+      ],
+      "correctIndex": 1,
+      "explanation": "Waist circumference is part of routine clinical obesity assessment."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Severe acute malnutrition criteria",
+      "question": "Which criterion identifies severe acute malnutrition in children aged 6–59 months?",
+      "options": [
+        "BMI > 25",
+        "Normal appetite",
+        "MUAC < 115 mm",
+        "Height > 100 cm"
+      ],
+      "correctIndex": 2,
+      "explanation": "MUAC below 115 mm identifies severe acute malnutrition in children aged 6 to 59 months."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Kwashiorkor",
+      "question": "Bilateral pitting nutritional oedema is a diagnostic sign of:",
+      "options": [
+        "Marasmus with severe wasting",
+        "Mild dehydration with weight loss",
+        "Obesity class I",
+        "Kwashiorkor"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bilateral pitting nutritional oedema is the diagnostic sign of kwashiorkor."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Marasmus",
+      "question": "What is the predominant clinical sign of classic marasmus?",
+      "options": [
+        "Bilateral pitting oedema of the legs",
+        "Severe wasting without oedema",
+        "Flaky-paint dermatosis with depigmented hair",
+        "Weight above the 85th centile for age"
+      ],
+      "correctIndex": 1,
+      "explanation": "Classic marasmus is severe wasting without oedema."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "BMI and obesity classes",
+      "question": "An adult with a BMI of 37 kg/m² is classified as:",
+      "options": [
+        "Overweight",
+        "Obesity class I",
+        "Obesity class II",
+        "Obesity class III"
+      ],
+      "correctIndex": 2,
+      "explanation": "35 to < 40 kg/m2 is obesity class II, so 37 kg/m2 falls there."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "BMI and obesity classes",
+      "question": "Which adult BMI range is classified as overweight?",
+      "options": [
+        "< 18.5 kg/m²",
+        "18.5 to < 25 kg/m²",
+        "25 to < 30 kg/m²",
+        "30 to < 35 kg/m²"
+      ],
+      "correctIndex": 2,
+      "explanation": "25 to < 30 kg/m2 is overweight."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Kwashiorkor",
+      "question": "Which skin and hair feature is more characteristic of kwashiorkor?",
+      "options": [
+        "Thick, curly hair with no skin changes at all",
+        "Dry skin with no hair changes at all",
+        "Flaky-paint dermatosis and depigmented hair",
+        "Smooth, oily skin with no pigment change"
+      ],
+      "correctIndex": 2,
+      "explanation": "Flaky-paint dermatosis with depigmented hair is characteristic of kwashiorkor."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Kwashiorkor",
+      "question": "Fatty liver (hepatomegaly) is more characteristic of:",
+      "options": [
+        "Healthy BMI",
+        "Mild dehydration",
+        "Marasmus",
+        "Kwashiorkor"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fatty liver and hepatomegaly are more typical of kwashiorkor."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Marasmus",
+      "question": "In marasmus, the child's appetite is often:",
+      "options": [
+        "Always causing vomiting",
+        "Higher than normal adults",
+        "Completely absent",
+        "Relatively preserved"
+      ],
+      "correctIndex": 3,
+      "explanation": "Appetite is often relatively preserved in marasmus."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Marasmic kwashiorkor",
+      "question": "What is \"marasmic kwashiorkor\"?",
+      "options": [
+        "A form of vitamin C excess in adults",
+        "A mixed form with severe wasting and oedema",
+        "A normal pattern of growth in children",
+        "A mild form of overweight in young children"
+      ],
+      "correctIndex": 1,
+      "explanation": "Marasmic kwashiorkor combines severe wasting with oedema."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Complications of severe undernutrition",
+      "question": "Which complication of severe undernutrition results from reduced energy stores?",
+      "options": [
+        "Hypoglycaemia",
+        "Gout",
+        "Hyperthyroidism",
+        "Kidney stones"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reduced energy stores lead to hypoglycaemia."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Complications of severe undernutrition",
+      "question": "Which complication reflects impaired thermoregulation in severe undernutrition?",
+      "options": [
+        "Acne",
+        "Fever only",
+        "Hypothermia",
+        "High blood pressure"
+      ],
+      "correctIndex": 2,
+      "explanation": "Impaired thermoregulation in severe undernutrition leads to hypothermia."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Initial assessment and triage",
+      "question": "Which of the following should be checked first in a child admitted with severe undernutrition?",
+      "options": [
+        "Dietary history for the past twelve months",
+        "Hearing and vision screening before feeding",
+        "Hypoglycaemia and other danger signs",
+        "Weight gain recorded over the past week"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hypoglycaemia and other danger signs are checked first, before feeding or a full history."
+    }
+  ]
+}
