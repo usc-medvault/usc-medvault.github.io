@@ -210,13 +210,13 @@
   },
   {
     "id": "physio-doc",
-    "title": "Sections Review: Body Temperature & Metabolic Rate (Doctor's Bank)",
+    "title": "Sections Revision",
     "module": "Metabolism",
     "subject": "Physiology",
     "bank": "doctors",
     "date": "2026-12-31",
     "questionCount": 31,
     "file": "physio-doc.json",
-    "rev": "edfbdc30"
+    "rev": "d24f6fe6"
   }
 ]
