@@ -55,6 +55,17 @@
     "rev": "9dd4bbae"
   },
   {
+    "id": "biochem-lec6",
+    "title": "Lecture 6: CHO Metabolism 2",
+    "module": "Metabolism",
+    "subject": "Biochemistry",
+    "bank": "lectures",
+    "date": "2026-12-31",
+    "questionCount": 45,
+    "file": "biochem-lec6.json",
+    "rev": "4b8c37d5"
+  },
+  {
     "id": "histo-lec1",
     "title": "Lecture 1: Salivary Glands",
     "module": "Metabolism",

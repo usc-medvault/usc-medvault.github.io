@@ -1,0 +1,639 @@
+{
+  "title": "Lecture 6: CHO Metabolism 2",
+  "module": "Metabolism",
+  "subject": "Biochemistry",
+  "bank": "lectures",
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Gluconeogenesis: definition and site",
+      "question": "Gluconeogenesis is the synthesis of glucose from:",
+      "options": [
+        "Non-carbohydrate precursors",
+        "Glycogen stores in the liver",
+        "Fatty acids and ketone bodies",
+        "Dietary disaccharides"
+      ],
+      "correctIndex": 0,
+      "explanation": "Glucose or glycogen from non-carbohydrate, glucogenic precursors."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Gluconeogenesis: definition and site",
+      "question": "Gluconeogenesis is active during the:",
+      "options": [
+        "Digestive phase",
+        "Late fasting and starvation",
+        "Well fed state",
+        "Absorptive phase after a meal"
+      ],
+      "correctIndex": 1,
+      "explanation": "It supplies glucose in late fasting and starvation."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Gluconeogenesis: definition and site",
+      "question": "Which organ besides the liver is a main site of gluconeogenesis?",
+      "options": [
+        "Skeletal muscle",
+        "Spleen",
+        "Brain",
+        "Kidney"
+      ],
+      "correctIndex": 3,
+      "explanation": "Liver and kidney are the two main sites."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Gluconeogenesis: definition and site",
+      "question": "Fatty acids cannot replace glucose for the brain because they:",
+      "options": [
+        "Are never burned anywhere in the body",
+        "Are stored only inside adipose tissue",
+        "Cannot cross the blood-brain barrier",
+        "Cannot enter red blood cells at all"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fatty acids do not cross the blood-brain barrier, so the brain stays glucose dependent."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Gluconeogenesis: definition and site",
+      "question": "Red blood cells depend entirely on glucose because they have no:",
+      "options": [
+        "Mitochondria",
+        "Nucleus",
+        "Glycolytic enzymes",
+        "Glucose transporters"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without mitochondria they cannot oxidise anything else."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "The steps and their enzymes",
+      "question": "Gluconeogenesis is the reversal of glycolysis except at:",
+      "options": [
+        "Four irreversible steps",
+        "Every step of the pathway",
+        "Three irreversible steps",
+        "Two irreversible steps"
+      ],
+      "correctIndex": 2,
+      "explanation": "The three irreversible steps of glycolysis are bypassed."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "The steps and their enzymes",
+      "question": "Pyruvate carboxylase converts pyruvate to:",
+      "options": [
+        "Oxaloacetate",
+        "Phosphoenolpyruvate",
+        "Malate",
+        "Lactate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mitochondrial pyruvate carboxylase forms oxaloacetate."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "The steps and their enzymes",
+      "question": "PEP carboxykinase converts oxaloacetate to:",
+      "options": [
+        "Glucose 6 phosphate",
+        "Phosphoenolpyruvate",
+        "Pyruvate",
+        "Fructose 1,6 bisphosphate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cytosolic PEP carboxykinase forms phosphoenolpyruvate."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "The steps and their enzymes",
+      "question": "Fructose 1,6 bisphosphatase replaces the glycolytic enzyme:",
+      "options": [
+        "Pyruvate kinase",
+        "Hexokinase",
+        "Enolase of glycolysis",
+        "Phosphofructokinase-1"
+      ],
+      "correctIndex": 3,
+      "explanation": "It bypasses the phosphofructokinase-1 step."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "The steps and their enzymes",
+      "question": "The rate limiting enzyme of gluconeogenesis is:",
+      "options": [
+        "Glucose 6 phosphatase",
+        "PEP carboxykinase",
+        "Pyruvate carboxylase",
+        "Fructose 1,6 bisphosphatase"
+      ],
+      "correctIndex": 1,
+      "explanation": "PEPCK, PEP carboxykinase, is the rate limiting enzyme."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "The steps and their enzymes",
+      "question": "Glucose 6 phosphatase is present in liver and kidney but absent in:",
+      "options": [
+        "Brain",
+        "Intestine",
+        "Skin",
+        "Muscle"
+      ],
+      "correctIndex": 3,
+      "explanation": "Absent in muscle, so muscle glycogen cannot raise blood glucose."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Substrates and cycles",
+      "question": "In the Cori cycle, lactate is converted to pyruvate by:",
+      "options": [
+        "Lactate dehydrogenase",
+        "Pyruvate carboxylase of the mitochondria",
+        "PEP carboxykinase",
+        "Aldolase"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hepatic lactate dehydrogenase converts lactate to pyruvate."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Substrates and cycles",
+      "question": "The Cori cycle runs between the liver and:",
+      "options": [
+        "The kidney only",
+        "Skeletal muscle and erythrocytes",
+        "Adipose tissue and the brain cortex",
+        "The brain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lactate from muscle and red cells is rebuilt into glucose in the liver."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Substrates and cycles",
+      "question": "The major gluconeogenic amino acid is:",
+      "options": [
+        "Leucine",
+        "Lysine",
+        "Tryptophan",
+        "Alanine"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alanine released from muscle is the major substrate."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Substrates and cycles",
+      "question": "Alanine is converted to pyruvate mainly by:",
+      "options": [
+        "Transamination",
+        "Decarboxylation",
+        "Carboxylation",
+        "Phosphorylation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Transamination removes the amino group and leaves pyruvate."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Substrates and cycles",
+      "question": "Propionyl CoA is produced by oxidation of:",
+      "options": [
+        "Even-chain fatty acids",
+        "Ketone bodies",
+        "Cholesterol esters",
+        "Odd-chain fatty acids"
+      ],
+      "correctIndex": 3,
+      "explanation": "Odd-chain fatty acids end in a three carbon unit, propionyl CoA."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Substrates and cycles",
+      "question": "Glycerol kinase is present in the liver but absent in:",
+      "options": [
+        "The intestinal mucosa and the spleen",
+        "The brain",
+        "Adipose tissue and muscle",
+        "The kidney"
+      ],
+      "correctIndex": 2,
+      "explanation": "Adipose tissue and muscle lack glycerol kinase, so glycerol cannot be reused there."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Energy and regulation",
+      "question": "One molecule of glucose needs how many ATP for gluconeogenesis?",
+      "options": [
+        "Twelve",
+        "Six",
+        "Two",
+        "Four"
+      ],
+      "correctIndex": 1,
+      "explanation": "Two pyruvates and six ATP per glucose."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Energy and regulation",
+      "question": "The energy for gluconeogenesis comes mainly from:",
+      "options": [
+        "Beta oxidation of fatty acids",
+        "Glycolysis in the cytosol",
+        "Ketone body formation",
+        "The pentose phosphate pathway"
+      ],
+      "correctIndex": 0,
+      "explanation": "Beta oxidation of fatty acids in the liver is the driving force."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Energy and regulation",
+      "question": "Acetyl CoA from fatty acid oxidation activates:",
+      "options": [
+        "Fructose 1,6 bisphosphatase",
+        "Glucose 6 phosphatase",
+        "Pyruvate carboxylase",
+        "PEP carboxykinase"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acetyl CoA is an allosteric activator of pyruvate carboxylase."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Energy and regulation",
+      "question": "NADH is carried from the mitochondria to the cytosol by the:",
+      "options": [
+        "Carnitine shuttle",
+        "Glycerol phosphate shuttle",
+        "Citrate lyase reaction",
+        "Malate shuttle"
+      ],
+      "correctIndex": 3,
+      "explanation": "The malate shuttle carries NADH for glyceraldehyde 3 phosphate dehydrogenase."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Energy and regulation",
+      "question": "Citrate activates:",
+      "options": [
+        "Fructose 1,6 bisphosphatase",
+        "Phosphofructokinase-1",
+        "Pyruvate kinase",
+        "Glucose 6 phosphatase of the liver"
+      ],
+      "correctIndex": 0,
+      "explanation": "Citrate activates fructose 1,6 bisphosphatase and inhibits PFK-1."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Energy and regulation",
+      "question": "Fructose 2,6 bisphosphate:",
+      "options": [
+        "Inhibits phosphofructokinase-1",
+        "Affects neither enzyme",
+        "Inhibits fructose 1,6 bisphosphatase",
+        "Activates fructose 1,6 bisphosphatase"
+      ],
+      "correctIndex": 2,
+      "explanation": "It activates PFK-1 and inhibits fructose 1,6 bisphosphatase."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Importance and clinical points",
+      "question": "During maternal fasting, the lactating mammary gland:",
+      "options": [
+        "Performs gluconeogenesis itself",
+        "Stops using glucose completely during fasting",
+        "Stores glycogen instead",
+        "Takes glucose from milk"
+      ],
+      "correctIndex": 0,
+      "explanation": "It can run gluconeogenesis itself so the infant keeps its fuel supply."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Importance and clinical points",
+      "question": "Biotin is a cofactor for:",
+      "options": [
+        "Enolase",
+        "Pyruvate carboxylase",
+        "Transaminases",
+        "Lactate dehydrogenase"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biotin is the cofactor of pyruvate carboxylase; B6 serves transamination."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Importance and clinical points",
+      "question": "Vitamin B6 is required for:",
+      "options": [
+        "Carboxylation of pyruvate",
+        "The malate shuttle",
+        "Breakdown of glycogen",
+        "Transamination of alanine"
+      ],
+      "correctIndex": 3,
+      "explanation": "B6 is the obligate cofactor for transamination, so alanine can give pyruvate."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Importance and clinical points",
+      "question": "Niacin is needed in gluconeogenesis because it forms:",
+      "options": [
+        "Coenzyme A",
+        "NAD and NADH",
+        "Biotin carboxylase",
+        "Pyridoxal phosphate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Niacin forms NAD and NADH, needed by lactate and glyceraldehyde 3 phosphate dehydrogenases."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Importance and clinical points",
+      "question": "In liver failure, gluconeogenesis is impaired and causes:",
+      "options": [
+        "Metabolic alkalosis",
+        "Hypercalcemia",
+        "Fasting hypoglycemia and lactic acidosis",
+        "Hyperglycemia and diabetic ketosis in the blood"
+      ],
+      "correctIndex": 2,
+      "explanation": "Impaired gluconeogenesis gives fasting hypoglycemia and lactic acidosis."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "The branching point of glycogen is joined by:",
+      "options": [
+        "Alpha 1-4 linkage",
+        "Beta 1-4 linkage",
+        "Alpha 1-3 linkage",
+        "Alpha 1-6 linkage"
+      ],
+      "correctIndex": 3,
+      "explanation": "Only at the branch point is the chain attached by alpha 1-6."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "Glycogen branches occur about every:",
+      "options": [
+        "2 to 3 glucose units",
+        "100 glucose units",
+        "8 to 10 glucose units",
+        "30 to 40 glucose units"
+      ],
+      "correctIndex": 2,
+      "explanation": "A branch every 8 to 10 residues, which speeds release and saves space."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "The branching enzyme acts when the chain reaches at least:",
+      "options": [
+        "3 glucose units",
+        "11 glucose units",
+        "25 glucose units",
+        "40 glucose units"
+      ],
+      "correctIndex": 1,
+      "explanation": "Glycogen synthase builds until at least 11 units, then branching transfers a stretch."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "The main advantage of glycogen branching is:",
+      "options": [
+        "Greater uptake of water",
+        "Permanent storage of glucose",
+        "Faster release of glucose",
+        "Slower release of glucose"
+      ],
+      "correctIndex": 2,
+      "explanation": "Many ends mean glucose can be released quickly."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "Which molecule allosterically activates glycogen synthase?",
+      "options": [
+        "Cyclic AMP",
+        "Glucose 1 phosphate",
+        "Free glucose",
+        "Glucose 6 phosphate"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glucose 6 phosphate signals plenty of glucose, so glycogen synthase is switched on."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "Liver glycogen is depleted after fasting for:",
+      "options": [
+        "24 to 36 hours",
+        "About a week",
+        "12 to 18 hours",
+        "2 to 4 hours"
+      ],
+      "correctIndex": 2,
+      "explanation": "After 12 to 18 hours of fasting liver glycogen is depleted."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "Glycogen: structure and function",
+      "question": "Glycogen storage is limited, unlike fat, because glycogen:",
+      "options": [
+        "Is hydrophilic and pulls water",
+        "Has no branches",
+        "Cannot be broken down",
+        "Is stored in the blood plasma and the sinusoids"
+      ],
+      "correctIndex": 0,
+      "explanation": "Being hydrophilic it drags water with it, while fat is hydrophobic and unlimited."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "Glycogenesis",
+      "question": "Glucose 6 phosphate inhibits hexokinase but not glucokinase, so the liver:",
+      "options": [
+        "Stops making glycogen at once and stores fat",
+        "Keeps taking up excess glucose",
+        "Stops taking up glucose",
+        "Stores fat instead"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uninhibited glucokinase lets the liver keep clearing glucose for the whole body."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "Glycogenesis",
+      "question": "For glycogen synthesis, muscle can use:",
+      "options": [
+        "Glucose and glycerol",
+        "Glucose and lactate",
+        "Blood glucose only",
+        "Glucose and galactose"
+      ],
+      "correctIndex": 2,
+      "explanation": "Only glucose reaches muscle in blood; the liver also uses fructose, galactose, glycerol and lactate."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "Glycogenesis",
+      "question": "Forming UDP-glucose costs how much ATP in total?",
+      "options": [
+        "Two ATP equivalents",
+        "One ATP equivalent",
+        "Three ATP equivalents",
+        "No ATP"
+      ],
+      "correctIndex": 0,
+      "explanation": "UTP becomes UMP plus pyrophosphate, and rebuilding UTP from UMP costs two ATP."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "Glycogenesis",
+      "question": "The active form of glycogen synthase is:",
+      "options": [
+        "Dephosphorylated (b)",
+        "Dephosphorylated (a)",
+        "Phosphorylated (b)",
+        "Phosphorylated (a)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Active form a is dephosphorylated; insulin favours it."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "Glycogenolysis",
+      "question": "Glycogen phosphorylase releases glucose as:",
+      "options": [
+        "Glucose 6 phosphate",
+        "UDP-glucose",
+        "Glucose 1 phosphate",
+        "Free glucose"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phosphorolysis gives glucose 1 phosphate."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "Glycogenolysis",
+      "question": "Phosphorylase stops how many residues before a branch point?",
+      "options": [
+        "Four",
+        "One",
+        "Six",
+        "Eleven"
+      ],
+      "correctIndex": 0,
+      "explanation": "It stops four glucose residues before the branching point."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "Glycogenolysis",
+      "question": "The enzyme that exposes the branch point is:",
+      "options": [
+        "Debranching enzyme",
+        "Phosphorylase",
+        "Phosphoglucomutase of the cytosol",
+        "Alpha 1-4 glucan transferase"
+      ],
+      "correctIndex": 3,
+      "explanation": "It moves a trisaccharide unit to another branch."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "Glycogenolysis",
+      "question": "The debranching enzyme releases the branch residue as:",
+      "options": [
+        "Lactate",
+        "Free glucose",
+        "Glucose 1 phosphate",
+        "Glucose 6 phosphate"
+      ],
+      "correctIndex": 1,
+      "explanation": "It hydrolyses the alpha 1-6 bond, giving free glucose."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "topic": "Glycogenolysis",
+      "question": "G6P and ATP are allosteric inhibitors of:",
+      "options": [
+        "Phosphorylase kinase of the liver",
+        "Debranching enzyme",
+        "Glycogen phosphorylase",
+        "Glycogen synthase"
+      ],
+      "correctIndex": 2,
+      "explanation": "They inhibit phosphorylase, the main regulating enzyme of glycogenolysis."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "Glycogenolysis",
+      "question": "The active form of glycogen phosphorylase is:",
+      "options": [
+        "Phosphorylated (b)",
+        "Phosphorylated (a)",
+        "Dephosphorylated (b)",
+        "Dephosphorylated (a)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Phosphorylated form a is active."
+    }
+  ]
+}
