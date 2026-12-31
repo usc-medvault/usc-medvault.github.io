@@ -469,6 +469,60 @@ async function verifyGoogleUser(req, res) {
   return { decoded, db };
 }
 
+export function applyLegacyProgressBackfill({ progressJson, catalogById, quizLookup, recorded, quizStats }) {
+  if (typeof progressJson !== 'string' || !progressJson.trim()) {
+    return { complete: true, backfilledCount: 0 };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(progressJson);
+  } catch {
+    return { complete: true, backfilledCount: 0 };
+  }
+  const progressMap = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+    ? parsed.progressMap
+    : null;
+  if (!progressMap || typeof progressMap !== 'object' || Array.isArray(progressMap)) {
+    return { complete: true, backfilledCount: 0 };
+  }
+
+  let complete = true;
+  let backfilledCount = 0;
+  for (const [quizId, prog] of Object.entries(progressMap)) {
+    if (!catalogById.has(quizId) || !prog || typeof prog !== 'object' || Array.isArray(prog)) continue;
+    const answers = prog.answers;
+    if (!answers || typeof answers !== 'object' || Array.isArray(answers)) continue;
+    const answerEntries = Object.entries(answers);
+    if (answerEntries.length === 0) continue;
+
+    const qEntry = quizLookup(quizId);
+    if (!qEntry || !qEntry.questionsByKey) {
+      complete = false;
+      continue;
+    }
+
+    for (const [questionKey, answer] of answerEntries) {
+      const q = qEntry.questionsByKey.get(questionKey);
+      if (!q || q.type === 'essay') continue;
+      if (!isAnswerGraded(q, answer)) continue;
+      const entryKey = makeLedgerKey(quizId, questionKey);
+      // Never overwrite an already-locked ledger record (e.g., post-update 1st try locked as 0)
+      if (Object.prototype.hasOwnProperty.call(recorded, entryKey)) continue;
+      const correct = isAnswerCorrect(q, answer) ? 1 : 0;
+      recorded[entryKey] = correct;
+      backfilledCount++;
+      const prevQs = quizStats[quizId] || { attempted: 0, correct: 0, totalMcqs: qEntry.mcqCount || 0 };
+      quizStats[quizId] = {
+        attempted: clampInt(prevQs.attempted + 1, 0, 10000),
+        correct: clampInt(prevQs.correct + correct, 0, 10000),
+        totalMcqs: clampInt(qEntry.mcqCount || prevQs.totalMcqs, 0, 10000)
+      };
+    }
+  }
+
+  return { complete, backfilledCount };
+}
+
 async function handleSync(req, res) {
   const verified = await verifyGoogleUser(req, res);
   if (!verified) return;
@@ -511,6 +565,27 @@ async function handleSync(req, res) {
       if (qEntry) loadedQuizzes.set(quizId, qEntry);
     } catch (err) {
       console.error(`Failed loading quiz ${quizId}:`, err.message);
+    }
+  }
+
+  // Pre-warm all official quiz JSONs before entering the Firestore transaction for one-time legacy backfill
+  if (body.needsLegacyBackfill === true) {
+    const missing = catalog.items.filter((item) => {
+      if (loadedQuizzes.has(item.id)) return false;
+      const cached = catalogCache.quizCache.get(item.id);
+      return !(cached && cached.rev === item.rev);
+    });
+    if (missing.length > 0) {
+      await Promise.allSettled(
+        missing.map(async (item) => {
+          try {
+            const qEntry = await loadQuizQuestions(item.id, false);
+            if (qEntry) loadedQuizzes.set(item.id, qEntry);
+          } catch (err) {
+            console.error(`Backfill quiz load failed ${item.id}:`, err.message);
+          }
+        })
+      );
     }
   }
 
@@ -561,7 +636,7 @@ async function handleSync(req, res) {
   const photoURL = sanitizePhotoUrl(decoded.picture || '');
   const processedKeys = [...skippedKeys];
 
-  const resultStats = await db.runTransaction(async (tx) => {
+  const txResult = await db.runTransaction(async (tx) => {
     const [ledgerSnap, progressSnap] = await Promise.all([
       tx.get(ledgerRef),
       tx.get(progressRef)
@@ -606,6 +681,25 @@ async function handleSync(req, res) {
         quizStats[item.quizId].totalMcqs = clampInt(item.totalMcqs, 0, 10000);
       }
       processedKeys.push(item.rawKey);
+    }
+
+    let legacyBackfilled = !!(prevLedger && prevLedger.legacyBackfilled === true);
+    let backfilledCount = 0;
+    if (!legacyBackfilled && progData && typeof progData.progressJson === 'string') {
+      const bf = applyLegacyProgressBackfill({
+        progressJson: progData.progressJson,
+        catalogById: catalog.byId,
+        quizLookup: (qid) => loadedQuizzes.get(qid) || catalogCache.quizCache.get(qid) || null,
+        recorded,
+        quizStats
+      });
+      backfilledCount = bf.backfilledCount;
+      if (bf.complete) {
+        legacyBackfilled = true;
+      }
+    } else if (!legacyBackfilled && !progData) {
+      // No saved progress doc yet — nothing legacy to backfill
+      legacyBackfilled = true;
     }
 
     let firstTryAttempted = 0;
@@ -666,6 +760,7 @@ async function handleSync(req, res) {
       ownedNameplates,
       equippedNameplate,
       spentSugarCubes: economy.spentSugarCubes,
+      legacyBackfilled,
       createdAt: prevLedger && prevLedger.createdAt ? prevLedger.createdAt : FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
     };
@@ -692,21 +787,25 @@ async function handleSync(req, res) {
     }
 
     return {
-      firstTryCorrect,
-      firstTryAttempted,
-      firstTryAccuracy,
-      cupsEarned,
-      totalSolved,
-      streakCount,
-      avatarDecoration,
-      showOnLeaderboard,
-      ownedNameplates,
-      equippedNameplate,
-      ...economy
+      backfilledCount,
+      stats: {
+        firstTryCorrect,
+        firstTryAttempted,
+        firstTryAccuracy,
+        cupsEarned,
+        totalSolved,
+        streakCount,
+        avatarDecoration,
+        showOnLeaderboard,
+        ownedNameplates,
+        equippedNameplate,
+        legacyBackfilled,
+        ...economy
+      }
     };
   });
 
-  if (!resultStats.showOnLeaderboard) {
+  if (!txResult.stats.showOnLeaderboard) {
     removeUserFromLeaderboardCache(uid);
   }
 
@@ -714,7 +813,8 @@ async function handleSync(req, res) {
   return sendJson(res, 200, {
     ok: true,
     processedKeys: uniqueProcessed,
-    stats: resultStats
+    backfilledCount: txResult.backfilledCount,
+    stats: txResult.stats
   });
 }
 
