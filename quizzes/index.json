@@ -163,5 +163,38 @@
     "questionCount": 20,
     "file": "physio-sec2.json",
     "rev": "8f21fa2c"
+  },
+  {
+    "id": "pubhealth-lec1",
+    "title": "Lecture 1: Principles of Healthy Nutrition",
+    "module": "Metabolism",
+    "subject": "Public Health",
+    "bank": "lectures",
+    "date": "2026-12-31",
+    "questionCount": 20,
+    "file": "pubhealth-lec1.json",
+    "rev": "9f6e3052"
+  },
+  {
+    "id": "pubhealth-lec2",
+    "title": "Lecture 2: Assessment of Nutritional Status",
+    "module": "Metabolism",
+    "subject": "Public Health",
+    "bank": "lectures",
+    "date": "2026-12-31",
+    "questionCount": 20,
+    "file": "pubhealth-lec2.json",
+    "rev": "cacffe82"
+  },
+  {
+    "id": "pubhealth-lec3",
+    "title": "Lecture 3: Nutritional Disorders",
+    "module": "Metabolism",
+    "subject": "Public Health",
+    "bank": "lectures",
+    "date": "2026-12-31",
+    "questionCount": 20,
+    "file": "pubhealth-lec3.json",
+    "rev": "39f65e90"
   }
 ]

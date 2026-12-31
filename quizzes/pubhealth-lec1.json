@@ -1,0 +1,289 @@
+{
+  "title": "Lecture 1: Principles of Healthy Nutrition",
+  "module": "Metabolism",
+  "subject": "Public Health",
+  "bank": "lectures",
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Principles of a healthy diet",
+      "question": "Which of the following best defines a balanced diet?",
+      "options": [
+        "Eating one large meal a day with no snacks",
+        "Eating only high-protein foods and avoiding all fats",
+        "Eating only raw vegetables at every meal",
+        "A varied diet with adequate energy and nutrients"
+      ],
+      "correctIndex": 3,
+      "explanation": "A balanced diet combines variety, adequacy, balance and moderation, not one food group alone."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Principles of a healthy diet",
+      "question": "Which principle of a healthy diet means limiting free sugars, salt, and unhealthy fats?",
+      "options": [
+        "Moderation",
+        "Diversity",
+        "Balance across food groups",
+        "Adequacy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Moderation means limiting free sugars, salt and unhealthy fats rather than cutting out food groups."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Energy value of macronutrients",
+      "question": "Which macronutrient supplies 9 kcal per gram?",
+      "options": [
+        "Carbohydrate",
+        "Protein",
+        "Water",
+        "Fat"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fat supplies 9 kcal per gram; carbohydrate and protein supply 4 kcal per gram."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Energy value of macronutrients",
+      "question": "How many kcal per gram do carbohydrates and proteins each provide?",
+      "options": [
+        "2 kcal/g",
+        "4 kcal/g",
+        "7 kcal/g",
+        "9 kcal/g"
+      ],
+      "correctIndex": 1,
+      "explanation": "Carbohydrate and protein each give 4 kcal per gram, while fat gives 9."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Macronutrients and water",
+      "question": "Which nutrient is required in large amounts but provides NO energy?",
+      "options": [
+        "Water",
+        "Protein",
+        "Fat",
+        "Carbohydrate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Water is needed in large amounts but yields no energy."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "The balanced plate",
+      "question": "In a balanced lunch plate, what proportion should be vegetables and fruit?",
+      "options": [
+        "One quarter",
+        "One eighth",
+        "Half the plate",
+        "Three quarters"
+      ],
+      "correctIndex": 2,
+      "explanation": "Half the plate should be vegetables and fruit, a quarter protein and a quarter starchy carbohydrate."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Energy calculations",
+      "question": "A meal has 50 g carbohydrate, 20 g protein, and 10 g fat. What is its total energy?",
+      "options": [
+        "280 kcal",
+        "320 kcal",
+        "370 kcal",
+        "410 kcal"
+      ],
+      "correctIndex": 2,
+      "explanation": "50 x 4 + 20 x 4 + 10 x 9 = 200 + 80 + 90 = 370 kcal."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Components of energy expenditure",
+      "question": "Which of the following is a component of total energy expenditure?",
+      "options": [
+        "Sodium absorption from the gut",
+        "Basal metabolic rate",
+        "Fibre fermentation in the colon",
+        "Intake of free sugars"
+      ],
+      "correctIndex": 1,
+      "explanation": "Total energy expenditure is basal metabolic rate plus the thermic effect of food plus activity."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Types of carbohydrates",
+      "question": "Which carbohydrate is classified as a monosaccharide?",
+      "options": [
+        "Sucrose",
+        "Glucose",
+        "Lactose",
+        "Starch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Glucose is a monosaccharide; sucrose and lactose are disaccharides and starch is a polysaccharide."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Protein quality",
+      "question": "Combining legumes with cereals (e.g., ful with bread) is an example of:",
+      "options": [
+        "Complementary proteins",
+        "A way to limit mineral absorption",
+        "A method of rehydration",
+        "A source of trans fats"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cereal protein is low in lysine and legume protein is low in methionine, so together they complement each other."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Dietary fats",
+      "question": "Which of the following is a healthy source of unsaturated fat?",
+      "options": [
+        "Ghee",
+        "Olive oil",
+        "Butter",
+        "Palm kernel oil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Olive oil is rich in monounsaturated fat; ghee, butter and palm kernel oil are saturated."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "WHO dietary recommendations",
+      "question": "According to WHO adult guidance, daily fruit and vegetable intake should be at least:",
+      "options": [
+        "100 g",
+        "200 g",
+        "400 g",
+        "800 g"
+      ],
+      "correctIndex": 2,
+      "explanation": "WHO advises at least 400 g of fruit and vegetables a day for adults."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "WHO dietary recommendations",
+      "question": "What is the WHO daily dietary fibre goal for adults?",
+      "options": [
+        "At least 10 g",
+        "At least 25 g",
+        "At least 50 g",
+        "At least 75 g"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHO sets a daily fibre goal of at least 25 g for adults."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Improving micronutrient absorption",
+      "question": "Adding lemon or red peppers (Vitamin C) to lentils helps improve:",
+      "options": [
+        "Sodium excretion",
+        "Lactose digestion",
+        "Iron absorption",
+        "Fat storage"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vitamin C boosts non-haem iron absorption from plant foods such as lentils."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Vitamin deficiencies",
+      "question": "Deficiency of which vitamin is classically linked to scurvy and bleeding gums?",
+      "options": [
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin A",
+        "Vitamin K"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vitamin C deficiency causes scurvy with bleeding gums."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Vitamin deficiencies",
+      "question": "Deficiency of which vitamin is associated with rickets and osteomalacia?",
+      "options": [
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin C",
+        "Vitamin B1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vitamin D deficiency causes rickets in children and osteomalacia in adults."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "WHO dietary recommendations",
+      "question": "WHO recommends keeping total adult salt intake below:",
+      "options": [
+        "2 g per day",
+        "5 g per day",
+        "10 g per day",
+        "12 g per day"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHO recommends less than 5 g of salt a day for adults."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Vitamin deficiencies",
+      "question": "Which vitamin deficiency causes night blindness and xerophthalmia?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B3",
+        "Vitamin K",
+        "Vitamin B9"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vitamin A deficiency causes night blindness and xerophthalmia."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Infant and young child feeding",
+      "question": "Exclusive breastfeeding is recommended for the first:",
+      "options": [
+        "2 months",
+        "6 months",
+        "12 months",
+        "24 months"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHO recommends exclusive breastfeeding for the first 6 months."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Estimating total energy needs",
+      "question": "If BMR is 1,500 kcal/day and the activity factor is 1.55, what is the estimated TDEE?",
+      "options": [
+        "1,800 kcal/day",
+        "2,100 kcal/day",
+        "2,325 kcal/day",
+        "2,800 kcal/day"
+      ],
+      "correctIndex": 2,
+      "explanation": "1,500 x 1.55 = 2,325 kcal/day."
+    }
+  ]
+}
