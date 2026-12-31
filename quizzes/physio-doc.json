@@ -1,0 +1,317 @@
+{
+  "title": "Sections Review: Body Temperature & Metabolic Rate (Doctor's Bank)",
+  "module": "Metabolism",
+  "subject": "Physiology",
+  "bank": "doctors",
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Normal Temperature & Sites",
+      "question": "The normal range of body temperature is:",
+      "options": [
+        "35-37 °C",
+        "36.7-37.4 °C",
+        "37.5-39.5 °C",
+        "42-43 °C"
+      ],
+      "correctIndex": 1,
+      "explanation": "The handout gives the normal body temperature as 36.7-37.4 °C."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Normal Temperature & Sites",
+      "question": "Death occurs at a body temperature of about:",
+      "options": [
+        "35 °C",
+        "38 °C",
+        "41 °C",
+        "42 °C"
+      ],
+      "correctIndex": 3,
+      "explanation": "The range compatible with life is 35-41 °C, and death occurs at about 42 °C."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Normal Temperature & Sites",
+      "question": "The temperature considered to be the body temperature is the:",
+      "options": [
+        "Axillary temperature",
+        "Rectal temperature",
+        "Oral temperature",
+        "Skin temperature"
+      ],
+      "correctIndex": 2,
+      "explanation": "The oral temperature is the one considered to be the body temperature."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Measurement Methods",
+      "question": "The most precisely used type of medical thermometer is the one with:",
+      "options": [
+        "A digital display",
+        "A mercury column",
+        "A colour strip",
+        "A tympanic membrane"
+      ],
+      "correctIndex": 1,
+      "explanation": "The mercury column thermometer is the most precisely used type."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Measurement Methods",
+      "question": "In the oral method, the thermometer is left in place for:",
+      "options": [
+        "1 minute",
+        "3 minutes",
+        "5 minutes",
+        "10 minutes"
+      ],
+      "correctIndex": 1,
+      "explanation": "The oral method needs 3 minutes. The handout gives no single time for all three methods, which is why this asks about the oral method only."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Measurement Methods",
+      "question": "The method used in infants is the:",
+      "options": [
+        "Oral method",
+        "Axillary method",
+        "Rectal method",
+        "Skin method"
+      ],
+      "correctIndex": 2,
+      "explanation": "The rectal method is the one used in infants and comatose patients."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Measurement Methods",
+      "question": "In the axillary method, the body temperature is obtained by:",
+      "options": [
+        "Subtracting 0.5 °C",
+        "Adding 0.5 °C",
+        "Adding 1 °C",
+        "Reading it directly"
+      ],
+      "correctIndex": 1,
+      "explanation": "0.5 °C is added to the axillary reading to get the body temperature."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Normal Temperature & Sites",
+      "question": "Scrotal temperature is regulated at:",
+      "options": [
+        "33-35 °C",
+        "36-37 °C",
+        "38-39 °C",
+        "40-41 °C"
+      ],
+      "correctIndex": 0,
+      "explanation": "The scrotum is kept at 33-35 °C, below core temperature, for spermatogenesis."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "Metabolic rate is measured in:",
+      "options": [
+        "kcal/hour/m²",
+        "L/min",
+        "mmHg",
+        "kcal per gram of tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "Metabolic rate is expressed in kcal per hour per square metre of body surface area."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "The method not used clinically because it is difficult and expensive is:",
+      "options": [
+        "Indirect calorimetry",
+        "Direct calorimetry",
+        "Both methods",
+        "Neither method"
+      ],
+      "correctIndex": 1,
+      "explanation": "Direct calorimetry needs a closed chamber, so it is difficult and expensive and is not used clinically."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "The apparatus used for indirect calorimetry is the:",
+      "options": [
+        "Respiration calorimeter chamber",
+        "Benedict-Roth apparatus",
+        "Mercury thermometer",
+        "Surface area nomogram"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Benedict-Roth recording spirometer is the apparatus of indirect calorimetry."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "The heat given by one litre of oxygen is taken as:",
+      "options": [
+        "2.4 kcal",
+        "4.8 kcal",
+        "9.6 kcal",
+        "1 kcal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each litre of oxygen consumed is taken as 4.8 kcal."
+    },
+    {
+      "id": "q13",
+      "type": "essay",
+      "topic": "Temperature Differences",
+      "question": "The axillary temperature is lower than the oral temperature by _______.",
+      "modelAnswer": "0.5 °C"
+    },
+    {
+      "id": "q14",
+      "type": "essay",
+      "topic": "Temperature Differences",
+      "question": "The rectal temperature is higher than the oral temperature by _______.",
+      "modelAnswer": "0.5 °C"
+    },
+    {
+      "id": "q15",
+      "type": "essay",
+      "topic": "Normal Temperature & Sites",
+      "question": "The range of body temperature compatible with life is _______.",
+      "modelAnswer": "35-41 °C"
+    },
+    {
+      "id": "q16",
+      "type": "essay",
+      "topic": "Normal Temperature & Sites",
+      "question": "The normal body temperature range is _______.",
+      "modelAnswer": "36.7-37.4 °C"
+    },
+    {
+      "id": "q17",
+      "type": "essay",
+      "topic": "Temperature Differences",
+      "question": "In the rectal method, we subtract _______ from the reading.",
+      "modelAnswer": "0.5 °C"
+    },
+    {
+      "id": "q18",
+      "type": "essay",
+      "topic": "Measurement Methods",
+      "question": "We shake the mercury thermometer until the mercury reaches _______.",
+      "modelAnswer": "The bulb."
+    },
+    {
+      "id": "q19",
+      "type": "essay",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "Metabolic rate is the rate of _______ from the metabolic reactions in the body.",
+      "modelAnswer": "Heat production."
+    },
+    {
+      "id": "q20",
+      "type": "essay",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "Indirect calorimetry measures _______.",
+      "modelAnswer": "Oxygen consumption."
+    },
+    {
+      "id": "q21",
+      "type": "essay",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "In the Benedict-Roth apparatus, the subject breathes for _______.",
+      "modelAnswer": "10 minutes."
+    },
+    {
+      "id": "q22",
+      "type": "essay",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "The Benedict-Roth apparatus contains soda lime, and its function is _______.",
+      "modelAnswer": "To absorb the CO2 of the expired air."
+    },
+    {
+      "id": "q23",
+      "type": "essay",
+      "topic": "Metabolic Rate & Calorimetry",
+      "question": "Metabolic rate = _______.",
+      "modelAnswer": "O2 consumption (L/h) × the O2 caloric equivalent (kcal/L) ÷ body surface area (m²)."
+    },
+    {
+      "id": "q24",
+      "type": "essay",
+      "topic": "Measurement Methods",
+      "question": "For measuring oral temperature, the thermometer is placed _______.",
+      "modelAnswer": "Under the tongue, with the lips closed and breathing through the nose."
+    },
+    {
+      "id": "q25",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "Identify the method shown in the picture.",
+      "image": "images/physio-axillary.jpg",
+      "modelAnswer": "The axillary method."
+    },
+    {
+      "id": "q26",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "If the reading obtained by this method is 36.2 °C, what is the body temperature?",
+      "image": "images/physio-axillary.jpg",
+      "modelAnswer": "36.7 °C. 0.5 °C is added to an axillary reading, so 36.2 + 0.5 = 36.7 °C."
+    },
+    {
+      "id": "q27",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "True or False: this method is considered the reference method for body temperature.",
+      "image": "images/physio-axillary.jpg",
+      "modelAnswer": "False. The oral method is the reference, because the oral temperature is the one considered to be the body temperature."
+    },
+    {
+      "id": "q28",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "Identify the apparatus shown in the picture.",
+      "image": "images/benedict-roth.jpg",
+      "modelAnswer": "The Benedict-Roth recording spirometer, used for indirect calorimetry."
+    },
+    {
+      "id": "q29",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "What is the function of soda lime?",
+      "image": "images/benedict-roth.jpg",
+      "modelAnswer": "It absorbs the CO2 of the expired air, so the fall in volume is the oxygen consumed."
+    },
+    {
+      "id": "q30",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "For how long does the subject breathe?",
+      "image": "images/benedict-roth.jpg",
+      "modelAnswer": "10 minutes, with the nose clamped."
+    },
+    {
+      "id": "q31",
+      "type": "essay",
+      "topic": "Image-Based Questions",
+      "question": "What is recorded on the rotating drum?",
+      "image": "images/benedict-roth.jpg",
+      "modelAnswer": "The oxygen consumption."
+    }
+  ]
+}
