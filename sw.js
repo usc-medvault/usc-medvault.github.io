@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v69';
+const CACHE_NAME = 'usc-medvault-v70';
 
 const APP_SHELL_URLS = [
   './',
@@ -197,16 +197,28 @@ self.addEventListener('push', (event) => {
     : `medvault-${Date.now()}`;
 
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body,
-      dir: 'auto',
-      icon: './icons/icon-192.png?v=30',
-      badge: './icons/badge-96.png?v=69',
-      vibrate: [120, 60, 120],
-      tag,
-      renotify: Boolean(payload.renotify),
-      data: { url: targetUrl, category }
-    })
+    (async () => {
+      await self.registration.showNotification(title, {
+        body,
+        dir: 'auto',
+        icon: './icons/icon-192.png?v=30',
+        badge: './icons/badge-96.png?v=70',
+        vibrate: [120, 60, 120],
+        tag,
+        renotify: Boolean(payload.renotify),
+        data: { url: targetUrl, category }
+      });
+      try {
+        const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        for (const client of clients) {
+          let clientUrl;
+          try { clientUrl = new URL(client.url); } catch { continue; }
+          if (clientUrl.origin === self.location.origin && typeof client.postMessage === 'function') {
+            client.postMessage({ type: 'MEDVAULT_PUSH_RECEIVED', category });
+          }
+        }
+      } catch {}
+    })()
   );
 });
 

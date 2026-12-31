@@ -22,6 +22,11 @@ const MAX_SCHEDULE_AHEAD_MS = 365 * 24 * 60 * 60 * 1000;
 const MAX_DIRECT_CLAIM_SEC = 19800; // 5h 30m (safe under GitHub Actions 6h cap)
 const SCHEDULE_CLAIM_GRACE_MS = 180 * 1000;
 const SCHEDULED_ID_RE = /^sch_[a-z0-9_]+$/;
+const NOTIFICATION_FEED_COLLECTION = 'appMeta';
+const NOTIFICATION_FEED_DOC_ID = 'notificationFeed';
+const NOTIFICATION_FEED_MAX_ITEMS = 25;
+const NOTIFICATION_FEED_CACHE_TTL_MS = 5 * 60 * 1000;
+const NOTIFICATION_FEED_ERROR_BACKOFF_MS = 60 * 1000;
 
 let vapidConfigured = false;
 function ensureWebPush() {
@@ -1581,6 +1586,162 @@ function validatePushMessageInput(body) {
   return { category, title, body: message, url, tag, renotify };
 }
 
+const notificationFeedCache = {
+  items: [],
+  loaded: false,
+  fetchedAt: 0,
+  inflight: null,
+  lastErrorAt: 0
+};
+
+export function makeNotificationFeedId() {
+  return `ntf_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`;
+}
+
+export function sanitizeNotificationFeedItem(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const rawId = typeof raw.id === 'string' ? raw.id.trim() : '';
+  if (!rawId) return null;
+  const id = Array.from(rawId).slice(0, 64).join('');
+  const rawCategory = typeof raw.category === 'string' ? raw.category.trim() : '';
+  const category = PUSH_CATEGORIES.includes(rawCategory) ? rawCategory : 'announcements';
+  const title = sanitizePushTitle(raw.title, 100);
+  const body = sanitizePushBody(raw.body, 400);
+  if (!title || !body) return null;
+  const url = sanitizeNotificationUrl(raw.url, category);
+  const rawMs = Number(raw.createdAtMs);
+  const createdAtMs = Number.isFinite(rawMs) && rawMs > 0 ? Math.round(rawMs) : 0;
+  return { id, category, title, body, url, createdAtMs };
+}
+
+export function mergeNotificationFeedItems(existingItems, newItem, maxItems = NOTIFICATION_FEED_MAX_ITEMS) {
+  const safeMax = clampInt(Number(maxItems) || NOTIFICATION_FEED_MAX_ITEMS, 1, 100);
+  const seen = new Set();
+  const merged = [];
+  const add = (candidate) => {
+    const clean = sanitizeNotificationFeedItem(candidate);
+    if (!clean || seen.has(clean.id)) return;
+    seen.add(clean.id);
+    merged.push(clean);
+  };
+  if (newItem) add(newItem);
+  if (Array.isArray(existingItems)) {
+    for (const item of existingItems) add(item);
+  }
+  merged.sort((a, b) => b.createdAtMs - a.createdAtMs);
+  return merged.slice(0, safeMax);
+}
+
+async function appendNotificationFeedItem(db, item) {
+  const ref = db.collection(NOTIFICATION_FEED_COLLECTION).doc(NOTIFICATION_FEED_DOC_ID);
+  const nextItems = await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const prevItems = snap.exists && snap.data() && Array.isArray(snap.data().items)
+      ? snap.data().items
+      : [];
+    const merged = mergeNotificationFeedItems(prevItems, item, NOTIFICATION_FEED_MAX_ITEMS);
+    tx.set(ref, {
+      items: merged,
+      updatedAtMs: item.createdAtMs,
+      updatedAt: FieldValue.serverTimestamp()
+    }, { merge: true });
+    return merged;
+  });
+  notificationFeedCache.items = nextItems;
+  notificationFeedCache.loaded = true;
+  notificationFeedCache.fetchedAt = Date.now();
+  notificationFeedCache.lastErrorAt = 0;
+  return nextItems;
+}
+
+async function fetchNotificationFeedFromDb(db) {
+  const snap = await db.collection(NOTIFICATION_FEED_COLLECTION).doc(NOTIFICATION_FEED_DOC_ID).get();
+  if (!snap.exists) return [];
+  const data = snap.data() || {};
+  const rawItems = Array.isArray(data.items) ? data.items : [];
+  return mergeNotificationFeedItems(rawItems, null, NOTIFICATION_FEED_MAX_ITEMS);
+}
+
+async function handleGetNotifications(req, res) {
+  const now = Date.now();
+  const isFresh = notificationFeedCache.loaded &&
+    notificationFeedCache.fetchedAt > 0 &&
+    (now - notificationFeedCache.fetchedAt) < NOTIFICATION_FEED_CACHE_TTL_MS;
+  if (isFresh) {
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    return sendJson(res, 200, {
+      ok: true,
+      fetchedAt: notificationFeedCache.fetchedAt,
+      cached: true,
+      items: notificationFeedCache.items
+    });
+  }
+
+  if (
+    notificationFeedCache.loaded &&
+    notificationFeedCache.lastErrorAt > 0 &&
+    (now - notificationFeedCache.lastErrorAt) < NOTIFICATION_FEED_ERROR_BACKOFF_MS
+  ) {
+    res.setHeader('Cache-Control', 'public, max-age=30');
+    return sendJson(res, 200, {
+      ok: true,
+      fetchedAt: notificationFeedCache.fetchedAt,
+      cached: true,
+      stale: true,
+      items: notificationFeedCache.items
+    });
+  }
+
+  const { db } = ensureFirebase();
+  try {
+    if (!notificationFeedCache.inflight) {
+      notificationFeedCache.inflight = fetchNotificationFeedFromDb(db)
+        .then((items) => {
+          notificationFeedCache.items = items;
+          notificationFeedCache.loaded = true;
+          notificationFeedCache.fetchedAt = Date.now();
+          notificationFeedCache.lastErrorAt = 0;
+          return items;
+        })
+        .catch((err) => {
+          notificationFeedCache.lastErrorAt = Date.now();
+          throw err;
+        })
+        .finally(() => {
+          notificationFeedCache.inflight = null;
+        });
+    }
+    await notificationFeedCache.inflight;
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    return sendJson(res, 200, {
+      ok: true,
+      fetchedAt: notificationFeedCache.fetchedAt,
+      cached: false,
+      items: notificationFeedCache.items
+    });
+  } catch (err) {
+    if (notificationFeedCache.loaded) {
+      res.setHeader('Cache-Control', 'public, max-age=30');
+      return sendJson(res, 200, {
+        ok: true,
+        fetchedAt: notificationFeedCache.fetchedAt,
+        cached: true,
+        stale: true,
+        items: notificationFeedCache.items
+      });
+    }
+    if (isFirestoreQuotaErr(err)) {
+      return sendJson(res, 429, {
+        ok: false,
+        code: 'resource-exhausted',
+        error: 'Notifications temporarily unavailable — try again shortly.'
+      });
+    }
+    console.error('Notification feed fetch failed:', err && err.message ? err.message : err);
+    return sendJson(res, 502, { ok: false, error: 'Failed to load notifications' });
+  }
+}
+
 async function dispatchPushNow(db, { category, title, body, url, tag, renotify }) {
   const snap = await db.collection(PUSH_COLLECTION).get();
   const targets = [];
@@ -1620,13 +1781,30 @@ async function dispatchPushNow(db, { category, title, body, url, tag, renotify }
     }));
   }
 
+  const feedItem = sanitizeNotificationFeedItem({
+    id: makeNotificationFeedId(),
+    category,
+    title,
+    body,
+    url,
+    createdAtMs: Date.now()
+  });
+  if (feedItem) {
+    try {
+      await appendNotificationFeedItem(db, feedItem);
+    } catch (err) {
+      console.warn('Notification feed append failed:', err && err.message ? err.message : err);
+    }
+  }
+
   return {
     category,
     totalSubscribers: snap.size,
     targeted: targets.length,
     sent,
     failed,
-    pruned
+    pruned,
+    feedId: feedItem ? feedItem.id : ''
   };
 }
 
@@ -2131,6 +2309,10 @@ export function createServer() {
 
       if (req.method === 'POST' && urlPath === '/api/nameplate/equip') {
         return await handleNameplateEquip(req, res);
+      }
+
+      if (req.method === 'GET' && urlPath === '/api/notifications') {
+        return await handleGetNotifications(req, res);
       }
 
       if (req.method === 'GET' && urlPath === '/api/push/public-key') {

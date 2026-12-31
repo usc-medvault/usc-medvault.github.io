@@ -6392,6 +6392,310 @@
       margin: 0 auto;
     }
     .np-thumb-price.owned { color: #d5f5ef; }
+
+    /* ================= NOTIFICATION BELL & INBOX MODAL (v70) ================= */
+    .notif-bell-btn {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .notif-bell-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1;
+      border: 2px solid var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+    }
+    .sticky-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sticky-right-actions .notif-bell-badge {
+      border-color: var(--surface);
+    }
+    .notif-sidebar-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+    }
+    .notif-sidebar-badge {
+      margin-left: auto;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-identity { min-width: 0; }
+    .greeting-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    @media (max-width: 420px) {
+      .home-top .top-right-actions { gap: 7px; }
+      .home-top .icon-circle-btn { width: 38px; height: 38px; }
+      .home-top .avatar-badge { width: 40px; height: 40px; }
+    }
+
+    .notif-modal-sheet {
+      max-width: 520px;
+      width: 100%;
+      max-height: min(86vh, 720px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .notif-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .notif-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .notif-refresh-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notif-refresh-btn:hover { border-color: var(--gold); color: var(--accent-text); }
+    @keyframes notifSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .notif-refresh-btn.spinning svg { animation: notifSpin 0.8s linear infinite; }
+    .notif-filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 1px 4px;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .notif-filter-row::-webkit-scrollbar { display: none; }
+    .notif-filter-pill {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .notif-filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    body.dark .notif-filter-pill.active {
+      background: var(--primary);
+      border-color: rgba(217, 178, 106, 0.45);
+      color: var(--on-primary);
+    }
+    .notif-inbox-status {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 178, 106, 0.35);
+      color: var(--gold-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow-y: auto;
+      padding: 2px 2px 4px;
+      min-height: 120px;
+      max-height: 54vh;
+    }
+    .notif-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .notif-item.is-clickable:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+    .notif-item.is-new {
+      background: var(--primary-soft);
+      border-color: rgba(138, 28, 58, 0.38);
+    }
+    body.dark .notif-item.is-new {
+      border-color: rgba(217, 178, 106, 0.42);
+    }
+    .notif-cat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      color: var(--accent-text);
+    }
+    .notif-cat-icon.cat-sessions {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    .notif-cat-icon.cat-announcements {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+    .notif-cat-icon.cat-motivation {
+      background: rgba(138, 28, 58, 0.14);
+      color: #c2416c;
+    }
+    body.dark .notif-cat-icon.cat-motivation {
+      background: rgba(244, 114, 182, 0.14);
+      color: #f9a8d4;
+    }
+    .notif-item-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .notif-item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .notif-new-pill {
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .notif-item-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      unicode-bidi: plaintext;
+    }
+    .notif-item-body {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      white-space: pre-line;
+      word-break: break-word;
+      unicode-bidi: plaintext;
+    }
+    .notif-item-action {
+      margin-top: 2px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .notif-item-host {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .notif-empty {
+      padding: 28px 16px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .notif-empty-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .notif-empty-sub {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      max-width: 290px;
+    }
+    .notif-modal-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .notif-footer-note {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .notif-settings-link {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .notif-settings-link:hover { background: var(--primary-soft); }
   </style>
 </head>
 <body>
@@ -6409,7 +6713,13 @@
         </span>
         <span id="sticky-scroll-title" class="sticky-scroll-title">USC MedVault</span>
       </div>
-      <button class="sticky-theme-btn" id="sticky-theme-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
+      <div class="sticky-right-actions">
+        <button type="button" class="sticky-theme-btn notif-bell-btn" id="sticky-notif-btn" title="Notifications" aria-label="Notifications" onclick="openNotifInboxModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="notif-bell-badge hidden" id="sticky-notif-badge"></span>
+        </button>
+        <button class="sticky-theme-btn" id="sticky-theme-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
+      </div>
     </div>
   </header>
 
@@ -6444,6 +6754,11 @@
       <button class="nav-tab sidebar-nav-btn" data-tab="settings" onclick="switchTab('settings')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Settings</span>
+      </button>
+      <button type="button" class="sidebar-nav-btn notif-sidebar-btn" id="sidebar-notif-btn" title="Notifications" aria-label="Notifications" onclick="openNotifInboxModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span>Notifications</span>
+        <span class="notif-sidebar-badge hidden" id="sidebar-notif-badge"></span>
       </button>
     </div>
 
@@ -6489,6 +6804,10 @@
             <button class="streak-pill" id="home-streak-pill" title="Daily Study Streak" onclick="showStreakInfo()">
               <svg class="streak-tea-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tea-steam tea-steam-1" d="M9.7 7.1c-.7-1.1.7-2.2 0-3.4"/><path class="tea-steam tea-steam-2" d="M14.3 7.1c-.7-1.1.7-2.2 0-3.4"/><path class="tea-liquid" d="M7.3 12.8h9.4l-.75 5.9H8.05L7.3 12.8Z" fill="currentColor" stroke="none"/><path d="M6.4 9.5h11.2l-1.35 10.2a1.8 1.8 0 0 1-1.78 1.55H9.53a1.8 1.8 0 0 1-1.78-1.55L6.4 9.5Z"/><path d="M8.1 18.7h7.8" opacity="0.65"/></svg>
               <span id="home-streak-count">0</span>
+            </button>
+            <button type="button" class="icon-circle-btn notif-bell-btn" id="home-notif-btn" title="Notifications" aria-label="Notifications" onclick="openNotifInboxModal()">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="notif-bell-badge hidden" id="home-notif-badge"></span>
             </button>
             <button class="icon-circle-btn" id="theme-icon-btn" title="Toggle Dark Mode" onclick="toggleTheme()"></button>
             <button type="button" class="avatar-badge" id="avatar-initial" title="View Profile" aria-label="View Profile" onclick="openProfileView()">D</button>
@@ -6938,7 +7257,7 @@
               <div class="footer-brand-title">USC MedVault</div>
             </div>
             <div class="footer-bottom-meta">
-              <span>© 2026 USC MedVault • Medical Study Platform • v69</span>
+              <span>© 2026 USC MedVault • Medical Study Platform • v70</span>
               <span>Offline-Ready • Local Privacy First • <a href="privacy.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Privacy</a> • <a href="terms.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Terms</a></span>
             </div>
           </footer>
@@ -7484,6 +7803,40 @@
     </button>
 
     <!-- TELEGRAM FEEDBACK MODAL -->
+    <!-- IN-APP NOTIFICATION INBOX MODAL (v70) -->
+    <div id="notif-inbox-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="notif-inbox-title" onclick="if(event.target===this) closeNotifInboxModal()">
+      <div class="modal-sheet notif-modal-sheet">
+        <div class="notif-modal-head">
+          <div style="min-width:0;">
+            <h3 class="section-title" id="notif-inbox-title" style="white-space:nowrap;">Notifications</h3>
+            <div style="font-size:0.74rem; color:var(--text-secondary); font-weight:600; margin-top:2px;">Recent lectures, online sessions &amp; updates</div>
+          </div>
+          <div class="notif-head-actions">
+            <button type="button" id="notif-refresh-btn" class="notif-refresh-btn" title="Refresh notifications" aria-label="Refresh notifications" onclick="refreshNotifFeed(true)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </button>
+            <button type="button" class="btn-outline" style="padding:6px 12px; white-space:nowrap;" onclick="closeNotifInboxModal()">Close</button>
+          </div>
+        </div>
+
+        <div class="notif-filter-row" role="tablist" aria-label="Filter notifications">
+          <button type="button" class="notif-filter-pill active" data-notif-filter="all" onclick="setNotifFilter('all')">All</button>
+          <button type="button" class="notif-filter-pill" data-notif-filter="newContent" onclick="setNotifFilter('newContent')">Lectures</button>
+          <button type="button" class="notif-filter-pill" data-notif-filter="sessions" onclick="setNotifFilter('sessions')">Sessions</button>
+          <button type="button" class="notif-filter-pill" data-notif-filter="announcements" onclick="setNotifFilter('announcements')">Announcements</button>
+          <button type="button" class="notif-filter-pill" data-notif-filter="motivation" onclick="setNotifFilter('motivation')">Motivation</button>
+        </div>
+
+        <div id="notif-inbox-status" class="notif-inbox-status hidden"></div>
+        <div id="notif-inbox-list" class="notif-list"></div>
+
+        <div class="notif-modal-footer">
+          <span class="notif-footer-note">Saved automatically even if push is muted</span>
+          <button type="button" class="notif-settings-link" onclick="closeNotifInboxModal(); switchTab('settings');">Push Alert Settings →</button>
+        </div>
+      </div>
+    </div>
+
     <div id="feedback-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title" onclick="if(event.target===this) closeFeedbackModal()">
       <div class="modal-sheet feedback-sheet">
         <div class="fb-header">
@@ -8246,9 +8599,372 @@
       }
     }
 
+    /* ================= IN-APP NOTIFICATION BELL & INBOX (v70) ================= */
+    const NOTIF_FEED_CACHE_KEY = 'medvault_notif_feed_v1';
+    const NOTIF_LAST_SEEN_KEY = 'medvault_notif_last_seen_v1';
+    const NOTIF_CLIENT_CACHE_TTL_MS = 5 * 60 * 1000;
+    const NOTIF_MODAL_REFRESH_TTL_MS = 60 * 1000;
+    const NOTIF_MANUAL_COOLDOWN_MS = 15 * 1000;
+    const NOTIF_FIRST_VISIT_UNREAD_MS = 7 * 24 * 60 * 60 * 1000;
+    const NOTIF_TRUSTED_EXTERNAL_HOSTS = new Set([
+      'meet.google.com', 'zoom.us', 'teams.microsoft.com', 'teams.live.com',
+      't.me', 'telegram.me', 'youtube.com', 'www.youtube.com', 'm.youtube.com',
+      'youtu.be', 'discord.gg', 'discord.com', 'chat.whatsapp.com',
+      'drive.google.com', 'docs.google.com', 'forms.gle'
+    ]);
+    const NOTIF_CAT_META = {
+      newContent: { label: 'New Lecture', cls: 'cat-newContent', icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>' },
+      sessions: { label: 'Online Session', cls: 'cat-sessions', icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>' },
+      announcements: { label: 'Announcement', cls: 'cat-announcements', icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>' },
+      motivation: { label: 'Motivation', cls: 'cat-motivation', icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>' }
+    };
+
+    let notifFeedItems = [];
+    let notifFeedFetchedAt = 0;
+    let notifActiveFilter = 'all';
+    let notifSessionPrevSeenMs = 0;
+    let notifFetchInFlight = null;
+    let notifLastManualRefreshAt = 0;
+    let notifStatusMessage = '';
+
+    function sanitizeClientNotifItems(rawItems) {
+      if (!Array.isArray(rawItems)) return [];
+      const seen = new Set();
+      const out = [];
+      for (const it of rawItems) {
+        if (!it || typeof it !== 'object') continue;
+        const id = typeof it.id === 'string' ? it.id.trim() : '';
+        const title = typeof it.title === 'string' ? it.title.trim() : '';
+        const body = typeof it.body === 'string' ? it.body.trim() : '';
+        if (!id || !title || !body || seen.has(id)) continue;
+        seen.add(id);
+        const category = NOTIF_CAT_META[it.category] ? it.category : 'announcements';
+        const createdAtMs = Number.isFinite(Number(it.createdAtMs)) && Number(it.createdAtMs) > 0
+          ? Math.round(Number(it.createdAtMs))
+          : 0;
+        const url = typeof it.url === 'string' && it.url.trim() ? it.url.trim() : './';
+        out.push({ id, category, title, body, url, createdAtMs });
+      }
+      out.sort((a, b) => b.createdAtMs - a.createdAtMs);
+      return out.slice(0, 25);
+    }
+
+    function getNotifLastSeenMs() {
+      try {
+        const v = Number(localStorage.getItem(NOTIF_LAST_SEEN_KEY) || 0);
+        return Number.isFinite(v) && v > 0 ? Math.round(v) : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function setNotifLastSeenMs(ms) {
+      try {
+        const clean = Number.isFinite(Number(ms)) && Number(ms) > 0 ? Math.round(Number(ms)) : Date.now();
+        localStorage.setItem(NOTIF_LAST_SEEN_KEY, String(clean));
+      } catch {}
+    }
+
+    function hydrateNotifFeedCache() {
+      try {
+        const raw = localStorage.getItem(NOTIF_FEED_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            notifFeedItems = sanitizeClientNotifItems(parsed.items);
+            notifFeedFetchedAt = Number(parsed.fetchedAt) > 0 ? Number(parsed.fetchedAt) : 0;
+          }
+        }
+      } catch {}
+      updateNotifBadges();
+    }
+
+    function isNotifUnreadFor(item, seenMs) {
+      const ts = Number(item && item.createdAtMs) || 0;
+      if (ts <= 0) return false;
+      if (seenMs === 0) return ts >= (Date.now() - NOTIF_FIRST_VISIT_UNREAD_MS);
+      return ts > seenMs;
+    }
+
+    function updateNotifBadges() {
+      const seenMs = getNotifLastSeenMs();
+      let unread = 0;
+      for (const it of notifFeedItems) {
+        if (isNotifUnreadFor(it, seenMs)) unread++;
+      }
+      const text = unread > 9 ? '9+' : String(unread);
+      const badgeIds = ['home-notif-badge', 'sticky-notif-badge', 'sidebar-notif-badge'];
+      for (const id of badgeIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (unread > 0) {
+          el.textContent = text;
+          el.classList.remove('hidden');
+        } else {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      }
+      const label = unread > 0 ? `Notifications (${unread} unread)` : 'Notifications';
+      for (const btnId of ['home-notif-btn', 'sticky-notif-btn', 'sidebar-notif-btn']) {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.setAttribute('aria-label', label);
+      }
+    }
+
+    function isNotifInboxOpen() {
+      const modal = document.getElementById('notif-inbox-modal');
+      return !!(modal && !modal.classList.contains('hidden'));
+    }
+
+    function isClientTrustedExternalHost(hostname) {
+      const h = String(hostname || '').toLowerCase();
+      return !!h && (NOTIF_TRUSTED_EXTERNAL_HOSTS.has(h) || h.endsWith('.zoom.us'));
+    }
+
+    function resolveNotifTarget(rawUrl, category) {
+      const trimmed = typeof rawUrl === 'string' ? rawUrl.trim() : '';
+      if (!trimmed || trimmed === './' || trimmed === '/') {
+        return { type: 'none', href: '', hash: '', label: '', host: '' };
+      }
+      try {
+        const parsed = new URL(trimmed, window.location.href);
+        const isInternal = parsed.origin === window.location.origin || parsed.hostname.toLowerCase() === 'usc-medvault.github.io';
+        if (isInternal) {
+          if (parsed.hash && parsed.hash.startsWith('#quiz=')) {
+            return { type: 'internal', href: parsed.href, hash: parsed.hash, label: 'Open Quiz →', host: '' };
+          }
+          if (parsed.hash && parsed.hash !== '#' && parsed.hash !== '#home') {
+            return { type: 'internal', href: parsed.href, hash: parsed.hash, label: 'Open →', host: '' };
+          }
+          return { type: 'none', href: '', hash: '', label: '', host: '' };
+        }
+        if (
+          parsed.protocol === 'https:' &&
+          (category === 'sessions' || category === 'announcements') &&
+          isClientTrustedExternalHost(parsed.hostname)
+        ) {
+          return {
+            type: 'external',
+            href: parsed.href,
+            hash: '',
+            label: 'Open Link ↗',
+            host: parsed.hostname.replace(/^www\./, '')
+          };
+        }
+      } catch {}
+      return { type: 'none', href: '', hash: '', label: '', host: '' };
+    }
+
+    function formatNotifTimeAgo(ms) {
+      const ts = Number(ms) || 0;
+      if (ts <= 0) return '';
+      const diffMs = Date.now() - ts;
+      if (diffMs < 60 * 1000) return 'Just now';
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const d = new Date(ts);
+      const yest = new Date(Date.now() - 86400000);
+      if (d.toDateString() === yest.toDateString()) return 'Yesterday';
+      try {
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      } catch {
+        return d.toISOString().slice(0, 10);
+      }
+    }
+
+    function renderNotifStatus() {
+      const el = document.getElementById('notif-inbox-status');
+      if (!el) return;
+      if (notifStatusMessage) {
+        el.textContent = notifStatusMessage;
+        el.classList.remove('hidden');
+      } else {
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+    }
+
+    function setNotifRefreshSpinning(spinning) {
+      const btn = document.getElementById('notif-refresh-btn');
+      if (btn) btn.classList.toggle('spinning', !!spinning);
+    }
+
+    function renderNotifInbox() {
+      renderNotifStatus();
+      document.querySelectorAll('[data-notif-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-notif-filter') === notifActiveFilter);
+      });
+      const listEl = document.getElementById('notif-inbox-list');
+      if (!listEl) return;
+
+      const filtered = notifActiveFilter === 'all'
+        ? notifFeedItems
+        : notifFeedItems.filter((it) => it.category === notifActiveFilter);
+
+      if (filtered.length === 0) {
+        const isLoading = !!notifFetchInFlight && notifFeedItems.length === 0;
+        const emptyTitle = isLoading
+          ? 'Loading notifications…'
+          : (notifActiveFilter === 'all' ? 'No notifications yet' : 'Nothing in this category yet');
+        const emptySub = isLoading
+          ? 'Fetching the latest lectures, online sessions & updates.'
+          : 'New lectures, online session links, and announcements will appear here automatically — even if phone alerts are muted.';
+        listEl.innerHTML = `
+          <div class="notif-empty">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.65;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <div class="notif-empty-title">${escapeHtml(emptyTitle)}</div>
+            <div class="notif-empty-sub">${escapeHtml(emptySub)}</div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const meta = NOTIF_CAT_META[item.category] || NOTIF_CAT_META.announcements;
+        const isNew = isNotifUnreadFor(item, notifSessionPrevSeenMs);
+        const timeStr = formatNotifTimeAgo(item.createdAtMs);
+        const target = resolveNotifTarget(item.url, item.category);
+        const clickable = target.type !== 'none';
+        const actionHtml = clickable
+          ? `<div class="notif-item-action"><span>${escapeHtml(target.label)}</span>${target.host ? `<span class="notif-item-host">• ${escapeHtml(target.host)}</span>` : ''}</div>`
+          : '';
+        return `
+          <button type="button" class="notif-item${isNew ? ' is-new' : ''}${clickable ? ' is-clickable' : ''}" onclick="handleNotifItemClick('${escapeHtml(item.id)}')">
+            <span class="notif-cat-icon ${meta.cls}">${meta.icon}</span>
+            <div class="notif-item-main">
+              <div class="notif-item-meta">
+                <span>${escapeHtml(meta.label)}</span>
+                ${timeStr ? `<span>• ${escapeHtml(timeStr)}</span>` : ''}
+                ${isNew ? '<span class="notif-new-pill">New</span>' : ''}
+              </div>
+              <div class="notif-item-title" dir="auto">${escapeHtml(item.title)}</div>
+              <div class="notif-item-body" dir="auto">${escapeHtml(item.body)}</div>
+              ${actionHtml}
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function fetchNotifFeed(force = false, opts = {}) {
+      if (notifFetchInFlight) return notifFetchInFlight;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (isNotifInboxOpen()) {
+          notifStatusMessage = 'Offline — showing saved notifications.';
+          renderNotifStatus();
+        }
+        return Promise.resolve();
+      }
+      const now = Date.now();
+      const maxAgeMs = opts.modalOpen ? NOTIF_MODAL_REFRESH_TTL_MS : NOTIF_CLIENT_CACHE_TTL_MS;
+      if (!force && notifFeedFetchedAt > 0 && (now - notifFeedFetchedAt) < maxAgeMs) {
+        return Promise.resolve();
+      }
+      if (force && !opts.bypassCooldown && (now - notifLastManualRefreshAt) < NOTIF_MANUAL_COOLDOWN_MS) {
+        if (opts.manual) showToast('Notifications are up to date');
+        return Promise.resolve();
+      }
+      if (force) notifLastManualRefreshAt = now;
+
+      setNotifRefreshSpinning(true);
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+      notifFetchInFlight = fetch(`${PUSH_API_BASE}/api/notifications`, {
+        method: 'GET',
+        cache: 'no-cache',
+        ...(controller ? { signal: controller.signal } : {})
+      })
+        .then(async (res) => {
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            notifStatusMessage = res.status === 429
+              ? 'Server busy — showing saved notifications.'
+              : 'Could not refresh notifications right now.';
+            if (opts.manual) showToast(notifStatusMessage);
+            return;
+          }
+          notifFeedItems = sanitizeClientNotifItems(data.items);
+          notifFeedFetchedAt = Date.now();
+          notifStatusMessage = data.stale ? 'Showing recently cached notifications.' : '';
+          try {
+            localStorage.setItem(NOTIF_FEED_CACHE_KEY, JSON.stringify({
+              fetchedAt: notifFeedFetchedAt,
+              items: notifFeedItems
+            }));
+          } catch {}
+          if (isNotifInboxOpen()) {
+            const latest = notifFeedItems.reduce((m, it) => Math.max(m, Number(it.createdAtMs) || 0), 0);
+            if (latest > getNotifLastSeenMs()) setNotifLastSeenMs(latest);
+          }
+          updateNotifBadges();
+        })
+        .catch(() => {
+          if (isNotifInboxOpen() || opts.manual) {
+            notifStatusMessage = 'Connection issue — showing saved notifications.';
+          }
+          if (opts.manual) showToast('Could not reach notification server');
+        })
+        .finally(() => {
+          if (timer) clearTimeout(timer);
+          notifFetchInFlight = null;
+          setNotifRefreshSpinning(false);
+          if (isNotifInboxOpen()) renderNotifInbox();
+        });
+      return notifFetchInFlight;
+    }
+
+    function refreshNotifFeed(manual = true) {
+      return fetchNotifFeed(true, { manual: !!manual });
+    }
+
+    function openNotifInboxModal() {
+      const modal = document.getElementById('notif-inbox-modal');
+      if (!modal) return;
+      notifSessionPrevSeenMs = getNotifLastSeenMs();
+      const latest = notifFeedItems.reduce((m, it) => Math.max(m, Number(it.createdAtMs) || 0), 0);
+      setNotifLastSeenMs(Math.max(latest, Date.now()));
+      notifStatusMessage = (typeof navigator !== 'undefined' && navigator.onLine === false)
+        ? 'Offline — showing saved notifications.'
+        : '';
+      updateNotifBadges();
+      modal.classList.remove('hidden');
+      renderNotifInbox();
+      fetchNotifFeed(false, { modalOpen: true });
+    }
+
+    function closeNotifInboxModal() {
+      const modal = document.getElementById('notif-inbox-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function setNotifFilter(cat) {
+      notifActiveFilter = (cat === 'all' || NOTIF_CAT_META[cat]) ? cat : 'all';
+      renderNotifInbox();
+    }
+
+    function handleNotifItemClick(itemId) {
+      const item = notifFeedItems.find((it) => it.id === itemId);
+      if (!item) return;
+      const target = resolveNotifTarget(item.url, item.category);
+      if (target.type === 'none') return;
+      if (target.type === 'external') {
+        window.open(target.href, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      closeNotifInboxModal();
+      const targetHash = target.hash.startsWith('#') ? target.hash : ('#' + target.hash);
+      if (window.location.hash === targetHash) {
+        applyRouteFromHash(false);
+      } else {
+        window.location.hash = targetHash;
+      }
+    }
+
     // Run synchronously so <script type="module"> auth handlers never observe empty local progress or notice flash
     hydrateLocalStorageState();
     syncLbNoticeVisibility();
+    hydrateNotifFeedCache();
 
     window.onload = async () => {
       syncLbNoticeVisibility();
@@ -8265,6 +8981,7 @@
       initMotionEngine();
 
       hydrateLocalStorageState();
+      hydrateNotifFeedCache();
       renderStreakUI();
       syncBanterUI();
       loadDisplayName();
@@ -8282,6 +8999,7 @@
       });
       if (migratedLocal) saveProgress({ skipCloudSync: true });
 
+      fetchNotifFeed(false);
       await loadCatalog(false);
       loadDisplayName();
       await applyRouteFromHash(true);
@@ -8289,7 +9007,7 @@
     };
 
     window.addEventListener('online', syncOfflineUI);
-    window.addEventListener('online', () => { syncPendingPushPrefs(); });
+    window.addEventListener('online', () => { syncPendingPushPrefs(); fetchNotifFeed(false); });
     window.addEventListener('offline', syncOfflineUI);
     window.addEventListener('popstate', () => {
       if (!isHandlingHash) applyRouteFromHash(false);
@@ -8396,7 +9114,12 @@
           swMessageBound = true;
           navigator.serviceWorker.addEventListener('message', (event) => {
             const msg = event && event.data;
-            if (!msg || msg.type !== 'MEDVAULT_NAVIGATE' || typeof msg.hash !== 'string') return;
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'MEDVAULT_PUSH_RECEIVED') {
+              fetchNotifFeed(true);
+              return;
+            }
+            if (msg.type !== 'MEDVAULT_NAVIGATE' || typeof msg.hash !== 'string') return;
             const targetHash = msg.hash.startsWith('#') ? msg.hash : ('#' + msg.hash);
             if (window.location.hash === targetHash) {
               applyRouteFromHash(false);
@@ -8418,6 +9141,7 @@
             document.addEventListener('visibilitychange', () => {
               if (document.visibilityState !== 'visible') return;
               syncPendingPushPrefs();
+              fetchNotifFeed(false);
               const now = Date.now();
               if (now - lastSwUpdateCheck < 180000) return;
               lastSwUpdateCheck = now;
@@ -8979,7 +9703,7 @@
             body: 'الإشعارات شغالة بنجاح — أهلاً بك في حزب الشاي ☕',
             dir: 'auto',
             icon: './icons/icon-192.png?v=30',
-            badge: './icons/badge-96.png?v=69',
+            badge: './icons/badge-96.png?v=70',
             tag: 'medvault-test',
             renotify: true,
             data: { url: './' }
@@ -14838,6 +15562,15 @@
         if (e.key === 'Escape') {
           e.preventDefault();
           closePhotoCropModal();
+        }
+        return;
+      }
+
+      const notifModal = document.getElementById('notif-inbox-modal');
+      if (notifModal && !notifModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeNotifInboxModal();
         }
         return;
       }
