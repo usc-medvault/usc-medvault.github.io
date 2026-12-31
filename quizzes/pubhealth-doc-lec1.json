@@ -1,0 +1,296 @@
+{
+  "title": "Lecture 1: Principles of Healthy Nutrition (Doctor's Bank)",
+  "module": "Metabolism",
+  "subject": "Public Health",
+  "bank": "doctors",
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Definition of nutrition",
+      "question": "Which definition best describes nutrition?",
+      "options": [
+        "Storage of body fat as the main energy reserve",
+        "Intake and use of food in relation to needs",
+        "Energy expenditure measured at complete rest",
+        "Digestion of food within the digestive tract"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nutrition is the intake and utilization of food in relation to the body's needs, not digestion, storage or expenditure alone."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Principles of a healthy diet",
+      "question": "Which feature defines a balanced diet?",
+      "options": [
+        "High protein intake regardless of the body's needs",
+        "Complete exclusion of all fats from the diet",
+        "Adequate energy and nutrients from varied foods",
+        "Equal weights of every nutrient at each meal"
+      ],
+      "correctIndex": 2,
+      "explanation": "A balanced diet supplies adequate energy and essential nutrients from a variety of foods rather than from one food group."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Micronutrients",
+      "question": "Which pair consists of micronutrients?",
+      "options": [
+        "Protein and fat",
+        "Fat and carbohydrate",
+        "Water and carbohydrate",
+        "Vitamins and minerals"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vitamins and minerals are micronutrients, needed in small amounts; protein, fat, carbohydrate and water are macronutrients."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Macronutrients and water",
+      "question": "Which nutrient is required in large amounts but supplies no energy?",
+      "options": [
+        "Water",
+        "Protein",
+        "Fat",
+        "Carbohydrate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Water is needed in large amounts but yields no energy; protein, fat and carbohydrate all supply energy."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Carbohydrates",
+      "question": "Which carbohydrate is a disaccharide?",
+      "options": [
+        "Glucose",
+        "Fructose",
+        "Starch",
+        "Lactose"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lactose is a disaccharide of glucose and galactose; glucose and fructose are monosaccharides and starch is a polysaccharide."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Protein quality",
+      "question": "Which food combination improves essential amino acid coverage?",
+      "options": [
+        "Ful and wholegrain bread",
+        "Butter and olive oil",
+        "Water and tea",
+        "Sugar and honey taken together"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cereals are low in lysine and legumes are low in methionine, so ful (broad beans) with wholegrain bread gives a fuller essential amino acid pattern."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Energy value of macronutrients",
+      "question": "Which nutrient supplies 9 kcal/g?",
+      "options": [
+        "Carbohydrate",
+        "Protein",
+        "Fat",
+        "Water"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fat supplies 9 kcal per gram; carbohydrate and protein supply 4 kcal per gram and water supplies none."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Energy calculations",
+      "question": "A meal contains 60 g carbohydrate, 25 g protein and 20 g fat. What is its energy content?",
+      "options": [
+        "420 kcal",
+        "520 kcal",
+        "580 kcal",
+        "460 kcal"
+      ],
+      "correctIndex": 1,
+      "explanation": "60 x 4 = 240 kcal from carbohydrate, 25 x 4 = 100 kcal from protein and 20 x 9 = 180 kcal from fat, giving 520 kcal in total."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Energy expenditure",
+      "question": "Which is a component of energy expenditure?",
+      "options": [
+        "Thermic effect of food",
+        "Dietary fat intake",
+        "Dietary protein intake",
+        "Dietary carbohydrate intake"
+      ],
+      "correctIndex": 0,
+      "explanation": "The thermic effect of food is the energy spent digesting, absorbing and metabolizing nutrients, so it belongs to energy expenditure; dietary intakes do not."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Dietary fats",
+      "question": "Which food is a source of unsaturated fat?",
+      "options": [
+        "Ghee",
+        "Fatty meat",
+        "Olive oil",
+        "Butter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Olive oil is rich in monounsaturated fat, while ghee, butter and fatty meat are mainly sources of saturated fat."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Vitamin A",
+      "question": "Which vitamin deficiency is associated with night blindness?",
+      "options": [
+        "Vitamin C",
+        "Vitamin K",
+        "Vitamin B1",
+        "Vitamin A"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vitamin A is needed by the retina to form rhodopsin, so its deficiency causes night blindness and later xerophthalmia."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Vitamin D",
+      "question": "A child develops rickets. Which vitamin deficiency is most relevant?",
+      "options": [
+        "Vitamin B2",
+        "Vitamin D",
+        "Vitamin K",
+        "Vitamin E"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vitamin D deficiency reduces calcium and phosphate absorption and bone mineralization, which causes rickets in children."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Iron absorption",
+      "question": "Which vitamin improves absorption of iron from plant foods?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B12",
+        "Vitamin C",
+        "Vitamin K"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vitamin C keeps iron in the ferrous form and forms a soluble complex with it, which raises absorption of non-haem iron from plant foods."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Vitamin B12",
+      "question": "Which deficiency can cause megaloblastic anaemia with neurological manifestations?",
+      "options": [
+        "Vitamin K",
+        "Vitamin B9 (folate)",
+        "Vitamin B2",
+        "Vitamin B12"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vitamin B12 deficiency causes megaloblastic anaemia with neurological signs such as paraesthesiae and loss of position sense; folate deficiency causes the anaemia without those signs."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Principles of a healthy diet",
+      "question": "Which principle of healthy eating involves limiting free sugars and sodium?",
+      "options": [
+        "Moderation",
+        "Diversity",
+        "Food variety alone",
+        "Adequacy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Moderation means limiting free sugars, salt and unhealthy fats without excluding whole food groups."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "The balanced plate",
+      "question": "What proportion of the practical balanced plate should be vegetables and fruit?",
+      "options": [
+        "Three quarters",
+        "One half",
+        "One third",
+        "One quarter"
+      ],
+      "correctIndex": 1,
+      "explanation": "In the practical balanced plate, vegetables and fruit fill about one half, starchy foods about one quarter and protein foods about one quarter."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "WHO dietary recommendations",
+      "question": "What is the recommended minimum daily fruit and vegetable intake for adults?",
+      "options": [
+        "200 g",
+        "250 g",
+        "400 g",
+        "600 g"
+      ],
+      "correctIndex": 2,
+      "explanation": "WHO recommends at least 400 g of fruit and vegetables a day for adults, which is roughly five portions."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Energy expenditure",
+      "question": "Energy expenditure includes all of the following EXCEPT:",
+      "options": [
+        "Basal metabolic rate",
+        "Thermic effect of food",
+        "Physical activity",
+        "Availability of food"
+      ],
+      "correctIndex": 3,
+      "explanation": "Energy expenditure has three main components: basal metabolic rate, the thermic effect of food and physical activity. Food availability is not one of them."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Sodium intake",
+      "question": "A soup contains 320 mg sodium per serving. How much sodium is consumed in two servings?",
+      "options": [
+        "640 mg",
+        "960 mg",
+        "160 mg",
+        "320 mg"
+      ],
+      "correctIndex": 0,
+      "explanation": "Two servings of 320 mg give 2 x 320 = 640 mg of sodium."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Infant and young child feeding",
+      "question": "When should complementary foods generally be introduced alongside continued breastfeeding?",
+      "options": [
+        "At 2 months",
+        "At 6 months",
+        "At 12 months",
+        "At 24 months"
+      ],
+      "correctIndex": 1,
+      "explanation": "Complementary foods are introduced at about 6 months while breastfeeding continues, because milk alone no longer covers energy and nutrient needs."
+    },
+    {
+      "id": "q21",
+      "type": "essay",
+      "topic": "Clinical case: energy calculation",
+      "question": "A 22-year-old student eats a meal containing 80 g carbohydrate, 30 g protein and 20 g fat. The meal consists mainly of white rice and chicken, with a sweetened drink and no vegetables. Calculate the total energy supplied by the meal, and suggest two changes that would improve it using the balanced plate guide.",
+      "modelAnswer": "Energy: carbohydrate 80 x 4 = 320 kcal, protein 30 x 4 = 120 kcal, fat 20 x 9 = 180 kcal, so the meal supplies 620 kcal in total. Two balanced-plate changes: replace the sweetened drink with water and add a portion of vegetables or salad so that vegetables and fruit take up about half the plate; and swap part of the white rice for a wholegrain choice such as brown rice, wholegrain bread or oats, which keeps the starchy food to about a quarter of the plate and adds fibre."
+    }
+  ]
+}

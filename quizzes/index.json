@@ -196,5 +196,16 @@
     "questionCount": 20,
     "file": "pubhealth-lec3.json",
     "rev": "39f65e90"
+  },
+  {
+    "id": "pubhealth-doc-lec1",
+    "title": "Lecture 1: Principles of Healthy Nutrition (Doctor's Bank)",
+    "module": "Metabolism",
+    "subject": "Public Health",
+    "bank": "doctors",
+    "date": "2026-12-31",
+    "questionCount": 21,
+    "file": "pubhealth-doc-lec1.json",
+    "rev": "6f70b9ea"
   }
 ]
