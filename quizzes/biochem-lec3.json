@@ -21,29 +21,30 @@
     {
       "id": "q2",
       "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which of the following that glycolysis occurs in tissues with a few mitochondria?",
+      "topic": "ATP & Energy Coupling",
+      "question": "ATP is made of adenine, ribose and:",
       "options": [
-        "Testes & leukocytes",
-        "RBCs",
-        "Skeletal muscle"
+        "Three phosphate groups",
+        "Two phosphate groups",
+        "One phosphate group",
+        "Four phosphate groups"
       ],
       "correctIndex": 0,
-      "explanation": "Testes and leukocytes have few mitochondria; skeletal muscle is rich in them."
+      "explanation": "ATP carries three phosphate groups, labelled alpha, beta and gamma."
     },
     {
       "id": "q3",
       "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which of the following that glycolysis occurs in tissues that undergo frequent oxygen lack?",
+      "topic": "ATP & Energy Coupling",
+      "question": "The standard free energy of ATP hydrolysis is about:",
       "options": [
-        "Skeletal muscles especially during exercise",
-        "RBCs",
-        "Testes",
-        "Liver"
+        "Plus 30.5 kJ/mol",
+        "Minus 3 kJ/mol",
+        "Minus 30.5 kJ/mol",
+        "Minus 300 kJ/mol"
       ],
-      "correctIndex": 0,
-      "explanation": "Skeletal muscle during exercise is the tissue that repeatedly works with little oxygen."
+      "correctIndex": 2,
+      "explanation": "Under standard biochemical conditions the hydrolysis of ATP has a delta G zero prime of about minus 30.5 kJ/mol."
     },
     {
       "id": "q4",
@@ -105,80 +106,79 @@
       "question": "Site of Hexokinase:",
       "options": [
         "Liver and beta cells of pancreas",
-        "All tissue cells"
+        "Most tissues"
       ],
       "correctIndex": 1,
-      "explanation": "Hexokinase is present in all tissue cells."
+      "explanation": "Hexokinase is present in most tissues; glucokinase is the liver and pancreatic beta-cell enzyme."
     },
     {
       "id": "q9",
       "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which of the following is true?",
+      "topic": "ATP & Energy Coupling",
+      "question": "Energy is stored long term as:",
       "options": [
-        "Hexokinase is not a constitutive enzyme",
-        "Glucokinase activity is inducible by the presence of high glucose level in the cells",
-        "Hexokinase activity is inducible by the presence of high glucose level in the cells",
-        "Glucokinase is a constitutive enzyme"
+        "ATP and ADP",
+        "Glycogen and triacylglycerol",
+        "GTP and UTP",
+        "NADH and FADH2"
       ],
       "correctIndex": 1,
-      "explanation": "Glucokinase is the inducible enzyme: it rises with high glucose and insulin, while hexokinase is constitutive."
+      "explanation": "ATP transfers energy at once; glycogen and triacylglycerol are the long-term stores."
     },
     {
       "id": "q10",
       "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Which of the following is false?",
+      "topic": "ATP & Energy Coupling",
+      "question": "The Na+/K+-ATPase is an example of:",
       "options": [
-        "Hexokinase has low affinity to glucose",
-        "Hexokinase has a low Km for glucose",
-        "Glucokinase has a high Km for glucose and operates only when blood glucose level is above 100 mg/dL",
-        "Glucokinase has low affinity to glucose"
+        "Chemical work",
+        "Transport work",
+        "Mechanical work",
+        "Electrical work"
       ],
-      "correctIndex": 0,
-      "explanation": "Hexokinase has a high affinity (low Km) for glucose, so this statement is the false one."
+      "correctIndex": 1,
+      "explanation": "The Na+/K+-ATPase moves sodium and potassium across the plasma membrane against their gradients, which is transport work."
     },
     {
       "id": "q11",
       "type": "mcq",
-      "topic": "Glycolysis Steps & ATP Yield",
-      "question": "Which of the following is an NAD+ dependent enzyme?",
+      "topic": "ATP & Energy Coupling",
+      "question": "Myosin ATPase during muscle contraction is an example of:",
       "options": [
-        "Glyceraldehyde-3-phosphate dehydrogenase",
-        "Enolase",
-        "Hexokinase",
-        "Phosphofructokinase-1"
+        "Transport work",
+        "Chemical work",
+        "Mechanical work"
       ],
-      "correctIndex": 0,
-      "explanation": "Glyceraldehyde-3-phosphate dehydrogenase is the NAD+-dependent step that produces NADH."
+      "correctIndex": 2,
+      "explanation": "Myosin and the other motor proteins use ATP for mechanical work."
     },
     {
       "id": "q12",
       "type": "mcq",
-      "topic": "RBCs, Lactate & Clinical Correlates",
-      "question": "Lactate formation is an obligatory end product of glycolytic pathway in which of the following?",
+      "topic": "ATP & Energy Coupling",
+      "question": "Synthesis of macromolecules and phosphorylation of metabolic intermediates are examples of:",
       "options": [
-        "Parts of the retina",
-        "Skeletal muscle cells during strenuous exercise",
-        "Red blood cells",
-        "All of the above"
+        "Chemical work",
+        "Transport work",
+        "Mechanical work",
+        "Osmotic work"
       ],
-      "correctIndex": 3,
-      "explanation": "RBCs, retina and exercising skeletal muscle all rely on lactate formation."
+      "correctIndex": 0,
+      "explanation": "Chemical work is the ATP-requiring synthesis of macromolecules and the phosphorylation of metabolic intermediates."
     },
     {
       "id": "q13",
       "type": "mcq",
-      "topic": "Glycolysis Steps & ATP Yield",
-      "question": "To convert glucose-6-phosphate into fructose-6-phosphate which enzyme catalyzes this reaction?",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Substrate-level phosphorylation forms ATP by:",
       "options": [
-        "Phosphofructokinase",
-        "Aldolase",
-        "Phosphohexose isomerase",
-        "Glucokinase"
+        "A proton gradient across the inner mitochondrial membrane",
+        "Direct transfer of a phosphate group from a high-energy substrate to ADP or GDP",
+        "Rotation of ATP synthase",
+        "Reduction of oxygen"
       ],
-      "correctIndex": 2,
-      "explanation": "Phosphohexose isomerase converts glucose-6-phosphate to fructose-6-phosphate."
+      "correctIndex": 1,
+      "explanation": "Substrate-level phosphorylation is the direct transfer of a phosphate group from a high-energy intermediate to ADP or GDP."
     },
     {
       "id": "q14",
@@ -199,84 +199,86 @@
     {
       "id": "q15",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "The rate of glycolysis is regulated by controlling the rate of which enzymes?",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "In oxidative phosphorylation ATP is made when:",
       "options": [
-        "Phosphofructokinase-1",
-        "Pyruvate kinase",
-        "Hexokinase",
-        "All of the above"
+        "A high-energy substrate hands its phosphate straight to ADP",
+        "ATP synthase uses the proton-motive force built by the electron transport chain",
+        "Oxygen transfers a phosphate group to ADP",
+        "Glycolysis runs in the cytosol"
       ],
-      "correctIndex": 3,
-      "explanation": "Hexokinase, PFK-1 and pyruvate kinase are all regulatory and all control the rate."
+      "correctIndex": 1,
+      "explanation": "Oxidative phosphorylation uses ATP synthase and the proton-motive force generated by the electron transport chain."
     },
     {
       "id": "q16",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Which of the following is false?",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Which of the following is NOT required for substrate-level phosphorylation?",
       "options": [
-        "Pyruvate kinase is allosterically inhibited by ATP",
-        "Phosphofructokinase-1 is allosterically activated by AMP & fructose-2,6-bisphosphate",
-        "Pyruvate kinase is allosterically inhibited by fructose-1,6-bisphosphate",
-        "Hexokinase is allosterically inhibited by glucose-6-phosphate",
-        "Phosphofructokinase-1 is allosterically inhibited by ATP and citrate"
+        "A high-energy substrate",
+        "ADP or GDP",
+        "A proton gradient across the inner membrane",
+        "The enzyme that catalyses the reaction"
       ],
       "correctIndex": 2,
-      "explanation": "Fructose-1,6-bisphosphate activates pyruvate kinase; it does not inhibit it."
+      "explanation": "Substrate-level phosphorylation needs no electron transport chain, oxygen, proton gradient or ATP synthase."
     },
     {
       "id": "q17",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Stimulates synthesis of all key enzymes of glycolysis except hexokinase:",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Oxidative phosphorylation takes place in the:",
       "options": [
-        "Insulin",
-        "Epinephrine",
-        "Glucagon"
+        "Inner mitochondrial membrane",
+        "Outer mitochondrial membrane",
+        "Mitochondrial matrix",
+        "Cytosol"
       ],
       "correctIndex": 0,
-      "explanation": "Insulin induces the synthesis of the key glycolytic enzymes except hexokinase."
+      "explanation": "The electron transport chain and ATP synthase both sit in the inner mitochondrial membrane."
     },
     {
       "id": "q18",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Inhibits the synthesis of key enzymes of glycolysis except hexokinase:",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Substrate-level phosphorylation occurs in the:",
       "options": [
-        "Glucagon",
-        "Insulin"
+        "Inner mitochondrial membrane only",
+        "Cytosol and mitochondrial matrix",
+        "Nucleus and cytosol",
+        "Outer mitochondrial membrane"
       ],
-      "correctIndex": 0,
-      "explanation": "Glucagon inhibits the synthesis of the key glycolytic enzymes except hexokinase."
+      "correctIndex": 1,
+      "explanation": "Glycolysis makes ATP by substrate-level phosphorylation in the cytosol and the TCA cycle does the same in the mitochondrial matrix."
     },
     {
       "id": "q19",
       "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "GLUT 2 is present in:",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Succinyl-CoA synthetase in the TCA cycle forms:",
       "options": [
-        "Brain",
-        "Intestine",
-        "Liver",
-        "RBC"
+        "GTP",
+        "NADH",
+        "FADH2",
+        "ATP only"
       ],
-      "correctIndex": 2,
-      "explanation": "GLUT 2 is the insulin-independent transporter of the liver."
+      "correctIndex": 0,
+      "explanation": "At step 5 of the TCA cycle succinyl-CoA synthetase forms GTP, which is readily converted to ATP."
     },
     {
       "id": "q20",
       "type": "mcq",
-      "topic": "Glycolysis Basics & Hexokinase/Glucokinase",
-      "question": "Glucose uptake in skeletal muscle is affected by:",
+      "topic": "ATP & Energy Coupling",
+      "question": "Endergonic reactions in the cell are made energetically favourable by:",
       "options": [
-        "GLUT 1",
-        "GLUT 3",
-        "GLUT 5",
-        "None of the above"
+        "Being coupled to ATP hydrolysis",
+        "Being coupled to ATP synthesis",
+        "Raising their activation energy",
+        "Removing water from the reaction"
       ],
-      "correctIndex": 3,
-      "explanation": "Skeletal muscle uses GLUT 4, which is not among the options."
+      "correctIndex": 0,
+      "explanation": "Cells couple an energy-requiring reaction to the exergonic hydrolysis of ATP."
     },
     {
       "id": "q21",
@@ -295,16 +297,16 @@
     {
       "id": "q22",
       "type": "mcq",
-      "topic": "Glycolysis Steps & ATP Yield",
-      "question": "During glycolysis, which enzyme requires NAD+ / produces NADH + H+?",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Oxygen is required by oxidative phosphorylation because it:",
       "options": [
-        "Triose phosphate isomerase",
-        "Glyceraldehyde-3-phosphate dehydrogenase",
-        "Phosphofructokinase",
-        "Pyruvate kinase"
+        "Donates a phosphate group to ADP",
+        "Is the final electron acceptor of the respiratory chain",
+        "Builds the proton gradient directly",
+        "Activates ATP synthase"
       ],
       "correctIndex": 1,
-      "explanation": "Glyceraldehyde-3-phosphate dehydrogenase requires NAD+ and produces NADH."
+      "explanation": "Oxidative phosphorylation needs oxygen indirectly: oxygen is the final electron acceptor of the electron transport chain."
     },
     {
       "id": "q23",
@@ -365,30 +367,30 @@
     {
       "id": "q27",
       "type": "mcq",
-      "topic": "Glycolysis Steps & ATP Yield",
-      "question": "3-phosphoglycerate is a metabolic intermediate in glycolysis and it can give:",
+      "topic": "Substrate-Level Phosphorylation",
+      "question": "Which of the following is NOT a substrate-level phosphorylation reaction?",
       "options": [
-        "Serine",
-        "Tyrosine",
-        "Cysteine",
-        "None of them"
+        "Phosphoglycerate kinase",
+        "Pyruvate kinase",
+        "Succinyl-CoA synthetase",
+        "ATP synthase"
       ],
-      "correctIndex": 0,
-      "explanation": "3-phosphoglycerate is the precursor of serine."
+      "correctIndex": 3,
+      "explanation": "ATP synthase makes ATP from the proton-motive force, which is oxidative phosphorylation, not substrate-level phosphorylation."
     },
     {
       "id": "q28",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Which of the following is an irreversible enzyme?",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "The ATP-consuming steps of glycolysis are catalysed by:",
       "options": [
-        "PFK-1",
-        "Hexokinase",
-        "Pyruvate kinase",
-        "All of the above"
+        "Hexokinase (or glucokinase) and PFK-1",
+        "Phosphoglycerate kinase and pyruvate kinase",
+        "Hexokinase and pyruvate kinase",
+        "PFK-1 and phosphoglycerate kinase"
       ],
-      "correctIndex": 3,
-      "explanation": "Hexokinase, PFK-1 and pyruvate kinase all catalyze irreversible steps."
+      "correctIndex": 0,
+      "explanation": "Step 1 uses hexokinase or glucokinase and step 2 uses PFK-1; each step uses one ATP per glucose."
     },
     {
       "id": "q29",
@@ -407,58 +409,58 @@
     {
       "id": "q30",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "ATP allosterically inhibits:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "The energy-investment phase of glycolysis costs how much per glucose?",
       "options": [
-        "PFK-1",
-        "Pyruvate kinase",
-        "Both",
-        "None of them"
+        "Two ATP",
+        "Four ATP",
+        "One ATP",
+        "Nothing"
       ],
-      "correctIndex": 2,
-      "explanation": "ATP allosterically inhibits both PFK-1 and pyruvate kinase."
+      "correctIndex": 0,
+      "explanation": "One ATP is used at step 1 and one at step 2, so the investment phase costs 2 ATP per glucose."
     },
     {
       "id": "q31",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Pyruvate kinase is allosterically activated by:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "The payoff phase of glycolysis produces how much ATP per glucose?",
       "options": [
-        "ATP",
-        "Fructose-2,6-bisphosphate",
-        "Fructose-1,6-bisphosphate",
-        "None of the above"
+        "Two ATP",
+        "Four ATP",
+        "Six ATP",
+        "One ATP"
       ],
-      "correctIndex": 2,
-      "explanation": "Pyruvate kinase is allosterically activated by fructose-1,6-bisphosphate."
+      "correctIndex": 1,
+      "explanation": "Step 7 and step 10 each give 2 ATP per glucose, so the payoff phase makes 4 ATP."
     },
     {
       "id": "q32",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH is found in:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "Each ATP-producing reaction of glycolysis runs twice per glucose because:",
       "options": [
-        "Outer mitochondrial membrane",
-        "Inner mitochondrial membrane",
-        "Cytosol",
-        "Mitochondrial matrix"
+        "Two glucose molecules enter the pathway together",
+        "One glucose gives two three-carbon molecules",
+        "ATP is recycled twice",
+        "The enzymes are dimers"
       ],
-      "correctIndex": 3,
-      "explanation": "PDH is a matrix enzyme, though it is bound to the inner membrane."
+      "correctIndex": 1,
+      "explanation": "One glucose splits into two three-carbon molecules, so each payoff-phase reaction happens twice."
     },
     {
       "id": "q33",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH deficiency can lead to:",
+      "topic": "Fate of Pyruvate",
+      "question": "Under aerobic conditions pyruvate is converted to:",
       "options": [
-        "Lactic acidosis",
-        "Lactose intolerance",
-        "Fatty liver",
-        "Hemolytic anemia"
+        "Lactate in the cytosol",
+        "Acetyl-CoA in the mitochondrion",
+        "Glucose in the cytosol",
+        "Ethanol in the cytosol"
       ],
-      "correctIndex": 0,
-      "explanation": "PDH deficiency blocks pyruvate entry into the TCA cycle, so pyruvate becomes lactate."
+      "correctIndex": 1,
+      "explanation": "Pyruvate enters the mitochondrion and is converted to acetyl-CoA, which enters the TCA cycle."
     },
     {
       "id": "q34",
@@ -477,16 +479,16 @@
     {
       "id": "q35",
       "type": "mcq",
-      "topic": "Glycolysis Steps & ATP Yield",
-      "question": "All the dehydrogenases listed below are NAD+ dependent, EXCEPT:",
+      "topic": "Fate of Pyruvate",
+      "question": "Under anaerobic conditions pyruvate is converted to lactate in order to:",
       "options": [
-        "Lactate dehydrogenase",
-        "Pyruvate dehydrogenase",
-        "Glyceraldehyde-3-phosphate dehydrogenase",
-        "Glucose-6-phosphate dehydrogenase"
+        "Produce more ATP",
+        "Regenerate NAD+",
+        "Form acetyl-CoA",
+        "Store carbon"
       ],
-      "correctIndex": 3,
-      "explanation": "Glucose-6-phosphate dehydrogenase uses NADP+, not NAD+."
+      "correctIndex": 1,
+      "explanation": "Lactate dehydrogenase converts pyruvate to lactate and regenerates NAD+, so glycolysis can continue."
     },
     {
       "id": "q36",
@@ -505,16 +507,16 @@
     {
       "id": "q37",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "All the enzymes listed below are regulatory enzymes, EXCEPT:",
+      "topic": "RBCs, Lactate & Clinical Correlates",
+      "question": "Mature red blood cells convert pyruvate to lactate even when oxygen is present because they lack:",
       "options": [
-        "Glycogen phosphorylase",
+        "Glycolytic enzymes",
+        "Mitochondria",
         "Lactate dehydrogenase",
-        "Pyruvate kinase",
-        "Glucose-6-phosphate dehydrogenase"
+        "NAD+"
       ],
       "correctIndex": 1,
-      "explanation": "Lactate dehydrogenase is not a regulatory enzyme."
+      "explanation": "Red blood cells have no mitochondria, so pyruvate cannot be oxidised and is reduced to lactate instead."
     },
     {
       "id": "q38",
@@ -538,25 +540,25 @@
       "options": [
         "AMP",
         "ATP",
-        "Fructose-6-phosphate",
+        "ADP",
         "Fructose-2,6-bisphosphate"
       ],
       "correctIndex": 1,
-      "explanation": "ATP inhibits phosphofructokinase; it does not increase its activity."
+      "explanation": "ATP inhibits PFK-1; AMP, ADP and fructose-2,6-bisphosphate all increase its activity."
     },
     {
       "id": "q40",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "In glycolysis, the following reactions are irreversible EXCEPT that catalyzed by:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "Complete aerobic oxidation of one glucose in a eukaryotic cell gives about:",
       "options": [
-        "Pyruvate kinase",
-        "PFK-1",
-        "Glucokinase",
-        "Phosphoglycerate kinase"
+        "12 to 14 ATP",
+        "20 to 22 ATP",
+        "30 to 32 ATP",
+        "38 to 40 ATP"
       ],
-      "correctIndex": 3,
-      "explanation": "Phosphoglycerate kinase catalyzes a reversible step; the irreversible ones are hexokinase/glucokinase, PFK-1 and pyruvate kinase."
+      "correctIndex": 2,
+      "explanation": "The approximate yield is 30-32 ATP per glucose, depending on how the two cytosolic NADH enter the mitochondrion."
     },
     {
       "id": "q41",
@@ -576,15 +578,15 @@
       "id": "q42",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
-      "question": "Complete oxidation of glucose to pyruvate in the liver yields:",
+      "question": "Per glucose, the TCA cycle yields how many NADH?",
       "options": [
-        "7 ATP",
-        "12 ATP",
-        "8 ATP",
-        "38 ATP"
+        "Six",
+        "Two",
+        "Four",
+        "Eight"
       ],
       "correctIndex": 0,
-      "explanation": "2 ATP from glycolysis plus 2 NADH at 2.5 each."
+      "explanation": "Two turns of the TCA cycle give 6 NADH per glucose, plus 2 FADH2 and 2 GTP."
     },
     {
       "id": "q43",
@@ -617,45 +619,44 @@
     {
       "id": "q45",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "Pyruvate dehydrogenase complex requires all, EXCEPT:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "Using the glycerol 3-phosphate shuttle, complete oxidation of one glucose gives:",
       "options": [
-        "Pyruvate",
-        "ATP",
-        "NAD+",
-        "CoA"
+        "27 ATP",
+        "30 ATP",
+        "32 ATP",
+        "38 ATP"
       ],
       "correctIndex": 1,
-      "explanation": "The PDH complex needs NAD+, CoA, TPP, lipoate and FAD, not ATP."
+      "explanation": "The glycerol 3-phosphate shuttle yields 1.5 ATP per cytosolic NADH, so the total is 30 ATP."
     },
     {
       "id": "q46",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "Pyruvate is converted to acetyl CoA by:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "Using the malate-aspartate shuttle, complete oxidation of one glucose gives:",
       "options": [
-        "Oxidative decarboxylation",
-        "Decarboxylation",
-        "Reduction",
-        "Oxidation"
+        "27 ATP",
+        "30 ATP",
+        "32 ATP",
+        "36 ATP"
       ],
-      "correctIndex": 0,
-      "explanation": "Pyruvate is converted to acetyl-CoA by oxidative decarboxylation."
+      "correctIndex": 2,
+      "explanation": "The malate-aspartate shuttle yields 2.5 ATP per cytosolic NADH, so the total is 32 ATP."
     },
     {
       "id": "q47",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
-      "question": "The enzyme not involved in glycolysis is:",
+      "question": "The common mistake that gives a total of 27 ATP comes from:",
       "options": [
-        "Pyruvate kinase",
-        "Enolase",
-        "Alpha-phosphoglycerate dehydrogenase",
-        "Aldolase",
-        "Phosphoglycerate mutase"
+        "Ignoring the two cytosolic NADH of glycolysis",
+        "Counting FADH2 twice",
+        "Adding GTP as ATP",
+        "Using 1.5 ATP for every NADH"
       ],
-      "correctIndex": 2,
-      "explanation": "Alpha-phosphoglycerate dehydrogenase is not a glycolytic enzyme."
+      "correctIndex": 0,
+      "explanation": "27 ATP comes from leaving out the 2 cytosolic NADH; adding them through a shuttle gives the correct 30-32 ATP."
     },
     {
       "id": "q48",
@@ -733,16 +734,16 @@
     {
       "id": "q53",
       "type": "mcq",
-      "topic": "Glycolysis Regulation",
-      "question": "Irreversible steps of Glycolysis are catalyzed by:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "The ATP and GTP made directly by substrate-level phosphorylation from one glucose amount to:",
       "options": [
-        "Hexokinase, Phosphofructokinase-1, Pyruvate Kinase",
-        "Pyruvate Kinase, Fructose-1,6-Bisphosphatase, Phosphofructokinase-1",
-        "Hexokinase, Phosphoglycerate Kinase, Pyruvate Kinase",
-        "Glucokinase, Pyruvate Kinase, Glyceraldehyde-3-Phosphate Dehydrogenase"
+        "2 ATP from glycolysis plus 2 GTP from the TCA cycle",
+        "4 ATP from glycolysis plus 4 GTP from the TCA cycle",
+        "2 ATP from glycolysis only",
+        "2 GTP from the TCA cycle only"
       ],
       "correctIndex": 0,
-      "explanation": "Hexokinase, PFK-1 and pyruvate kinase catalyze the irreversible steps."
+      "explanation": "Glycolysis gives 2 ATP and the TCA cycle gives 2 GTP, which counts as 4 ATP per glucose."
     },
     {
       "id": "q54",
@@ -789,30 +790,30 @@
     {
       "id": "q57",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH is found in:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "The ATP yield of complete glucose oxidation differs between tissues mainly because:",
       "options": [
-        "Outer mitochondrial membrane",
-        "Cytosol",
-        "Mitochondrial matrix",
-        "Inner mitochondrial membrane"
+        "The two cytosolic NADH are transferred into mitochondria by different shuttles",
+        "Some tissues lack the TCA cycle",
+        "The TCA cycle makes different numbers of NADH in different tissues",
+        "Glycolysis makes different amounts of ATP in different tissues"
       ],
-      "correctIndex": 2,
-      "explanation": "PDH is located in the mitochondrial matrix."
+      "correctIndex": 0,
+      "explanation": "The difference depends on how the two cytosolic NADH of glycolysis transfer their electrons into mitochondria."
     },
     {
       "id": "q58",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH deficiency can lead to:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "The 2 GTP formed by the TCA cycle per glucose are equivalent to:",
       "options": [
-        "Lactic acidosis",
-        "Hemolytic anemia",
-        "Lactose intolerance",
-        "Fatty liver"
+        "2 ATP",
+        "4 ATP",
+        "1 ATP",
+        "No ATP at all"
       ],
       "correctIndex": 0,
-      "explanation": "PDH deficiency leads to lactic acidosis."
+      "explanation": "GTP is readily converted to ATP, so the 2 GTP of the TCA cycle count as 2 ATP."
     },
     {
       "id": "q59",
@@ -857,16 +858,16 @@
     {
       "id": "q62",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "How many coenzymes and proteins are in the pyruvate multienzyme complex?",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "Per glucose, the TCA cycle yields how many FADH2?",
       "options": [
-        "5, 5",
-        "5, 3",
-        "3, 5",
-        "3, 3"
+        "Two",
+        "Four",
+        "Six",
+        "One"
       ],
-      "correctIndex": 1,
-      "explanation": "The pyruvate multienzyme complex has 5 coenzymes and 3 enzymes."
+      "correctIndex": 0,
+      "explanation": "Two turns of the TCA cycle give 2 FADH2 per glucose."
     },
     {
       "id": "q63",
@@ -885,87 +886,86 @@
     {
       "id": "q64",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "Which of the following activates the pyruvate dehydrogenase complex allosterically?",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "In mitochondrial oxidation, one NADH and one FADH2 yield respectively:",
       "options": [
-        "Pyruvate",
-        "NADH + H+",
-        "ATP",
-        "Acetyl-CoA"
+        "2.5 and 1.5 ATP",
+        "1.5 and 2.5 ATP",
+        "3 and 2 ATP",
+        "2.5 and 2.5 ATP"
       ],
       "correctIndex": 0,
-      "explanation": "Pyruvate allosterically activates the PDH complex."
+      "explanation": "Each mitochondrial NADH yields 2.5 ATP and each FADH2 yields 1.5 ATP."
     },
     {
       "id": "q65",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "Which molecules inhibit the PDH complex through product inhibition?",
+      "topic": "Glycolysis Regulation",
+      "question": "Insulin affects glycolysis by:",
       "options": [
-        "Pyruvate and ADP",
-        "Acetyl-CoA and NADH + H+",
-        "Glucose and FAD",
-        "CO2 and lactate"
+        "Promoting glucose use and glycolysis in liver, muscle and adipose tissue",
+        "Reducing glycolysis in the liver only",
+        "Inhibiting PFK-1 in all tissues",
+        "Raising fructose-2,6-bisphosphate in the liver only"
       ],
-      "correctIndex": 1,
-      "explanation": "Acetyl-CoA and NADH inhibit PDH by product inhibition."
+      "correctIndex": 0,
+      "explanation": "The regulation table lists insulin as promoting glucose use and glycolysis in responsive tissues such as liver, muscle and adipose."
     },
     {
       "id": "q66",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "What is the active form of pyruvate dehydrogenase?",
+      "topic": "Glycolysis Regulation",
+      "question": "In the liver, glucagon:",
       "options": [
-        "Phosphorylated",
-        "Dephosphorylated",
-        "Acetylated",
-        "Methylated"
+        "Reduces glycolysis and supports blood-glucose maintenance",
+        "Increases glycolysis by raising fructose-2,6-bisphosphate",
+        "Has no effect on glycolysis",
+        "Activates PFK-1 directly"
       ],
-      "correctIndex": 1,
-      "explanation": "Dephosphorylated PDH is the active form."
+      "correctIndex": 0,
+      "explanation": "Glucagon reduces glycolysis in the liver, partly by lowering fructose-2,6-bisphosphate, to support blood glucose."
     },
     {
       "id": "q67",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH kinase phosphorylates and inactivates PDH. Which of the following activates PDH kinase?",
+      "topic": "RBCs, Lactate & Clinical Correlates",
+      "question": "In red blood cells, ATP maintains:",
       "options": [
-        "Ca2+ and insulin",
-        "ADP and NAD+",
-        "Pyruvate and dichloroacetic acid",
-        "ATP, NADH, and Acetyl-CoA"
+        "Membrane integrity and ion gradients",
+        "DNA synthesis",
+        "Bile secretion",
+        "Protein digestion"
       ],
-      "correctIndex": 3,
-      "explanation": "ATP, NADH and acetyl-CoA activate PDH kinase, which switches PDH off."
+      "correctIndex": 0,
+      "explanation": "Red-cell ATP keeps the membrane intact and maintains ion gradients; without it the membrane becomes fragile."
     },
     {
       "id": "q68",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH phosphatase is stimulated by all of the following EXCEPT:",
+      "topic": "RBCs, Lactate & Clinical Correlates",
+      "question": "Pyruvate kinase deficiency may produce all of the following EXCEPT:",
       "options": [
-        "Insulin",
-        "Mg2+",
-        "Ca2+",
-        "NADH"
+        "Jaundice",
+        "Splenomegaly",
+        "Neonatal hyperbilirubinemia",
+        "Increased red-cell ATP"
       ],
       "correctIndex": 3,
-      "explanation": "NADH is not a stimulator of PDH phosphatase; calcium, magnesium and insulin are."
+      "explanation": "Pyruvate kinase deficiency lowers red-cell ATP; jaundice, splenomegaly and neonatal hyperbilirubinemia are features of the resulting hemolytic anemia."
     },
     {
       "id": "q69",
       "type": "mcq",
-      "topic": "PDH Complex & Regulation",
-      "question": "PDH kinase is inhibited by all the following EXCEPT:",
+      "topic": "Glycolysis Steps & ATP Yield",
+      "question": "Pyruvate kinase catalyses the:",
       "options": [
-        "NAD+",
-        "Acetyl-CoA",
-        "ADP",
-        "Pyruvate",
-        "Dichloroacetic acid"
+        "Final ATP-producing step of glycolysis",
+        "First ATP-consuming step of glycolysis",
+        "Lactate formation step",
+        "Only TCA step that forms GTP"
       ],
-      "correctIndex": 1,
-      "explanation": "Acetyl-CoA does not inhibit PDH kinase; pyruvate, NAD+, ADP and dichloroacetate do."
+      "correctIndex": 0,
+      "explanation": "Pyruvate kinase converts phosphoenolpyruvate to pyruvate, the last ATP-producing step of glycolysis."
     },
     {
       "id": "q70",
@@ -985,15 +985,15 @@
       "id": "q71",
       "type": "mcq",
       "topic": "Glycolysis Steps & ATP Yield",
-      "question": "Which cofactor required by glyceraldehyde-3-phosphate dehydrogenase is provided by the malate shuttle?",
+      "question": "Glycolysis per glucose gives 2 ATP net plus:",
       "options": [
-        "FADH2",
-        "ATP",
-        "NADH",
-        "Acetyl-CoA"
+        "2 NADH and 2 pyruvate",
+        "2 NADH and 1 pyruvate",
+        "4 NADH and 2 pyruvate",
+        "2 FADH2 and 2 pyruvate"
       ],
-      "correctIndex": 2,
-      "explanation": "The malate shuttle supplies the NADH that keeps the NAD+ pool of glyceraldehyde-3-phosphate dehydrogenase cycled."
+      "correctIndex": 0,
+      "explanation": "Per glucose, glycolysis gives 2 ATP net, 2 NADH and 2 pyruvate."
     }
   ]
 }
