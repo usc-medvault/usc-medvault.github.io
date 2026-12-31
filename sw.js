@@ -1,4 +1,4 @@
-const CACHE_NAME = 'usc-medvault-v70';
+const CACHE_NAME = 'usc-medvault-v71';
 
 const APP_SHELL_URLS = [
   './',
@@ -202,7 +202,7 @@ self.addEventListener('push', (event) => {
         body,
         dir: 'auto',
         icon: './icons/icon-192.png?v=30',
-        badge: './icons/badge-96.png?v=70',
+        badge: './icons/badge-96.png?v=71',
         vibrate: [120, 60, 120],
         tag,
         renotify: Boolean(payload.renotify),

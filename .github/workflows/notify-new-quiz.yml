@@ -136,6 +136,11 @@ jobs:
                 process.exit(1);
               }
 
+              const links = items.slice(0, 6).map((it) => ({
+                label: Array.from(it.title).slice(0, 80).join(""),
+                url: `./#quiz=${encodeURIComponent(it.id)}`
+              }));
+
               const res = await fetch(process.env.PUSH_API_URL, {
                 method: "POST",
                 headers: {
@@ -147,6 +152,7 @@ jobs:
                   title: Array.from(pushTitle).slice(0, 100).join(""),
                   body: Array.from(pushBody).slice(0, 400).join(""),
                   url: pushUrl,
+                  links,
                   tag: `new-quiz-${Date.now()}`
                 })
               });
