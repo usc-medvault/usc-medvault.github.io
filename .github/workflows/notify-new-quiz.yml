@@ -71,7 +71,7 @@ jobs:
                 const subject = String(data.subject || "").trim();
                 const moduleName = String(data.module || "").trim();
                 const bank = String(data.bank || "").trim().toLowerCase() === "sections" ? "Section" : "Lecture";
-                items.push({ id, title, subject, moduleName, bank });
+                items.push({ id, title, subject, moduleName, bank, fileName: baseName });
               } catch (e) {
                 console.warn("Skipping unreadable quiz file:", f, e.message);
               }
@@ -92,25 +92,75 @@ jobs:
               pushBody = items.map(i => i.title).slice(0, 3).join(", ") + (items.length > 3 ? ", ..." : "");
             }
 
-            fetch(process.env.PUSH_API_URL, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${process.env.PUSH_ADMIN_TOKEN}`
-              },
-              body: JSON.stringify({
-                category: "newContent",
-                title: Array.from(pushTitle).slice(0, 100).join(""),
-                body: Array.from(pushBody).slice(0, 400).join(""),
-                url: pushUrl,
-                tag: `new-quiz-${Date.now()}`
-              })
-            }).then(async (res) => {
+            const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+            const SITE_BASE = "https://usc-medvault.github.io";
+
+            async function waitForQuizzesLive(quizItems, maxAttempts = 60, intervalMs = 5000) {
+              for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                const bust = Date.now();
+                try {
+                  const idxRes = await fetch(`${SITE_BASE}/quizzes/index.json?t=${bust}`, { cache: "no-store" });
+                  if (idxRes.ok) {
+                    const liveIdx = await idxRes.json();
+                    const liveIds = new Set(Array.isArray(liveIdx) ? liveIdx.map((e) => e && e.id).filter(Boolean) : []);
+                    const missingIds = quizItems.map((it) => it.id).filter((id) => !liveIds.has(id));
+                    if (missingIds.length === 0) {
+                      const fileChecks = await Promise.all(
+                        quizItems.map(async (it) => {
+                          const r = await fetch(`${SITE_BASE}/quizzes/${encodeURIComponent(it.fileName)}?t=${bust}`, { cache: "no-store" });
+                          return r.ok;
+                        })
+                      );
+                      if (fileChecks.every(Boolean)) {
+                        console.log(`All ${quizItems.length} quiz(es) live on GitHub Pages (attempt ${attempt}).`);
+                        return true;
+                      }
+                    } else {
+                      console.log(`Attempt ${attempt}/${maxAttempts}: waiting for index.json IDs: ${missingIds.join(", ")}`);
+                    }
+                  } else {
+                    console.log(`Attempt ${attempt}/${maxAttempts}: index.json HTTP ${idxRes.status}`);
+                  }
+                } catch (err) {
+                  console.log(`Attempt ${attempt}/${maxAttempts}: check error: ${err.message}`);
+                }
+                if (attempt < maxAttempts) await wait(intervalMs);
+              }
+              return false;
+            }
+
+            (async () => {
+              const ready = await waitForQuizzesLive(items);
+              if (!ready) {
+                console.error("::error::Timed out waiting for new quiz(es) to go live on GitHub Pages; skipping notification to avoid broken link.");
+                process.exit(1);
+              }
+
+              const links = items.slice(0, 6).map((it) => ({
+                label: Array.from(it.title).slice(0, 80).join(""),
+                url: `./#quiz=${encodeURIComponent(it.id)}`
+              }));
+
+              const res = await fetch(process.env.PUSH_API_URL, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Authorization": `Bearer ${process.env.PUSH_ADMIN_TOKEN}`
+                },
+                body: JSON.stringify({
+                  category: "newContent",
+                  title: Array.from(pushTitle).slice(0, 100).join(""),
+                  body: Array.from(pushBody).slice(0, 400).join(""),
+                  url: pushUrl,
+                  links,
+                  tag: `new-quiz-${Date.now()}`
+                })
+              });
               const txt = await res.text();
               console.log("Push response:", res.status, txt);
               if (!res.ok) process.exit(1);
-            }).catch((err) => {
-              console.error("Push request failed:", err);
+            })().catch((err) => {
+              console.error("Push workflow failed:", err);
               process.exit(1);
             });
           ' "${NEW_FILES[@]}"

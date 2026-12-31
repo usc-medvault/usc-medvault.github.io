@@ -6651,6 +6651,53 @@
       font-weight: 600;
       color: var(--text-secondary);
     }
+    .notif-item.has-multi-links {
+      cursor: default;
+    }
+    .notif-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      width: 100%;
+    }
+    .notif-link-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(138, 28, 58, 0.24);
+      background: var(--surface);
+      color: var(--accent-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.3;
+    }
+    body.dark .notif-link-chip {
+      border-color: rgba(217, 178, 106, 0.28);
+      background: rgba(18, 16, 18, 0.55);
+    }
+    .notif-link-chip:hover {
+      border-color: var(--gold);
+      background: var(--primary-soft);
+    }
+    .notif-link-chip-label {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      unicode-bidi: plaintext;
+    }
+    .notif-link-chip-arrow {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
     .notif-empty {
       padding: 28px 16px;
       text-align: center;
@@ -7257,7 +7304,7 @@
               <div class="footer-brand-title">USC MedVault</div>
             </div>
             <div class="footer-bottom-meta">
-              <span>© 2026 USC MedVault • Medical Study Platform • v70</span>
+              <span>© 2026 USC MedVault • Medical Study Platform • v71</span>
               <span>Offline-Ready • Local Privacy First • <a href="privacy.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Privacy</a> • <a href="terms.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Terms</a></span>
             </div>
           </footer>
@@ -8643,7 +8690,22 @@
           ? Math.round(Number(it.createdAtMs))
           : 0;
         const url = typeof it.url === 'string' && it.url.trim() ? it.url.trim() : './';
-        out.push({ id, category, title, body, url, createdAtMs });
+        const links = [];
+        if (Array.isArray(it.links)) {
+          const seenUrls = new Set();
+          for (const lk of it.links) {
+            if (!lk || typeof lk !== 'object') continue;
+            const label = typeof lk.label === 'string' ? lk.label.trim().slice(0, 80) : '';
+            const lkUrl = typeof lk.url === 'string' ? lk.url.trim() : '';
+            if (!label || !lkUrl || lkUrl === './' || seenUrls.has(lkUrl)) continue;
+            seenUrls.add(lkUrl);
+            links.push({ label, url: lkUrl });
+            if (links.length >= 6) break;
+          }
+        }
+        out.push(links.length > 0
+          ? { id, category, title, body, url, links, createdAtMs }
+          : { id, category, title, body, url, createdAtMs });
       }
       out.sort((a, b) => b.createdAtMs - a.createdAtMs);
       return out.slice(0, 25);
@@ -8792,6 +8854,67 @@
       if (btn) btn.classList.toggle('spinning', !!spinning);
     }
 
+    function resolveNotifLinks(item) {
+      if (!item || typeof item !== 'object') return [];
+      const resolved = [];
+      const seen = new Set();
+      const pushLink = (label, rawUrl) => {
+        const target = resolveNotifTarget(rawUrl, item.category);
+        if (target.type === 'none') return;
+        const key = target.type === 'internal' ? target.hash : target.href;
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        resolved.push({
+          label: String(label || target.label || 'Open').trim(),
+          target
+        });
+      };
+
+      if (Array.isArray(item.links) && item.links.length > 0) {
+        for (const lk of item.links) {
+          if (lk && lk.label && lk.url) pushLink(lk.label, lk.url);
+        }
+        if (resolved.length > 0) return resolved;
+      }
+
+      // Smart fallback for older multi-quiz notifications whose url was "./"
+      if (
+        item.category === 'newContent' &&
+        (!item.url || item.url === './' || item.url === '/') &&
+        typeof getAllCatalogItems === 'function'
+      ) {
+        const catalog = getAllCatalogItems().filter((c) => c && !c.isLocal && c.id && c.title);
+        if (catalog.length > 0 && typeof item.body === 'string' && item.body.trim()) {
+          const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          const bodyNorm = norm(item.body);
+          const parts = item.body.split(',').map(norm).filter(Boolean);
+          for (const part of parts) {
+            if (part.length < 4 || part === '...') continue;
+            const exact = catalog.find((c) => norm(c.title) === part);
+            if (exact) {
+              pushLink(exact.title, `./#quiz=${encodeURIComponent(exact.id)}`);
+              continue;
+            }
+            const fuzzy = catalog.find((c) => {
+              const t = norm(c.title);
+              return t.includes(part) || part.includes(t);
+            });
+            if (fuzzy) pushLink(fuzzy.title, `./#quiz=${encodeURIComponent(fuzzy.id)}`);
+          }
+          if (resolved.length === 0) {
+            for (const c of catalog) {
+              const t = norm(c.title);
+              if (t.length >= 6 && bodyNorm.includes(t)) {
+                pushLink(c.title, `./#quiz=${encodeURIComponent(c.id)}`);
+              }
+            }
+          }
+        }
+      }
+
+      return resolved;
+    }
+
     function renderNotifInbox() {
       renderNotifStatus();
       document.querySelectorAll('[data-notif-filter]').forEach((btn) => {
@@ -8825,13 +8948,38 @@
         const meta = NOTIF_CAT_META[item.category] || NOTIF_CAT_META.announcements;
         const isNew = isNotifUnreadFor(item, notifSessionPrevSeenMs);
         const timeStr = formatNotifTimeAgo(item.createdAtMs);
-        const target = resolveNotifTarget(item.url, item.category);
-        const clickable = target.type !== 'none';
+        const multiLinks = resolveNotifLinks(item);
+        const singleTarget = multiLinks.length === 1
+          ? multiLinks[0].target
+          : resolveNotifTarget(item.url, item.category);
+        const safeId = escapeHtml(item.id);
+
+        if (multiLinks.length > 1) {
+          const chipsHtml = multiLinks.map((lk, idx) => {
+            const arrow = lk.target.type === 'external' ? '↗' : '→';
+            return `<button type="button" class="notif-link-chip" onclick="handleNotifLinkClick('${safeId}', ${idx})"><span class="notif-link-chip-label" dir="auto">${escapeHtml(lk.label)}</span><span class="notif-link-chip-arrow" aria-hidden="true">${arrow}</span></button>`;
+          }).join('');
+          return `
+            <div class="notif-item has-multi-links${isNew ? ' is-new' : ''}">
+              <span class="notif-cat-icon ${meta.cls}">${meta.icon}</span>
+              <div class="notif-item-main">
+                <div class="notif-item-meta">
+                  <span>${escapeHtml(meta.label)}</span>
+                  ${timeStr ? `<span>• ${escapeHtml(timeStr)}</span>` : ''}
+                  ${isNew ? '<span class="notif-new-pill">New</span>' : ''}
+                </div>
+                <div class="notif-item-title" dir="auto">${escapeHtml(item.title)}</div>
+                <div class="notif-links-list">${chipsHtml}</div>
+              </div>
+            </div>`;
+        }
+
+        const clickable = singleTarget.type !== 'none';
         const actionHtml = clickable
-          ? `<div class="notif-item-action"><span>${escapeHtml(target.label)}</span>${target.host ? `<span class="notif-item-host">• ${escapeHtml(target.host)}</span>` : ''}</div>`
+          ? `<div class="notif-item-action"><span>${escapeHtml(singleTarget.label)}</span>${singleTarget.host ? `<span class="notif-item-host">• ${escapeHtml(singleTarget.host)}</span>` : ''}</div>`
           : '';
         return `
-          <button type="button" class="notif-item${isNew ? ' is-new' : ''}${clickable ? ' is-clickable' : ''}" onclick="handleNotifItemClick('${escapeHtml(item.id)}')">
+          <button type="button" class="notif-item${isNew ? ' is-new' : ''}${clickable ? ' is-clickable' : ''}" onclick="handleNotifItemClick('${safeId}')">
             <span class="notif-cat-icon ${meta.cls}">${meta.icon}</span>
             <div class="notif-item-main">
               <div class="notif-item-meta">
@@ -8943,11 +9091,8 @@
       renderNotifInbox();
     }
 
-    function handleNotifItemClick(itemId) {
-      const item = notifFeedItems.find((it) => it.id === itemId);
-      if (!item) return;
-      const target = resolveNotifTarget(item.url, item.category);
-      if (target.type === 'none') return;
+    function navigateNotifTarget(target) {
+      if (!target || target.type === 'none') return;
       if (target.type === 'external') {
         window.open(target.href, '_blank', 'noopener,noreferrer');
         return;
@@ -8959,6 +9104,25 @@
       } else {
         window.location.hash = targetHash;
       }
+    }
+
+    function handleNotifLinkClick(itemId, linkIdx) {
+      const item = notifFeedItems.find((it) => it.id === itemId);
+      if (!item) return;
+      const links = resolveNotifLinks(item);
+      const chosen = links[linkIdx];
+      if (!chosen) return;
+      navigateNotifTarget(chosen.target);
+    }
+
+    function handleNotifItemClick(itemId) {
+      const item = notifFeedItems.find((it) => it.id === itemId);
+      if (!item) return;
+      const links = resolveNotifLinks(item);
+      const target = links.length === 1
+        ? links[0].target
+        : resolveNotifTarget(item.url, item.category);
+      navigateNotifTarget(target);
     }
 
     // Run synchronously so <script type="module"> auth handlers never observe empty local progress or notice flash
@@ -9703,7 +9867,7 @@
             body: 'الإشعارات شغالة بنجاح — أهلاً بك في حزب الشاي ☕',
             dir: 'auto',
             icon: './icons/icon-192.png?v=30',
-            badge: './icons/badge-96.png?v=70',
+            badge: './icons/badge-96.png?v=71',
             tag: 'medvault-test',
             renotify: true,
             data: { url: './' }

@@ -1569,6 +1569,23 @@ function requirePushAdmin(req, res) {
   return true;
 }
 
+export function sanitizeNotificationLinks(rawLinks, category = 'announcements', maxLinks = 6) {
+  if (!Array.isArray(rawLinks)) return [];
+  const safeMax = clampInt(Number(maxLinks) || 6, 1, 10);
+  const out = [];
+  const seen = new Set();
+  for (const entry of rawLinks) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const label = sanitizePushTitle(entry.label, 80);
+    const url = sanitizeNotificationUrl(entry.url, category);
+    if (!label || !url || url === './' || seen.has(url)) continue;
+    seen.add(url);
+    out.push({ label, url });
+    if (out.length >= safeMax) break;
+  }
+  return out;
+}
+
 function validatePushMessageInput(body) {
   const rawCategory = body && body.category !== undefined ? String(body.category).trim() : '';
   const category = rawCategory === '' ? 'announcements' : rawCategory;
@@ -1581,9 +1598,10 @@ function validatePushMessageInput(body) {
     throw Object.assign(new Error('title and body are required'), { statusCode: 400 });
   }
   const url = sanitizeNotificationUrl(body && body.url, category);
+  const links = sanitizeNotificationLinks(body && body.links, category);
   const tag = sanitizePushTitle((body && body.tag) || `${category}-${Date.now()}`, 64) || `${category}-${Date.now()}`;
   const renotify = !!(body && body.renotify === true);
-  return { category, title, body: message, url, tag, renotify };
+  return { category, title, body: message, url, links, tag, renotify };
 }
 
 const notificationFeedCache = {
@@ -1609,9 +1627,12 @@ export function sanitizeNotificationFeedItem(raw) {
   const body = sanitizePushBody(raw.body, 400);
   if (!title || !body) return null;
   const url = sanitizeNotificationUrl(raw.url, category);
+  const links = sanitizeNotificationLinks(raw.links, category);
   const rawMs = Number(raw.createdAtMs);
   const createdAtMs = Number.isFinite(rawMs) && rawMs > 0 ? Math.round(rawMs) : 0;
-  return { id, category, title, body, url, createdAtMs };
+  return links.length > 0
+    ? { id, category, title, body, url, links, createdAtMs }
+    : { id, category, title, body, url, createdAtMs };
 }
 
 export function mergeNotificationFeedItems(existingItems, newItem, maxItems = NOTIFICATION_FEED_MAX_ITEMS) {
@@ -1742,7 +1763,7 @@ async function handleGetNotifications(req, res) {
   }
 }
 
-async function dispatchPushNow(db, { category, title, body, url, tag, renotify }) {
+async function dispatchPushNow(db, { category, title, body, url, links, tag, renotify }) {
   const snap = await db.collection(PUSH_COLLECTION).get();
   const targets = [];
   snap.forEach((doc) => {
@@ -1787,6 +1808,7 @@ async function dispatchPushNow(db, { category, title, body, url, tag, renotify }
     title,
     body,
     url,
+    links,
     createdAtMs: Date.now()
   });
   if (feedItem) {
