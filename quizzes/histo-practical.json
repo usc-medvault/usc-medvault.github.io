@@ -1,0 +1,153 @@
+{
+  "title": "Practical Slides",
+  "module": "Metabolism",
+  "subject": "Histology",
+  "bank": "doctors",
+  "date": "2027-01-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "essay",
+      "topic": "Salivary glands - parotid",
+      "question": "Identify the section shown.",
+      "modelAnswer": "Parotid gland. It contains serous acini only.",
+      "image": "images/practical-parotid-1.jpg"
+    },
+    {
+      "id": "q2",
+      "type": "essay",
+      "topic": "Salivary glands - parotid",
+      "question": "Which structures can you observe in this section, and what type is the duct?",
+      "modelAnswer": "Serous acini only, and intralobular ducts of the striated secretory type.",
+      "image": "images/practical-parotid-2.jpg"
+    },
+    {
+      "id": "q3",
+      "type": "essay",
+      "topic": "Salivary glands - sublingual",
+      "question": "Identify the section shown.",
+      "modelAnswer": "Sublingual gland. Mucous acini predominate.",
+      "image": "images/practical-sublingual-1.jpg"
+    },
+    {
+      "id": "q4",
+      "type": "essay",
+      "topic": "Salivary glands - sublingual",
+      "question": "Identify what the red, yellow and black arrows point to.",
+      "modelAnswer": "Red: mucous acinus. Yellow: serous acinus. Black: serous demilune.",
+      "image": "images/practical-sublingual-2.jpg"
+    },
+    {
+      "id": "q5",
+      "type": "essay",
+      "topic": "Salivary glands - sublingual",
+      "question": "Which structure can you observe mainly in this section?",
+      "modelAnswer": "Mucous acini.",
+      "image": "images/practical-sublingual-2.jpg"
+    },
+    {
+      "id": "q6",
+      "type": "essay",
+      "topic": "Salivary glands - submandibular",
+      "question": "Identify the section shown.",
+      "modelAnswer": "Submandibular gland. Serous acini predominate.",
+      "image": "images/practical-submandibular-1.jpg"
+    },
+    {
+      "id": "q7",
+      "type": "essay",
+      "topic": "Salivary glands - submandibular",
+      "question": "Identify what the red, yellow and black arrows point to.",
+      "modelAnswer": "Red: mucous acinus. Yellow: serous demilune. Black: serous acinus.",
+      "image": "images/practical-submandibular-2.jpg"
+    },
+    {
+      "id": "q8",
+      "type": "essay",
+      "topic": "Salivary glands - submandibular",
+      "question": "Which structure can you observe mainly in this section?",
+      "modelAnswer": "Serous acini.",
+      "image": "images/practical-submandibular-2.jpg"
+    },
+    {
+      "id": "q9",
+      "type": "essay",
+      "topic": "Pancreas",
+      "question": "Identify the section shown, and what the yellow arrow points to.",
+      "modelAnswer": "Pancreas. The yellow arrow points to an islet of Langerhans.",
+      "image": "images/practical-pancreas-1.jpg"
+    },
+    {
+      "id": "q10",
+      "type": "essay",
+      "topic": "Pancreas",
+      "question": "Identify what the black arrows point to, and their type.",
+      "modelAnswer": "Pancreatic acini, of the serous type.",
+      "image": "images/practical-pancreas-2.jpg"
+    },
+    {
+      "id": "q11",
+      "type": "essay",
+      "topic": "Liver",
+      "question": "Identify the section, the structure the black arrow points to, and the one inside the black circle.",
+      "modelAnswer": "Liver. The black arrow points to the central vein, and the black circle refers to the portal tract.",
+      "image": "images/practical-liver-he.jpg"
+    },
+    {
+      "id": "q12",
+      "type": "essay",
+      "topic": "Liver",
+      "question": "Identify this preparation.",
+      "modelAnswer": "Liver injected with gelatin carmine, to show the blood vessels.",
+      "image": "images/practical-liver-carmine.jpg"
+    },
+    {
+      "id": "q13",
+      "type": "essay",
+      "topic": "Liver",
+      "question": "Identify this preparation.",
+      "modelAnswer": "Liver injected with Indian ink, to show the blood supply.",
+      "image": "images/practical-liver-indiaink-1.jpg"
+    },
+    {
+      "id": "q14",
+      "type": "essay",
+      "topic": "Liver",
+      "question": "What does the black material outline in this preparation?",
+      "modelAnswer": "The blood vessels of the liver.",
+      "image": "images/practical-liver-indiaink-2.jpg"
+    },
+    {
+      "id": "q15",
+      "type": "essay",
+      "topic": "Liver",
+      "question": "Identify the stain, and what it demonstrates.",
+      "modelAnswer": "Silver stain, showing the reticular fibres of the liver.",
+      "image": "images/practical-liver-silver.jpg"
+    },
+    {
+      "id": "q16",
+      "type": "essay",
+      "topic": "Gall bladder",
+      "question": "Identify the section shown.",
+      "modelAnswer": "Gall bladder.",
+      "image": "images/practical-gallbladder.jpg"
+    },
+    {
+      "id": "q17",
+      "type": "essay",
+      "topic": "Gall bladder",
+      "question": "Name three features you can observe in this section.",
+      "modelAnswer": "A highly folded mucosa; three layers, mucosa, musculosa and adventitia or serosa; and no submucosa.",
+      "image": "images/practical-gallbladder.jpg"
+    },
+    {
+      "id": "q18",
+      "type": "essay",
+      "topic": "Gall bladder",
+      "question": "Identify the structures labelled 1, 2 and 3.",
+      "modelAnswer": "1: mucosa. 2: musculosa. 3: serosa or adventitia.",
+      "image": "images/practical-gallbladder.jpg"
+    }
+  ]
+}

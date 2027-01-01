@@ -218,5 +218,16 @@
     "questionCount": 31,
     "file": "physio-doc.json",
     "rev": "d24f6fe6"
+  },
+  {
+    "id": "histo-practical",
+    "title": "Practical Slides",
+    "module": "Metabolism",
+    "subject": "Histology",
+    "bank": "doctors",
+    "date": "2027-01-01",
+    "questionCount": 18,
+    "file": "histo-practical.json",
+    "rev": "e34d567d"
   }
 ]
