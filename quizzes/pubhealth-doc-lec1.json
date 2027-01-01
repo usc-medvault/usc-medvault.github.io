@@ -235,13 +235,13 @@
       "topic": "WHO dietary recommendations",
       "question": "What is the recommended minimum daily fruit and vegetable intake for adults?",
       "options": [
-        "200 g",
-        "250 g",
-        "400 g",
-        "600 g"
+        "60%",
+        "25%",
+        "30%",
+        "50%"
       ],
-      "correctIndex": 2,
-      "explanation": "WHO recommends at least 400 g of fruit and vegetables a day for adults, which is roughly five portions."
+      "correctIndex": 3,
+      "explanation": "As printed in the doctor's bank. WHO's figure is 400 g of fruit and vegetables a day."
     },
     {
       "id": "q18",
