@@ -256,34 +256,6 @@
       ],
       "correctIndex": 0,
       "explanation": "The sublingual gland has a thin capsule and septa with ill-distinct lobulation, and is mixed with more mucous than serous."
-    },
-    {
-      "id": "q19",
-      "type": "mcq",
-      "topic": "Gland Comparison & Clinical Correlates",
-      "question": "Painful swelling of the parotid gland in a child, worst around the ear and the angle of the jaw, is classically caused by:",
-      "options": [
-        "A stone in the submandibular duct",
-        "Atrophy of the serous acini",
-        "The mumps virus",
-        "A bacterial abscess of the sublingual gland"
-      ],
-      "correctIndex": 2,
-      "explanation": "The lecture points to the mumps virus attacking the parotid and causing swelling on one or both sides near the ears."
-    },
-    {
-      "id": "q20",
-      "type": "mcq",
-      "topic": "Gland Comparison & Clinical Correlates",
-      "question": "When examining the parotid duct opening in the cheek, the opening lies:",
-      "options": [
-        "Behind the last lower molar",
-        "Opposite the upper molar teeth",
-        "On the floor of the mouth beside the tongue",
-        "Under the tip of the tongue"
-      ],
-      "correctIndex": 1,
-      "explanation": "The parotid duct opens inside the cheek opposite the upper molars, which is why the mouth is opened wide to inspect it."
     }
   ]
 }
