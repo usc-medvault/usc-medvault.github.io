@@ -107,23 +107,23 @@
       "topic": "Liver",
       "question": "Identify this preparation.",
       "modelAnswer": "Liver injected with Indian ink, to show the blood supply.",
-      "image": "images/practical-liver-indiaink-1.jpg"
+      "image": "images/practical-liver-indiaink.jpg"
     },
     {
       "id": "q14",
       "type": "essay",
       "topic": "Liver",
-      "question": "What does the black material outline in this preparation?",
-      "modelAnswer": "The blood vessels of the liver.",
-      "image": "images/practical-liver-indiaink-2.jpg"
+      "question": "Identify the stain, and what it demonstrates.",
+      "modelAnswer": "Silver stain, showing the reticular fibres of the liver.",
+      "image": "images/practical-liver-silver-1.jpg"
     },
     {
       "id": "q15",
       "type": "essay",
       "topic": "Liver",
-      "question": "Identify the stain, and what it demonstrates.",
-      "modelAnswer": "Silver stain, showing the reticular fibres of the liver.",
-      "image": "images/practical-liver-silver.jpg"
+      "question": "What do the black fibres outline in this preparation?",
+      "modelAnswer": "The reticular fibres that form the supporting framework of the liver.",
+      "image": "images/practical-liver-silver-2.jpg"
     },
     {
       "id": "q16",
