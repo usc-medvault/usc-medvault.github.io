@@ -72,9 +72,9 @@
     "subject": "Histology",
     "bank": "lectures",
     "date": "2026-12-25",
-    "questionCount": 20,
+    "questionCount": 18,
     "file": "histo-lec1.json",
-    "rev": "0ecc6b13"
+    "rev": "5b66b042"
   },
   {
     "id": "histo-lec2",
