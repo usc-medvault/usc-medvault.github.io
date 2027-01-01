@@ -748,9 +748,13 @@ async function handleSync(req, res) {
       (progData && progData.displayName) || profileInput.displayName || '',
       decoded.name || 'Doctor'
     );
+    const effectiveSolvedForDecor = Math.max(
+      totalSolved,
+      clampInt((progData && progData.lifetimeSolved) || 0, 0, 100000)
+    );
     const avatarDecoration = resolveDecoration(
       (progData && progData.avatarDecoration) || profileInput.avatarDecoration || 'none',
-      totalSolved
+      effectiveSolvedForDecor
     );
     const avatarDataUrl = sanitizeAvatarDataUrl(progData && progData.avatarDataUrl);
 
