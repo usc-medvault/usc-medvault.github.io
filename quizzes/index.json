@@ -229,5 +229,16 @@
     "questionCount": 18,
     "file": "histo-practical.json",
     "rev": "f3aa80c7"
+  },
+  {
+    "id": "physio-lec3",
+    "title": "Lecture 3: Food Intake and Obesity",
+    "module": "Metabolism",
+    "subject": "Physiology",
+    "bank": "lectures",
+    "date": "2027-01-02",
+    "questionCount": 30,
+    "file": "physio-lec3.json",
+    "rev": "73b2e970"
   }
 ]

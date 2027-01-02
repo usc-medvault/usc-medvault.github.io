@@ -1,0 +1,429 @@
+{
+  "title": "Lecture 3: Food Intake and Obesity",
+  "module": "Metabolism",
+  "subject": "Physiology",
+  "bank": "lectures",
+  "date": "2027-01-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Hypothalamic control",
+      "question": "The feeding center lies in the:",
+      "options": [
+        "paraventricular hypothalamic nuclei",
+        "ventromedial hypothalamic nuclei",
+        "dorsomedial hypothalamic nuclei",
+        "lateral hypothalamic nuclei"
+      ],
+      "correctIndex": 3,
+      "explanation": "The lateral nuclei are the feeding center; stimulation causes hyperphagia."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Hypothalamic control",
+      "question": "How does the satiety center affect the feeding center?",
+      "options": [
+        "has no effect on it",
+        "stimulates it",
+        "inhibits it",
+        "activates it during fasting"
+      ],
+      "correctIndex": 2,
+      "explanation": "The satiety center inhibits the feeding center, which is otherwise continuously active."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Hypothalamic control",
+      "question": "Destruction of the ventromedial nuclei causes:",
+      "options": [
+        "extreme obesity",
+        "loss of thirst",
+        "complete aphagia",
+        "marked weight loss"
+      ],
+      "correctIndex": 0,
+      "explanation": "The ventromedial nuclei are the satiety center; losing them removes inhibition of feeding."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Hypothalamic control",
+      "question": "The paraventricular nuclei:",
+      "options": [
+        "start swallowing",
+        "decrease food intake",
+        "increase food intake markedly",
+        "control gastric acid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paraventricular nuclei inhibit feeding."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Hypothalamic control",
+      "question": "Which hypothalamic nucleus increases food intake?",
+      "options": [
+        "dorsomedial nucleus",
+        "ventromedial nucleus",
+        "paraventricular nucleus",
+        "supraoptic nucleus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dorsomedial nuclei increase food intake."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Hypothalamic control",
+      "question": "The arcuate nuclei are the site of action of:",
+      "options": [
+        "pulmonary stretch receptors",
+        "hypothalamic thermoreceptors",
+        "cortical motor fibers",
+        "gut and adipose hormones"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ghrelin, CCK, PYY, insulin and leptin all act on arcuate neurons."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "Ghrelin:",
+      "options": [
+        "has no effect on intake",
+        "increases food intake",
+        "decreases food intake sharply",
+        "reduces gastric secretion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ghrelin is the gut hormone that stimulates feeding."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "Ghrelin is secreted mainly from the:",
+      "options": [
+        "ileum",
+        "colon",
+        "stomach",
+        "duodenum"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gastric mucosa releases ghrelin, and its level rises in fasting."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "CCK is released mainly in response to:",
+      "options": [
+        "glucose and water in the stomach",
+        "only carbohydrate in the mouth",
+        "acid and bile in the colon",
+        "fat and protein"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fat and protein entering the duodenum release CCK, which suppresses feeding."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "Peptide YY is secreted mainly from the:",
+      "options": [
+        "ileum",
+        "pancreas",
+        "stomach",
+        "liver"
+      ],
+      "correctIndex": 0,
+      "explanation": "PYY comes from ileum and colon, highest after fatty meals."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "GLP-1:",
+      "options": [
+        "stimulates glucagon secretion",
+        "enhances insulin release",
+        "increases gastric acid secretion",
+        "raises blood glucose levels"
+      ],
+      "correctIndex": 1,
+      "explanation": "GLP-1 boosts glucose-dependent insulin release and suppresses appetite."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "The long-term regulators of food intake are:",
+      "options": [
+        "CCK and peptide YY",
+        "ghrelin and glucagon-like peptide",
+        "ghrelin and cholecystokinin",
+        "insulin and leptin"
+      ],
+      "correctIndex": 3,
+      "explanation": "Insulin and leptin signal the size of body energy stores over the long term."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "The short-term regulators of food intake are:",
+      "options": [
+        "ghrelin and CCK",
+        "insulin and ghrelin",
+        "leptin and peptide YY",
+        "insulin and leptin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gut hormones act meal by meal; insulin and leptin act long term."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "Leptin is secreted by:",
+      "options": [
+        "the gastric mucosa",
+        "adipose tissue",
+        "the pancreas",
+        "the duodenum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adipocytes release leptin in proportion to fat stores."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Gut and adipose hormones",
+      "question": "Leptin reaching the hypothalamus:",
+      "options": [
+        "increases appetite",
+        "reduces sympathetic activity",
+        "reduces appetite",
+        "reduces energy expenditure"
+      ],
+      "correctIndex": 2,
+      "explanation": "Leptin cuts appetite and raises sympathetic activity and energy expenditure."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Other factors",
+      "question": "Eating slowly reduces intake mainly by stimulating:",
+      "options": [
+        "oral receptors",
+        "skin thermoreceptors",
+        "blood glucose receptors",
+        "fat cell receptors"
+      ],
+      "correctIndex": 0,
+      "explanation": "Longer chewing and tasting keep oral receptors signaling, which inhibits feeding."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Other factors",
+      "question": "Inhibitory signals from a distended stomach reach the hypothalamus through the:",
+      "options": [
+        "phrenic nerves",
+        "vagi",
+        "splanchnic nerves",
+        "glossopharyngeal nerves"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vagal afferents carry gastric and duodenal filling signals."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Other factors",
+      "question": "A fall in blood glucose and blood amino acids:",
+      "options": [
+        "decreases feeding sharply",
+        "has no effect on feeding",
+        "increases feeding",
+        "lowers metabolic rate"
+      ],
+      "correctIndex": 2,
+      "explanation": "Glucostatic and aminostatic theory: low blood metabolites drive feeding back to normal."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Other factors",
+      "question": "Stress can lead to weight gain partly because it raises:",
+      "options": [
+        "leptin",
+        "peptide YY",
+        "cortisol",
+        "glucagon-like peptide"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stress raises cortisol, which favors fat gain; the book files stress under psychological causes."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "BMI equals weight in kilograms divided by:",
+      "options": [
+        "body surface area in meters",
+        "height in centimeters",
+        "waist circumference in meters",
+        "height squared in meters"
+      ],
+      "correctIndex": 3,
+      "explanation": "BMI uses height in meters squared."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "A BMI of 27 kg/m2 is classified as:",
+      "options": [
+        "class 2 obesity",
+        "overweight",
+        "normal weight",
+        "class 1 obesity"
+      ],
+      "correctIndex": 1,
+      "explanation": "25 to 29.9 kg/m2 is overweight; obesity begins at 30."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "Obesity is defined as a BMI above:",
+      "options": [
+        "25 kg/m2",
+        "30 kg/m2",
+        "40 kg/m2",
+        "20 kg/m2"
+      ],
+      "correctIndex": 1,
+      "explanation": "A BMI greater than 30 kg/m2 is obesity."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "Hyperplastic obesity results from:",
+      "options": [
+        "more adipocytes",
+        "larger adipocytes",
+        "fewer adipocytes",
+        "larger muscle fibers"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hyperplastic obesity means more fat cells, from overfeeding in infancy and childhood."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "Hypertrophic obesity occurs mainly in:",
+      "options": [
+        "adults",
+        "infants",
+        "neonates",
+        "children"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hypertrophic obesity is fat-cell enlargement, mainly in adults."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "Which is a recognized complication of obesity?",
+      "options": [
+        "weight loss",
+        "hypoglycemia",
+        "low blood pressure",
+        "insulin resistance"
+      ],
+      "correctIndex": 3,
+      "explanation": "Obesity causes insulin resistance, type 2 diabetes, hypertension and gall stones."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Body mass index and obesity",
+      "question": "The main line of treatment of obesity is:",
+      "options": [
+        "a positive energy balance for weeks",
+        "prolonged bed rest",
+        "a high-fat diet",
+        "a negative energy balance"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cut intake and raise activity so expenditure exceeds intake."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Anorexia nervosa",
+      "question": "Anorexia nervosa is marked by:",
+      "options": [
+        "fear of weight gain",
+        "increased appetite",
+        "excess serotonin activity",
+        "normal body weight"
+      ],
+      "correctIndex": 0,
+      "explanation": "It combines abnormally low weight, fear of gaining weight and distorted body image."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Anorexia nervosa",
+      "question": "About what share of anorexia nervosa cases is genetic?",
+      "options": [
+        "5%",
+        "80%",
+        "50%",
+        "20%"
+      ],
+      "correctIndex": 2,
+      "explanation": "The book gives 50% of cases as genetically caused."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Anorexia nervosa",
+      "question": "The binge-eating/purging type of anorexia nervosa involves:",
+      "options": [
+        "regular balanced meals",
+        "increased appetite",
+        "purging after eating",
+        "strict calorie restriction"
+      ],
+      "correctIndex": 2,
+      "explanation": "Binge eating is followed by vomiting, laxatives or diuretics."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Anorexia nervosa",
+      "question": "Anorexia nervosa is linked to a deficiency of:",
+      "options": [
+        "leptin",
+        "serotonin",
+        "insulin",
+        "acetylcholine"
+      ],
+      "correctIndex": 1,
+      "explanation": "The book ties anorexia to low serotonin, which lowers mood and appetite."
+    }
+  ]
+}
