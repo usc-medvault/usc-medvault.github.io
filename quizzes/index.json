@@ -116,9 +116,9 @@
     "subject": "Physiology",
     "bank": "lectures",
     "date": "2026-12-27",
-    "questionCount": 30,
+    "questionCount": 47,
     "file": "physio-lec2.json",
-    "rev": "2e882971"
+    "rev": "e55f1dbf"
   },
   {
     "id": "physio-sec1",
