@@ -424,6 +424,244 @@
       ],
       "correctIndex": 3,
       "explanation": "Antipyretics block prostaglandin formation, so PGE2 does not act on the hypothalamus and the set point falls."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Heat Exhaustion",
+      "question": "Heat exhaustion occurs mainly with:",
+      "options": [
+        "overexertion in hot, humid air",
+        "exposure to cold and windy weather",
+        "high altitude with low oxygen",
+        "prolonged fasting and dehydration"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heat loss mechanisms fail to keep up with heat gain, so temperature rises only moderately."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Heat Exhaustion",
+      "question": "In heat exhaustion the body temperature is:",
+      "options": [
+        "moderately elevated",
+        "always normal throughout the episode",
+        "above 41 °C",
+        "below 35 °C"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heat loss mechanisms fail, but only partly, so the temperature rises moderately."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Heat Exhaustion",
+      "question": "Fainting in heat exhaustion is caused by:",
+      "options": [
+        "hypotension",
+        "hypoglycemia",
+        "hyperventilation",
+        "dehydration of the brain cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vasodilation and fluid loss drop the blood pressure, so the person collapses or faints."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "Heat stroke represents:",
+      "options": [
+        "the end stage of heat exhaustion",
+        "a mild form of heat syncope",
+        "an early stage of fever",
+        "a reaction to cold exposure with shivering"
+      ],
+      "correctIndex": 0,
+      "explanation": "It is the end stage of prolonged untreated heat exhaustion, with heat regulation broken down."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "In heat stroke the body temperature rises to:",
+      "options": [
+        "40.5-41 °C",
+        "38-39 °C",
+        "35-36 °C",
+        "42.5-43.5 °C"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heat stroke is a temperature in the range of 40.5-41 °C."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "Heat stroke is favoured when the air is:",
+      "options": [
+        "fully humidified and above 34.5 °C",
+        "dry and below 20 °C",
+        "windy and cool",
+        "dry, with strong air movement over the skin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Saturated air above 34.5 °C stops evaporation, so heat cannot be lost."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "Which is a symptom of heat stroke?",
+      "options": [
+        "delirium, then loss of consciousness",
+        "bradycardia and deep sleep",
+        "sneezing and coughing",
+        "shivering with cold, pale, clammy skin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dizziness and abdominal distress come first, then delirium and loss of consciousness."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "Circulatory shock in heat stroke results from:",
+      "options": [
+        "loss of fluids and electrolytes in sweat",
+        "sudden vasoconstriction",
+        "cardiac tamponade",
+        "a marked fall in blood viscosity and clotting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heavy sweating removes fluid and electrolytes, and the circulation fails."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "A cold water bath is not advised in heat stroke because it:",
+      "options": [
+        "induces shivering that raises heat production",
+        "blocks heat conduction through the skin entirely",
+        "increases sweating sharply",
+        "raises the humidity of the air"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uncontrollable shivering raises heat production and pushes the temperature higher."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "Heat Stroke",
+      "question": "Cooling in heat stroke is best done by:",
+      "options": [
+        "sponging or spraying the skin",
+        "an ice water bath",
+        "wrapping the patient in blankets",
+        "giving hot drinks"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sponge or spray cooling of the skin is the recommended treatment."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "Hypothermia",
+      "question": "Hypothermia means a body temperature below:",
+      "options": [
+        "35 °C",
+        "36 °C",
+        "34 °C",
+        "32 °C"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hypothermia is a body temperature below 35 °C."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "Hypothermia",
+      "question": "Below 30 °C the hypothalamus loses temperature control because of:",
+      "options": [
+        "a fall in chemical heat production in cells",
+        "loss of the skin thermoreceptors and their afferents",
+        "a rise in sweat gland activity",
+        "damage to the peripheral nerves"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chemical heat production in the cells falls, so regulation fails."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "Hypothermia",
+      "question": "Hypothermia is manifested by:",
+      "options": [
+        "falling heart rate, blood pressure and respiration",
+        "rising pulse rate and rising respiratory rate with sweating",
+        "sweating and cutaneous vasodilation",
+        "a rise in blood pressure"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heart rate, blood pressure and respiratory rate fall, then unconsciousness develops."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "topic": "Hypothermia",
+      "question": "Artificial hypothermia for heart surgery cools the body below:",
+      "options": [
+        "32 °C",
+        "35 °C",
+        "28 °C",
+        "37 °C"
+      ],
+      "correctIndex": 0,
+      "explanation": "A strong sedative is given, then the body is cooled below 32 °C."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "Frostbite",
+      "question": "Frostbite affects mainly the:",
+      "options": [
+        "ear lobes and digits",
+        "chest and abdomen",
+        "thighs, calves and buttocks",
+        "back and shoulders"
+      ],
+      "correctIndex": 0,
+      "explanation": "Exposed peripheral parts with poor blood supply freeze first."
+    },
+    {
+      "id": "q46",
+      "type": "mcq",
+      "topic": "Frostbite",
+      "question": "Tissue damage in frostbite is caused by:",
+      "options": [
+        "ice crystal formation",
+        "bacterial infection",
+        "sudden vasodilation",
+        "loss of subcutaneous fat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Freezing forms ice crystals, which impair the circulation and damage the tissue locally."
+    },
+    {
+      "id": "q47",
+      "type": "mcq",
+      "topic": "Frostbite",
+      "question": "Gangrene of a frostbitten part usually follows:",
+      "options": [
+        "thawing",
+        "cooling",
+        "rewarming in water",
+        "surgical removal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gangrene often follows thawing, and the dead area then has to be removed surgically."
     }
   ]
 }
