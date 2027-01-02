@@ -1896,6 +1896,7 @@ async function handlePushSchedule(req, res) {
     createdAt: FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp()
   });
+  invalidateScheduledNextCache(sched.sendAtMs);
 
   return sendJson(res, 200, {
     ok: true,
@@ -2004,6 +2005,7 @@ async function handlePushScheduleCancel(req, res) {
     });
     return { id, status: 'canceled', title: data.title || '', sendAtCairo: data.sendAtCairo || '' };
   });
+  invalidateScheduledNextCache();
 
   return sendJson(res, 200, { ok: true, ...result });
 }
@@ -2132,6 +2134,7 @@ async function handlePushScheduleDispatch(req, res) {
       sendResult,
       updatedAt: FieldValue.serverTimestamp()
     });
+    invalidateScheduledNextCache();
     return sendJson(res, 200, {
       ok: true,
       id,
@@ -2150,6 +2153,178 @@ async function handlePushScheduleDispatch(req, res) {
     } catch {}
     throw err;
   }
+}
+
+const SCHEDULED_TICK_CACHE_TTL_MS = 15 * 60 * 1000;
+const SCHEDULED_TICK_ERROR_BACKOFF_MS = 60 * 1000;
+const SCHEDULED_TICK_DUE_WINDOW_MS = 15 * 1000;
+const scheduledNextCache = {
+  nextSendAtMs: 0,
+  loaded: false,
+  fetchedAt: 0,
+  lastErrorAt: 0
+};
+
+function invalidateScheduledNextCache(hintSendAtMs = 0) {
+  const hint = Number(hintSendAtMs) || 0;
+  if (hint > 0 && scheduledNextCache.loaded) {
+    if (scheduledNextCache.nextSendAtMs === 0 || hint < scheduledNextCache.nextSendAtMs) {
+      scheduledNextCache.nextSendAtMs = hint;
+    }
+    return;
+  }
+  scheduledNextCache.loaded = false;
+  scheduledNextCache.fetchedAt = 0;
+}
+
+export function classifyScheduledPendingItems(items, nowMs, dueWindowMs = SCHEDULED_TICK_DUE_WINDOW_MS) {
+  const due = [];
+  const expired = [];
+  let nextSendAtMs = 0;
+  for (const item of (Array.isArray(items) ? items : [])) {
+    if (!item || item.status !== 'pending') continue;
+    const sendAtMs = Number(item.sendAtMs) || 0;
+    const category = item.category || 'announcements';
+    const maxLateMs = category === 'sessions' ? 2 * 3600 * 1000 : 6 * 3600 * 1000;
+    if (sendAtMs > 0 && sendAtMs < nowMs - maxLateMs) {
+      expired.push(item);
+      continue;
+    }
+    if (sendAtMs > 0 && sendAtMs <= nowMs + dueWindowMs) {
+      due.push(item);
+    } else if (sendAtMs > 0 && (nextSendAtMs === 0 || sendAtMs < nextSendAtMs)) {
+      nextSendAtMs = sendAtMs;
+    }
+  }
+  due.sort((a, b) => (Number(a.sendAtMs) || 0) - (Number(b.sendAtMs) || 0));
+  return { due, expired, nextSendAtMs };
+}
+
+async function handlePushScheduleTick(req, res) {
+  if (!requirePushAdmin(req, res)) return;
+  const nowMs = Date.now();
+
+  if (
+    scheduledNextCache.loaded &&
+    scheduledNextCache.fetchedAt > 0 &&
+    (nowMs - scheduledNextCache.fetchedAt) < SCHEDULED_TICK_CACHE_TTL_MS &&
+    (scheduledNextCache.nextSendAtMs === 0 || scheduledNextCache.nextSendAtMs > nowMs + 60000)
+  ) {
+    return sendJson(res, 200, {
+      ok: true,
+      skipped: true,
+      reason: 'none-due',
+      cached: true,
+      nextSendAtMs: scheduledNextCache.nextSendAtMs,
+      nextSendAtCairo: scheduledNextCache.nextSendAtMs ? formatCairoDateTime(scheduledNextCache.nextSendAtMs) : '',
+      nowCairo: formatCairoDateTime(nowMs)
+    });
+  }
+
+  if (
+    scheduledNextCache.lastErrorAt > 0 &&
+    (nowMs - scheduledNextCache.lastErrorAt) < SCHEDULED_TICK_ERROR_BACKOFF_MS
+  ) {
+    return sendJson(res, 200, {
+      ok: true,
+      skipped: true,
+      reason: 'error-backoff',
+      nowCairo: formatCairoDateTime(nowMs)
+    });
+  }
+
+  const { db } = ensureFirebase();
+  let snap;
+  try {
+    snap = await db.collection(SCHEDULED_PUSH_COLLECTION).where('status', '==', 'pending').limit(50).get();
+  } catch (err) {
+    scheduledNextCache.lastErrorAt = Date.now();
+    if (isFirestoreQuotaErr(err)) {
+      return sendJson(res, 429, { ok: false, code: 'resource-exhausted', error: 'Daily cloud quota reached' });
+    }
+    throw err;
+  }
+
+  const rawItems = [];
+  const refById = new Map();
+  snap.forEach((doc) => {
+    const d = doc.data() || {};
+    const id = d.id || doc.id;
+    refById.set(id, doc.ref);
+    rawItems.push({ ...d, id });
+  });
+
+  const { due, expired, nextSendAtMs } = classifyScheduledPendingItems(rawItems, nowMs);
+
+  if (expired.length > 0) {
+    const batch = db.batch();
+    for (const ex of expired) {
+      const ref = refById.get(ex.id);
+      if (ref) batch.update(ref, { status: 'expired', updatedAt: FieldValue.serverTimestamp() });
+    }
+    await batch.commit();
+  }
+
+  const dispatched = [];
+  for (const cand of due.slice(0, 10)) {
+    const ref = refById.get(cand.id);
+    if (!ref) continue;
+    const lock = await db.runTransaction(async (tx) => {
+      const s = await tx.get(ref);
+      if (!s.exists) return null;
+      const d = s.data() || {};
+      if (d.status !== 'pending') return null;
+      const sendAtMs = Number(d.sendAtMs) || 0;
+      if (sendAtMs - Date.now() > SCHEDULED_TICK_DUE_WINDOW_MS) return null;
+      tx.update(ref, { status: 'sending', updatedAt: FieldValue.serverTimestamp() });
+      return d;
+    });
+    if (!lock) continue;
+    try {
+      const sendResult = await dispatchPushNow(db, {
+        category: lock.category || 'announcements',
+        title: lock.title || '',
+        body: lock.body || '',
+        url: lock.url || './',
+        tag: lock.tag || `${lock.category || 'announcements'}-${Date.now()}`,
+        renotify: lock.renotify === true
+      });
+      const sentAtMs = Date.now();
+      await ref.update({
+        status: 'sent',
+        sentAtMs,
+        sendResult,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+      dispatched.push({ id: cand.id, title: lock.title || '', status: 'sent', sent: sendResult.sent, targeted: sendResult.targeted });
+    } catch (err) {
+      try {
+        await ref.update({
+          status: 'failed',
+          lastError: String(err && err.message ? err.message : 'dispatch error').slice(0, 240),
+          updatedAt: FieldValue.serverTimestamp()
+        });
+      } catch {}
+      dispatched.push({ id: cand.id, title: lock.title || '', status: 'failed' });
+    }
+  }
+
+  scheduledNextCache.nextSendAtMs = nextSendAtMs;
+  scheduledNextCache.loaded = true;
+  scheduledNextCache.fetchedAt = Date.now();
+  scheduledNextCache.lastErrorAt = 0;
+
+  return sendJson(res, 200, {
+    ok: true,
+    skipped: false,
+    cached: false,
+    expiredCount: expired.length,
+    dispatchedCount: dispatched.length,
+    dispatched,
+    nextSendAtMs,
+    nextSendAtCairo: nextSendAtMs ? formatCairoDateTime(nextSendAtMs) : '',
+    nowCairo: formatCairoDateTime(nowMs)
+  });
 }
 
 async function handleNameplateBuy(req, res) {
@@ -2379,6 +2554,10 @@ export function createServer() {
 
       if (req.method === 'POST' && urlPath === '/api/push/scheduled/dispatch') {
         return await handlePushScheduleDispatch(req, res);
+      }
+
+      if ((req.method === 'GET' || req.method === 'POST') && urlPath === '/api/push/scheduled/tick') {
+        return await handlePushScheduleTick(req, res);
       }
 
       return sendJson(res, 404, { ok: false, error: 'Not found' });
